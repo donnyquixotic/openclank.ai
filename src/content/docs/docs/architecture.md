@@ -1,0 +1,45 @@
+---
+title: "Architecture"
+description: "The four crates, the engine and its front-ends, session records, permissions and the sandbox."
+---
+
+OpenClank is written in Rust, as one program built from four crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project.
+
+| Crate | Holds |
+| --- | --- |
+| `oclank-core` | The engine: commands and events, the session loop, session records, the system prompt, skills, agents, the workspace and its tools, permissions, redaction, and the provider contract |
+| `oclank-providers` | The provider adapters, OpenAI-compatible, Anthropic Messages and the built-in echo, and the model catalog |
+| `oclank-tui` | The terminal interface |
+| `oclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, and the MCP client |
+
+## The engine and its front-ends
+
+The engine runs a session and knows nothing of terminals. A front-end sends it commands, such as a message, an approval's answer, a cancel or a mode switch, and receives events: records as they're written, and transient ones such as streaming text and the cost so far. The interface and `exec` are two front-ends of the same engine, which is why a view shows the same things in both.
+
+A turn is a loop: the engine sends the conversation and the tools on offer to the model, streams the reply, and runs each tool call the reply makes, deciding each one first. It ends when the model answers without calling a tool, at the step limit, or on a cancel.
+
+## Session records
+
+Each session is one append-only file of JSON lines in the data directory, one record per line: the header with the model and the workspace, then every input, request outcome, tool call, decision, approval and result, in order. `--json` prints these lines as they're written. Continuing a session rebuilds it from its file; an action whose record shows it started but not finished is shown as interrupted and never run again by itself.
+
+Keys are redacted from everything a session writes or shows: each configured key is replaced wherever it appears, in records, output and errors.
+
+## Providers
+
+An adapter turns the engine's request into an endpoint's protocol and its streamed answer back into events. The OpenAI-compatible adapter covers OpenRouter, OpenAI, Ollama and local servers; the Anthropic adapter speaks the Messages API. The catalog supplies each model's prices, context and capabilities, which decide what a request may carry and how the cost and the context meter are counted.
+
+## Tools and the workspace
+
+The file tools resolve every path against the folder the session started in, with links followed, and check each one the same way: inside the workspace or not, named by a secret pattern or not, protected from writes or not. The shell tool runs each command in a fresh shell in its own process group, so Ctrl-C and a timeout stop everything it started. Long output is cut to a bound and kept whole for `read_output`.
+
+## Permissions
+
+The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read-only list. Your rules live outside the repository, and a repository's `.oclank/config.toml` can only add ask and deny rules. Instructions, skills and agents are text for the model and grant nothing.
+
+## The sandbox
+
+In full-auto, each command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.oclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, and asks.
+
+## MCP
+
+The MCP client starts each configured server in its own process group, speaks JSON-RPC over its standard input and output, and offers the server's tools to the engine beside its own. The engine decides each call as it decides a command run outside the sandbox. When the session ends, each server's group is stopped.
