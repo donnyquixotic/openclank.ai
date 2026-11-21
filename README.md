@@ -18,7 +18,8 @@ npm run preview  # serves dist/
 | Path | Holds |
 | --- | --- |
 | `src/pages/index.astro` | The landing page |
-| `src/styles/theme.css` | The colours and the typeface |
+| `src/styles/theme.css` | The colours and the typeface, dark and light |
+| `src/styles/code-themes.mjs` | The colours of code blocks, dark and light |
 | `src/components/` | The header's title and links |
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
 | `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |

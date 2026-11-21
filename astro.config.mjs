@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { sidebar } from './src/sidebar.mjs';
+import { codeThemes } from './src/styles/code-themes.mjs';
 
 export default defineConfig({
   site: 'https://oclank.ai',
@@ -28,6 +29,29 @@ export default defineConfig({
           href: 'https://github.com/donnyquixotic/openclank',
         },
       ],
+      // Code blocks take the page's colours: its background, its hairline
+      // for borders, and Hack.
+      expressiveCode: {
+        themes: codeThemes,
+        useStarlightUiThemeColors: false,
+        styleOverrides: {
+          borderRadius: '0.375rem',
+          borderColor: 'var(--sl-color-gray-5)',
+          codeBackground: 'var(--sl-color-black)',
+          codeFontFamily: 'var(--sl-font-mono)',
+          frames: {
+            frameBoxShadowCssValue: 'none',
+            editorTabBarBackground: 'var(--sl-color-black)',
+            editorTabBarBorderBottomColor: 'var(--sl-color-gray-5)',
+            editorActiveTabBackground: 'var(--sl-color-black)',
+            editorActiveTabIndicatorTopColor: 'transparent',
+            editorActiveTabIndicatorBottomColor: 'transparent',
+            terminalBackground: 'var(--sl-color-black)',
+            terminalTitlebarBackground: 'var(--sl-color-black)',
+            terminalTitlebarBorderBottomColor: 'var(--sl-color-gray-5)',
+          },
+        },
+      },
       customCss: ['hack-font/build/web/hack-subset.css', './src/styles/theme.css'],
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
