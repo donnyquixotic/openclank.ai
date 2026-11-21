@@ -1,0 +1,67 @@
+name: Reference
+run-name: Reference pages from ${{ inputs.ref }}
+
+# Builds oclank from the source repository at a chosen ref and writes the pages
+# that come from the program itself. The result is pushed to the
+# docs/cli-reference branch for review; nothing reaches main from here.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit of the source repository
+        required: true
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reference
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  generate:
+    name: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: donnyquixotic/openclank
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          path: source
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        working-directory: source
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: source
+      - name: Build oclank
+        working-directory: source
+        run: cargo build --release --locked -p oclank
+      - name: Write the pages
+        run: |
+          revision=$(git -C source rev-parse --short HEAD)
+          node scripts/cli-reference.mjs source/target/release/oclank "$revision"
+      - name: Push the result for review
+        run: |
+          git add src/content/docs/docs/cli.md astro.config.mjs
+          if git diff --cached --quiet; then
+            echo "The pages are unchanged; nothing was pushed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          revision=$(git -C source rev-parse --short HEAD)
+          git config user.name "Don"
+          git config user.email "don@don.live"
+          git switch -c docs/cli-reference
+          git commit -m "docs(cli): write the CLI reference from $revision"
+          git push --force origin docs/cli-reference
+          echo "Pushed docs/cli-reference, written from $revision. Open a pull request from it to review the change." >> "$GITHUB_STEP_SUMMARY"
