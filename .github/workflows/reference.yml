@@ -1,9 +1,10 @@
 name: Reference
 run-name: Reference pages from ${{ inputs.ref }}
 
-# Builds oclank from the source repository at a chosen ref and writes the pages
-# that come from the program itself. The result is pushed to the
-# docs/cli-reference branch for review; nothing reaches main from here.
+# Builds oclank from the source repository at a chosen ref and writes what
+# comes from the source itself: the CLI reference, the model catalog and the
+# install script. The result is pushed to the docs/reference branch for
+# review; nothing reaches main from here.
 on:
   workflow_dispatch:
     inputs:
@@ -47,21 +48,24 @@ jobs:
       - name: Build oclank
         working-directory: source
         run: cargo build --release --locked -p oclank
-      - name: Write the pages
+      - name: Write the pages and copy the install script
         run: |
           revision=$(git -C source rev-parse --short HEAD)
           node scripts/cli-reference.mjs source/target/release/oclank "$revision"
+          python3 scripts/model-catalog.py source/crates/oclank-providers/src/catalog/seed.toml "$revision"
+          cp source/install.sh public/install.sh
+          node scripts/check-pages.mjs
       - name: Push the result for review
         run: |
-          git add src/content/docs/docs/cli.md astro.config.mjs
+          git add src/content/docs/docs/cli.md src/content/docs/docs/model-catalog.md public/install.sh
           if git diff --cached --quiet; then
-            echo "The pages are unchanged; nothing was pushed." >> "$GITHUB_STEP_SUMMARY"
+            echo "Nothing changed; nothing was pushed." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           revision=$(git -C source rev-parse --short HEAD)
           git config user.name "Don"
           git config user.email "don@don.live"
-          git switch -c docs/cli-reference
-          git commit -m "docs(cli): write the CLI reference from $revision"
-          git push --force origin docs/cli-reference
-          echo "Pushed docs/cli-reference, written from $revision. Open a pull request from it to review the change." >> "$GITHUB_STEP_SUMMARY"
+          git switch -c docs/reference
+          git commit -m "docs(reference): write the generated pages from $revision"
+          git push --force origin docs/reference
+          echo "Pushed docs/reference, written from $revision. Open a pull request from it to review the change." >> "$GITHUB_STEP_SUMMARY"

@@ -2,16 +2,11 @@
 // program and of every command under it, word for word.
 //
 //   node scripts/cli-reference.mjs <path to oclank> <source revision>
-//
-// It also lists the page in the sidebar the first time it is written.
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 
 const PAGE = 'src/content/docs/docs/cli.md';
-const CONFIG = 'astro.config.mjs';
-const SIDEBAR_BEFORE = "{ slug: 'docs/configuration' }";
-const SIDEBAR_ENTRY = "{ slug: 'docs/cli' }";
 
 const [binary, revision] = process.argv.slice(2);
 if (!binary || !revision) {
@@ -79,14 +74,5 @@ This page is written from the program itself: each block is what the command pri
 ${body}
 `,
 );
-
-const config = readFileSync(CONFIG, 'utf8');
-if (!config.includes(SIDEBAR_ENTRY)) {
-  if (!config.includes(SIDEBAR_BEFORE)) {
-    console.error(`${CONFIG}: no ${SIDEBAR_BEFORE} to list the page before`);
-    process.exit(1);
-  }
-  writeFileSync(CONFIG, config.replace(SIDEBAR_BEFORE, `${SIDEBAR_ENTRY}, ${SIDEBAR_BEFORE}`));
-}
 
 console.log(`${PAGE}: ${sections.length} commands from ${version} at ${revision}`);
