@@ -23,6 +23,8 @@ npm run preview  # serves dist/
 | `src/content/docs/changelog.md` | The changelog |
 | `astro.config.mjs` | The site's settings, the sidebar and the locales |
 | `public/` | Files served as they are |
+| `scripts/` | The programs that write the generated pages |
+| `.github/workflows/reference.yml` | The workflow that runs them |
 | `wrangler.jsonc` | The Cloudflare deployment: static files from `dist/` |
 
 ## Writing pages
@@ -31,6 +33,12 @@ npm run preview  # serves dist/
 - Each page starts with front matter that gives its `title` and `description`. The title is the page's heading, so the text has no `#` heading of its own.
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to the sidebar in `astro.config.mjs`.
+
+## Generated pages
+
+The CLI reference, `src/content/docs/docs/cli.md`, is written from the program's own `--help` and is never edited by hand. To write it again, run the Reference workflow from the Actions tab with a branch, tag or commit of the source repository. The workflow builds `oclank` at that ref, writes the page and pushes the result to the `docs/cli-reference` branch, where a pull request brings it to `main`.
+
+The workflow reads the source repository with the `SOURCE_REPO_TOKEN` secret, a token that can only read that repository's contents.
 
 ## Deploying
 
