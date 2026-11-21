@@ -19,6 +19,13 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
       },
       sidebar,
+      social: [
+        {
+          icon: 'github',
+          label: 'GitHub',
+          href: 'https://github.com/donnyquixotic/openclank',
+        },
+      ],
       customCss: ['hack-font/build/web/hack-subset.css', './src/styles/theme.css'],
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
