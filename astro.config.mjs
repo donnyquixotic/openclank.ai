@@ -61,7 +61,7 @@ export default defineConfig({
         },
         {
           label: 'Project',
-          items: [{ slug: 'blog' }, { slug: 'changelog' }],
+          items: [{ slug: 'changelog' }],
         },
       ],
     }),

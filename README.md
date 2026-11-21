@@ -19,7 +19,7 @@ npm run preview  # serves dist/
 | --- | --- |
 | `src/content/docs/index.md` | The landing page |
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
-| `src/content/docs/blog/` | The blog |
+| `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |
 | `src/content/docs/changelog.md` | The changelog |
 | `astro.config.mjs` | The site's settings, the sidebar and the locales |
 | `public/` | Files served as they are |
