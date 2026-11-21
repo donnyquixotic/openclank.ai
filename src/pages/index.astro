@@ -154,6 +154,17 @@ const loop = [
   .install button:hover {
     border-color: var(--sl-color-white);
   }
+  /* One small drop when the line is copied, as if something landed in it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .install.landed {
+      animation: landed 0.16s ease-out;
+    }
+  }
+  @keyframes landed {
+    40% {
+      transform: translateY(2px);
+    }
+  }
   .prompt {
     color: var(--oclank-accent);
   }
@@ -291,6 +302,10 @@ const loop = [
     const line = document.getElementById('install-line')?.textContent ?? '';
     await navigator.clipboard.writeText(line);
     copy.textContent = 'copied';
+    const box = copy.closest('.install');
+    box?.classList.remove('landed');
+    void (box as HTMLElement | null)?.offsetWidth;
+    box?.classList.add('landed');
     setTimeout(() => (copy.textContent = 'copy'), 1500);
   });
 </script>

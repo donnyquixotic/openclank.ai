@@ -1,8 +1,14 @@
 ---
-// The header's title: the wordmark as text, linking home.
+// The header's title: the wordmark as text, linking home. On hover the o
+// gives the c one small knock, which travels through the letters.
+const letters = ['c', 'l', 'a', 'n', 'k'];
 ---
 
-<a href="/" class="site-title">oclank</a>
+<a href="/" class="site-title" aria-label="oclank, home">
+  <span class="o" aria-hidden="true">o</span>{letters.map((letter, index) => (
+    <span class="letter" style={`--i: ${index}`} aria-hidden="true">{letter}</span>
+  ))}
+</a>
 
 <style>
   .site-title {
@@ -11,5 +17,41 @@
     color: var(--sl-color-white);
     text-decoration: none;
     white-space: nowrap;
+  }
+  .site-title span {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-title:hover .o,
+    .site-title:focus-visible .o {
+      animation: knock 0.36s ease-out;
+    }
+    .site-title:hover .letter,
+    .site-title:focus-visible .letter {
+      animation: knocked 0.24s ease-out calc(0.1s + var(--i) * 0.035s);
+    }
+  }
+  @keyframes knock {
+    0% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(-0.18em);
+    }
+    55% {
+      transform: translateX(0.06em);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes knocked {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    45% {
+      transform: translateX(calc(0.07em * (1 - var(--i) * 0.18)));
+    }
   }
 </style>

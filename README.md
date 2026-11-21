@@ -25,7 +25,7 @@ npm run preview  # serves dist/
 | `src/content/docs/changelog.md` | The changelog |
 | `astro.config.mjs` | The site's settings and the locales |
 | `src/sidebar.mjs` | The sidebar |
-| `src/pages/` | The landing page, `llms.txt` and the Markdown copy of each page |
+| `src/pages/` | The landing page, the page for an unknown address, `llms.txt` and the Markdown copy of each page |
 | `public/` | Files served as they are |
 | `scripts/` | The programs that write the generated pages |
 | `.github/workflows/reference.yml` | The workflow that runs them |

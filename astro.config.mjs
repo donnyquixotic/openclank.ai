@@ -19,6 +19,8 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
       },
       sidebar,
+      // src/pages/404.astro is the page for an unknown address.
+      disable404Route: true,
       social: [
         {
           icon: 'github',
