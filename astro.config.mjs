@@ -49,7 +49,7 @@ export default defineConfig({
         },
         {
           label: 'Reference',
-          items: [{ slug: 'docs/configuration' }],
+          items: [{ slug: 'docs/cli' }, { slug: 'docs/configuration' }],
         },
         {
           label: 'Help',
