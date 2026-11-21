@@ -21,7 +21,9 @@ npm run preview  # serves dist/
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
 | `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |
 | `src/content/docs/changelog.md` | The changelog |
-| `astro.config.mjs` | The site's settings, the sidebar and the locales |
+| `astro.config.mjs` | The site's settings and the locales |
+| `src/sidebar.mjs` | The sidebar |
+| `src/pages/` | `llms.txt` and the Markdown copy of each page |
 | `public/` | Files served as they are |
 | `scripts/` | The programs that write the generated pages |
 | `.github/workflows/reference.yml` | The workflow that runs them |
@@ -32,13 +34,31 @@ npm run preview  # serves dist/
 - A page is written from the product as built, checked against `oclank --help`, the code and its tests.
 - Each page starts with front matter that gives its `title` and `description`. The title is the page's heading, so the text has no `#` heading of its own.
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
-- A new page is added to the sidebar in `astro.config.mjs`.
+- A new page is added to the sidebar in `src/sidebar.mjs`.
 
 ## Generated pages
 
-The CLI reference, `src/content/docs/docs/cli.md`, is written from the program's own `--help` and is never edited by hand. To write it again, run the Reference workflow from the Actions tab with a branch, tag or commit of the source repository. The workflow builds `oclank` at that ref, writes the page and pushes the result to the `docs/cli-reference` branch, where a pull request brings it to `main`.
+Three files come from the source repository and are never edited by hand:
+
+| File | Written from |
+| --- | --- |
+| `src/content/docs/docs/cli.md` | The `--help` of `oclank` and of each of its commands |
+| `src/content/docs/docs/model-catalog.md` | The catalog the program ships |
+| `public/install.sh` | The source's `install.sh` |
+
+To write them again, run the Reference workflow from the Actions tab with a branch, tag or commit of the source repository. The workflow builds `oclank` at that ref, writes the files and pushes the result to the `docs/reference` branch, where a pull request brings it to `main`.
 
 The workflow reads the source repository with the `SOURCE_REPO_TOKEN` secret, a token that can only read that repository's contents.
+
+## For programs that read the docs
+
+- `/llms.txt` lists every documentation page with a link to its Markdown copy.
+- `/docs/<page>.md` is a page as plain Markdown, and `/docs/index.md` is the overview.
+- `/llms-full.txt` is all of them in one file.
+
+## Checks
+
+`node scripts/check-pages.mjs` checks every page's front matter, every link between pages and the sidebar, without building the site. It runs on each pull request.
 
 ## Deploying
 
