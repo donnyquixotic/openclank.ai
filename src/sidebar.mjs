@@ -17,6 +17,7 @@ export const sidebar = [
       { slug: 'docs/commands' },
       { slug: 'docs/models' },
       { slug: 'docs/exec' },
+      { slug: 'docs/plan-to-pull-request' },
     ],
   },
   {
@@ -24,6 +25,7 @@ export const sidebar = [
     items: [
       { slug: 'docs/permissions' },
       { slug: 'docs/sandbox' },
+      { slug: 'docs/security' },
     ],
   },
   {
@@ -39,6 +41,8 @@ export const sidebar = [
     items: [
       { slug: 'docs/cli' },
       { slug: 'docs/configuration' },
+      { slug: 'docs/tools' },
+      { slug: 'docs/session-records' },
       { slug: 'docs/model-catalog' },
     ],
   },

@@ -21,7 +21,8 @@ OpenClank is pre-release. The first release, v0.1.0, targets Linux and macOS.
 
 1. [Install](./install/) `oclank`.
 2. [Set up a model and start a session](./getting-started/).
-3. Read [Permissions](./permissions/) before you let it work unattended.
+3. Follow [a task from plan to pull request](./plan-to-pull-request/).
+4. Read [Permissions](./permissions/) and the [security model](./security/) before you let it work unattended.
 
 ## Find your way
 
@@ -33,6 +34,9 @@ OpenClank is pre-release. The first release, v0.1.0, targets Linux and macOS.
 | Run it from a script or in CI | [Running without the interface](./exec/) |
 | Teach it your project's conventions | [Instructions and skills](./instructions-and-skills/) |
 | Give it more tools | [MCP servers](./mcp/) |
-| Look up a setting | [Configuration](./configuration/) |
+| Look up a setting or an option | [Configuration](./configuration/) and the [CLI](./cli/) |
+| See what the model can do | [Tools](./tools/) |
+| Check a model's price and limits | [Model catalog](./model-catalog/) |
+| Read a session from a program | [Session records](./session-records/) |
 | Fix something that isn't working | [Troubleshooting](./troubleshooting/) |
 | Understand how it's built | [Architecture](./architecture/) |
