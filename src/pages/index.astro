@@ -1,0 +1,311 @@
+---
+// The landing page. Its only motion is the wordmark: the o tumbles in from
+// the left, knocks into the c and settles, once.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const letters = ['c', 'l', 'a', 'n', 'k'];
+const loop = [
+  ['/plan', 'Explore read-only and propose a plan to accept.'],
+  ['/test', 'Run the tests and explain any failure.'],
+  ['/review', 'Have the reviewer agent review the current changes.'],
+  ['/fix', "Fix what you name, or the last review's findings."],
+  ['/commit', "Commit the changes in the repository's own style."],
+  ['/pr', 'Push the branch and open a pull request.'],
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'OpenClank',
+    description: 'A clean, practical, model-agnostic terminal coding harness, written in Rust.',
+    template: 'splash',
+  }}
+>
+  <div class="landing not-content">
+    <section class="hero">
+      <svg class="wordmark" viewBox="0 0 520 150" role="img" aria-label="oclank">
+        <text id="wordmark-o" x="125.9" y="100">o</text>
+        {letters.map((letter, index) => (
+          <text data-letter x={174 + 48.16 * index} y="100">{letter}</text>
+        ))}
+      </svg>
+      <p class="tagline">A clean, practical, model-agnostic terminal coding harness, written in Rust.</p>
+      <div class="install">
+        <span class="prompt" aria-hidden="true">$</span>
+        <code id="install-line">curl -fsSL https://oclank.ai/install.sh | sh</code>
+        <button type="button" id="install-copy">copy</button>
+      </div>
+      <p class="actions">
+        <a class="primary" href="/docs/getting-started/">get started</a>
+        <a href="/docs/">read the docs</a>
+        <span class="status">pre-release · v0.1.0 targets Linux and macOS</span>
+      </p>
+    </section>
+
+    <section>
+      <h2 class="label">the loop</h2>
+      <dl class="loop">
+        {loop.map(([command, does]) => (
+          <>
+            <dt><span class="prompt" aria-hidden="true">&gt;</span> {command}</dt>
+            <dd>{does}</dd>
+          </>
+        ))}
+      </dl>
+      <p><a href="/docs/plan-to-pull-request/">A task from plan to pull request</a></p>
+    </section>
+
+    <section class="pillars">
+      <div>
+        <h2>Any model</h2>
+        <p>Any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, or Anthropic's Messages API. <a href="/docs/models/">Models</a></p>
+      </div>
+      <div>
+        <h2>Safe by default</h2>
+        <p>Four permission modes and your own rules decide what the model may do, and nothing in a repository can widen them. In full-auto, commands run inside the operating system's sandbox. <a href="/docs/permissions/">Permissions</a></p>
+      </div>
+      <div>
+        <h2>Every session is a record</h2>
+        <p>Each session is one file of JSON lines. Continue it later, undo a turn's file changes, or read it from a script. <a href="/docs/sessions/">Sessions</a></p>
+      </div>
+      <div>
+        <h2>Open formats</h2>
+        <p>Standing instructions are AGENTS.md files, skills are SKILL.md files, and tools come from Model Context Protocol servers. <a href="/docs/instructions-and-skills/">Instructions and skills</a></p>
+      </div>
+    </section>
+  </div>
+</StarlightPage>
+
+<style is:global>
+  /* The wordmark is this page's heading; the title stays for screen readers. */
+  h1#_top {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<style>
+  .landing {
+    max-width: 65rem;
+    margin-inline: auto;
+    color: var(--sl-color-white);
+  }
+  section {
+    padding-block: 4rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .hero {
+    border-top: 0;
+    padding-block: 3rem 5rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+  .wordmark {
+    width: min(32.5rem, 100%);
+    height: auto;
+    overflow: visible;
+    /* The o rests 126 units in, leaving room on its left to tumble in. */
+    margin-inline-start: max(-7.875rem, -24.2%);
+  }
+  .wordmark text {
+    font-family: var(--sl-font);
+    font-weight: 700;
+    font-size: 80px;
+    fill: var(--sl-color-white);
+  }
+  .tagline {
+    margin: 0;
+    max-width: 47.5rem;
+    font-size: var(--sl-text-xl);
+    line-height: 1.45;
+  }
+  .install {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    max-width: 47.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.375rem;
+  }
+  .install code {
+    flex: 1 1 20rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background: none;
+    padding: 0;
+  }
+  .install button {
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-white);
+    background: none;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.25rem;
+    cursor: pointer;
+  }
+  .install button:hover {
+    border-color: var(--sl-color-white);
+  }
+  /* One small drop when the line is copied, as if something landed in it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .install.landed {
+      animation: landed 0.16s ease-out;
+    }
+  }
+  @keyframes landed {
+    40% {
+      transform: translateY(2px);
+    }
+  }
+  .prompt {
+    color: var(--oclank-accent);
+  }
+  .actions {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .actions .primary {
+    padding: 0.75rem 1.125rem;
+    border-radius: 0.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--sl-color-black);
+    background: var(--oclank-accent);
+  }
+  .status,
+  .label {
+    color: var(--sl-color-gray-3);
+  }
+  .label {
+    margin: 0 0 1.75rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 400;
+  }
+  .loop {
+    display: grid;
+    grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
+    gap: 0.875rem 2rem;
+    max-width: 55rem;
+    margin: 0 0 1.75rem;
+  }
+  .loop dt,
+  .loop dd {
+    margin: 0;
+  }
+  .loop dd,
+  .pillars p {
+    color: var(--sl-color-gray-2);
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 3rem 4rem;
+  }
+  .pillars h2 {
+    margin: 0 0 0.625rem;
+    font-size: var(--sl-text-lg);
+  }
+  .pillars p {
+    margin: 0;
+  }
+  a {
+    color: var(--sl-color-white);
+  }
+  @media (max-width: 40rem) {
+    .loop {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+    .loop dd {
+      margin-bottom: 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  // Where the o and the letters are, `time` seconds after the o starts.
+  function wordmark(time: number) {
+    const X0 = 150, CY = 78, R = 22.5, XH = 159;
+    const S = 0.3, La = 0.69, Lb = 1.11, Lc = 1.445, HIT = 1.7;
+    const bump = (s: number, d: number) => (s > 0 && s < d ? Math.sin((Math.PI * s) / d) : 0);
+    const arc = (u: number, h: number) => h * 4 * u * (1 - u);
+    const dx = [0, 0, 0, 0, 0];
+    const dy = [0, 0, 0, 0, 0];
+    const hop = (tau: number, amp: number) => {
+      for (let i = 0; i < 5; i++) dy[i] -= amp * 0.75 ** i * bump(tau - 0.03 * i, 0.2);
+    };
+    let x = X0, y = CY;
+    if (time < S) {
+      x = -80;
+    } else if (time < HIT) {
+      x = -34 + (XH + 34) * ((time - S) / (HIT - S));
+      if (time < La) y = CY - 50 * (1 - ((time - S) / (La - S)) ** 2);
+      else if (time < Lb) y = CY - arc((time - La) / (Lb - La), 46);
+      else if (time < Lc) y = CY - arc((time - Lb) / (Lc - Lb), 22);
+    } else {
+      const tau = time - HIT;
+      x = X0 + 9 * Math.exp(-tau / 0.13) * Math.cos(9 * tau);
+      for (let i = 0; i < 5; i++) dx[i] += 4.5 * 0.55 ** i * bump(tau - 0.035 * i, 0.22);
+    }
+    if (time >= La) hop(time - La, 2.5);
+    if (time >= Lb) hop(time - Lb, 1.6);
+    if (time >= Lc) hop(time - Lc, 0.9);
+    return { x, y, roll: (((x - X0) / R) * 180) / Math.PI, dx, dy };
+  }
+
+  const o = document.getElementById('wordmark-o');
+  const letters = [...document.querySelectorAll<SVGTextElement>('.wordmark [data-letter]')];
+  const END = 3;
+
+  function draw(time: number) {
+    const at = wordmark(time);
+    o?.setAttribute('x', (at.x - 24.1).toFixed(1));
+    o?.setAttribute('y', (at.y + 22).toFixed(1));
+    o?.setAttribute('transform', `rotate(${at.roll.toFixed(1)} ${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+    letters.forEach((letter, index) => {
+      letter.setAttribute('x', (174 + 48.16 * index + at.dx[index]).toFixed(1));
+      letter.setAttribute('y', (100 + at.dy[index]).toFixed(1));
+    });
+  }
+
+  function play() {
+    const start = performance.now();
+    const frame = (now: number) => {
+      const time = (now - start) / 1000;
+      draw(Math.min(time, END));
+      if (time < END) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  // Still for anyone who asked their system for less motion; otherwise once,
+  // when the font is in, and again on a click.
+  if (o && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.fonts.ready.then(play);
+    document.querySelector('.wordmark')?.addEventListener('click', play);
+  }
+
+  const copy = document.getElementById('install-copy');
+  copy?.addEventListener('click', async () => {
+    const line = document.getElementById('install-line')?.textContent ?? '';
+    await navigator.clipboard.writeText(line);
+    copy.textContent = 'copied';
+    const box = copy.closest('.install');
+    box?.classList.remove('landed');
+    void (box as HTMLElement | null)?.offsetWidth;
+    box?.classList.add('landed');
+    setTimeout(() => (copy.textContent = 'copy'), 1500);
+  });
+</script>

@@ -1,0 +1,26 @@
+---
+// The header's text links, followed by the social icons from the site's
+// settings: GitHub's mark.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<nav class="header-links" aria-label="Site">
+  <a href="/docs/">docs</a>
+  <a href="/changelog/">changelog</a>
+</nav>
+<Default><slot /></Default>
+
+<style>
+  .header-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .header-links a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .header-links a:hover {
+    color: var(--sl-color-gray-2);
+  }
+</style>

@@ -17,13 +17,15 @@ npm run preview  # serves dist/
 
 | Path | Holds |
 | --- | --- |
-| `src/content/docs/index.md` | The landing page |
+| `src/pages/index.astro` | The landing page |
+| `src/styles/theme.css` | The colours and the typeface |
+| `src/components/` | The header's title and links |
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
 | `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |
 | `src/content/docs/changelog.md` | The changelog |
 | `astro.config.mjs` | The site's settings and the locales |
 | `src/sidebar.mjs` | The sidebar |
-| `src/pages/` | `llms.txt` and the Markdown copy of each page |
+| `src/pages/` | The landing page, the page for an unknown address, `llms.txt` and the Markdown copy of each page |
 | `public/` | Files served as they are |
 | `scripts/` | The programs that write the generated pages |
 | `.github/workflows/reference.yml` | The workflow that runs them |
