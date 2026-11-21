@@ -1,0 +1,133 @@
+---
+title: "Session records"
+description: "The JSON lines a session writes and exec --json prints: where they live, their common fields, and every record type."
+---
+
+Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the conversation from it alone. [`oclank exec --json`](../exec/) prints the same lines as they're written.
+
+## Where they live
+
+```text
+<data directory>/sessions/<session id>/session.jsonl
+```
+
+The [data directory](../configuration/#environment-variables) is `~/.local/share/oclank` on Linux and `~/Library/Application Support/oclank` on macOS. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`.
+
+## Every record
+
+| Field | Holds |
+| --- | --- |
+| `seq` | The line's position in the file, from 1 |
+| `session` | The id of the session the line belongs to |
+| `at` | The time, RFC 3339 in UTC with milliseconds. It is informational, and may move backwards |
+| `type` | The record's type; the rest of the fields depend on it |
+
+The first record is the header:
+
+```json
+{"seq":1,"session":"019aa3c2-7b1e-7d3a-9f4e-2b6c8d0e1f2a","at":"2026-11-21T06:10:16.123Z","type":"header","schema":8,"workspace":"/home/you/projects/shop","model":{"endpoint":"openrouter","model":"anthropic/claude-sonnet-5.5","effort":null},"oclank":"0.1.0"}
+```
+
+`schema` is the version of this format, 8 in this build. It changes only when an existing record changes meaning: a new record type keeps it, so a program reading the file should pass over a type it doesn't know. Field names are stable identifiers.
+
+## Operations
+
+A model request or a tool call is an operation, made of several records. Each carries `op`, the `seq` of the record that opened the operation, so `op` ties a call to its approval, its intent and its outcome.
+
+A command's or an edit's intent is written and synced to disk before it runs. A session that ended in between therefore knows the action may have completed: on resume it is recorded as `interrupted`, and never run again by itself.
+
+## Record types
+
+### The session
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `header` | The session starts | `schema`, `workspace`, `model`, `oclank` |
+| `child_of` | The session is a delegated agent's; follows the header | `parent`, `op` |
+| `resumed` | The session is opened again | |
+| `repair` | A torn last line was cut off on opening | `dropped_bytes` |
+| `mode` | The permission mode changes | `mode` |
+| `model` | The model changes, from the next turn | `model` |
+| `error` | The engine reports an error you saw | `class`, `message` |
+| `shutdown` | The session ends cleanly | `reason`: `quit` or `exec_done` |
+
+A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read-only`, `ask`, `auto-edit` or `full-auto`.
+
+### Input
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `user_input` | Input arrives | `text`; `source`: `tui`, `stdin`, `exec_arg` or `delegate`; `state`: `immediate` or `queued` |
+| `file_attached` | An input named a file as `@path` | `input`, `path`, `text` |
+| `image_attached` | An input named an image | `input`, `path`, `kind`, `data` as base64 |
+| `skill_loaded` | An input invoked a skill as `/name` | `input`, `name`, `path`, `text` |
+| `command_started` | A `!command` is about to run | `input` |
+| `command_ran` | A `!command` finished | `input`, `exit`, `text` |
+| `input_returned` | Queued input was given back unsent on resume | `inputs`, `text` |
+
+`input` is the `seq` of the `user_input` record it belongs to.
+
+### Turns and requests
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `turn_started` | A turn starts and delivers its inputs | `turn`, from 1; `inputs`; `mode`; `model` |
+| `request_started` | A request attempt is about to leave | `op`, `attempt`, `endpoint`, `model` |
+| `model_output` | An attempt produced output | `op`, `attempt`, `content`, `partial`, `truncated_output` |
+| `request_outcome` | An attempt ended | `op`; `attempt`; `status`: `completed`, `cancelled` or `error`; `error`; `usage`; `cost_usd`; `stop_reason` |
+| `compacted` | Earlier turns were replaced by a summary | `op`, `kept_from`, `summary` |
+| `turn_finished` | A turn ends | `turn`; `reason`: `completed`, `cancelled`, `error`, `max_steps` or `interrupted`; `steps`; `usage`; `cost_usd` |
+
+`usage` counts tokens as the endpoint reported them: `input`, `output`, `cache_read` and `cache_write`. Money is a decimal string of US dollars. A request's `cost_usd` is null when the model has no known price. A turn's `cost_usd` is an object: `usd`, the cost of the usage whose price is known, and `unpriced`, whether some usage had none.
+
+`stop_reason` is `end`, `tool_use`, `max_tokens`, `refusal` or `other`.
+
+### Tool calls
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `tool_call` | The model's call enters the engine; opens the operation | `op`, `call_id`, `tool`, `args_display` |
+| `approval_requested` | A question is shown | `op`, `display`, `for_session`, `always`, `outside_sandbox` |
+| `approval_answered` | You answer it | `op`; `answer`: `yes`, `no` or `always`; `always` |
+| `tool_intent` | The call is about to run | `op`, `tool`, `args`, `sandbox` |
+| `tool_outcome` | The call ends | `op`, `status`, `reason`, `error`, `exit`, `duration_ms`, `result`, `edit` |
+| `delegated` | A `delegate` call started an agent in its own session | `op`, `child`, `agent` |
+
+A `tool_outcome`'s `status` is one of:
+
+| Status | Means |
+| --- | --- |
+| `ok` | It ran |
+| `error` | It ran and failed, or failed before running; `error` says which |
+| `denied` | A rule, a restriction or you refused it; `reason` says which |
+| `cancelled` | You stopped it |
+| `timeout` | It ran out of time |
+| `not_executed` | It never ran |
+| `interrupted` | The session ended after its intent and before its outcome, so it may have completed |
+
+`reason` is `rule`, `protected_path`, `secret_exclusion`, `user`, `rejected` for a call that arrived broken, or `not_offered` for a call that named no tool the turn offered. `result` is the text the model received. For a command, `sandbox` on the intent says where it ran: `sandboxed`, `sandboxed_with_network` or `outside`.
+
+### Undo
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `file_before` | A turn first changes a file | `op`, `path`, `existed` |
+| `turn_files` | A turn that changed files ends | `turn`, `files` |
+| `undone` | `/undo` put a turn's files back | `turn`, `input`, `restored`, `deleted`, `skipped`, `failed`, `commands`, `agents` |
+
+## Reading them
+
+Each line is a whole JSON object, so line tools work. With `jq`:
+
+```sh
+# every command a session ran, and how each ended
+jq -c 'select(.type == "tool_intent" and .tool == "shell") | {op, command: .args.command}' session.jsonl
+jq -c 'select(.type == "tool_outcome") | {op, status, exit}' session.jsonl
+
+# what each turn cost
+jq -c 'select(.type == "turn_finished") | {turn, reason, cost: .cost_usd.usd}' session.jsonl
+```
+
+Keys are never written to a session file: each configured key is replaced by a marker wherever it would appear.
+
+With `--stream`, `exec --json` also prints text, reasoning and spending as they arrive. Those lines are not records and are not in the file.
