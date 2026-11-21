@@ -1,0 +1,50 @@
+---
+title: "Instructions and skills"
+description: "AGENTS.md files as standing instructions, and skills for one kind of task."
+---
+
+## AGENTS.md
+
+OpenClank reads `AGENTS.md` files as standing instructions, the convention many coding tools share. A session starts with:
+
+1. your personal file, `~/.config/oclank/AGENTS.md`, for how you like to work everywhere;
+2. each `AGENTS.md` from the repository's top down to the folder you started in.
+
+An `AGENTS.md` deeper in the repository is added the first time the model reads a file beneath it, so a folder's own conventions arrive when the work reaches it. A file the secret patterns name is never read.
+
+`/init` has the model look over the project and draft an `AGENTS.md` for you to review: its build and test commands, layout and conventions.
+
+Instructions are guidance for the model. They can't change what the tools may do: that's decided by your [permissions](../permissions/) alone, whatever a file says.
+
+## Skills
+
+A skill is a set of instructions for one kind of task, in a `SKILL.md` file in a folder of its own:
+
+```text
+~/.config/oclank/skills/release-notes/SKILL.md
+<repository>/.oclank/skills/release-notes/SKILL.md
+```
+
+The file starts with YAML frontmatter, then the instructions:
+
+```markdown
+---
+name: release-notes
+description: Drafts release notes from the commits since the last tag.
+---
+
+List the commits since the last tag with `git log --oneline <tag>..HEAD`,
+group them by kind, and write notes in the style of CHANGELOG.md.
+$ARGUMENTS
+```
+
+- Each skill's name and description go in the model's prompt, and the model reads the whole file when it decides to use one.
+- You invoke one yourself with `/release-notes`, and the text after it replaces `$ARGUMENTS`.
+- A skill in the repository and one of yours with the same name: yours wins.
+- A skill can't take the name of a built-in command such as `/model`; one that tries is skipped, with a line saying so.
+
+### Built-in skills
+
+`/commit`, `/pr`, `/review`, `/test` and `/fix` are built in, and you invoke them; see [Commands](../commands/#work). A skill of yours or the project's with the same name replaces one.
+
+Like instructions, skills are guidance and grant no permissions.

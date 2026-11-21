@@ -1,0 +1,10 @@
+{
+  // The site is static files only: no Worker script runs.
+  "name": "oclank-ai",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    // Serves the built 404.html, with a 404 status, for an unknown address.
+    "not_found_handling": "404-page"
+  }
+}
