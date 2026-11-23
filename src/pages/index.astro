@@ -1,6 +1,7 @@
 ---
-// The landing page. Its only motion is the wordmark: the o tumbles in from
-// the left, knocks into the c and settles, once.
+// The landing page. Its only motion is the wordmark: the o stands in its
+// place for a beat, then rolls over to rest against the c. Under the pointer
+// it stands up, and afterwards it rests again.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const letters = ['c', 'l', 'a', 'n', 'k'];
@@ -24,9 +25,9 @@ const loop = [
   <div class="landing not-content">
     <section class="hero">
       <svg class="wordmark" viewBox="0 0 520 150" role="img" aria-label="oclank">
-        <text id="wordmark-o" x="125.9" y="100">o</text>
+        <text class="o" x="125.9" y="100">o</text>
         {letters.map((letter, index) => (
-          <text data-letter x={174 + 48.16 * index} y="100">{letter}</text>
+          <text x={174 + 48.16 * index} y="100">{letter}</text>
         ))}
       </svg>
       <p class="tagline">A clean, practical, model-agnostic terminal coding harness, written in Rust.</p>
@@ -108,7 +109,7 @@ const loop = [
     width: min(32.5rem, 100%);
     height: auto;
     overflow: visible;
-    /* The o rests 126 units in, leaving room on its left to tumble in. */
+    /* The o stands 126 units in; the pull lines it up with the text below. */
     margin-inline-start: max(-7.875rem, -24.2%);
   }
   .wordmark text {
@@ -116,6 +117,44 @@ const loop = [
     font-weight: 700;
     font-size: 80px;
     fill: var(--sl-color-white);
+  }
+  /* The o rolls like a wheel: it turns about its own centre and travels
+     sideways by the matching distance, so its lowest point stays on the line
+     the other letters stand on. At 21.5 degrees it just touches the c. */
+  .wordmark .o {
+    transform-box: view-box;
+    transform-origin: 150px 78px;
+    transform: translateX(8.8px) rotate(21.5deg);
+  }
+  /* Once per page load the o starts upright and goes over; after that the
+     pointer stands it up. Anyone who asked their system for less motion sees
+     it at rest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark .o {
+      transition: transform 0.42s var(--oclank-settle);
+      animation: lean 0.62s 0.7s backwards;
+    }
+    .wordmark:hover .o {
+      transform: translateX(0) rotate(0deg);
+      transition: transform 0.22s var(--oclank-stand);
+    }
+  }
+  @keyframes lean {
+    0% {
+      transform: translateX(0) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.5);
+    }
+    62% {
+      transform: translateX(8.8px) rotate(21.5deg);
+      animation-timing-function: ease-out;
+    }
+    80% {
+      transform: translateX(7.8px) rotate(19deg);
+      animation-timing-function: ease-in;
+    }
+    100% {
+      transform: translateX(8.8px) rotate(21.5deg);
+    }
   }
   .tagline {
     margin: 0;
@@ -235,68 +274,6 @@ const loop = [
 </style>
 
 <script>
-  // Where the o and the letters are, `time` seconds after the o starts.
-  function wordmark(time: number) {
-    const X0 = 150, CY = 78, R = 22.5, XH = 159;
-    const S = 0.3, La = 0.69, Lb = 1.11, Lc = 1.445, HIT = 1.7;
-    const bump = (s: number, d: number) => (s > 0 && s < d ? Math.sin((Math.PI * s) / d) : 0);
-    const arc = (u: number, h: number) => h * 4 * u * (1 - u);
-    const dx = [0, 0, 0, 0, 0];
-    const dy = [0, 0, 0, 0, 0];
-    const hop = (tau: number, amp: number) => {
-      for (let i = 0; i < 5; i++) dy[i] -= amp * 0.75 ** i * bump(tau - 0.03 * i, 0.2);
-    };
-    let x = X0, y = CY;
-    if (time < S) {
-      x = -80;
-    } else if (time < HIT) {
-      x = -34 + (XH + 34) * ((time - S) / (HIT - S));
-      if (time < La) y = CY - 50 * (1 - ((time - S) / (La - S)) ** 2);
-      else if (time < Lb) y = CY - arc((time - La) / (Lb - La), 46);
-      else if (time < Lc) y = CY - arc((time - Lb) / (Lc - Lb), 22);
-    } else {
-      const tau = time - HIT;
-      x = X0 + 9 * Math.exp(-tau / 0.13) * Math.cos(9 * tau);
-      for (let i = 0; i < 5; i++) dx[i] += 4.5 * 0.55 ** i * bump(tau - 0.035 * i, 0.22);
-    }
-    if (time >= La) hop(time - La, 2.5);
-    if (time >= Lb) hop(time - Lb, 1.6);
-    if (time >= Lc) hop(time - Lc, 0.9);
-    return { x, y, roll: (((x - X0) / R) * 180) / Math.PI, dx, dy };
-  }
-
-  const o = document.getElementById('wordmark-o');
-  const letters = [...document.querySelectorAll<SVGTextElement>('.wordmark [data-letter]')];
-  const END = 3;
-
-  function draw(time: number) {
-    const at = wordmark(time);
-    o?.setAttribute('x', (at.x - 24.1).toFixed(1));
-    o?.setAttribute('y', (at.y + 22).toFixed(1));
-    o?.setAttribute('transform', `rotate(${at.roll.toFixed(1)} ${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
-    letters.forEach((letter, index) => {
-      letter.setAttribute('x', (174 + 48.16 * index + at.dx[index]).toFixed(1));
-      letter.setAttribute('y', (100 + at.dy[index]).toFixed(1));
-    });
-  }
-
-  function play() {
-    const start = performance.now();
-    const frame = (now: number) => {
-      const time = (now - start) / 1000;
-      draw(Math.min(time, END));
-      if (time < END) requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-  }
-
-  // Still for anyone who asked their system for less motion; otherwise once,
-  // when the font is in, and again on a click.
-  if (o && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.fonts.ready.then(play);
-    document.querySelector('.wordmark')?.addEventListener('click', play);
-  }
-
   const copy = document.getElementById('install-copy');
   copy?.addEventListener('click', async () => {
     const line = document.getElementById('install-line')?.textContent ?? '';

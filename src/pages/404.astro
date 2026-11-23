@@ -1,6 +1,7 @@
 ---
-// The page for an address that leads nowhere: the wordmark has lost its o,
-// which drops out and rolls off, once.
+// The page for an address that leads nowhere: the wordmark loses its o. It
+// starts in its place, as on the landing page, then drops out and rolls off,
+// once.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const letters = ['c', 'l', 'a', 'n', 'k'];
@@ -15,7 +16,7 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
 >
   <div class="lost not-content">
     <svg class="wordmark" viewBox="0 0 520 190" role="img" aria-label="clank, with its o fallen out">
-      <text id="lost-o" x="35.9" y="172" transform="rotate(-229.2 60 150)">o</text>
+      <text id="lost-o" class="o" x="125.9" y="100">o</text>
       {letters.map((letter, index) => (
         <text x={174 + 48.16 * index} y="100">{letter}</text>
       ))}
@@ -62,6 +63,18 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
     font-size: 80px;
     fill: var(--sl-color-white);
   }
+  /* The page arrives with the o in its place, so nothing jumps before the
+     script starts; the script moves it about its own centre. For anyone who
+     asked their system for less motion it simply lies where it fell. */
+  .wordmark .o {
+    transform-box: view-box;
+    transform-origin: 150px 78px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark .o {
+      transform: translate(-90px, 72px) rotate(-229.2deg);
+    }
+  }
   p {
     margin: 0;
     color: var(--sl-color-gray-2);
@@ -92,20 +105,19 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
     if (time < DROP) y = TOP + (GROUND - TOP) * (time / DROP) ** 2;
     else if (time < B1) y = GROUND - arc((time - DROP) / (B1 - DROP), 20);
     else if (time < B2) y = GROUND - arc((time - B1) / (B2 - B1), 6);
-    return { x, y, roll: (((x - HOME) / R) * 180) / Math.PI };
+    return { dx: x - HOME, dy: y - TOP, roll: (((x - HOME) / R) * 180) / Math.PI };
   }
 
   const o = document.getElementById('lost-o');
-  const HOLD = 0.6;
+  // The same beat the landing page's o waits before it goes over.
+  const HOLD = 0.7;
 
   function draw(time: number) {
     const at = fallen(Math.max(time, 0));
-    o?.setAttribute('x', (at.x - 24.1).toFixed(1));
-    o?.setAttribute('y', (at.y + 22).toFixed(1));
-    o?.setAttribute('transform', `rotate(${at.roll.toFixed(1)} ${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+    if (o) o.style.transform = `translate(${at.dx.toFixed(1)}px, ${at.dy.toFixed(1)}px) rotate(${at.roll.toFixed(1)}deg)`;
   }
 
-  // Under reduced motion the o simply lies where it fell.
+  // Under reduced motion the stylesheet has already laid the o where it fell.
   if (o && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.fonts.ready.then(() => {
       const start = performance.now();
