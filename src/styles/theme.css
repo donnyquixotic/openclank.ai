@@ -4,6 +4,17 @@
 :root {
   --sl-font: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
   --sl-font-mono: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+
+  /* How the wordmark's o comes to rest against the c: it speeds up as it
+     goes over, touches, gives a little and settles. Browsers without
+     linear() get a plain ease-in. */
+  --oclank-settle: ease-in;
+  --oclank-stand: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --oclank-settle: linear(0, 0.05 18%, 0.2 36%, 0.48 54%, 1 72%, 0.9 85%, 1);
+  }
 }
 
 /* Dark, which is also what shows before the theme is known. */

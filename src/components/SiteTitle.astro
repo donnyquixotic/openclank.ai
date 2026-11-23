@@ -1,13 +1,11 @@
 ---
-// The header's title: the wordmark as text, linking home. On hover the o
-// gives the c one small knock, which travels through the letters.
-const letters = ['c', 'l', 'a', 'n', 'k'];
+// The header's title: the wordmark as text, linking home. The o rests
+// against the c; under the pointer or keyboard focus it stands up, and
+// afterwards it rests again.
 ---
 
 <a href="/" class="site-title" aria-label="oclank, home">
-  <span class="o" aria-hidden="true">o</span>{letters.map((letter, index) => (
-    <span class="letter" style={`--i: ${index}`} aria-hidden="true">{letter}</span>
-  ))}
+  <span class="o" aria-hidden="true">o</span><span aria-hidden="true">clank</span>
 </a>
 
 <style>
@@ -21,37 +19,23 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
   .site-title span {
     display: inline-block;
   }
+  /* The o rolls like a wheel: it turns about its own centre and travels
+     sideways by the matching distance, so its lowest point stays on the line
+     the other letters stand on. At 21.5 degrees it just touches the c. The
+     line height fixes where that centre is within the letter's box. */
+  .site-title .o {
+    line-height: 1;
+    transform-origin: 50% 0.571em;
+    transform: translateX(0.11em) rotate(21.5deg);
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .site-title .o {
+      transition: transform 0.42s var(--oclank-settle);
+    }
     .site-title:hover .o,
     .site-title:focus-visible .o {
-      animation: knock 0.36s ease-out;
-    }
-    .site-title:hover .letter,
-    .site-title:focus-visible .letter {
-      animation: knocked 0.24s ease-out calc(0.1s + var(--i) * 0.035s);
-    }
-  }
-  @keyframes knock {
-    0% {
-      transform: translateX(0);
-    }
-    30% {
-      transform: translateX(-0.18em);
-    }
-    55% {
-      transform: translateX(0.06em);
-    }
-    100% {
-      transform: translateX(0);
-    }
-  }
-  @keyframes knocked {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    45% {
-      transform: translateX(calc(0.07em * (1 - var(--i) * 0.18)));
+      transform: translateX(0) rotate(0deg);
+      transition: transform 0.22s var(--oclank-stand);
     }
   }
 </style>
