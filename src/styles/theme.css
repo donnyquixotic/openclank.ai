@@ -21,6 +21,20 @@
   }
 }
 
+/* Text size. Starlight sizes everything from the root, so this one setting
+   scales the whole site in step. For a reader whose browser is at its
+   default, body text is 17px on a narrow screen and 18px on a wider one, up
+   from 16px, and code is 15px and 16px, up from 14px. It is a percentage so
+   that a reader's own larger or smaller default still applies. */
+:root {
+  font-size: 106.25%;
+}
+@media (min-width: 50em) {
+  :root {
+    font-size: 112.5%;
+  }
+}
+
 /* Dark, which is also what shows before the theme is known. */
 :root:not([data-theme='light']) {
   /* The one accent, xterm's green: prompts, the primary button, links, the

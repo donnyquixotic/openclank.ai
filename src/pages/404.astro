@@ -1,7 +1,7 @@
 ---
 // The page for an address that leads nowhere: the wordmark loses its o. It
-// starts in its place, as on the landing page, then drops out and rolls off,
-// once.
+// starts in its place, as on the landing page, then drops out, falls over and
+// rocks to rest on its side, once.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const letters = ['c', 'l', 'a', 'n', 'k'];
@@ -72,7 +72,7 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
   }
   @media (prefers-reduced-motion: reduce) {
     .wordmark .o {
-      transform: translate(-90px, 72px) rotate(-229.2deg);
+      transform: translate(-34.79px, 74.75px) rotate(-90deg);
     }
   }
   p {
@@ -93,19 +93,43 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
 </style>
 
 <script>
+  // How far below its centre the o reaches when it is turned over to the left,
+  // measured from the letter itself every five degrees: upright first, lying
+  // on its side at ninety, upside down at the end.
+  const REACH = [
+    23.13, 23.13, 23.19, 23.19, 23.19, 23.13, 23, 22.88, 22.69, 22.5,
+    22.25, 22, 21.69, 21.38, 21.06, 20.81, 20.56, 20.38, 20.25, 20.31,
+    20.44, 20.69, 20.94, 21.19, 21.44, 21.75, 22, 22.19, 22.38, 22.56,
+    22.69, 22.75, 22.81, 22.81, 22.81, 22.81, 22.81,
+  ];
+  const STEP = 5;
+
+  // How far the o's centre has moved sideways by each of those angles when it
+  // rolls without slipping.
+  const ROLLED = [0];
+  for (let i = 1; i < REACH.length; i++) {
+    ROLLED.push(ROLLED[i - 1] + ((REACH[i - 1] + REACH[i]) / 2) * ((STEP * Math.PI) / 180));
+  }
+
+  /** A value from one of the tables above at `turn` degrees, between its steps. */
+  function at(table: number[], turn: number): number {
+    const place = Math.min(Math.max(turn, 0), STEP * (table.length - 1)) / STEP;
+    const i = Math.min(Math.floor(place), table.length - 2);
+    return table[i] + (table[i + 1] - table[i]) * (place - i);
+  }
+
   // Where the o is, `time` seconds after it lets go: it drops from its place
-  // in the word, bounces twice and rolls to rest on the left.
+  // in the word, hits the floor, falls over to the left, rocks on its side and
+  // comes to rest there. Its lowest point stays on the floor from the moment
+  // it lands.
   function fallen(time: number) {
-    const HOME = 150, REST = 60, TOP = 78, GROUND = 150, R = 22.5;
-    const DROP = 0.38, B1 = 0.7, B2 = 0.9, END = 1.5;
-    const arc = (u: number, h: number) => h * 4 * u * (1 - u);
-    const u = Math.min(time / END, 1);
-    const x = HOME + (REST - HOME) * (1 - (1 - u) ** 2);
-    let y = GROUND;
-    if (time < DROP) y = TOP + (GROUND - TOP) * (time / DROP) ** 2;
-    else if (time < B1) y = GROUND - arc((time - DROP) / (B1 - DROP), 20);
-    else if (time < B2) y = GROUND - arc((time - B1) / (B2 - B1), 6);
-    return { dx: x - HOME, dy: y - TOP, roll: (((x - HOME) / R) * 180) / Math.PI };
+    const TOP = 78, FLOOR = 173, DROP = 0.38, END = 2.1;
+    if (time < DROP) {
+      return { dx: 0, dy: (FLOOR - at(REACH, 0) - TOP) * (time / DROP) ** 2, turn: 0 };
+    }
+    const since = time - DROP;
+    const turn = time < END ? 90 * (1 - Math.exp(-since / 0.29) * Math.cos(9 * since)) : 90;
+    return { dx: -at(ROLLED, turn), dy: FLOOR - at(REACH, turn) - TOP, turn };
   }
 
   const o = document.getElementById('lost-o');
@@ -113,8 +137,8 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
   const HOLD = 0.7;
 
   function draw(time: number) {
-    const at = fallen(Math.max(time, 0));
-    if (o) o.style.transform = `translate(${at.dx.toFixed(1)}px, ${at.dy.toFixed(1)}px) rotate(${at.roll.toFixed(1)}deg)`;
+    const to = fallen(Math.max(time, 0));
+    if (o) o.style.transform = `translate(${to.dx.toFixed(2)}px, ${to.dy.toFixed(2)}px) rotate(${(-to.turn).toFixed(2)}deg)`;
   }
 
   // Under reduced motion the stylesheet has already laid the o where it fell.
@@ -124,7 +148,7 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
       const frame = (now: number) => {
         const time = (now - start) / 1000 - HOLD;
         draw(time);
-        if (time < 1.5) requestAnimationFrame(frame);
+        if (time < 2.1) requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
     });
