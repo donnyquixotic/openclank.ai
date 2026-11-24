@@ -2,17 +2,25 @@
 // description and no heading above `##`, every link to a page or a heading
 // lands on one, and the sidebar lists exactly the pages that exist.
 //
-//   node scripts/check-pages.mjs
+//   node scripts/check-pages.ts
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
-import { sidebar } from '../src/sidebar.mjs';
+import { sidebar } from '../src/sidebar.ts';
+
+/** What the checks need to know about one page. */
+interface Page {
+  path: string;
+  draft: boolean;
+  anchors: Set<string>;
+  links: string[];
+}
 
 const ROOT = 'src/content/docs';
-const problems = [];
+const problems: string[] = [];
 
 /** A heading's anchor, as the site makes it. */
-function anchor(heading) {
+function anchor(heading: string): string {
   return heading
     .replaceAll('`', '')
     .trim()
@@ -21,8 +29,8 @@ function anchor(heading) {
     .replaceAll(' ', '-');
 }
 
-const pages = new Map();
-for (const file of readdirSync(ROOT, { recursive: true }).sort()) {
+const pages = new Map<string, Page>();
+for (const file of readdirSync(ROOT, { recursive: true, encoding: 'utf8' }).sort()) {
   const path = file.split('\\').join('/');
   if (!path.endsWith('.md')) continue;
   const name = path.slice(0, -3);

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { sidebar } from './src/sidebar.mjs';
-import { codeThemes } from './src/styles/code-themes.mjs';
+import { sidebar } from './src/sidebar.ts';
+import { codeThemes } from './src/styles/code-themes.ts';
 
 export default defineConfig({
   site: 'https://oclank.ai',

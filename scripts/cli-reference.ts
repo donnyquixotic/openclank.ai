@@ -1,7 +1,7 @@
 // Writes the CLI reference page from a built `oclank`: the `--help` of the
 // program and of every command under it, word for word.
 //
-//   node scripts/cli-reference.mjs <path to oclank> <source revision>
+//   node scripts/cli-reference.ts <path to oclank> <source revision>
 
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -10,12 +10,12 @@ const PAGE = 'src/content/docs/docs/cli.md';
 
 const [binary, revision] = process.argv.slice(2);
 if (!binary || !revision) {
-  console.error('usage: cli-reference.mjs <path to oclank> <source revision>');
+  console.error('usage: cli-reference.ts <path to oclank> <source revision>');
   process.exit(2);
 }
 
 /** What `oclank <path> --help` prints, without trailing spaces. */
-function help(path) {
+function help(path: string[]): string {
   const text = execFileSync(binary, [...path, '--help'], {
     encoding: 'utf8',
     env: { ...process.env, NO_COLOR: '1' },
@@ -28,11 +28,11 @@ function help(path) {
 }
 
 /** The commands a help text lists under `Commands:`, clap's own `help` aside. */
-function commands(text) {
+function commands(text: string): string[] {
   const lines = text.split('\n');
   const start = lines.indexOf('Commands:');
   if (start === -1) return [];
-  const names = [];
+  const names: string[] = [];
   for (const line of lines.slice(start + 1)) {
     if (line.trim() === '') break;
     const match = /^ {2}([a-z][a-z0-9-]*)\b/.exec(line);
@@ -41,8 +41,14 @@ function commands(text) {
   return names;
 }
 
+/** One command: the words that name it and what its help prints. */
+interface Section {
+  path: string[];
+  text: string;
+}
+
 /** Every command, depth first, in the order the help lists them. */
-function walk(path = []) {
+function walk(path: string[] = []): Section[] {
   const text = help(path);
   const here = { path, text };
   return [here, ...commands(text).flatMap((name) => walk([...path, name]))];
