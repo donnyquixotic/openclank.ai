@@ -1,6 +1,8 @@
-// The colours of code blocks, dark and light, in the site's own palette:
-// the page's background, the page's accent for strings, and three quiet
-// colours for the rest. The accent values match src/styles/theme.css.
+// The colours of code blocks, dark and light, in the site's own palette,
+// which is xterm's: the page's background, the page's accent for strings,
+// and xterm's other colours for the rest. Green, cyan and yellow read on
+// black but not on white, so the light theme uses blue, magenta and red.
+// The accent values match src/styles/theme.css.
 
 /** A code theme from its palette. */
 function theme(name, type, c) {
@@ -46,21 +48,21 @@ export const codeThemes = [
   theme('oclank-dark', 'dark', {
     page: '#000000',
     text: '#ffffff',
-    soft: '#d6d6d6',
-    quiet: '#8c8c8c',
-    accent: '#5fd787',
-    number: '#ffaf00',
-    keyword: '#5fd7ff',
-    removed: '#ff8080',
+    soft: '#e5e5e5',
+    quiet: '#7f7f7f',
+    accent: '#00cd00',
+    number: '#cdcd00',
+    keyword: '#00cdcd',
+    removed: '#ff0000',
   }),
   theme('oclank-light', 'light', {
     page: '#ffffff',
     text: '#000000',
-    soft: '#333333',
-    quiet: '#6a6a6a',
-    accent: '#0b6b32',
-    number: '#8a4f00',
-    keyword: '#005f87',
-    removed: '#b3261e',
+    soft: '#303030',
+    quiet: '#626262',
+    accent: '#0000ee',
+    number: '#cd0000',
+    keyword: '#cd00cd',
+    removed: '#cd0000',
   }),
 ];
