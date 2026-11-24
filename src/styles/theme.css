@@ -8,17 +8,79 @@
 :root {
   --sl-font: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
   --sl-font-mono: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
-
-  /* How the wordmark's o comes to rest against the c: it speeds up as it
-     goes over, touches, gives a little and settles. Browsers without
-     linear() get a plain ease-in. */
-  --oclank-settle: ease-in;
-  --oclank-stand: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --oclank-settle: linear(0, 0.05 18%, 0.2 36%, 0.48 54%, 1 72%, 0.9 85%, 1);
+
+/* The clank. The wordmark's o rolls into the c like a wheel: it turns about
+   its own centre and travels sideways by the matching distance, so its
+   lowest point stays on the line the other letters stand on. At 21.5 degrees
+   it touches the c, which gives a little and springs back, and the o rolls
+   home, a touch past upright before it settles.
+
+   Each wordmark sets --roll and --give in its own units, and a script adds
+   `clank` once the pointer has rested on it. On the 404 page the o falls out
+   after the knock, so a script moves the o there and adds `knocked` for the
+   c alone. Anyone who asked their system for less motion sees none of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .clank .o {
+    animation: oclank-clank 0.95s both;
   }
+  .clank .c {
+    animation: oclank-give 0.55s 0.266s both;
+  }
+  .knocked .c {
+    animation: oclank-give 0.55s both;
+  }
+}
+@keyframes oclank-clank {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.5);
+  }
+  28% {
+    transform: translateX(var(--roll)) rotate(21.5deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  72% {
+    transform: translateX(calc(var(--roll) * -0.07)) rotate(-1.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    transform: translateX(calc(var(--roll) * 0.02)) rotate(0.45deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+@keyframes oclank-give {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  14% {
+    transform: translateX(var(--give));
+    animation-timing-function: ease-in-out;
+  }
+  44% {
+    transform: translateX(calc(var(--give) * -0.3));
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    transform: translateX(calc(var(--give) * 0.12));
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* The header's GitHub mark takes the text's colour, like the links beside
+   it: white on the dark theme, black on the light one. */
+.social-icons a {
+  color: var(--sl-color-white);
+}
+.social-icons a:hover {
+  color: var(--sl-color-gray-2);
 }
 
 /* Text size. Starlight sizes everything from the root, so this one setting
