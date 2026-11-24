@@ -1,5 +1,9 @@
-/* The site's look: Hack throughout, white on black, one accent. The light
-   theme is the same look turned over: black on white. */
+/* The site's look: Hack throughout, white on black, in the colours of an
+   xterm. The light theme is the same look turned over: black on white.
+
+   The colours are xterm's sixteen defaults. Its greys are few, so borders,
+   quiet backgrounds and the light theme's text use the grey ramp of its 256
+   colours. */
 
 :root {
   --sl-font: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
@@ -19,20 +23,22 @@
 
 /* Dark, which is also what shows before the theme is known. */
 :root:not([data-theme='light']) {
-  /* The one accent: prompts, the primary button, links, the current page,
-     and strings in code. */
-  --oclank-accent: #5fd787;
+  /* The one accent, xterm's green: prompts, the primary button, links, the
+     current page, and strings in code. */
+  --oclank-accent: #00cd00;
   --sl-color-white: #ffffff;
-  --sl-color-gray-1: #ededed;
-  --sl-color-gray-2: #c8c8c8;
-  --sl-color-gray-3: #9a9a9a;
-  --sl-color-gray-4: #555555;
+  --sl-color-gray-1: #eeeeee;
+  --sl-color-gray-2: #e5e5e5;
+  --sl-color-gray-3: #7f7f7f;
+  --sl-color-gray-4: #585858;
   --sl-color-gray-5: #262626;
-  --sl-color-gray-6: #111111;
+  --sl-color-gray-6: #121212;
   --sl-color-black: #000000;
-  --sl-color-accent-low: #0f2a18;
-  --sl-color-accent: #2f8f52;
+  --sl-color-accent-low: #005f00;
+  --sl-color-accent: var(--oclank-accent);
   --sl-color-accent-high: var(--oclank-accent);
+  /* Text that sits on the accent, such as the current page in the sidebar. */
+  --sl-color-text-invert: #000000;
   --sl-color-bg-nav: #000000;
   --sl-color-bg-sidebar: #000000;
   --sl-color-hairline-light: #262626;
@@ -40,23 +46,24 @@
 }
 
 /* Light. Starlight names its colours for the dark theme, so here `white` is
-   the darkest text and `black` is the page. */
+   the darkest text and `black` is the page. xterm's green, cyan and yellow
+   are too faint to read on white, so the accent here is its blue. */
 :root[data-theme='light'] {
-  --oclank-accent: #0b6b32;
+  --oclank-accent: #0000ee;
   --sl-color-white: #000000;
-  --sl-color-gray-1: #1a1a1a;
-  --sl-color-gray-2: #333333;
-  --sl-color-gray-3: #555555;
+  --sl-color-gray-1: #1c1c1c;
+  --sl-color-gray-2: #303030;
+  --sl-color-gray-3: #626262;
   --sl-color-gray-4: #8a8a8a;
-  --sl-color-gray-5: #c4c4c4;
-  --sl-color-gray-6: #ededed;
+  --sl-color-gray-5: #c6c6c6;
+  --sl-color-gray-6: #eeeeee;
   --sl-color-gray-7: #f6f6f6;
   --sl-color-black: #ffffff;
-  --sl-color-accent-low: #d9f5e2;
-  --sl-color-accent: #1f8a48;
+  --sl-color-accent-low: #d7d7ff;
+  --sl-color-accent: var(--oclank-accent);
   --sl-color-accent-high: var(--oclank-accent);
   --sl-color-bg-nav: #ffffff;
   --sl-color-bg-sidebar: #ffffff;
-  --sl-color-hairline-light: #dedede;
-  --sl-color-hairline: #dedede;
+  --sl-color-hairline-light: #dadada;
+  --sl-color-hairline: #dadada;
 }
