@@ -4,7 +4,7 @@ The website and documentation for [OpenClank](https://github.com/donnyquixotic/o
 
 ## Run it
 
-Node.js 22.12 or newer.
+Node.js 24, the version in `.node-version`, which the builds and checks also use. Node.js 22.18 or newer works too: the scripts are TypeScript, and Node runs them directly from that version on.
 
 ```sh
 npm install
@@ -19,13 +19,13 @@ npm run preview  # serves dist/
 | --- | --- |
 | `src/pages/index.astro` | The landing page |
 | `src/styles/theme.css` | The colours and the typeface, dark and light |
-| `src/styles/code-themes.mjs` | The colours of code blocks, dark and light |
+| `src/styles/code-themes.ts` | The colours of code blocks, dark and light |
 | `src/components/` | The header's title and links |
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
 | `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |
 | `src/content/docs/changelog.md` | The changelog |
-| `astro.config.mjs` | The site's settings and the locales |
-| `src/sidebar.mjs` | The sidebar |
+| `astro.config.ts` | The site's settings and the locales |
+| `src/sidebar.ts` | The sidebar |
 | `src/pages/` | The landing page, the page for an unknown address, `llms.txt` and the Markdown copy of each page |
 | `public/` | Files served as they are |
 | `scripts/` | The programs that write the generated pages |
@@ -37,7 +37,7 @@ npm run preview  # serves dist/
 - A page is written from the product as built, checked against `oclank --help`, the code and its tests.
 - Each page starts with front matter that gives its `title` and `description`. The title is the page's heading, so the text has no `#` heading of its own.
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
-- A new page is added to the sidebar in `src/sidebar.mjs`.
+- A new page is added to the sidebar in `src/sidebar.ts`.
 
 ## Generated pages
 
@@ -61,7 +61,7 @@ The workflow reads the source repository with the `SOURCE_REPO_TOKEN` secret, a 
 
 ## Checks
 
-`node scripts/check-pages.mjs` checks every page's front matter, every link between pages and the sidebar, without building the site. It runs on each pull request.
+`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. It runs on each pull request.
 
 ## Deploying
 

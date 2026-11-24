@@ -1,7 +1,14 @@
 // The documentation's sidebar: each group and the pages in it, in order.
-// astro.config.mjs shows it, llms.txt lists it, and scripts/check-pages.mjs
+// astro.config.ts shows it, llms.txt lists it, and scripts/check-pages.ts
 // checks it against the pages that exist.
-export const sidebar = [
+
+/** One group of the sidebar: its heading and its pages, each by its slug. */
+export interface SidebarGroup {
+  label: string;
+  items: { slug: string }[];
+}
+
+export const sidebar: SidebarGroup[] = [
   {
     label: 'Get started',
     items: [

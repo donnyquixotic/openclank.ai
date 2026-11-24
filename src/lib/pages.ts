@@ -2,7 +2,7 @@
 // copy of each page.
 
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { sidebar } from '../sidebar.mjs';
+import { sidebar } from '../sidebar.ts';
 
 type Page = CollectionEntry<'docs'>;
 

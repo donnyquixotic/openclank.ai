@@ -4,9 +4,21 @@
 // black but not on white, so the light theme uses blue, magenta and red.
 // The accent values match src/styles/theme.css.
 
+/** The colours one code theme is made from. */
+interface Palette {
+  page: string;
+  text: string;
+  soft: string;
+  quiet: string;
+  accent: string;
+  number: string;
+  keyword: string;
+  removed: string;
+}
+
 /** A code theme from its palette. */
-function theme(name, type, c) {
-  const rule = (scope, foreground, fontStyle) => ({
+function theme(name: string, type: 'dark' | 'light', c: Palette) {
+  const rule = (scope: string[], foreground: string, fontStyle?: string) => ({
     scope,
     settings: fontStyle ? { foreground, fontStyle } : { foreground },
   });
