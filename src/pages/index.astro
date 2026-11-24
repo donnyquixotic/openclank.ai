@@ -1,10 +1,10 @@
 ---
-// The landing page. Its only motion is the wordmark: the o stands in its
-// place for a beat, then rolls over to rest against the c. Under the pointer
-// it stands up, and afterwards it rests again.
+// The landing page. Its only motion is the wordmark's clank: rest the pointer
+// on it for a second and the o rolls into the c, knocks it and rolls back.
+// The header's script runs it; the motion itself is in theme.css.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
-const letters = ['c', 'l', 'a', 'n', 'k'];
+const letters = ['l', 'a', 'n', 'k'];
 const loop = [
   ['/plan', 'Explore read-only and propose a plan to accept.'],
   ['/test', 'Run the tests and explain any failure.'],
@@ -27,10 +27,11 @@ const loop = [
 >
   <div class="landing not-content">
     <section class="hero">
-      <svg class="wordmark" viewBox="0 0 520 150" role="img" aria-label="oclank">
+      <svg class="wordmark" viewBox="0 0 520 150" role="img" aria-label="oclank" data-clank>
         <text class="o" x="125.9" y="100">o</text>
+        <text class="c" x="174" y="100">c</text>
         {letters.map((letter, index) => (
-          <text x={174 + 48.16 * index} y="100">{letter}</text>
+          <text x={222.16 + 48.16 * index} y="100">{letter}</text>
         ))}
       </svg>
       <p class="tagline">Short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.</p>
@@ -114,50 +115,21 @@ const loop = [
     overflow: visible;
     /* The o stands 126 units in; the pull lines it up with the text below. */
     margin-inline-start: max(-7.875rem, -24.2%);
+    /* How far the o rolls to reach the c, and how far the c gives. */
+    --roll: 8.8px;
+    --give: 2.6px;
   }
   .wordmark text {
-    font-family: var(--sl-font);
+    /* Hack in every theme, whatever the prose is set in. */
+    font-family: var(--__sl-font-mono);
     font-weight: 700;
     font-size: 80px;
     fill: var(--sl-color-white);
   }
-  /* The o rolls like a wheel: it turns about its own centre and travels
-     sideways by the matching distance, so its lowest point stays on the line
-     the other letters stand on. At 21.5 degrees it just touches the c. */
+  /* The o turns about its own centre. */
   .wordmark .o {
     transform-box: view-box;
     transform-origin: 150px 78px;
-    transform: translateX(8.8px) rotate(21.5deg);
-  }
-  /* Once per page load the o starts upright and goes over; after that the
-     pointer stands it up. Anyone who asked their system for less motion sees
-     it at rest. */
-  @media (prefers-reduced-motion: no-preference) {
-    .wordmark .o {
-      transition: transform 0.42s var(--oclank-settle);
-      animation: lean 0.62s 0.7s backwards;
-    }
-    .wordmark:hover .o {
-      transform: translateX(0) rotate(0deg);
-      transition: transform 0.22s var(--oclank-stand);
-    }
-  }
-  @keyframes lean {
-    0% {
-      transform: translateX(0) rotate(0deg);
-      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.5);
-    }
-    62% {
-      transform: translateX(8.8px) rotate(21.5deg);
-      animation-timing-function: ease-out;
-    }
-    80% {
-      transform: translateX(7.8px) rotate(19deg);
-      animation-timing-function: ease-in;
-    }
-    100% {
-      transform: translateX(8.8px) rotate(21.5deg);
-    }
   }
   .tagline {
     margin: 0;
@@ -172,8 +144,9 @@ const loop = [
     gap: 1rem;
     max-width: 47.5rem;
     padding: 0.875rem 1rem;
-    border: 1px solid var(--sl-color-gray-4);
+    border: 1px solid var(--oclank-edge);
     border-radius: 0.375rem;
+    background: var(--oclank-surface);
   }
   .install code {
     flex: 1 1 20rem;
@@ -189,7 +162,7 @@ const loop = [
     font-size: var(--sl-text-sm);
     color: var(--sl-color-white);
     background: none;
-    border: 1px solid var(--sl-color-gray-4);
+    border: 1px solid var(--oclank-edge);
     border-radius: 0.25rem;
     cursor: pointer;
   }
@@ -207,6 +180,11 @@ const loop = [
       transform: translateY(2px);
     }
   }
+  /* Prompts and the commands after them are Hack in every theme. */
+  .prompt,
+  .loop dt {
+    font-family: var(--__sl-font-mono);
+  }
   .prompt {
     color: var(--oclank-accent);
   }
@@ -223,8 +201,8 @@ const loop = [
     border-radius: 0.25rem;
     font-weight: 700;
     text-decoration: none;
-    color: var(--sl-color-black);
-    background: var(--oclank-accent);
+    color: var(--oclank-button-text);
+    background: var(--oclank-button);
   }
   .status,
   .label {
@@ -264,6 +242,9 @@ const loop = [
   }
   a {
     color: var(--sl-color-white);
+    text-decoration-color: var(--oclank-underline);
+    text-decoration-thickness: var(--oclank-underline-weight);
+    text-underline-offset: 0.2em;
   }
   @media (max-width: 40rem) {
     .loop {

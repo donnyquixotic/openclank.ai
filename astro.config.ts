@@ -29,26 +29,26 @@ export default defineConfig({
           href: 'https://github.com/donnyquixotic/openclank',
         },
       ],
-      // Code blocks take the page's colours: its background, its hairline
-      // for borders, and Hack.
+      // Code blocks take each theme's colours from src/styles/theme.css: the
+      // surface behind them, its hairline for borders, and Hack.
       expressiveCode: {
         themes: codeThemes,
         useStarlightUiThemeColors: false,
         styleOverrides: {
           borderRadius: '0.375rem',
-          borderColor: 'var(--sl-color-gray-5)',
-          codeBackground: 'var(--sl-color-black)',
+          borderColor: 'var(--sl-color-hairline)',
+          codeBackground: 'var(--oclank-surface)',
           codeFontFamily: 'var(--sl-font-mono)',
           frames: {
             frameBoxShadowCssValue: 'none',
-            editorTabBarBackground: 'var(--sl-color-black)',
-            editorTabBarBorderBottomColor: 'var(--sl-color-gray-5)',
-            editorActiveTabBackground: 'var(--sl-color-black)',
+            editorTabBarBackground: 'var(--oclank-surface)',
+            editorTabBarBorderBottomColor: 'var(--sl-color-hairline)',
+            editorActiveTabBackground: 'var(--oclank-surface)',
             editorActiveTabIndicatorTopColor: 'transparent',
             editorActiveTabIndicatorBottomColor: 'transparent',
-            terminalBackground: 'var(--sl-color-black)',
-            terminalTitlebarBackground: 'var(--sl-color-black)',
-            terminalTitlebarBorderBottomColor: 'var(--sl-color-gray-5)',
+            terminalBackground: 'var(--oclank-surface)',
+            terminalTitlebarBackground: 'var(--oclank-surface)',
+            terminalTitlebarBorderBottomColor: 'var(--sl-color-hairline)',
           },
         },
       },
@@ -56,16 +56,11 @@ export default defineConfig({
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
         SocialIcons: './src/components/HeaderLinks.astro',
+        // The theme menu with terminal in it, and the script that applies
+        // the reader's choice before the page paints. A first visit is dark.
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
       },
-      head: [
-        {
-          // A first visit is dark; the theme menu still switches to light
-          // or to the system's setting, and that choice is remembered.
-          tag: 'script',
-          content:
-            "try{if(!localStorage.getItem('starlight-theme')){localStorage.setItem('starlight-theme','dark');document.documentElement.dataset.theme='dark'}}catch{}",
-        },
-      ],
     }),
   ],
 });

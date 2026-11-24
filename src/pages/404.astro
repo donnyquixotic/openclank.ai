@@ -1,10 +1,11 @@
 ---
 // The page for an address that leads nowhere: the wordmark loses its o. It
-// starts in its place, as on the landing page, then drops out, falls over and
-// rocks to rest on its side, once.
+// starts as the plain word, as on the landing page. Then the o rolls into
+// the c and knocks it, as in the clank, but instead of rolling back it drops
+// out, falls over and rocks to rest on its side, once.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
-const letters = ['c', 'l', 'a', 'n', 'k'];
+const letters = ['l', 'a', 'n', 'k'];
 ---
 
 <StarlightPage
@@ -15,16 +16,17 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
   }}
 >
   <div class="lost not-content">
-    <svg class="wordmark" viewBox="0 0 520 190" role="img" aria-label="clank, with its o fallen out">
+    <svg id="lost-mark" class="wordmark" viewBox="0 0 520 190" role="img" aria-label="clank, with its o fallen out">
       <text id="lost-o" class="o" x="125.9" y="100">o</text>
+      <text class="c" x="174" y="100">c</text>
       {letters.map((letter, index) => (
-        <text x={174 + 48.16 * index} y="100">{letter}</text>
+        <text x={222.16 + 48.16 * index} y="100">{letter}</text>
       ))}
     </svg>
     <p class="code">404 · page not found</p>
     <p>There is no page at this address. It may be mistyped, or the page may have moved.</p>
     <p class="links">
-      <a href="/docs/">the docs</a>
+      <a href="/docs/">read the docs</a>
       <a href="/">home</a>
     </p>
   </div>
@@ -56,9 +58,12 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
     height: auto;
     overflow: visible;
     margin-inline-start: max(-7.875rem, -24.2%);
+    /* How far the c gives when the o knocks it; theme.css has the motion. */
+    --give: 2.6px;
   }
   .wordmark text {
-    font-family: var(--sl-font);
+    /* Hack in every theme, whatever the prose is set in. */
+    font-family: var(--__sl-font-mono);
     font-weight: 700;
     font-size: 80px;
     fill: var(--sl-color-white);
@@ -89,6 +94,9 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
   }
   a {
     color: var(--sl-color-white);
+    text-decoration-color: var(--oclank-underline);
+    text-decoration-thickness: var(--oclank-underline-weight);
+    text-underline-offset: 0.2em;
   }
 </style>
 
@@ -132,23 +140,38 @@ const letters = ['c', 'l', 'a', 'n', 'k'];
     return { dx: -at(ROLLED, turn), dy: FLOOR - at(REACH, turn) - TOP, turn };
   }
 
-  const o = document.getElementById('lost-o');
-  // The same beat the landing page's o waits before it goes over.
-  const HOLD = 0.7;
-
-  function draw(time: number) {
-    const to = fallen(Math.max(time, 0));
-    if (o) o.style.transform = `translate(${to.dx.toFixed(2)}px, ${to.dy.toFixed(2)}px) rotate(${(-to.turn).toFixed(2)}deg)`;
+  // Where the o is, `time` seconds after the page is ready. It waits a beat,
+  // rolls into the c as in the clank, and from the knock it falls, giving back
+  // the ground it rolled and its lean as it starts to drop. `knocked` is true
+  // from the moment it touches the c.
+  const HOLD = 0.7, ROLL = 0.26, REACHED = 8.8, LEAN = 21.5, BACK = 0.22;
+  function lost(time: number) {
+    const moving = time - HOLD;
+    if (moving < 0) return { dx: 0, dy: 0, turn: 0, knocked: false };
+    if (moving < ROLL) {
+      const along = (moving / ROLL) ** 2;
+      return { dx: REACHED * along, dy: 0, turn: -LEAN * along, knocked: false };
+    }
+    const since = moving - ROLL;
+    const fall = fallen(since);
+    const left = Math.max(0, 1 - since / BACK) ** 2;
+    return { dx: REACHED * left + fall.dx, dy: fall.dy, turn: fall.turn - LEAN * left, knocked: true };
   }
 
+  const mark = document.getElementById('lost-mark');
+  const o = document.getElementById('lost-o');
+
   // Under reduced motion the stylesheet has already laid the o where it fell.
-  if (o && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (mark && o && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.fonts.ready.then(() => {
       const start = performance.now();
       const frame = (now: number) => {
-        const time = (now - start) / 1000 - HOLD;
-        draw(time);
-        if (time < 2.1) requestAnimationFrame(frame);
+        const time = (now - start) / 1000;
+        const to = lost(time);
+        // The c gives once, from the knock; theme.css has that motion.
+        if (to.knocked) mark.classList.add('knocked');
+        o.style.transform = `translate(${to.dx.toFixed(2)}px, ${to.dy.toFixed(2)}px) rotate(${(-to.turn).toFixed(2)}deg)`;
+        if (time < HOLD + ROLL + 2.1) requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
     });
