@@ -1,0 +1,122 @@
+---
+// The header's theme menu, in place of Starlight's own, which offers dark,
+// light and auto. This one adds terminal. Auto follows the system between
+// dark and light, so terminal is only ever chosen by hand.
+// src/components/ThemeProvider.astro applies the stored choice before the
+// page paints; src/styles/theme.css has what each theme looks like.
+import { Icon } from '@astrojs/starlight/components';
+import Select from '@astrojs/starlight/components/Select.astro';
+---
+
+<oclank-theme-select>
+  <Select
+    label={Astro.locals.t('themeSelect.accessibleLabel')}
+    options={[
+      { label: Astro.locals.t('themeSelect.dark'), selected: true, value: 'dark' },
+      { label: Astro.locals.t('themeSelect.light'), selected: false, value: 'light' },
+      { label: Astro.locals.t('themeSelect.auto'), selected: false, value: 'auto' },
+      // Starlight has no word for this one; the site is in English only.
+      { label: 'Terminal', selected: false, value: 'terminal' },
+    ]}
+    width="8em"
+  >
+    <Fragment slot="icon">
+      <Icon name="moon" class="theme-icon-dark" />
+      <Icon name="sun" class="theme-icon-light" />
+      <Icon name="laptop" class="theme-icon-auto" />
+      {/* Starlight has no terminal icon: a prompt and a cursor, sized as its icons are. */}
+      <svg
+        class="theme-icon-terminal"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 7l6 5-6 5"></path>
+        <path d="M13 18h7"></path>
+      </svg>
+    </Fragment>
+  </Select>
+</oclank-theme-select>
+
+{/* Inline, so that the menu shows the stored choice from the first paint. */}
+<script is:inline>
+  (() => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem('starlight-theme');
+    } catch {}
+    const theme = stored === 'light' || stored === 'auto' || stored === 'terminal' ? stored : 'dark';
+    document.querySelectorAll('oclank-theme-select select').forEach((select) => {
+      select.value = theme;
+    });
+  })();
+</script>
+
+<style>
+  .theme-icon-terminal {
+    width: 1em;
+    height: 1em;
+  }
+  /* Only the chosen theme's icon shows. */
+  oclank-theme-select:has([value='dark']:not(:checked)) :global(.theme-icon-dark),
+  oclank-theme-select:has([value='light']:not(:checked)) :global(.theme-icon-light),
+  oclank-theme-select:has([value='auto']:not(:checked)) :global(.theme-icon-auto),
+  oclank-theme-select:has([value='terminal']:not(:checked)) :global(.theme-icon-terminal) {
+    display: none;
+  }
+</style>
+
+<script>
+  type Theme = 'dark' | 'light' | 'auto' | 'terminal';
+
+  /** Where the reader's choice is kept: the key Starlight's own menu uses. */
+  const KEY = 'starlight-theme';
+
+  /** A theme from any stored value; anything unknown is dark, the default. */
+  const parse = (value: unknown): Theme =>
+    value === 'light' || value === 'auto' || value === 'terminal' ? value : 'dark';
+
+  function stored(): Theme {
+    try {
+      return parse(localStorage.getItem(KEY));
+    } catch {
+      return 'dark';
+    }
+  }
+
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+
+  /** Shows `theme` in every copy of the menu, puts it on the page and keeps it. */
+  function apply(theme: Theme): void {
+    document.querySelectorAll<HTMLSelectElement>('oclank-theme-select select').forEach((select) => {
+      select.value = theme;
+    });
+    document.documentElement.dataset.theme =
+      theme === 'auto' ? (prefersLight.matches ? 'light' : 'dark') : theme;
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch {}
+  }
+
+  // On auto, follow the system when it changes.
+  prefersLight.addEventListener('change', () => {
+    if (stored() === 'auto') apply('auto');
+  });
+
+  class OclankThemeSelect extends HTMLElement {
+    constructor() {
+      super();
+      apply(stored());
+      this.querySelector('select')?.addEventListener('change', (event) => {
+        if (event.currentTarget instanceof HTMLSelectElement) apply(parse(event.currentTarget.value));
+      });
+    }
+  }
+  customElements.define('oclank-theme-select', OclankThemeSelect);
+</script>

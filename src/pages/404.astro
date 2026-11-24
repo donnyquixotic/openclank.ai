@@ -62,7 +62,8 @@ const letters = ['l', 'a', 'n', 'k'];
     --give: 2.6px;
   }
   .wordmark text {
-    font-family: var(--sl-font);
+    /* Hack in every theme, whatever the prose is set in. */
+    font-family: var(--__sl-font-mono);
     font-weight: 700;
     font-size: 80px;
     fill: var(--sl-color-white);
@@ -93,6 +94,9 @@ const letters = ['l', 'a', 'n', 'k'];
   }
   a {
     color: var(--sl-color-white);
+    text-decoration-color: var(--oclank-underline);
+    text-decoration-thickness: var(--oclank-underline-weight);
+    text-underline-offset: 0.2em;
   }
 </style>
 

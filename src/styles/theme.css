@@ -1,12 +1,19 @@
-/* The site's look: Hack throughout, white on black, in the colours of an
-   xterm. The light theme is the same look turned over: black on white.
+/* The site's look, in three themes the reader picks from the header's menu.
 
-   The colours are xterm's sixteen defaults. Its greys are few, so borders,
-   quiet backgrounds and the light theme's text use the grey ramp of its 256
-   colours. */
+   Dark is the default and light is its counterpart: prose in the reader's
+   system sans-serif, a soft off-black or white page, and one green that
+   marks prompts, the current page and what a link's underline is drawn in.
+   Terminal is the site as a terminal: Hack throughout, white on black, in
+   xterm's sixteen default colours, with its greys from the grey ramp of
+   xterm's 256.
+
+   src/components/ThemeProvider.astro sets `data-theme` on the page before
+   it paints, and src/styles/code-themes.ts has each theme's code colours. */
 
 :root {
-  --sl-font: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  /* Code, commands and the wordmark are Hack in every theme. Prose is
+     Starlight's own system sans-serif, which is what it uses when --sl-font
+     is left unset; the terminal theme sets it below. */
   --sl-font-mono: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
 }
 
@@ -97,11 +104,87 @@
   }
 }
 
+/* Each theme sets Starlight's colours and a few of the site's own:
+   --oclank-accent     the green
+   --oclank-surface    behind code blocks and the install line
+   --oclank-edge       the border of the install line and its button
+   --oclank-button     the primary button, with --oclank-button-text on it
+   --oclank-underline  what a link's underline is drawn in, and how thick
+
+   The three selectors never overlap, so a theme takes nothing from another. */
+
 /* Dark, which is also what shows before the theme is known. */
-:root:not([data-theme='light']) {
-  /* The one accent, xterm's green: prompts, the primary button, links, the
-     current page, and strings in code. */
+:root:not([data-theme='light']):not([data-theme='terminal']) {
+  --oclank-accent: #4fc27a;
+  --oclank-surface: #16191d;
+  --oclank-edge: #3a4047;
+  --oclank-button: var(--sl-color-white);
+  --oclank-button-text: var(--sl-color-black);
+  --oclank-underline: var(--oclank-accent);
+  --oclank-underline-weight: 2px;
+  --sl-color-white: #f2f4f6;
+  --sl-color-gray-1: #e6e9ec;
+  --sl-color-gray-2: #d5d9de;
+  --sl-color-gray-3: #8b939c;
+  --sl-color-gray-4: #5c636b;
+  --sl-color-gray-5: #262b31;
+  --sl-color-gray-6: #16191d;
+  --sl-color-black: #0e1013;
+  --sl-color-accent-low: #1d4a30;
+  --sl-color-accent: var(--oclank-accent);
+  --sl-color-accent-high: var(--oclank-accent);
+  /* Text that sits on the accent. */
+  --sl-color-text-invert: #0e1013;
+  --sl-color-bg-nav: #0e1013;
+  --sl-color-bg-sidebar: #0e1013;
+  --sl-color-bg-inline-code: #1d2126;
+  --sl-color-hairline-light: #262b31;
+  --sl-color-hairline: #262b31;
+}
+
+/* Light. Starlight names its colours for the dark theme, so here `white` is
+   the darkest text and `black` is the page. The green is darker than the
+   dark theme's so that it reads on white and on the sidebar's tint. */
+:root[data-theme='light'] {
+  --oclank-accent: #116a35;
+  --oclank-surface: #f5f6f7;
+  --oclank-edge: #c5cad0;
+  --oclank-button: var(--sl-color-white);
+  --oclank-button-text: var(--sl-color-black);
+  --oclank-underline: var(--oclank-accent);
+  --oclank-underline-weight: 2px;
+  --sl-color-white: #111418;
+  --sl-color-gray-1: #1a1e23;
+  --sl-color-gray-2: #2b3138;
+  --sl-color-gray-3: #5f6871;
+  --sl-color-gray-4: #8b939c;
+  --sl-color-gray-5: #c5cad0;
+  --sl-color-gray-6: #eceef0;
+  --sl-color-gray-7: #f5f6f7;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #cfe8d7;
+  --sl-color-accent: var(--oclank-accent);
+  --sl-color-accent-high: var(--oclank-accent);
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg-inline-code: #eceef0;
+  --sl-color-hairline-light: #e2e5e9;
+  --sl-color-hairline: #e2e5e9;
+}
+
+/* Terminal. Hack for everything, and xterm's colours: its green is the one
+   accent, for prompts, the primary button, links, the current page, and
+   strings in code. Starlight treats any theme that is not light as dark. */
+:root[data-theme='terminal'] {
+  --sl-font: 'Hack', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
   --oclank-accent: #00cd00;
+  --oclank-surface: #000000;
+  --oclank-edge: #585858;
+  --oclank-button: var(--oclank-accent);
+  --oclank-button-text: #000000;
+  --oclank-underline: currentColor;
+  --oclank-underline-weight: auto;
   --sl-color-white: #ffffff;
   --sl-color-gray-1: #eeeeee;
   --sl-color-gray-2: #e5e5e5;
@@ -117,29 +200,56 @@
   --sl-color-text-invert: #000000;
   --sl-color-bg-nav: #000000;
   --sl-color-bg-sidebar: #000000;
+  --sl-color-bg-inline-code: #262626;
   --sl-color-hairline-light: #262626;
   --sl-color-hairline: #262626;
 }
 
-/* Light. Starlight names its colours for the dark theme, so here `white` is
-   the darkest text and `black` is the page. xterm's green, cyan and yellow
-   are too faint to read on white, so the accent here is its blue. */
-:root[data-theme='light'] {
-  --oclank-accent: #0000ee;
-  --sl-color-white: #000000;
-  --sl-color-gray-1: #1c1c1c;
-  --sl-color-gray-2: #303030;
-  --sl-color-gray-3: #626262;
-  --sl-color-gray-4: #8a8a8a;
-  --sl-color-gray-5: #c6c6c6;
-  --sl-color-gray-6: #eeeeee;
-  --sl-color-gray-7: #f6f6f6;
-  --sl-color-black: #ffffff;
-  --sl-color-accent-low: #d7d7ff;
-  --sl-color-accent: var(--oclank-accent);
-  --sl-color-accent-high: var(--oclank-accent);
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #ffffff;
-  --sl-color-hairline-light: #dadada;
-  --sl-color-hairline: #dadada;
+/* Dark and light keep the green for small things. A link in the docs is the
+   colour of the text around it with a green underline, and turns green
+   under the pointer; the link beside a heading keeps Starlight's look. */
+:root:not([data-theme='terminal']) .sl-markdown-content a:not(.sl-anchor-link):not(:where(.not-content *)) {
+  color: inherit;
+  text-decoration-color: var(--oclank-underline);
+  text-decoration-thickness: var(--oclank-underline-weight);
+  text-underline-offset: 0.2em;
+}
+:root:not([data-theme='terminal']) .sl-markdown-content a:not(.sl-anchor-link):hover:not(:where(.not-content *)) {
+  color: var(--oclank-accent);
+}
+
+/* The current page in the sidebar is green text on a faint tint there, where
+   the terminal theme fills it with green. */
+:root:not([data-theme='terminal']) #starlight__sidebar a[aria-current='page'] {
+  color: var(--oclank-accent);
+  background-color: var(--sl-color-bg-inline-code);
+}
+
+/* The terminal theme writes a docs page's headings as Markdown does. The
+   second `content` gives the marks an empty spoken form, for the browsers
+   that know how, so a screen reader reads the heading alone. */
+:root[data-theme='terminal'][data-has-sidebar] h1#_top::before,
+:root[data-theme='terminal'] .sl-markdown-content :is(h2, h3):not(:where(.not-content *))::before {
+  color: var(--oclank-accent);
+}
+:root[data-theme='terminal'][data-has-sidebar] h1#_top::before {
+  content: '# ';
+  content: '# ' / '';
+}
+:root[data-theme='terminal'] .sl-markdown-content h2:not(:where(.not-content *))::before {
+  content: '## ';
+  content: '## ' / '';
+}
+:root[data-theme='terminal'] .sl-markdown-content h3:not(:where(.not-content *))::before {
+  content: '### ';
+  content: '### ' / '';
+}
+
+/* Selected text and the keyboard's focus ring take each theme's green. */
+::selection {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+}
+:focus-visible {
+  outline: 2px solid var(--oclank-accent);
 }

@@ -120,7 +120,8 @@ const loop = [
     --give: 2.6px;
   }
   .wordmark text {
-    font-family: var(--sl-font);
+    /* Hack in every theme, whatever the prose is set in. */
+    font-family: var(--__sl-font-mono);
     font-weight: 700;
     font-size: 80px;
     fill: var(--sl-color-white);
@@ -143,8 +144,9 @@ const loop = [
     gap: 1rem;
     max-width: 47.5rem;
     padding: 0.875rem 1rem;
-    border: 1px solid var(--sl-color-gray-4);
+    border: 1px solid var(--oclank-edge);
     border-radius: 0.375rem;
+    background: var(--oclank-surface);
   }
   .install code {
     flex: 1 1 20rem;
@@ -160,7 +162,7 @@ const loop = [
     font-size: var(--sl-text-sm);
     color: var(--sl-color-white);
     background: none;
-    border: 1px solid var(--sl-color-gray-4);
+    border: 1px solid var(--oclank-edge);
     border-radius: 0.25rem;
     cursor: pointer;
   }
@@ -178,6 +180,11 @@ const loop = [
       transform: translateY(2px);
     }
   }
+  /* Prompts and the commands after them are Hack in every theme. */
+  .prompt,
+  .loop dt {
+    font-family: var(--__sl-font-mono);
+  }
   .prompt {
     color: var(--oclank-accent);
   }
@@ -194,8 +201,8 @@ const loop = [
     border-radius: 0.25rem;
     font-weight: 700;
     text-decoration: none;
-    color: var(--sl-color-black);
-    background: var(--oclank-accent);
+    color: var(--oclank-button-text);
+    background: var(--oclank-button);
   }
   .status,
   .label {
@@ -235,6 +242,9 @@ const loop = [
   }
   a {
     color: var(--sl-color-white);
+    text-decoration-color: var(--oclank-underline);
+    text-decoration-thickness: var(--oclank-underline-weight);
+    text-underline-offset: 0.2em;
   }
   @media (max-width: 40rem) {
     .loop {
