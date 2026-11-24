@@ -17,8 +17,11 @@ const loop = [
 
 <StarlightPage
   frontmatter={{
-    title: 'OpenClank',
-    description: 'A clean, practical, model-agnostic terminal coding harness, written in Rust.',
+    title: 'oclank',
+    description: 'oclank, short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.',
+    // The tab reads "oclank" here, not the usual "page | site", which would
+    // say it twice.
+    head: [{ tag: 'title', content: 'oclank' }],
     template: 'splash',
   }}
 >
@@ -30,7 +33,7 @@ const loop = [
           <text x={174 + 48.16 * index} y="100">{letter}</text>
         ))}
       </svg>
-      <p class="tagline">A clean, practical, model-agnostic terminal coding harness, written in Rust.</p>
+      <p class="tagline">Short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.</p>
       <div class="install">
         <span class="prompt" aria-hidden="true">$</span>
         <code id="install-line">curl -fsSL https://oclank.ai/install.sh | sh</code>
