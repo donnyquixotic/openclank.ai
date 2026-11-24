@@ -10,9 +10,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'OpenClank',
+      title: 'oclank',
       description:
-        'A clean, practical, model-agnostic terminal coding harness, written in Rust.',
+        'oclank, short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.',
       // English is served without a prefix. A translation is a folder beside
       // the English pages, named for its language, and a `locales` entry.
       defaultLocale: 'root',
