@@ -14,8 +14,8 @@ export const GET: APIRoute = async ({ site }) => {
     return `## ${label}\n\n${links.join('\n')}`;
   });
   const text = [
-    '# OpenClank',
-    '> A clean, practical, model-agnostic terminal coding harness, written in Rust.',
+    '# oclank',
+    '> oclank (OpenClank) is a model-agnostic coding harness for your terminal, written in Rust.',
     `Each page below is plain Markdown. All of them in one file: ${new URL('/llms-full.txt', site)}`,
     ...sections,
   ].join('\n\n');

@@ -20,12 +20,21 @@ By default the session is drawn under what your shell printed, and finished line
 | Ctrl-C or Esc | Stops the turn that's running |
 | Ctrl-C | With no turn running, clears the input, or quits when it's empty |
 | Ctrl-D | Quits, when the input is empty |
+| Ctrl+T | Opens `/tasks` |
+| Ctrl+R | Searches what you sent earlier |
+| Shift+Tab | Switches to ask, auto-edit or read-only in turn |
 
-Pasted text goes into the input as it is, newlines included.
+Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts](../keys/) has every key on one page.
 
 ## Typing during a turn
 
 A message you send while a turn is running is recorded at once and shown as queued. It reaches the model at the next turn boundary, or as soon as you stop the turn with Ctrl-C.
+
+## In the background
+
+The model can hand tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input counts what needs you, what is running and what is left to do. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one.
+
+When something starts to need you, or a turn ends, while the terminal isn't in focus, the session rings the terminal's bell once. The tab's title shows the session's state and the folder.
 
 ## Approvals
 
@@ -78,5 +87,7 @@ A continued session shows the conversation so far. Anything that was interrupted
 ## Cost and context
 
 The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent. As the context fills, the conversation is compacted automatically into a summary sized to the model's window; `/compact` does it now.
+
+[Costs](../costs/) says how the figure is counted and how to keep it down.
 
 Long output from a command or a tool is cut to a bound in the conversation, with a note, and kept whole for the model to read further with `read_output`.

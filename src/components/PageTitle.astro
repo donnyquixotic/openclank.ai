@@ -1,0 +1,97 @@
+---
+// A documentation page's title, with the group it belongs to above it and,
+// beside it, a button that copies the page as Markdown. Every documentation
+// page has a Markdown copy at its own address with `.md` in place of the last
+// slash; src/pages/docs/[name].md.ts writes them. Other pages, such as the
+// changelog and the landing page, get Starlight's own title.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { placeOf } from '../sidebar.ts';
+
+const here = Astro.url.pathname;
+const place = placeOf(here);
+const copy = here === '/docs/' ? '/docs/index.md' : here.startsWith('/docs/') ? `${here.replace(/\/$/, '')}.md` : undefined;
+---
+
+{
+  place && copy ? (
+    <div class="page-title">
+      <div>
+        <p class="group">{place.group.label}</p>
+        <Default />
+      </div>
+      <div class="actions print:hidden">
+        <button type="button" data-copy-page={copy}>
+          Copy page
+        </button>
+        <a href={copy}>View as Markdown</a>
+      </div>
+    </div>
+  ) : (
+    <Default />
+  )
+}
+
+<style>
+  .page-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .group {
+    margin-top: 1rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+  /* Starlight gives the title a top margin of its own; the group's line takes it. */
+  .page-title :global(h1) {
+    margin-top: 0.25rem;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--sl-text-sm);
+  }
+  .actions button {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    font: inherit;
+    color: var(--sl-color-white);
+    background: none;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.375rem;
+    cursor: pointer;
+  }
+  .actions button:hover {
+    border-color: var(--sl-color-gray-3);
+  }
+  .actions a {
+    color: var(--sl-color-gray-3);
+  }
+  .actions a:hover {
+    color: var(--sl-color-white);
+  }
+</style>
+
+<script>
+  // Copies the page's Markdown. If the copy can't be fetched or the browser
+  // refuses the clipboard, the button opens the Markdown instead.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-page]')) {
+    const address = button.dataset.copyPage ?? '';
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        const response = await fetch(address);
+        if (!response.ok) throw new Error(String(response.status));
+        await navigator.clipboard.writeText(await response.text());
+        button.textContent = 'Copied';
+        window.setTimeout(() => (button.textContent = label), 2000);
+      } catch {
+        window.location.assign(address);
+      }
+    });
+  }
+</script>

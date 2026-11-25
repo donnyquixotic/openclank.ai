@@ -3,7 +3,7 @@ title: "Architecture"
 description: "The four crates, the engine and its front-ends, session records, permissions and the sandbox."
 ---
 
-OpenClank is written in Rust, as one program built from four crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project.
+oclank is written in Rust, as one program built from four crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project.
 
 | Crate | Holds |
 | --- | --- |
@@ -38,7 +38,7 @@ The permission policy is code, never a file the model or a repository can change
 
 ## The sandbox
 
-In full-auto, each command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.oclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, and asks.
+In full-auto, each command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.oclank` and oclank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, and asks.
 
 ## MCP
 

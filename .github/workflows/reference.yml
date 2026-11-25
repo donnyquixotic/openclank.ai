@@ -3,7 +3,7 @@ run-name: Reference pages from ${{ inputs.ref }}
 
 # Builds oclank from the source repository at a chosen ref and writes what
 # comes from the source itself: the CLI reference, the model catalog and the
-# install script. The result is pushed to the docs/reference branch for
+# install scripts. The result is pushed to the docs/reference branch for
 # review; nothing reaches main from here.
 on:
   workflow_dispatch:
@@ -53,16 +53,17 @@ jobs:
       - name: Build oclank
         working-directory: source
         run: cargo build --release --locked -p oclank
-      - name: Write the pages and copy the install script
+      - name: Write the pages and copy the install scripts
         run: |
           revision=$(git -C source rev-parse --short HEAD)
           node scripts/cli-reference.ts source/target/release/oclank "$revision"
           python3 scripts/model-catalog.py source/crates/oclank-providers/src/catalog/seed.toml "$revision"
           cp source/install.sh public/install.sh
+          cp source/install.ps1 public/install.ps1
           node scripts/check-pages.ts
       - name: Push the result for review
         run: |
-          git add src/content/docs/docs/cli.md src/content/docs/docs/model-catalog.md public/install.sh
+          git add src/content/docs/docs/cli.md src/content/docs/docs/model-catalog.md public/install.sh public/install.ps1
           if git diff --cached --quiet; then
             echo "Nothing changed; nothing was pushed." >> "$GITHUB_STEP_SUMMARY"
             exit 0

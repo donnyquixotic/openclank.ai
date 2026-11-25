@@ -3,7 +3,7 @@ title: "Models"
 description: "Endpoints and keys, the model catalog and its prices, effort, roles and local models."
 ---
 
-OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with Anthropic's Messages API. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
+oclank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with Anthropic's Messages API. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
 
 ## Endpoints
 
@@ -45,7 +45,7 @@ A key is never written into `config.toml`, never shown on screen, and never sent
 
 ## The catalog
 
-OpenClank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `oclank models refresh` updates OpenRouter's list from OpenRouter.
+oclank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `oclank models refresh` updates OpenRouter's list from OpenRouter.
 
 A model that isn't in the catalog still works; its cost shows as "price unknown". To give it a price and limits, add an entry:
 

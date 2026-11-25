@@ -1,9 +1,9 @@
 ---
-title: "Running without the interface"
+title: "Headless mode"
 description: "Run one task with oclank exec, for scripts and CI: input, options, output and exit codes."
 ---
 
-`oclank exec` runs one task without the interface, for scripts and CI:
+`oclank exec` runs one task without the interface, for scripts and CI. Other tools call this headless or non-interactive mode.
 
 ```sh
 oclank exec "Run the tests and fix the first failure."
@@ -55,4 +55,4 @@ Give the job a key through the variable your endpoint reads, and choose the mode
 oclank exec --mode auto-edit "Update the changelog for this release."
 ```
 
-A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact.
+A session file is written for each run in oclank's data directory, which a CI job can keep as an artifact.

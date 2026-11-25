@@ -1,11 +1,15 @@
 ---
 title: "A task from plan to pull request"
-description: "One task end to end: plan it read-only, let OpenClank implement it, review and fix the result, then commit and open a pull request."
+description: "One task end to end: plan it read-only, let oclank implement it, review and fix the result, then commit and open a pull request."
 ---
 
 This walkthrough takes one task through the whole loop. Each step is a command you can also use by itself; see [Commands](../commands/) for all of them.
 
-It assumes you have [set up a model](../getting-started/) and that the project is a Git repository. The last step uses GitHub's `gh` program.
+It assumes you have [set up a model](../quickstart/) and that the project is a Git repository. The last step uses GitHub's `gh` program.
+
+<figure class="recording" data-pending>
+  <figcaption>One task, from /plan to /pr.</figcaption>
+</figure>
 
 ## 1. Plan
 
@@ -81,4 +85,4 @@ If you're on the default branch, the model first creates a branch named `oclank/
 
 ## The same loop, unattended
 
-[`oclank exec`](../exec/) runs one step without the interface, for scripts and CI. Nobody can answer a question there, so choose the mode explicitly.
+[`oclank exec`](../headless/) runs one step without the interface, for scripts and CI. Nobody can answer a question there, so choose the mode explicitly.

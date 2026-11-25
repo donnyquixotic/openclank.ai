@@ -1,0 +1,67 @@
+---
+title: "Privacy and data"
+description: "oclank has no telemetry. What it stores on your machine, every connection it makes, and what your model's provider sees."
+---
+
+oclank runs on your machine and talks to the endpoints you configure. It has no telemetry, and this page lists every connection it makes.
+
+## No telemetry
+
+oclank sends nothing to its authors, or to any server you didn't choose. There are:
+
+- no analytics or usage statistics;
+- no crash reports: a crash writes one line to your terminal, with your keys removed;
+- no update check: you update by running the install line again;
+- no account, sign-in or licence check;
+- no identifier for you, your machine or your session in any request.
+
+This is by design, and it is a claim about oclank itself: the program on your machine. What the model endpoint you chose does with the requests it receives is up to that provider, as [below](#what-your-provider-sees).
+
+## Every connection oclank makes
+
+| Goes to | What is sent | When |
+| --- | --- | --- |
+| The model endpoint you configured | The conversation: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when `oclank setup` tries a model |
+| A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
+| `openrouter.ai` | A request for its public list of models, with no key | Only when you run `oclank models refresh` |
+
+Each request carries the header `User-Agent: oclank/<version>`. A model request also carries that endpoint's key, which goes to that endpoint and nowhere else: oclank follows no redirect with it. oclank adds no header that names an app, a site or a user, and uses a proxy only when your environment names one.
+
+Two things oclank starts make connections of their own:
+
+- **Commands.** A command the model runs, such as `git push` or `npm install`, reaches what that command reaches, as your [mode and rules](../permissions/) allow. In full-auto, sandboxed commands reach no network unless you turn it on.
+- **MCP servers.** Each [MCP server](../mcp/) is a program you configured, which oclank starts on your machine and speaks to over its standard input and output. What a server sends elsewhere is that server's business, and a call to one of its tools asks unless an allow rule names it.
+
+The install script downloads the release and its `SHA256SUMS` from GitHub when you run it.
+
+## What your provider sees
+
+Your endpoint's provider receives everything in a model request, under that provider's own terms: its retention, its logging and whether it trains on what it receives are set by your account with it, not by oclank. A gateway such as [OpenRouter](../openrouter/) passes each request on to the provider that runs the model, so both see it; check the gateway's privacy settings for which providers it may route to.
+
+A [local model](../local-models/) keeps all of it on your machine.
+
+## What stays on your machine
+
+| What | Linux | macOS | Windows |
+| --- | --- | --- | --- |
+| Configuration and rules | `~/.config/oclank` | `~/.config/oclank` | `%APPDATA%\oclank` |
+| Sessions, one file of JSON lines each | `~/.local/share/oclank` | `~/Library/Application Support/oclank` | `%APPDATA%\oclank` |
+| Keys | The system keychain, or a file only you can read beside the configuration | The same | Credential Manager, or a file beside the configuration |
+
+A [session's record](../session-records/) holds everything the session did, and it is never uploaded. A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, on screen, in `exec` output and in requests it is replaced by a marker.
+
+## Windows and MXC
+
+On Windows, full-auto's sandbox is Microsoft Execution Containers (MXC), a part of Windows that writes diagnostic events of its own. oclank is built so that those events stay on your machine as local Windows events, which nothing uploads. The build fails rather than produce a binary that routes them to Windows's diagnostic data, and each release is checked for it.
+
+## Keeping secrets out
+
+- The file tools leave out files named by the secret patterns, such as `.env` or a private key.
+- A command that names a secret file asks in every mode.
+- The variables that hold keys are left out of every command's environment.
+
+The [security model](../security/) says what these controls cover and where they stop.
+
+## Removing it all
+
+[Uninstall](../uninstall/) lists every folder oclank leaves behind.

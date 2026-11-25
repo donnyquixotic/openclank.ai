@@ -1,7 +1,12 @@
 ---
-// The landing page. Its only motion is the wordmark's clank: rest the pointer
-// on it for a second and the o rolls into the c, knocks it and rolls back.
-// The header's script runs it; the motion itself is in theme.css.
+// The landing page. Full-auto leads: what it is, how to install, and a
+// recording of it at work. Then what makes it safe to run that way, the
+// step-by-step loop for when you would rather drive, where it runs, and where
+// to go next.
+//
+// The recordings are `figure.recording` elements, marked `data-pending` until
+// the files exist; src/styles/theme.css says how to fill one in. The only
+// other motion is the wordmark's clank, which the header's script runs.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const letters = ['l', 'a', 'n', 'k'];
@@ -13,12 +18,24 @@ const loop = [
   ['/commit', "Commit the changes in the repository's own style."],
   ['/pr', 'Push the branch and open a pull request.'],
 ];
+const platforms = [
+  ['Linux', 'x86_64 and arm64', 'Sandbox: bubblewrap', 'v0.1.0'],
+  ['macOS', 'Apple silicon and Intel', 'Sandbox: Seatbelt', 'v0.1.0'],
+  ['Windows', 'x64 and arm64', 'Sandbox: Microsoft Execution Containers', 'v0.1.0'],
+  ['Remote app', 'iPhone and Android', 'A client for your sessions', 'coming soon'],
+];
+const next = [
+  ['Quickstart', 'Set up a model and run your first session.', '/docs/quickstart/'],
+  ['Coming from another tool', 'What you already know from Claude Code, Codex or opencode, and its name here.', '/docs/coming-from/'],
+  ['Permissions and sandboxing', 'The four modes, your own rules, and what the sandbox allows.', '/docs/permissions/'],
+  ['Reference', 'Every command, option, setting and key.', '/docs/cli/'],
+];
 ---
 
 <StarlightPage
   frontmatter={{
     title: 'oclank',
-    description: 'oclank, short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.',
+    description: 'oclank (OpenClank) is a model-agnostic coding harness for your terminal, written in Rust.',
     // The tab reads "oclank" here, not the usual "page | site", which would
     // say it twice.
     head: [{ tag: 'title', content: 'oclank' }],
@@ -27,56 +44,144 @@ const loop = [
 >
   <div class="landing not-content">
     <section class="hero">
-      <svg class="wordmark" viewBox="0 0 520 150" role="img" aria-label="oclank" data-clank>
-        <text class="o" x="125.9" y="100">o</text>
-        <text class="c" x="174" y="100">c</text>
-        {letters.map((letter, index) => (
-          <text x={222.16 + 48.16 * index} y="100">{letter}</text>
-        ))}
-      </svg>
-      <p class="tagline">Short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.</p>
-      <div class="install">
-        <span class="prompt" aria-hidden="true">$</span>
-        <code id="install-line">curl -fsSL https://oclank.ai/install.sh | sh</code>
-        <button type="button" id="install-copy">copy</button>
+      <div class="name">
+        <svg class="wordmark" viewBox="0 0 520 150" role="img" aria-label="oclank" data-clank>
+          <text class="o" x="125.9" y="100">o</text>
+          <text class="c" x="174" y="100">c</text>
+          {letters.map((letter, index) => (
+            <text x={222.16 + 48.16 * index} y="100">{letter}</text>
+          ))}
+        </svg>
+        {/* The name in full, written as a usage line writes an optional part. */}
+        <p class="full-name">
+          <span class="sr-only">OpenClank</span>
+          <span aria-hidden="true">o<span class="optional">[pen]</span>clank</span>
+        </p>
+      </div>
+      <p class="headline">Hand it the task. Watch the agents work.</p>
+      <p class="tagline">
+        oclank is a model-agnostic coding harness for your terminal, written in Rust. In full-auto it splits the work
+        among agents that run in parallel, edits files and runs commands without stopping to ask, and keeps every
+        command inside your operating system's sandbox.
+      </p>
+      <div class="get">
+        {/* The script below picks Windows for a reader on Windows. */}
+        <div class="systems" role="group" aria-label="Install on">
+          <button type="button" data-system="unix" aria-pressed="true">macOS and Linux</button>
+          <button type="button" data-system="windows" aria-pressed="false">Windows</button>
+        </div>
+        <div class="install">
+          <span class="prompt" id="install-prompt" aria-hidden="true">$</span>
+          <code id="install-line">curl -fsSL https://oclank.ai/install.sh | sh</code>
+          <button type="button" id="install-copy">Copy</button>
+        </div>
       </div>
       <p class="actions">
-        <a class="primary" href="/docs/getting-started/">get started</a>
-        <a href="/docs/">read the docs</a>
-        <span class="status">pre-release · v0.1.0 targets Linux and macOS</span>
+        <a class="primary" href="/docs/quickstart/">Quickstart</a>
+        <a href="/docs/">Read the docs</a>
+        <span class="status">Pre-release · v0.1.0 runs on Linux, macOS and Windows · No telemetry</span>
       </p>
     </section>
 
-    <section>
-      <h2 class="label">the loop</h2>
-      <dl class="loop">
-        {loop.map(([command, does]) => (
-          <>
-            <dt><span class="prompt" aria-hidden="true">&gt;</span> {command}</dt>
-            <dd>{does}</dd>
-          </>
-        ))}
-      </dl>
-      <p><a href="/docs/plan-to-pull-request/">A task from plan to pull request</a></p>
-    </section>
+    <figure class="recording" data-pending>
+      <figcaption>Full-auto on a real task, with parallel agents followed in /tasks. About 30 seconds.</figcaption>
+    </figure>
 
     <section class="pillars">
       <div>
-        <h2>Any model</h2>
-        <p>Any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, or Anthropic's Messages API. <a href="/docs/models/">Models</a></p>
+        <h2>Full-auto, inside a sandbox</h2>
+        <p>
+          Commands run in the operating system's own sandbox, so the system, not a prompt, keeps them in bounds.
+          Writes stay in the project, and there is no network unless you turn it on.
+          <a href="/docs/full-auto/">Full-auto</a>
+        </p>
       </div>
       <div>
-        <h2>Safe by default</h2>
-        <p>Four permission modes and your own rules decide what the model may do, and nothing in a repository can widen them. In full-auto, commands run inside the operating system's sandbox. <a href="/docs/permissions/">Permissions</a></p>
+        <h2>Agents in parallel</h2>
+        <p>
+          The model hands parts of a task to as many as six agents at once. Each works in a checkout of its own, and
+          nothing reaches your folder until you apply it. <a href="/docs/agents/">Agents</a>
+        </p>
+      </div>
+      <div>
+        <h2>Any model</h2>
+        <p>
+          Any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a
+          local server, or Anthropic's Messages API. <a href="/docs/models/">Models</a>
+        </p>
+      </div>
+      <div>
+        <h2>Your rules, not the repository's</h2>
+        <p>
+          Four permission modes and your own rules decide what the model may do, and nothing in a repository can
+          widen them. <a href="/docs/permissions/">Permissions</a>
+        </p>
+      </div>
+      <div>
+        <h2>No telemetry</h2>
+        <p>
+          oclank reports nothing to its authors: no analytics, no crash reports, no update check. It talks to the
+          model endpoint you chose, and a local model keeps everything on your machine.
+          <a href="/docs/privacy/">Privacy and data</a>
+        </p>
       </div>
       <div>
         <h2>Every session is a record</h2>
-        <p>Each session is one file of JSON lines. Continue it later, undo a turn's file changes, or read it from a script. <a href="/docs/sessions/">Sessions</a></p>
+        <p>
+          Each session is one file of JSON lines. Continue it later, undo a turn's file changes, or read it from a
+          script. <a href="/docs/sessions/">Sessions</a>
+        </p>
       </div>
+    </section>
+
+    <section class="steps">
       <div>
-        <h2>Open formats</h2>
-        <p>Standing instructions are AGENTS.md files, skills are SKILL.md files, and tools come from Model Context Protocol servers. <a href="/docs/instructions-and-skills/">Instructions and skills</a></p>
+        <h2>Or drive it step by step</h2>
+        <p class="lead">
+          The same work as six commands, each one usable by itself.
+          <a href="/docs/plan-to-pull-request/">A task from plan to pull request</a>
+        </p>
+        <dl class="loop">
+          {loop.map(([command, does]) => (
+            <>
+              <dt><span class="prompt" aria-hidden="true">&gt;</span> {command}</dt>
+              <dd>{does}</dd>
+            </>
+          ))}
+        </dl>
       </div>
+      <figure class="recording" data-pending>
+        <figcaption>One task from /plan to /pr.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Where it runs</h2>
+      <ul class="platforms">
+        {platforms.map(([name, detail, sandbox, when]) => (
+          <li>
+            <strong>{name}</strong>
+            <span>{detail}</span>
+            <span>{sandbox}</span>
+            <span class:list={['when', { soon: when === 'coming soon' }]}>{when}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/docs/platforms/">Platform support</a></p>
+    </section>
+
+    <section>
+      <h2>Where next</h2>
+      <ul class="next">
+        {next.map(([title, does, href]) => (
+          <li>
+            <a href={href}>
+              <strong>{title}</strong>
+              <span>{does}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   </div>
 </StarlightPage>
@@ -103,24 +208,40 @@ const loop = [
     padding-block: 4rem;
     border-top: 1px solid var(--sl-color-hairline);
   }
+  h2 {
+    font-size: var(--sl-text-h3);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+  a {
+    color: var(--sl-color-white);
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--oclank-accent);
+  }
+  p {
+    color: var(--sl-color-gray-2);
+  }
+
   .hero {
     border-top: 0;
-    padding-block: 3rem 5rem;
+    padding-block: 3rem 3.5rem;
     display: grid;
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
   .wordmark {
-    width: min(32.5rem, 100%);
-    height: auto;
+    display: block;
+    width: min(26rem, 100%);
     overflow: visible;
     /* The o stands 126 units in; the pull lines it up with the text below. */
-    margin-inline-start: max(-7.875rem, -24.2%);
+    margin-inline-start: max(-6.3rem, -24.2%);
     /* How far the o rolls to reach the c, and how far the c gives. */
     --roll: 8.8px;
     --give: 2.6px;
   }
   .wordmark text {
-    /* Hack in every theme, whatever the prose is set in. */
+    /* Hack, whatever the prose is set in. */
     font-family: var(--__sl-font-mono);
     font-weight: 700;
     font-size: 80px;
@@ -131,18 +252,70 @@ const loop = [
     transform-box: view-box;
     transform-origin: 150px 78px;
   }
+  .full-name {
+    margin-top: -0.75rem;
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-gray-3);
+  }
+  .optional {
+    color: var(--oclank-accent);
+  }
+  .headline {
+    max-width: 18em;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
   .tagline {
-    margin: 0;
-    max-width: 47.5rem;
+    max-width: 44rem;
     font-size: var(--sl-text-xl);
-    line-height: 1.45;
+    line-height: 1.5;
+  }
+
+  /* Prompts and the commands after them are Hack. */
+  .prompt,
+  .loop dt {
+    font-family: var(--__sl-font-mono);
+  }
+  .prompt {
+    color: var(--oclank-accent);
+  }
+  .get {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 44rem;
+  }
+  .systems {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .systems button {
+    min-height: 2.75rem;
+    padding: 0;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .systems button:hover {
+    color: var(--sl-color-white);
+  }
+  .systems button[aria-pressed='true'] {
+    color: var(--sl-color-white);
+    border-bottom-color: var(--oclank-accent);
   }
   .install {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
-    max-width: 47.5rem;
+    max-width: 44rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--oclank-edge);
     border-radius: 0.375rem;
@@ -154,6 +327,7 @@ const loop = [
     overflow-wrap: anywhere;
     background: none;
     padding: 0;
+    color: var(--sl-color-white);
   }
   .install button {
     min-height: 2.75rem;
@@ -169,104 +343,150 @@ const loop = [
   .install button:hover {
     border-color: var(--sl-color-white);
   }
-  /* One small drop when the line is copied, as if something landed in it. */
-  @media (prefers-reduced-motion: no-preference) {
-    .install.landed {
-      animation: landed 0.16s ease-out;
-    }
-  }
-  @keyframes landed {
-    40% {
-      transform: translateY(2px);
-    }
-  }
-  /* Prompts and the commands after them are Hack in every theme. */
-  .prompt,
-  .loop dt {
-    font-family: var(--__sl-font-mono);
-  }
-  .prompt {
-    color: var(--oclank-accent);
-  }
   .actions {
-    margin: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
-    font-size: var(--sl-text-sm);
+    gap: 0.75rem 1.5rem;
   }
   .actions .primary {
-    padding: 0.75rem 1.125rem;
-    border-radius: 0.25rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.375rem;
     font-weight: 700;
     text-decoration: none;
-    color: var(--oclank-button-text);
-    background: var(--oclank-button);
+    color: var(--sl-color-black);
+    background: var(--sl-color-white);
   }
-  .status,
-  .label {
+  .actions .primary:hover {
+    color: var(--sl-color-black);
+    background: var(--sl-color-gray-2);
+  }
+  .status {
+    font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
   }
-  .label {
-    margin: 0 0 1.75rem;
-    font-size: var(--sl-text-sm);
-    font-weight: 400;
+
+  .recording {
+    margin-block: 0;
+  }
+  .landing > .recording {
+    margin-bottom: 4rem;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: 2.5rem 3.5rem;
+  }
+  .pillars h2 {
+    font-size: var(--sl-text-lg);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: 2.5rem 3.5rem;
+    align-items: center;
+  }
+  .lead {
+    margin-bottom: 1.5rem;
   }
   .loop {
     display: grid;
-    grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
-    gap: 0.875rem 2rem;
-    max-width: 55rem;
-    margin: 0 0 1.75rem;
+    grid-template-columns: max-content 1fr;
+    gap: 0.625rem 1.5rem;
   }
-  .loop dt,
+  .loop dt {
+    white-space: nowrap;
+  }
   .loop dd {
     margin: 0;
-  }
-  .loop dd,
-  .pillars p {
     color: var(--sl-color-gray-2);
   }
-  .pillars {
+
+  .platforms,
+  .next {
+    list-style: none;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: 3rem 4rem;
+    gap: 1rem;
   }
-  .pillars h2 {
-    margin: 0 0 0.625rem;
-    font-size: var(--sl-text-lg);
+  .platforms {
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    margin-bottom: 1.5rem;
   }
-  .pillars p {
-    margin: 0;
+  .platforms li {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
   }
-  a {
+  .platforms span {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  .platforms .when {
+    margin-top: 0.5rem;
+    color: var(--oclank-accent);
+  }
+  .platforms .when.soon {
+    color: var(--sl-color-gray-3);
+  }
+  .next {
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+  .next a {
+    display: grid;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--oclank-surface);
+    text-decoration: none;
+  }
+  .next a:hover {
+    border-color: var(--sl-color-gray-3);
     color: var(--sl-color-white);
-    text-decoration-color: var(--oclank-underline);
-    text-decoration-thickness: var(--oclank-underline-weight);
-    text-underline-offset: 0.2em;
   }
-  @media (max-width: 40rem) {
-    .loop {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.25rem;
-    }
-    .loop dd {
-      margin-bottom: 0.75rem;
-    }
+  .next span {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
   }
 </style>
 
 <script>
+  // The install line for each system, with the prompt its shell shows.
+  const lines = {
+    unix: ['$', 'curl -fsSL https://oclank.ai/install.sh | sh'],
+    windows: ['>', 'irm https://oclank.ai/install.ps1 | iex'],
+  } as const;
+  type System = keyof typeof lines;
+
+  const line = document.getElementById('install-line');
+  const prompt = document.getElementById('install-prompt');
+  const systems = document.querySelectorAll<HTMLButtonElement>('.systems button');
+
+  const show = (system: System): void => {
+    const [mark, text] = lines[system];
+    if (prompt) prompt.textContent = mark;
+    if (line) line.textContent = text;
+    for (const button of systems) {
+      button.setAttribute('aria-pressed', String(button.dataset.system === system));
+    }
+  };
+
+  for (const button of systems) {
+    button.addEventListener('click', () => show(button.dataset.system === 'windows' ? 'windows' : 'unix'));
+  }
+  if (navigator.userAgent.includes('Windows')) show('windows');
+
   const copy = document.getElementById('install-copy');
   copy?.addEventListener('click', async () => {
-    const line = document.getElementById('install-line')?.textContent ?? '';
-    await navigator.clipboard.writeText(line);
-    copy.textContent = 'copied';
-    const box = copy.closest('.install');
-    box?.classList.remove('landed');
-    void (box as HTMLElement | null)?.offsetWidth;
-    box?.classList.add('landed');
-    setTimeout(() => (copy.textContent = 'copy'), 1500);
+    await navigator.clipboard.writeText(line?.textContent ?? '');
+    copy.textContent = 'Copied';
+    window.setTimeout(() => (copy.textContent = 'Copy'), 1500);
   });
 </script>

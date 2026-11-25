@@ -5,7 +5,7 @@ description: "AGENTS.md files as standing instructions, and skills for one kind 
 
 ## AGENTS.md
 
-OpenClank reads `AGENTS.md` files as standing instructions, the convention many coding tools share. A session starts with:
+oclank reads `AGENTS.md` files as standing instructions, the convention many coding tools share. A session starts with:
 
 1. your personal file, `~/.config/oclank/AGENTS.md`, for how you like to work everywhere;
 2. each `AGENTS.md` from the repository's top down to the folder you started in.

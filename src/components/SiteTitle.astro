@@ -1,14 +1,33 @@
 ---
-// The header's title: the wordmark as text, linking home. It stands as a
-// plain word. Rest the pointer on it for a second, or bring the keyboard's
-// focus to it, and the o rolls into the c, knocks it and rolls back: the
-// clank. The script below also runs the landing page's large wordmark, which
-// carries the same `data-clank` mark; the motion itself is in theme.css.
+// The header's title: the wordmark as text, linking home, followed by the
+// documentation's sections. The wordmark stands as a plain word. Rest the
+// pointer on it for a second, or bring the keyboard's focus to it, and the o
+// rolls into the c, knocks it and rolls back: the clank. The script below
+// also runs the landing page's large wordmark, which carries the same
+// `data-clank` mark; the motion itself is in theme.css.
+//
+// On a phone the sections are at the top of the menu instead; see
+// src/components/Sidebar.astro.
+import { addressOf, placeOf, sections } from '../sidebar.ts';
+
+const here = Astro.url.pathname;
+const current = placeOf(here)?.section;
+const onChangelog = here === '/changelog/';
 ---
 
 <a href="/" class="site-title" aria-label="oclank, home" data-clank>
   <span class="o" aria-hidden="true">o</span><span class="c" aria-hidden="true">c</span><span aria-hidden="true">lank</span>
 </a>
+<nav class="section-links" aria-label="Sections">
+  {
+    sections.map((section) => (
+      <a href={addressOf(section.home)} aria-current={section === current && !onChangelog ? 'true' : undefined}>
+        {section.label}
+      </a>
+    ))
+  }
+  <a href="/changelog/" aria-current={onChangelog ? 'page' : undefined}>Changelog</a>
+</nav>
 
 <style>
   .site-title {
@@ -31,6 +50,31 @@
   .site-title .o {
     line-height: 1;
     transform-origin: 50% 0.571em;
+  }
+  /* Shown where the header has room; a phone has them above the sidebar. */
+  .section-links {
+    display: none;
+    gap: 1.5rem;
+    align-items: center;
+    margin-inline-start: 2rem;
+    font-size: var(--sl-text-sm);
+    white-space: nowrap;
+  }
+  @media (min-width: 50rem) {
+    .section-links {
+      display: flex;
+    }
+  }
+  .section-links a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  .section-links a:hover,
+  .section-links a[aria-current] {
+    color: var(--sl-color-white);
+  }
+  .section-links a[aria-current] {
+    font-weight: 600;
   }
 </style>
 

@@ -1,11 +1,11 @@
 ---
 title: "Install"
-description: "Install oclank on Linux or macOS, update it, build it from source, or remove it."
+description: "Install oclank on Linux, macOS or Windows, update it, or build it from source."
 ---
 
-OpenClank is one program, `oclank`, for Linux (x86_64 and aarch64) and macOS (Apple silicon and Intel).
+oclank is one program, `oclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and arm64).
 
-## The install line
+## macOS and Linux
 
 ```sh
 curl -fsSL https://oclank.ai/install.sh | sh
@@ -28,6 +28,20 @@ oclank --version
 oclank doctor
 ```
 
+## Windows
+
+In PowerShell:
+
+```powershell
+irm https://oclank.ai/install.ps1 | iex
+```
+
+The script does the same five things, and puts `oclank.exe` in `~\.local\bin`. If that folder isn't on your `PATH`, it prints the line that adds it for your user; open a new terminal afterwards.
+
+The Windows binary isn't signed, so SmartScreen may warn about one downloaded in a browser. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
+
+Full-auto's sandbox needs a recent Windows 11; [Platform support](../platforms/#windows) has the builds.
+
 ## Choices
 
 | Variable | What it does |
@@ -39,6 +53,10 @@ For example:
 
 ```sh
 curl -fsSL https://oclank.ai/install.sh | OCLANK_INSTALL_DIR=~/bin sh
+```
+
+```powershell
+$env:OCLANK_INSTALL_DIR = "$HOME\bin"; irm https://oclank.ai/install.ps1 | iex
 ```
 
 ## Updating
@@ -55,6 +73,8 @@ cd openclank
 cargo install --locked --path crates/oclank
 ```
 
+Build inside the repository on Windows too: its Cargo configuration is what keeps the sandbox's diagnostic events on your machine, and a Windows build without that setting fails rather than route them elsewhere.
+
 ## Shell completions
 
 ```sh
@@ -67,14 +87,6 @@ oclank completion fish > ~/.config/fish/completions/oclank.fish
 
 ## Uninstalling
 
-Remove the program, and, if you want, your configuration and your sessions:
+[Uninstall](../uninstall/) lists the program and the folders it leaves behind.
 
-| What | Linux | macOS |
-| --- | --- | --- |
-| The program | `~/.local/bin/oclank` | `~/.local/bin/oclank` |
-| Configuration and rules | `~/.config/oclank` | `~/.config/oclank` |
-| Sessions and other data | `~/.local/share/oclank` | `~/Library/Application Support/oclank` |
-
-Keys saved in the system keychain stay there until you remove them in your keychain's own tool.
-
-Next: [Getting started](../getting-started/).
+Next: [Quickstart](../quickstart/).
