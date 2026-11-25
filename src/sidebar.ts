@@ -70,17 +70,12 @@ export const sections: Section[] = [
     home: 'docs/cli',
     groups: [
       {
-        label: 'Reference',
-        items: pages(
-          'docs/cli',
-          'docs/commands',
-          'docs/configuration',
-          'docs/keys',
-          'docs/cheat-sheet',
-          'docs/tools',
-          'docs/session-records',
-          'docs/model-catalog',
-        ),
+        label: 'Commands and keys',
+        items: pages('docs/cli', 'docs/commands', 'docs/keys', 'docs/cheat-sheet'),
+      },
+      {
+        label: 'Settings and data',
+        items: pages('docs/configuration', 'docs/tools', 'docs/session-records', 'docs/model-catalog'),
       },
     ],
   },
