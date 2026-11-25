@@ -5,7 +5,7 @@ description: "Short answers to the questions people ask first."
 
 ## What is oclank?
 
-A coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow. The name is OpenClank, shortened.
+A coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow. The name is open clank, shortened.
 
 ## Which models does it work with?
 

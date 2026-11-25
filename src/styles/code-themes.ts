@@ -1,7 +1,8 @@
-// The colours of code blocks in the dark theme and the light one: a soft
-// cyan, green and yellow on dark, and teal, green and amber on light, where
-// the first three would be too faint. Each `page` matches --oclank-surface in
-// src/styles/theme.css, which is what the page actually paints behind code.
+// The colours of code blocks in the dark theme and the light one: the site's
+// own blue for keywords, so a page has one blue, with green for strings and
+// amber for numbers. Each `keyword` matches --oclank-accent and each `page`
+// matches --oclank-surface in src/styles/theme.css, which is what the page
+// actually paints behind code.
 
 /** The colours one code theme is made from. */
 interface Palette {
@@ -63,7 +64,7 @@ export const codeThemes = [
     quiet: '#8f8f8f',
     string: '#8fd0a0',
     number: '#dcc27a',
-    keyword: '#6fc3d6',
+    keyword: '#60a5fa',
     removed: '#ef8a80',
   }),
   theme('oclank-light', 'light', {
@@ -73,7 +74,7 @@ export const codeThemes = [
     quiet: '#666666',
     string: '#116a35',
     number: '#8a5a00',
-    keyword: '#0e6f85',
+    keyword: '#1d4ed8',
     removed: '#b3261e',
   }),
 ];

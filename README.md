@@ -1,6 +1,6 @@
 # oclank.ai
 
-The website and documentation for [oclank](https://github.com/donnyquixotic/openclank) (OpenClank), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
+The website and documentation for [oclank](https://github.com/donnyquixotic/openclank) (open clank), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
 
 ## Run it
 
