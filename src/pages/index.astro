@@ -11,7 +11,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const letters = ['l', 'a', 'n', 'k'];
 // The headline, a sentence to a line where there is room for one.
-const headline = ['Hand it the task.', 'Watch the agents work.'];
+const headline = ['Full-auto coding agents for your terminal.'];
 const loop = [
   ['/plan', 'Explore read-only and propose a plan to accept.'],
   ['/test', 'Run the tests and explain any failure.'],
@@ -62,9 +62,9 @@ const next = [
       </div>
       <p class="headline">{headline.map((sentence) => <span>{sentence} </span>)}</p>
       <p class="tagline">
-        oclank is a model-agnostic coding harness for your terminal, written in Rust. In full-auto it splits the work
-        among agents that run in parallel, edits files and runs commands without stopping to ask, and keeps every
-        command inside your operating system's sandbox.
+        oclank is a model-agnostic coding harness, written in Rust. In full-auto it splits a task among agents that
+        run in parallel, edits files and runs commands without stopping to ask, and keeps every command inside your
+        operating system's sandbox.
       </p>
       <div class="get">
         {/* The script below picks Windows for a reader on Windows. */}
