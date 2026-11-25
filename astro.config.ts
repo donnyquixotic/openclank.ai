@@ -23,8 +23,6 @@ export default defineConfig({
       // middleware then gives each page its own section's.
       sidebar,
       routeMiddleware: './src/routeData.ts',
-      // Each page says when it last changed, from the repository's history.
-      lastUpdated: true,
       // src/pages/404.astro is the page for an unknown address.
       disable404Route: true,
       social: [
