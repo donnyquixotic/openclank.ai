@@ -10,6 +10,8 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const letters = ['l', 'a', 'n', 'k'];
+// The headline, a sentence to a line where there is room for one.
+const headline = ['Hand it the task.', 'Watch the agents work.'];
 const loop = [
   ['/plan', 'Explore read-only and propose a plan to accept.'],
   ['/test', 'Run the tests and explain any failure.'],
@@ -58,7 +60,7 @@ const next = [
           <span aria-hidden="true">o<span class="optional">[pen]</span>clank</span>
         </p>
       </div>
-      <p class="headline">Hand it the task. Watch the agents work.</p>
+      <p class="headline">{headline.map((sentence) => <span>{sentence} </span>)}</p>
       <p class="tagline">
         oclank is a model-agnostic coding harness for your terminal, written in Rust. In full-auto it splits the work
         among agents that run in parallel, edits files and runs commands without stopping to ask, and keeps every
@@ -268,6 +270,12 @@ const next = [
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--sl-color-white);
+  }
+  /* Each sentence starts a line, and a sentence that has to wrap splits
+     evenly, so no line ends up with a single word. */
+  .headline span {
+    display: block;
+    text-wrap: balance;
   }
   .tagline {
     max-width: 44rem;

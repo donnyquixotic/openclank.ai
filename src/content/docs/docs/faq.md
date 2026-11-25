@@ -39,10 +39,6 @@ Yes. The model can hand tasks to up to six [agents](../agents/) in the backgroun
 
 Only to make it stricter. Your modes, rules and endpoints live outside the repository, and nothing in a repository, a skill or an instructions file can widen them. See [Permissions](../permissions/#what-a-repository-can-set).
 
-## Does it read my CLAUDE.md?
-
-oclank reads `AGENTS.md`. Copy or link another tool's instructions file to that name. [Coming from another tool](../coming-from/) has the rest.
-
 ## Where are my sessions kept?
 
 On your machine, one file each. See [Privacy and data](../privacy/).
