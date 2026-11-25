@@ -45,7 +45,7 @@ args = ["stdio"]
 | `[sandbox] network` | `false` | Whether sandboxed commands share your network | [The sandbox](../sandbox/#the-network) |
 | `[mcp_servers.<name>]` | none | An MCP server to start with each session | [MCP servers](../mcp/) |
 
-An unknown key, a value of the wrong kind or a model that names a missing endpoint stops OpenClank at start, with the file and the problem named. `oclank doctor` checks the file too.
+An unknown key, a value of the wrong kind or a model that names a missing endpoint stops oclank at start, with the file and the problem named. `oclank doctor` checks the file too.
 
 ## /config
 

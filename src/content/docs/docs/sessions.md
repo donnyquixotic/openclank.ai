@@ -21,7 +21,7 @@ By default the session is drawn under what your shell printed, and finished line
 | Ctrl-C | With no turn running, clears the input, or quits when it's empty |
 | Ctrl-D | Quits, when the input is empty |
 
-Pasted text goes into the input as it is, newlines included.
+Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts](../keys/) has every key on one page.
 
 ## Typing during a turn
 
@@ -78,5 +78,7 @@ A continued session shows the conversation so far. Anything that was interrupted
 ## Cost and context
 
 The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent. As the context fills, the conversation is compacted automatically into a summary sized to the model's window; `/compact` does it now.
+
+[Costs](../costs/) says how the figure is counted and how to keep it down.
 
 Long output from a command or a tool is cut to a bound in the conversation, with a note, and kept whole for the model to read further with `read_output`.

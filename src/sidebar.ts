@@ -1,74 +1,124 @@
-// The documentation's sidebar: each group and the pages in it, in order.
-// astro.config.ts shows it, llms.txt lists it, and scripts/check-pages.ts
-// checks it against the pages that exist.
+// The documentation's structure: its sections, each with the groups and pages
+// of its own sidebar, in order. The header links the sections, a page shows
+// only its own section's sidebar, llms.txt lists them all, and
+// scripts/check-pages.ts checks them against the pages that exist.
 
-/** One group of the sidebar: its heading and its pages, each by its slug. */
+/** One group of a sidebar: its heading and its pages, each by its slug. */
 export interface SidebarGroup {
   label: string;
   items: { slug: string }[];
 }
 
-export const sidebar: SidebarGroup[] = [
+/** One section of the documentation, with a sidebar of its own. */
+export interface Section {
+  /** The section's name in the header. */
+  label: string;
+  /** The slug of the page its header link opens. */
+  home: string;
+  groups: SidebarGroup[];
+}
+
+const pages = (...slugs: string[]) => slugs.map((slug) => ({ slug }));
+
+export const sections: Section[] = [
   {
-    label: 'Get started',
-    items: [
-      { slug: 'docs' },
-      { slug: 'docs/install' },
-      { slug: 'docs/getting-started' },
-    ],
-  },
-  {
-    label: 'Use OpenClank',
-    items: [
-      { slug: 'docs/sessions' },
-      { slug: 'docs/commands' },
-      { slug: 'docs/models' },
-      { slug: 'docs/exec' },
-      { slug: 'docs/plan-to-pull-request' },
-    ],
-  },
-  {
-    label: 'Safety',
-    items: [
-      { slug: 'docs/permissions' },
-      { slug: 'docs/sandbox' },
-      { slug: 'docs/security' },
-    ],
-  },
-  {
-    label: 'Extend',
-    items: [
-      { slug: 'docs/instructions-and-skills' },
-      { slug: 'docs/agents' },
-      { slug: 'docs/mcp' },
+    label: 'Docs',
+    home: 'docs',
+    groups: [
+      {
+        label: 'Get started',
+        items: pages('docs', 'docs/quickstart', 'docs/install', 'docs/coming-from'),
+      },
+      {
+        label: 'Use oclank',
+        items: pages(
+          'docs/sessions',
+          'docs/full-auto',
+          'docs/plan-to-pull-request',
+          'docs/headless',
+          'docs/recipes',
+          'docs/best-practices',
+        ),
+      },
+      {
+        label: 'Models',
+        items: pages(
+          'docs/models',
+          'docs/openrouter',
+          'docs/openai',
+          'docs/anthropic',
+          'docs/local-models',
+          'docs/costs',
+        ),
+      },
+      {
+        label: 'Permissions and sandboxing',
+        items: pages('docs/permissions', 'docs/sandbox', 'docs/security', 'docs/privacy'),
+      },
+      {
+        label: 'Customize',
+        items: pages('docs/instructions-and-skills', 'docs/agents', 'docs/mcp'),
+      },
+      {
+        label: 'Platforms',
+        items: pages('docs/platforms', 'docs/remote'),
+      },
     ],
   },
   {
     label: 'Reference',
-    items: [
-      { slug: 'docs/cli' },
-      { slug: 'docs/configuration' },
-      { slug: 'docs/tools' },
-      { slug: 'docs/session-records' },
-      { slug: 'docs/model-catalog' },
+    home: 'docs/cli',
+    groups: [
+      {
+        label: 'Reference',
+        items: pages(
+          'docs/cli',
+          'docs/commands',
+          'docs/configuration',
+          'docs/keys',
+          'docs/cheat-sheet',
+          'docs/tools',
+          'docs/session-records',
+          'docs/model-catalog',
+        ),
+      },
     ],
   },
   {
-    label: 'Help',
-    items: [
-      { slug: 'docs/troubleshooting' },
-    ],
-  },
-  {
-    label: 'Under the hood',
-    items: [
-      { slug: 'docs/architecture' },
-    ],
-  },
-  {
-    label: 'Project',
-    items: [
-      { slug: 'changelog' },
+    label: 'Resources',
+    home: 'docs/troubleshooting',
+    groups: [
+      {
+        label: 'Help',
+        items: pages('docs/troubleshooting', 'docs/faq', 'docs/glossary', 'docs/uninstall'),
+      },
+      {
+        label: 'Project',
+        items: pages('changelog', 'docs/architecture'),
+      },
     ],
   },
 ];
+
+/** Every group of every section, as one sidebar. */
+export const sidebar: SidebarGroup[] = sections.flatMap((section) => section.groups);
+
+/** A page's address from its slug: `docs/install` is at `/docs/install/`. */
+export function addressOf(slug: string): string {
+  return `/${slug}/`;
+}
+
+/**
+ * Where an address sits in the structure: its section and its group. An
+ * address that is no documentation page, such as the landing page's, has
+ * neither.
+ */
+export function placeOf(pathname: string): { section: Section; group: SidebarGroup } | undefined {
+  const slug = pathname.replace(/^\/+|\/+$/g, '');
+  for (const section of sections) {
+    for (const group of section.groups) {
+      if (group.items.some((item) => item.slug === slug)) return { section, group };
+    }
+  }
+  return undefined;
+}

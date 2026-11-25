@@ -1,7 +1,6 @@
-// The colours of code blocks in the site's three themes. Dark and light
-// are soft: cyan, green and yellow on dark, and teal, green and amber on
-// light, where the first three would be too faint. Terminal is xterm's own
-// green, cyan and yellow on black. Each `page` matches --oclank-surface in
+// The colours of code blocks in the dark theme and the light one: a soft
+// cyan, green and yellow on dark, and teal, green and amber on light, where
+// the first three would be too faint. Each `page` matches --oclank-surface in
 // src/styles/theme.css, which is what the page actually paints behind code.
 
 /** The colours one code theme is made from. */
@@ -56,38 +55,25 @@ function theme(name: string, type: 'dark' | 'light', c: Palette) {
   };
 }
 
-// Starlight shows the first dark theme and the first light one under its own
-// `data-theme` values, and any other theme where `data-theme` is the theme's
-// name. So the third theme's name is the value the theme menu sets: terminal.
 export const codeThemes = [
   theme('oclank-dark', 'dark', {
-    page: '#16191d',
-    text: '#e6e9ec',
-    soft: '#d5d9de',
-    quiet: '#8b939c',
+    page: '#161616',
+    text: '#ededed',
+    soft: '#c2c2c2',
+    quiet: '#8f8f8f',
     string: '#8fd0a0',
     number: '#dcc27a',
     keyword: '#6fc3d6',
     removed: '#ef8a80',
   }),
   theme('oclank-light', 'light', {
-    page: '#f5f6f7',
-    text: '#1a1e23',
-    soft: '#2b3138',
-    quiet: '#5f6871',
+    page: '#f6f6f6',
+    text: '#1a1a1a',
+    soft: '#333333',
+    quiet: '#666666',
     string: '#116a35',
     number: '#8a5a00',
     keyword: '#0e6f85',
     removed: '#b3261e',
-  }),
-  theme('terminal', 'dark', {
-    page: '#000000',
-    text: '#ffffff',
-    soft: '#e5e5e5',
-    quiet: '#7f7f7f',
-    string: '#00cd00',
-    number: '#cdcd00',
-    keyword: '#00cdcd',
-    removed: '#ff0000',
   }),
 ];

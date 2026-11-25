@@ -1,0 +1,39 @@
+---
+title: "Coming from another tool"
+description: "What you already know from Claude Code, Codex, opencode or Gemini CLI, and what it is called in oclank."
+---
+
+If you've used another terminal coding tool, most of what you know carries over. This page maps the familiar ideas to their names here.
+
+## The same idea, here
+
+| You know | In oclank |
+| --- | --- |
+| An instructions file: `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/oclank/`, then each one from the repository's top down to the folder you start in |
+| Skills in `SKILL.md` files | The same files, in `~/.config/oclank/skills/` or the repository's `.oclank/skills/`; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
+| Subagents | [Agents](../agents/): Markdown files in `~/.config/oclank/agents/` or `.oclank/agents/`, plus the built-in `explorer` and `reviewer` |
+| MCP servers | [MCP servers](../mcp/), configured in your own `config.toml` |
+| Permission or approval modes | [Four modes](../permissions/#modes): `read-only`, `ask`, `auto-edit` and `full-auto`, with your own [rules](../permissions/#rules) |
+| A sandbox for commands | [The sandbox](../sandbox/), which full-auto always uses: bubblewrap on Linux, Seatbelt on macOS |
+| Headless or non-interactive runs: `claude -p`, `codex exec`, `opencode run` | [`oclank exec`](../headless/) |
+| Resuming a conversation | `oclank --continue`, `oclank --resume <id>` or `/resume` ([Sessions](../sessions/#continuing-a-session)) |
+| Plan mode | [`/plan <task>`](../commands/#work), which explores read-only and proposes a plan to accept |
+| `/model`, `/compact`, `/cost`, `/diff`, `/review` | The same names ([Commands](../commands/)) |
+| Checkpoints or rewind | `/undo`, which puts back the files the last turn changed |
+| A settings file | [`config.toml` and `rules.toml`](../configuration/) in `~/.config/oclank/`, also editable in the session with `/config` |
+
+## What's different
+
+- **The model is yours to choose.** oclank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, or Anthropic's Messages API, and a model is named `endpoint/model`.
+- **A repository can't widen what the model may do.** Its `.oclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
+- **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
+- **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
+- **No hooks or plugins in v0.1.0.** Skills, agents and MCP servers are the ways to extend it.
+
+## A first hour
+
+1. Run [`oclank setup`](../quickstart/) and point it at the endpoint you already pay for.
+2. Start `oclank` in a project that has an `AGENTS.md`, or run `/init` to draft one.
+3. Copy your skills into `~/.config/oclank/skills/`; each keeps its `SKILL.md`.
+4. Add your MCP servers under `[mcp_servers]` in `config.toml`.
+5. Keep the [Cheat sheet](../cheat-sheet/) open for the first day.

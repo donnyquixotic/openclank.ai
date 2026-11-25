@@ -8,7 +8,7 @@ In [full-auto](../permissions/), commands run inside the operating system's sand
 ## What a sandboxed command can do
 
 - **Write** only the workspace and the session's temp directory, which is the command's `$TMPDIR`. Everything else is read-only.
-- **Not write** the workspace's `.git` and `.oclank`, or OpenClank's own files, even inside the workspace. A command doesn't run when the path to one of these goes through a link it could change.
+- **Not write** the workspace's `.git` and `.oclank`, or oclank's own files, even inside the workspace. A command doesn't run when the path to one of these goes through a link it could change.
 - **Reach no network,** unless you turn it on, and no other program's local socket either way.
 
 The file tools are separate from the sandbox: they follow the mode and the rules, and can write `.oclank`.

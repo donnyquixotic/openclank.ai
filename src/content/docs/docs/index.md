@@ -1,13 +1,17 @@
 ---
 title: Overview
-description: What OpenClank is, what a session does, and where to start.
+description: What oclank is, what a session does, and where to start.
 ---
 
-OpenClank is a coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
+oclank (OpenClank) is a coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
 
 It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and Anthropic's Messages API.
 
-OpenClank is pre-release. The first release, v0.1.0, targets Linux and macOS.
+oclank is pre-release. The first release, v0.1.0, targets Linux and macOS; see [Platform support](./platforms/) for what's next.
+
+<figure class="recording" data-pending>
+  <figcaption>A first session: a question, an edit with its approval, and the result.</figcaption>
+</figure>
 
 ## What a session does
 
@@ -19,9 +23,9 @@ OpenClank is pre-release. The first release, v0.1.0, targets Linux and macOS.
 
 ## Start here
 
-1. [Install](./install/) `oclank`.
-2. [Set up a model and start a session](./getting-started/).
-3. Follow [a task from plan to pull request](./plan-to-pull-request/).
+1. Follow the [Quickstart](./quickstart/): install, set up a model, and run a first session.
+2. Used another tool? [Coming from another tool](./coming-from/) maps what you know to its name here.
+3. Follow [a task from plan to pull request](./plan-to-pull-request/), or hand over a whole task in [full-auto](./full-auto/).
 4. Read [Permissions](./permissions/) and the [security model](./security/) before you let it work unattended.
 
 ## Find your way
@@ -30,13 +34,17 @@ OpenClank is pre-release. The first release, v0.1.0, targets Linux and macOS.
 | --- | --- |
 | Learn the keys, views and how to resume | [Sessions](./sessions/) |
 | See every slash command | [Commands](./commands/) |
-| Add an endpoint, a local model or a role | [Models](./models/) |
-| Run it from a script or in CI | [Running without the interface](./exec/) |
+| Add an endpoint, a local model or a role | [Models](./models/), with a page each for [OpenRouter](./openrouter/), [OpenAI](./openai/), [Anthropic](./anthropic/) and [local models](./local-models/) |
+| Know what a session will cost | [Costs](./costs/) |
+| Run it from a script or in CI | [Headless mode](./headless/) |
+| Copy a task that works | [Recipes](./recipes/) and [Best practices](./best-practices/) |
 | Teach it your project's conventions | [Instructions and skills](./instructions-and-skills/) |
 | Give it more tools | [MCP servers](./mcp/) |
-| Look up a setting or an option | [Configuration](./configuration/) and the [CLI](./cli/) |
+| Look up a setting, an option or a key | [Configuration](./configuration/), the [CLI](./cli/), [Keyboard shortcuts](./keys/) and the [Cheat sheet](./cheat-sheet/) |
 | See what the model can do | [Tools](./tools/) |
 | Check a model's price and limits | [Model catalog](./model-catalog/) |
 | Read a session from a program | [Session records](./session-records/) |
 | Fix something that isn't working | [Troubleshooting](./troubleshooting/) |
 | Understand how it's built | [Architecture](./architecture/) |
+| Know what leaves your machine | [Privacy and data](./privacy/) |
+| Fix something that doesn't work | [Troubleshooting](./troubleshooting/) and the [FAQ](./faq/) |

@@ -1,11 +1,11 @@
 ---
 title: "Install"
-description: "Install oclank on Linux or macOS, update it, build it from source, or remove it."
+description: "Install oclank on Linux or macOS, update it, or build it from source."
 ---
 
-OpenClank is one program, `oclank`, for Linux (x86_64 and aarch64) and macOS (Apple silicon and Intel).
+oclank is one program, `oclank`, for Linux (x86_64 and aarch64) and macOS (Apple silicon and Intel).
 
-## The install line
+## macOS and Linux
 
 ```sh
 curl -fsSL https://oclank.ai/install.sh | sh
@@ -27,6 +27,12 @@ Then check it in a new terminal:
 oclank --version
 oclank doctor
 ```
+
+## Windows
+
+:::note[Coming]
+Windows builds and passes its tests, and a beta follows v0.1.0. This section will carry its install line when the beta is out; [Platform support](../platforms/) has the state of each platform.
+:::
 
 ## Choices
 
@@ -67,14 +73,6 @@ oclank completion fish > ~/.config/fish/completions/oclank.fish
 
 ## Uninstalling
 
-Remove the program, and, if you want, your configuration and your sessions:
+[Uninstall](../uninstall/) lists the program and the folders it leaves behind.
 
-| What | Linux | macOS |
-| --- | --- | --- |
-| The program | `~/.local/bin/oclank` | `~/.local/bin/oclank` |
-| Configuration and rules | `~/.config/oclank` | `~/.config/oclank` |
-| Sessions and other data | `~/.local/share/oclank` | `~/Library/Application Support/oclank` |
-
-Keys saved in the system keychain stay there until you remove them in your keychain's own tool.
-
-Next: [Getting started](../getting-started/).
+Next: [Quickstart](../quickstart/).

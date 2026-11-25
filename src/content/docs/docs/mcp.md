@@ -3,7 +3,7 @@ title: "MCP servers"
 description: "Configure Model Context Protocol servers and decide what their tools may do."
 ---
 
-OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you configure. Each server is a program OpenClank starts with the session and talks to over its standard input and output.
+oclank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you configure. Each server is a program oclank starts with the session and talks to over its standard input and output.
 
 ## Adding a server
 

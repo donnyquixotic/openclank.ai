@@ -1,0 +1,30 @@
+---
+title: "Glossary"
+description: "The words these pages use, each in a sentence."
+---
+
+| Term | Means |
+| --- | --- |
+| Agent | A helper the model hands a task to. It runs in a session of its own and reports back. See [Agents](../agents/) |
+| `AGENTS.md` | A file of standing instructions, yours or a project's. See [Instructions and skills](../instructions-and-skills/) |
+| Approval | A question the session asks before an action that needs your answer |
+| Catalog | The list of models oclank ships prices and limits for. See the [Model catalog](../model-catalog/) |
+| Compaction | Replacing a session's earlier turns with a summary to free context |
+| Context | What the model can see at once, counted in tokens |
+| Effort | How hard a model that reasons should think: `low`, `medium`, `high` or `max` |
+| Endpoint | A server that runs models, which you name in your configuration. See [Models](../models/) |
+| Full-auto | The mode that edits and runs commands without asking, with commands inside the sandbox. See [Full-auto](../full-auto/) |
+| Harness | The program between you and a model: it gives the model tools, enforces your permissions and keeps the record |
+| Headless | Running one task without the interface, with `oclank exec`. See [Headless mode](../headless/) |
+| MCP | The Model Context Protocol, through which servers offer the model more tools. See [MCP servers](../mcp/) |
+| Mode | How much the model may do without asking: `read-only`, `ask`, `auto-edit` or `full-auto`. See [Permissions](../permissions/) |
+| Record | One line of a session's file: a message, a call, or its result. See [Session records](../session-records/) |
+| Role | A kind of work that can use a model of its own: `planner`, `reviewer` or `agents` |
+| Rule | A command prefix you allow, deny or make ask. See [Permissions](../permissions/#rules) |
+| Sandbox | The operating system's own confinement for commands in full-auto. See [The sandbox](../sandbox/) |
+| Session | One conversation with the model in one folder, kept in a file of its own. See [Sessions](../sessions/) |
+| Skill | A set of instructions for one kind of task, in a `SKILL.md` file, run as `/<skill>` |
+| Tool | Something the model can call, such as reading a file or running a command. See [Tools](../tools/) |
+| Turn | One request of yours and everything the model does in reply |
+| View | How much a session shows: `minimal`, `normal` or `verbose` |
+| Workspace | The folder a session was started in, and what's beneath it |

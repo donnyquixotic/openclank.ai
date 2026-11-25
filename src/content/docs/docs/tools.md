@@ -1,6 +1,6 @@
 ---
 title: "Tools"
-description: "The tools OpenClank offers the model: what each does, its arguments and limits, and when it asks."
+description: "The tools oclank offers the model: what each does, its arguments and limits, and when it asks."
 ---
 
 The model works through eleven built-in tools, and through the tools of any [MCP servers](../mcp/) you configure. Whether a call runs, asks or is refused is decided by your [permissions](../permissions/), never by the tool.

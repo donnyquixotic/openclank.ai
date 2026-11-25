@@ -1,0 +1,94 @@
+---
+title: "Cheat sheet"
+description: "The commands, keys, modes and options you use most, on one page."
+---
+
+One page to keep open. Each section links to the full reference.
+
+## Start and continue
+
+| Command | Does |
+| --- | --- |
+| `oclank` | Opens a session in this folder |
+| `oclank --continue` | Continues the newest session in this folder |
+| `oclank --resume <id>` | Continues the session with that id |
+| `oclank setup` | Adds an endpoint and picks a model |
+| `oclank doctor` | Checks what a session needs, without calling a model |
+| `oclank exec "<task>"` | Runs one task without the interface |
+
+More in the [CLI reference](../cli/).
+
+## In a session
+
+| Command | Does |
+| --- | --- |
+| `/help` | Lists the commands and keys |
+| `/plan <task>` | Explores read-only and proposes a plan |
+| `/test` | Runs the tests and explains any failure |
+| `/review` | Has the reviewer agent review the current changes |
+| `/fix [text]` | Fixes what you name, or the last review's findings |
+| `/commit` | Commits in the repository's own style |
+| `/pr` | Pushes the branch and opens a pull request |
+| `/diff` | Shows the working tree's changes |
+| `/undo` | Puts back the files the last turn changed |
+| `/model [name]` | Switches the model |
+| `/permissions [mode]` | Shows or switches the mode |
+| `/config` | Opens your settings |
+| `/cost` | What this session has spent |
+| `/compact` | Frees context |
+| `/resume` | Opens another of this folder's sessions |
+
+More in [Commands](../commands/).
+
+## Keys
+
+| Key | Does |
+| --- | --- |
+| Enter | Sends |
+| Alt+Enter or Ctrl+J | New line |
+| Ctrl-C or Esc | Stops the turn |
+| Ctrl-D | Quits, on an empty input |
+| `y` and `n` | Answer an approval |
+
+More in [Keyboard shortcuts](../keys/).
+
+## Modes
+
+| Mode | Edits | Commands |
+| --- | --- | --- |
+| `read-only` | None | Read-only ones run; the rest ask |
+| `ask`, the default | Ask | Read-only ones and your allow rules run; the rest ask |
+| `auto-edit` | Without asking, inside the workspace | As in ask |
+| `full-auto` | Without asking, inside the workspace | In the sandbox, without asking |
+
+More in [Permissions](../permissions/).
+
+## In a message
+
+| Syntax | Does |
+| --- | --- |
+| `!command` | Runs the command yourself |
+| `@path` | Attaches the file |
+
+## Headless
+
+| Option | Does |
+| --- | --- |
+| `--model <endpoint/model>` | The model for this run |
+| `--mode <mode>` | The mode for this run |
+| `--continue` | Continues the newest session of this folder |
+| `--json` | Prints every record as a JSON line |
+
+More in [Headless mode](../headless/).
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `~/.config/oclank/config.toml` | Your settings, endpoints and roles |
+| `~/.config/oclank/rules.toml` | Your permission rules |
+| `~/.config/oclank/AGENTS.md` | Your standing instructions |
+| `<repository>/AGENTS.md` | The project's instructions |
+| `<repository>/.oclank/` | The project's skills, agents and stricter rules |
+
+More in [Configuration](../configuration/).

@@ -21,10 +21,10 @@ Choose the mode with `--mode`, with `mode` in your configuration, or during a se
 In every mode:
 
 - an edit, a read or a write outside the workspace;
-- a write to a protected path: `.git`, any `.oclank/config.toml`, or OpenClank's own directories;
+- a write to a protected path: `.git`, any `.oclank/config.toml`, or oclank's own directories;
 - a command that names a secret file, such as `.env` or a private key;
 - `git push`;
-- a command OpenClank can't read into its parts, such as one using shell syntax it doesn't follow;
+- a command oclank can't read into its parts, such as one using shell syntax it doesn't follow;
 - a call to an [MCP server's](../mcp/) tool, unless an allow rule names it;
 - `web_fetch` of a host outside the documentation sites it reads freely, unless you've allowed the host.
 
@@ -54,7 +54,7 @@ fetch = ["docs.example.com"]
 
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
 - `fetch` lists hosts `web_fetch` reaches without asking.
-- "Don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. You can edit the rule before saving it.
+- "Don't ask again" on a prompt saves an allow rule for that project only, in oclank's data directory, never in the repository. You can edit the rule before saving it.
 - While a rules file can't be read, every command asks, and the session says which file and why.
 
 ## What a repository can set

@@ -12,14 +12,17 @@ export default defineConfig({
     starlight({
       title: 'oclank',
       description:
-        'oclank, short for OpenClank: a clean, practical, model-agnostic terminal coding harness, written in Rust.',
+        'oclank (OpenClank) is a model-agnostic coding harness for your terminal, written in Rust.',
       // English is served without a prefix. A translation is a folder beside
       // the English pages, named for its language, and a `locales` entry.
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
       },
+      // Every section's groups go to Starlight as one sidebar; the route
+      // middleware then gives each page its own section's.
       sidebar,
+      routeMiddleware: './src/routeData.ts',
       // src/pages/404.astro is the page for an unknown address.
       disable404Route: true,
       social: [
@@ -29,8 +32,8 @@ export default defineConfig({
           href: 'https://github.com/donnyquixotic/openclank',
         },
       ],
-      // Code blocks take each theme's colours from src/styles/theme.css: the
-      // surface behind them, its hairline for borders, and Hack.
+      // Code blocks take their surface, borders and typeface from
+      // src/styles/theme.css, in the dark theme and the light one.
       expressiveCode: {
         themes: codeThemes,
         useStarlightUiThemeColors: false,
@@ -54,12 +57,12 @@ export default defineConfig({
       },
       customCss: ['hack-font/build/web/hack-subset.css', './src/styles/theme.css'],
       components: {
+        // The wordmark and the sections in the header, the sections above
+        // the sidebar on a phone, and a page's title with its group and its
+        // "Copy page" button.
         SiteTitle: './src/components/SiteTitle.astro',
-        SocialIcons: './src/components/HeaderLinks.astro',
-        // The theme menu with terminal in it, and the script that applies
-        // the reader's choice before the page paints. A first visit is dark.
-        ThemeProvider: './src/components/ThemeProvider.astro',
-        ThemeSelect: './src/components/ThemeSelect.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        PageTitle: './src/components/PageTitle.astro',
       },
     }),
   ],

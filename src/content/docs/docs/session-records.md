@@ -3,7 +3,7 @@ title: "Session records"
 description: "The JSON lines a session writes and exec --json prints: where they live, their common fields, and every record type."
 ---
 
-Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the conversation from it alone. [`oclank exec --json`](../exec/) prints the same lines as they're written.
+Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the conversation from it alone. [`oclank exec --json`](../headless/) prints the same lines as they're written.
 
 ## Where they live
 

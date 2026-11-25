@@ -1,0 +1,31 @@
+---
+title: "Costs"
+description: "How a session's cost is counted and shown, and the ways to keep it down."
+---
+
+oclank itself is free. What a session costs is what your endpoint charges for the tokens it used.
+
+## Where you see it
+
+| Where | Shows |
+| --- | --- |
+| The status line | What the session has spent so far, and how full the model's context is |
+| `/cost` | What the session has spent |
+| `/models` | Each model you can switch to, with its price per million tokens and its context |
+| The `verbose` [view](../sessions/#views) | Each request's tokens and cost |
+
+## How it's counted
+
+The cost is counted from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. A model without a known price shows its cost as "price unknown"; [give it a price](../models/#the-catalog) to fix that.
+
+## Keeping it down
+
+- **Compact.** As the context fills, the conversation is compacted automatically into a summary; `/compact` does it now.
+- **Keep tasks small.** A new session for a new task starts with an empty context.
+- **Use roles.** [Roles](../models/#roles) send planning, reviewing and other agents' work to models of their own, which can be cheaper or local.
+- **Lower the effort.** For a model that reasons, [`effort`](../models/#effort) sets how hard it thinks.
+- **Run side work locally.** A [local model](../local-models/) costs nothing per token.
+
+## Trying things for nothing
+
+The built-in `echo/echo` model repeats what you send and costs nothing, which is enough to try the interface, a script or a CI job.
