@@ -1,6 +1,6 @@
 ---
 title: "Keyboard shortcuts"
-description: "Every key in a session, in the fullscreen view and on an approval."
+description: "Every key in a session, on an approval, in /tasks and in the fullscreen view."
 ---
 
 `/help` lists the commands and keys in the session itself.
@@ -14,6 +14,12 @@ description: "Every key in a session, in the fullscreen view and on an approval.
 | Up and Down | Move between the input's lines; past the first or the last, recall earlier messages |
 | Tab | On a `/model` line, completes the model's name as far as the models agree, or lists the ones that match |
 | Ctrl-C or Esc | Stops the turn that's running |
+| Esc Esc | Clears the input, which stays in the history |
+| Ctrl+R | Searches what you sent earlier |
+| Ctrl+T | Opens [`/tasks`](#in-tasks) |
+| Shift+Tab | Switches to ask, auto-edit or read-only in turn |
+| `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
+| `?` | Lists the commands and keys, when the input is empty |
 | Ctrl-C | With no turn running, clears the input, or quits when it's empty |
 | Ctrl-D | Quits, when the input is empty |
 
@@ -26,6 +32,22 @@ description: "Every key in a session, in the fullscreen view and on an approval.
 | Up and Down, then Enter | Pick a choice, such as "don't ask again" |
 
 Keys typed just before the question appeared don't answer it.
+
+## In /tasks
+
+`/tasks`, or Ctrl+T, lists the background [agents](../agents/) and commands, and the todo list.
+
+| Key | What it does |
+| --- | --- |
+| Up and Down | Move the selection |
+| Enter | Opens the selected agent's thread, or the selected command's output |
+| `x` | Stops the selected task |
+| `X` | Stops every agent |
+| `a` | Applies the selected agent's work to your folder |
+| `d` | Discards the selected agent's work, after asking |
+| Esc | Closes the list |
+
+In an agent's thread, Esc returns to the session and Ctrl-C stops the agent.
 
 ## In the fullscreen view
 

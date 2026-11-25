@@ -1,34 +1,58 @@
 ---
 title: "Privacy and data"
-description: "What oclank stores on your machine, what it sends, and to whom."
+description: "oclank has no telemetry. What it stores on your machine, every connection it makes, and what your model's provider sees."
 ---
 
-oclank runs on your machine and talks to the endpoints you configure. This page says what goes where.
+oclank runs on your machine and talks to the endpoints you configure. It has no telemetry, and this page lists every connection it makes.
+
+## No telemetry
+
+oclank sends nothing to its authors, or to any server you didn't choose. There are:
+
+- no analytics or usage statistics;
+- no crash reports: a crash writes one line to your terminal, with your keys removed;
+- no update check: you update by running the install line again;
+- no account, sign-in or licence check;
+- no identifier for you, your machine or your session in any request.
+
+This is by design, and it is a claim about oclank itself: the program on your machine. What the model endpoint you chose does with the requests it receives is up to that provider, as [below](#what-your-provider-sees).
+
+## Every connection oclank makes
+
+| Goes to | What is sent | When |
+| --- | --- | --- |
+| The model endpoint you configured | The conversation: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when `oclank setup` tries a model |
+| A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
+| `openrouter.ai` | A request for its public list of models, with no key | Only when you run `oclank models refresh` |
+
+Each request carries the header `User-Agent: oclank/<version>`. A model request also carries that endpoint's key, which goes to that endpoint and nowhere else: oclank follows no redirect with it. oclank adds no header that names an app, a site or a user, and uses a proxy only when your environment names one.
+
+Two things oclank starts make connections of their own:
+
+- **Commands.** A command the model runs, such as `git push` or `npm install`, reaches what that command reaches, as your [mode and rules](../permissions/) allow. In full-auto, sandboxed commands reach no network unless you turn it on.
+- **MCP servers.** Each [MCP server](../mcp/) is a program you configured, which oclank starts on your machine and speaks to over its standard input and output. What a server sends elsewhere is that server's business, and a call to one of its tools asks unless an allow rule names it.
+
+The install script downloads the release and its `SHA256SUMS` from GitHub when you run it.
+
+## What your provider sees
+
+Your endpoint's provider receives everything in a model request, under that provider's own terms: its retention, its logging and whether it trains on what it receives are set by your account with it, not by oclank. A gateway such as [OpenRouter](../openrouter/) passes each request on to the provider that runs the model, so both see it; check the gateway's privacy settings for which providers it may route to.
+
+A [local model](../local-models/) keeps all of it on your machine.
 
 ## What stays on your machine
 
-| What | Where |
-| --- | --- |
-| Configuration and rules | `~/.config/oclank` |
-| Sessions, one file of JSON lines each | `~/.local/share/oclank` on Linux, `~/Library/Application Support/oclank` on macOS |
-| Keys | The system keychain, or a file only you can read beside the configuration |
+| What | Linux | macOS | Windows |
+| --- | --- | --- | --- |
+| Configuration and rules | `~/.config/oclank` | `~/.config/oclank` | `%APPDATA%\oclank` |
+| Sessions, one file of JSON lines each | `~/.local/share/oclank` | `~/Library/Application Support/oclank` | `%APPDATA%\oclank` |
+| Keys | The system keychain, or a file only you can read beside the configuration | The same | Credential Manager, or a file beside the configuration |
 
-A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, on screen, in `exec` output and in requests it is replaced by a marker.
+A [session's record](../session-records/) holds everything the session did, and it is never uploaded. A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, on screen, in `exec` output and in requests it is replaced by a marker.
 
-## What is sent, and to whom
+## Windows and MXC
 
-| What | Goes to | When |
-| --- | --- | --- |
-| Your messages, the instructions in force, and what the model reads or runs: file contents and command output | The model endpoint you chose | Every turn |
-| The address of a page | That page's server | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
-| A request for the model list | OpenRouter | When you run `oclank models refresh` |
-| Whatever a server's tools send | The [MCP servers](../mcp/) you configured | When the model calls one of their tools, which asks |
-
-Your endpoint's provider sees what a session sends it, under that provider's own terms. A [local model](../local-models/) keeps all of it on your machine.
-
-:::note[To be confirmed before release]
-A plain statement of what oclank sends to its own authors. The documentation describes no telemetry or analytics; this note should become that statement once it's confirmed against the release.
-:::
+On Windows, full-auto's sandbox is Microsoft Execution Containers (MXC), a part of Windows that writes diagnostic events of its own. oclank is built so that those events stay on your machine as local Windows events, which nothing uploads. The build fails rather than produce a binary that routes them to Windows's diagnostic data, and each release is checked for it.
 
 ## Keeping secrets out
 

@@ -31,10 +31,11 @@ In read-only mode these two aren't offered at all. An edit whose string isn't fo
 
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
-| `shell` | Runs a command with bash in the workspace, and returns its exit status and output | `command`; `timeout_s`; `outside_sandbox` | Stops after 120 seconds by default, 600 at most |
-| `read_output` | Reads any part of a command's whole output, when the result was cut | `id`, the number the cut result gives; `offset` and `limit`, in lines | 2,000 lines a call |
+| `shell` | Runs a command in the workspace, with bash on Linux and macOS and PowerShell on Windows, and returns its exit status and output | `command`; `timeout_s`; `background`; `outside_sandbox` | Stops after 120 seconds by default, 600 at most; a background command has no timeout |
+| `stop_command` | Stops a command started with `background`, and what it started | `id`, the one its `shell` result gave | |
+| `read_output` | Reads any part of a command's whole output, when the result was cut, or a background command's output so far | `id`, the number the cut result gives; `offset` and `limit`, in lines | 2,000 lines a call |
 
-Each `shell` call starts a fresh shell in its own process group, so a timeout or Ctrl-C stops everything it started. Output is cut to about 30 KB in the conversation, with a note, and up to 8 MiB of it is kept for `read_output`.
+Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl-C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the conversation, with a note, and up to 8 MiB of it is kept for `read_output`.
 
 In full-auto, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover every part of it.
 
@@ -62,7 +63,7 @@ The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
 | `todo` | Keeps a short list of the task's steps, shown to you. Each call replaces the whole list | `items`, each with `text` and a `status` of `pending`, `in_progress` or `done` | 50 items of 500 characters |
-| `delegate` | Hands a task to an [agent](../agents/), which works in a session of its own and returns only its final message | `agent`, `task` | One agent at a time |
+| `delegate` | Hands a task to an [agent](../agents/), which works in a session of its own and returns only its final message. In the background the call returns at once, and the report arrives later as a message | `agent`, `task` | Six background agents at once |
 
 An agent can be given every tool but `delegate`, so an agent delegates to none.
 

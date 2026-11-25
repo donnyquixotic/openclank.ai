@@ -3,10 +3,10 @@ title: "Full-auto"
 description: "Hand over a whole task: what full-auto does without asking, what still asks, and how the sandbox keeps commands in bounds."
 ---
 
-Full-auto is the mode for handing over a whole task. The model edits files and runs commands without stopping to ask, and every command runs inside the operating system's [sandbox](../sandbox/).
+Full-auto is the mode for handing over a whole task. The model edits files and runs commands without stopping to ask, every command runs inside the operating system's [sandbox](../sandbox/), and the model can split the work among [agents](../agents/) that run in parallel.
 
 <figure class="recording" data-pending>
-  <figcaption>Full-auto on a real task, in the parallel agents view.</figcaption>
+  <figcaption>Full-auto on a real task, with parallel agents followed in <code>/tasks</code>.</figcaption>
 </figure>
 
 ## Start it
@@ -17,7 +17,7 @@ Full-auto is the mode for handing over a whole task. The model edits files and r
 | For one headless run | `oclank exec --mode full-auto "..."` |
 | As your default | `mode = "full-auto"` in [`config.toml`](../configuration/) |
 
-Switching to full-auto first runs one command in the sandbox. If that fails, the session stays in its mode and says why. Full-auto also doesn't start in your home directory or in `/`, where the sandbox would protect nothing.
+Switching to full-auto first runs one command in the sandbox. If that fails, the session stays in its mode and says why. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows; [Platform support](../platforms/) says what each needs.
 
 ## What it does without asking
 
@@ -43,15 +43,19 @@ A short [built-in deny list](../permissions/#what-never-runs) never runs at all,
 
 ## Agents at work
 
-The model can hand part of a task to an [agent](../agents/), which works in a session of its own and reports back. An agent runs under the session's mode and rules, so in full-auto its commands are sandboxed as the model's are.
+Full-auto is where delegating pays off. The model can split a task and hand the parts to [agents](../agents/), which run in the background, up to six at once, while it goes on with its own part.
 
-:::note[To be written]
-The parallel agents view: what it shows, how to open it, and its keys. This section follows the feature's own documentation.
-:::
+- **Each agent that changes files gets a checkout of its own** in a Git repository with a commit: a worktree on its own branch, made from the last commit. Agents don't touch each other's files, or yours.
+- **Each has a sandbox of its own.** An agent's commands are sandboxed as the model's are, around its checkout.
+- **Nothing lands until you apply it.** An agent's report names its checkout; you apply its work to your folder, or discard it.
+
+`/tasks`, or Ctrl+T, lists what needs you, what is running and what has ended. From there, Enter opens an agent's thread, `x` stops it, `a` applies its work and `d` discards it. [Agents](../agents/#following-the-work-tasks) has every key.
+
+An agent starts with the mode in force when it was delegated to, so start full-auto first, then hand over the task.
 
 ## Before you leave it running
 
-- Start in a project's folder, on a branch, with the work committed.
+- Start in a project's folder, on a branch, with the work committed. Agents start from the last commit, so uncommitted changes aren't in their checkouts.
 - Leave the sandbox's network off unless the task needs it.
 - Add [allow rules](../permissions/#rules) for the commands that would otherwise ask, such as your test command.
 - Watch the cost in the status line, or use [`oclank exec`](../headless/) and read the session's record afterwards.

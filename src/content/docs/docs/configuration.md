@@ -60,8 +60,8 @@ An unknown key, a value of the wrong kind or a model that names a missing endpoi
 | Variable | What it does |
 | --- | --- |
 | `OCLANK_MODEL` | The model, over `model` in the file |
-| `OCLANK_CONFIG_DIR` | Where the configuration lives, instead of `~/.config/oclank` |
-| `OCLANK_DATA_DIR` | Where sessions and other data live, instead of `~/.local/share/oclank` (`~/Library/Application Support/oclank` on macOS) |
+| `OCLANK_CONFIG_DIR` | Where the configuration lives, instead of `~/.config/oclank` (`%APPDATA%\oclank` on Windows) |
+| `OCLANK_DATA_DIR` | Where sessions and other data live, instead of `~/.local/share/oclank` (`~/Library/Application Support/oclank` on macOS, `%APPDATA%\oclank` on Windows) |
 | `OCLANK_NO_KEYCHAIN` | Set to use no system keychain, as in CI or a container |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | The proxy for requests to model endpoints and for `web_fetch`, in either case |
 | `XDG_CONFIG_HOME` | Honored on Linux and macOS when `OCLANK_CONFIG_DIR` isn't set |

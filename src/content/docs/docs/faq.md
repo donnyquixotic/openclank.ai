@@ -21,7 +21,15 @@ oclank is free and open source, under the Apache 2.0 licence. A session costs wh
 
 ## Where does it run?
 
-Linux and macOS in v0.1.0, with a Windows beta to follow. See [Platform support](../platforms/).
+Linux, macOS and Windows, with sandboxed full-auto on all three. See [Platform support](../platforms/).
+
+## Does it collect telemetry?
+
+No. oclank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, and to OpenRouter's public model list when you ask for a refresh. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
+
+## Can it run several agents at once?
+
+Yes. The model can hand tasks to up to six [agents](../agents/) in the background. In a Git repository each agent that changes files works in a checkout of its own, and nothing reaches your folder until you apply it from `/tasks`.
 
 ## Is it safe to let it run unattended?
 

@@ -1,9 +1,9 @@
 ---
 title: "Install"
-description: "Install oclank on Linux or macOS, update it, or build it from source."
+description: "Install oclank on Linux, macOS or Windows, update it, or build it from source."
 ---
 
-oclank is one program, `oclank`, for Linux (x86_64 and aarch64) and macOS (Apple silicon and Intel).
+oclank is one program, `oclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and arm64).
 
 ## macOS and Linux
 
@@ -30,9 +30,17 @@ oclank doctor
 
 ## Windows
 
-:::note[Coming]
-Windows builds and passes its tests, and a beta follows v0.1.0. This section will carry its install line when the beta is out; [Platform support](../platforms/) has the state of each platform.
-:::
+In PowerShell:
+
+```powershell
+irm https://oclank.ai/install.ps1 | iex
+```
+
+The script does the same five things, and puts `oclank.exe` in `~\.local\bin`. If that folder isn't on your `PATH`, it prints the line that adds it for your user; open a new terminal afterwards.
+
+The Windows binary isn't signed, so SmartScreen may warn about one downloaded in a browser. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
+
+Full-auto's sandbox needs a recent Windows 11; [Platform support](../platforms/#windows) has the builds.
 
 ## Choices
 
@@ -45,6 +53,10 @@ For example:
 
 ```sh
 curl -fsSL https://oclank.ai/install.sh | OCLANK_INSTALL_DIR=~/bin sh
+```
+
+```powershell
+$env:OCLANK_INSTALL_DIR = "$HOME\bin"; irm https://oclank.ai/install.ps1 | iex
 ```
 
 ## Updating
@@ -60,6 +72,8 @@ git clone https://github.com/donnyquixotic/openclank
 cd openclank
 cargo install --locked --path crates/oclank
 ```
+
+Build inside the repository on Windows too: its Cargo configuration is what keeps the sandbox's diagnostic events on your machine, and a Windows build without that setting fails rather than route them elsewhere.
 
 ## Shell completions
 

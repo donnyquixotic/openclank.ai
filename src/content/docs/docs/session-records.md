@@ -11,7 +11,7 @@ Each session is one append-only file of JSON lines, one record a line. The file 
 <data directory>/sessions/<session id>/session.jsonl
 ```
 
-The [data directory](../configuration/#environment-variables) is `~/.local/share/oclank` on Linux and `~/Library/Application Support/oclank` on macOS. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`.
+The [data directory](../configuration/#environment-variables) is `~/.local/share/oclank` on Linux, `~/Library/Application Support/oclank` on macOS and `%APPDATA%\oclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`.
 
 ## Every record
 

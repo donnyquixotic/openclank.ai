@@ -13,7 +13,13 @@ On macOS or Linux:
 curl -fsSL https://oclank.ai/install.sh | sh
 ```
 
-Then check it in a new terminal with `oclank --version`. [Install](../install/) has the script's choices, building from source, and what's coming for Windows.
+On Windows, in PowerShell:
+
+```powershell
+irm https://oclank.ai/install.ps1 | iex
+```
+
+Then check it in a new terminal with `oclank --version`. [Install](../install/) has the scripts' choices and building from source.
 
 ## 2. Set up a model
 
@@ -28,7 +34,7 @@ Setup asks four things:
 3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server or Ollama can go without one. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
 4. **The model,** from the endpoint's list with prices per million tokens, or by the name the endpoint uses. For a model oclank doesn't know, its cost shows as "price unknown".
 
-Setup tries the model with a short request and says whether it answered; if it didn't, it asks before saving anyway. It then writes `~/.config/oclank/config.toml` and says where. Run it again to add another endpoint or change the default model.
+Setup tries the model with a short request and says whether it answered; if it didn't, it asks before saving anyway. It then writes `~/.config/oclank/config.toml`, or `%APPDATA%\oclank\config.toml` on Windows, and says where. Run it again to add another endpoint or change the default model.
 
 To try oclank without any account, use the built-in echo model, which repeats what you send and costs nothing:
 

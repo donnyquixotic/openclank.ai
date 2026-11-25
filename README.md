@@ -56,17 +56,18 @@ The files go in `public/recordings/`. Nothing plays until the reader presses pla
 
 ## Pages still to write
 
-A section that waits on the product is marked with a note titled "To be written", "To be confirmed before release", "Coming" or "Coming soon". `grep -rn ':::note\[' src/content` lists them.
+A section that waits on the product is marked with a note titled "To be written", "Coming" or "Coming soon". `grep -rn ':::note\[' src/content` lists them.
 
 ## Generated pages
 
-Three files come from the source repository and are never edited by hand:
+Four files come from the source repository and are never edited by hand:
 
 | File | Written from |
 | --- | --- |
 | `src/content/docs/docs/cli.md` | The `--help` of `oclank` and of each of its commands |
 | `src/content/docs/docs/model-catalog.md` | The catalog the program ships |
 | `public/install.sh` | The source's `install.sh` |
+| `public/install.ps1` | The source's `install.ps1` |
 
 To write them again, run the Reference workflow from the Actions tab with a branch, tag or commit of the source repository. The workflow builds `oclank` at that ref, writes the files and pushes the result to the `docs/reference` branch, where a pull request brings it to `main`.
 

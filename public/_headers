@@ -1,5 +1,8 @@
-# The install script is shown as text when opened in a browser, and a new
+# Each install script is shown as text when opened in a browser, and a new
 # release's script is served as soon as it is deployed.
 /install.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+/install.ps1
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache

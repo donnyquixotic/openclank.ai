@@ -7,7 +7,7 @@ oclank (OpenClank) is a coding harness for your terminal. You start `oclank` in 
 
 It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and Anthropic's Messages API.
 
-oclank is pre-release. The first release, v0.1.0, targets Linux and macOS; see [Platform support](./platforms/) for what's next.
+oclank is pre-release. The first release, v0.1.0, runs on Linux, macOS and Windows, with sandboxed full-auto on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
 
 <figure class="recording" data-pending>
   <figcaption>A first session: a question, an edit with its approval, and the result.</figcaption>
@@ -18,6 +18,7 @@ oclank is pre-release. The first release, v0.1.0, targets Linux and macOS; see [
 - **Reads and searches** the project without asking.
 - **Edits files and runs commands** as the session's [mode](./permissions/) and your rules allow, and asks for the rest.
 - **Runs commands in a sandbox** in full-auto, so that the [operating system](./sandbox/), not a prompt, keeps a command in bounds.
+- **Delegates to agents in parallel,** up to six at once, each in a [checkout of its own](./agents/) whose work you apply or discard.
 - **Plans, reviews, tests, commits and opens pull requests** with [commands](./commands/) such as `/plan`, `/review` and `/pr`.
 - **Keeps a record** of everything it did, which you can [continue](./sessions/#continuing-a-session) later.
 

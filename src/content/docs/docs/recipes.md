@@ -54,6 +54,17 @@ oclank exec --mode full-auto "Run the tests and fix the first failure."
 
 Commands run inside the [sandbox](../sandbox/). See [Full-auto](../full-auto/) for what still asks, which a headless run refuses instead.
 
+## Split a task among agents
+
+Commit first, since each agent starts from the last commit. Then say how to split the work:
+
+```text
+/permissions full-auto
+Add rate limiting to the three API services. Give each service to a worker agent, then review what they did.
+```
+
+The agents run at the same time, each in a checkout of its own. Ctrl+T opens `/tasks`, where Enter opens an agent's thread, `a` applies its work to your folder and `d` discards it. [Agents](../agents/) has the rest.
+
 ## Review a change in CI
 
 ```sh

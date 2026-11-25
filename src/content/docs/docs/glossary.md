@@ -5,10 +5,13 @@ description: "The words these pages use, each in a sentence."
 
 | Term | Means |
 | --- | --- |
-| Agent | A helper the model hands a task to. It runs in a session of its own and reports back. See [Agents](../agents/) |
+| Agent | A helper the model hands a task to. It runs in a session of its own, usually in the background, and reports back. See [Agents](../agents/) |
+| Apply | Bringing an agent's work from its checkout into your folder, as uncommitted changes |
 | `AGENTS.md` | A file of standing instructions, yours or a project's. See [Instructions and skills](../instructions-and-skills/) |
 | Approval | A question the session asks before an action that needs your answer |
+| Background | Running while the session goes on: an agent, or a command such as a dev server. `/tasks` lists both |
 | Catalog | The list of models oclank ships prices and limits for. See the [Model catalog](../model-catalog/) |
+| Checkout | An agent's own copy of the repository: a Git worktree on its own branch, made from the last commit |
 | Compaction | Replacing a session's earlier turns with a summary to free context |
 | Context | What the model can see at once, counted in tokens |
 | Effort | How hard a model that reasons should think: `low`, `medium`, `high` or `max` |
@@ -21,8 +24,9 @@ description: "The words these pages use, each in a sentence."
 | Record | One line of a session's file: a message, a call, or its result. See [Session records](../session-records/) |
 | Role | A kind of work that can use a model of its own: `planner`, `reviewer` or `agents` |
 | Rule | A command prefix you allow, deny or make ask. See [Permissions](../permissions/#rules) |
-| Sandbox | The operating system's own confinement for commands in full-auto. See [The sandbox](../sandbox/) |
+| Sandbox | The operating system's own confinement for commands in full-auto: bubblewrap, Seatbelt or Microsoft Execution Containers. See [The sandbox](../sandbox/) |
 | Session | One conversation with the model in one folder, kept in a file of its own. See [Sessions](../sessions/) |
+| Telemetry | Data a program reports to its makers. oclank has none. See [Privacy and data](../privacy/) |
 | Skill | A set of instructions for one kind of task, in a `SKILL.md` file, run as `/<skill>` |
 | Tool | Something the model can call, such as reading a file or running a command. See [Tools](../tools/) |
 | Turn | One request of yours and everything the model does in reply |

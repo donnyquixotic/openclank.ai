@@ -21,7 +21,7 @@ Four actors matter:
 ## Controls
 
 - **One policy for every call.** The [permission modes](../permissions/) and your rules decide what the model may do. Every tool call passes through the same policy, and nothing in a repository, a skill or an instruction file can widen it.
-- **A sandbox in full-auto.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux and Seatbelt on macOS. Writes stay in the project and its temporary files, `.git` and the project's configuration are read-only, and there is no network unless you turn it on in your own configuration. Without a working sandbox, full-auto refuses to start unless you pass `--no-sandbox`, which the session then shows.
+- **A sandbox in full-auto.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and its temporary files, `.git` and the project's configuration are read-only, and there is no network unless you turn it on in your own configuration. Without a working sandbox, full-auto refuses to start unless you pass `--no-sandbox`, which the session then shows.
 - **Approvals run as you.** What you approve on a prompt runs outside the sandbox, as you.
 - **Secret files stay out.** The file tools leave out files named by the secret patterns. oclank's own keys are kept out of the commands' environment, bound to their endpoints, and replaced by a marker in session records, on screen, in `exec` output and in requests.
 - **Pushing asks.** `git push` asks by default, and a rule of your own can allow it. A forced push is refused by a built-in rule that no rule lifts.

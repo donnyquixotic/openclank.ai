@@ -31,6 +31,7 @@ More in the [CLI reference](../cli/).
 | `/pr` | Pushes the branch and opens a pull request |
 | `/diff` | Shows the working tree's changes |
 | `/undo` | Puts back the files the last turn changed |
+| `/tasks` | What needs you, the background agents and commands, the todo list |
 | `/model [name]` | Switches the model |
 | `/permissions [mode]` | Shows or switches the mode |
 | `/config` | Opens your settings |
@@ -48,9 +49,23 @@ More in [Commands](../commands/).
 | Alt+Enter or Ctrl+J | New line |
 | Ctrl-C or Esc | Stops the turn |
 | Ctrl-D | Quits, on an empty input |
+| Ctrl+T | Opens `/tasks` |
+| Ctrl+R | Searches what you sent earlier |
+| Shift+Tab | Switches the mode: ask, auto-edit, read-only |
 | `y` and `n` | Answer an approval |
 
 More in [Keyboard shortcuts](../keys/).
+
+## Agents
+
+| In `/tasks` | Does |
+| --- | --- |
+| Enter | Opens an agent's thread |
+| `x`, `X` | Stops the selected task, or every agent |
+| `a` | Applies an agent's work to your folder |
+| `d` | Discards it |
+
+More in [Agents](../agents/).
 
 ## Modes
 
@@ -91,4 +106,4 @@ More in [Headless mode](../headless/).
 | `<repository>/AGENTS.md` | The project's instructions |
 | `<repository>/.oclank/` | The project's skills, agents and stricter rules |
 
-More in [Configuration](../configuration/).
+On Windows, `~/.config/oclank` is `%APPDATA%\oclank`. More in [Configuration](../configuration/).

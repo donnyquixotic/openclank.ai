@@ -19,10 +19,10 @@ const loop = [
   ['/pr', 'Push the branch and open a pull request.'],
 ];
 const platforms = [
-  ['Linux', 'x86_64 and aarch64', 'now'],
-  ['macOS', 'Apple silicon and Intel', 'now'],
-  ['Windows', 'with the same sandboxed full-auto', 'coming'],
-  ['Remote app', 'for iPhone and Android', 'coming soon'],
+  ['Linux', 'x86_64 and arm64', 'Sandbox: bubblewrap', 'v0.1.0'],
+  ['macOS', 'Apple silicon and Intel', 'Sandbox: Seatbelt', 'v0.1.0'],
+  ['Windows', 'x64 and arm64', 'Sandbox: Microsoft Execution Containers', 'v0.1.0'],
+  ['Remote app', 'iPhone and Android', 'A client for your sessions', 'coming soon'],
 ];
 const next = [
   ['Quickstart', 'Set up a model and run your first session.', '/docs/quickstart/'],
@@ -60,23 +60,31 @@ const next = [
       </div>
       <p class="headline">Hand it the task. Watch the agents work.</p>
       <p class="tagline">
-        oclank is a model-agnostic coding harness for your terminal, written in Rust. In full-auto it edits files and
-        runs commands without stopping to ask, and every command runs inside your operating system's sandbox.
+        oclank is a model-agnostic coding harness for your terminal, written in Rust. In full-auto it splits the work
+        among agents that run in parallel, edits files and runs commands without stopping to ask, and keeps every
+        command inside your operating system's sandbox.
       </p>
-      <div class="install">
-        <span class="prompt" aria-hidden="true">$</span>
-        <code id="install-line">curl -fsSL https://oclank.ai/install.sh | sh</code>
-        <button type="button" id="install-copy">Copy</button>
+      <div class="get">
+        {/* The script below picks Windows for a reader on Windows. */}
+        <div class="systems" role="group" aria-label="Install on">
+          <button type="button" data-system="unix" aria-pressed="true">macOS and Linux</button>
+          <button type="button" data-system="windows" aria-pressed="false">Windows</button>
+        </div>
+        <div class="install">
+          <span class="prompt" id="install-prompt" aria-hidden="true">$</span>
+          <code id="install-line">curl -fsSL https://oclank.ai/install.sh | sh</code>
+          <button type="button" id="install-copy">Copy</button>
+        </div>
       </div>
       <p class="actions">
         <a class="primary" href="/docs/quickstart/">Quickstart</a>
         <a href="/docs/">Read the docs</a>
-        <span class="status">Pre-release · v0.1.0 targets Linux and macOS</span>
+        <span class="status">Pre-release · v0.1.0 runs on Linux, macOS and Windows · No telemetry</span>
       </p>
     </section>
 
     <figure class="recording" data-pending>
-      <figcaption>Full-auto on a real task, in the parallel agents view. About 30 seconds.</figcaption>
+      <figcaption>Full-auto on a real task, with parallel agents followed in /tasks. About 30 seconds.</figcaption>
     </figure>
 
     <section class="pillars">
@@ -86,6 +94,13 @@ const next = [
           Commands run in the operating system's own sandbox, so the system, not a prompt, keeps them in bounds.
           Writes stay in the project, and there is no network unless you turn it on.
           <a href="/docs/full-auto/">Full-auto</a>
+        </p>
+      </div>
+      <div>
+        <h2>Agents in parallel</h2>
+        <p>
+          The model hands parts of a task to as many as six agents at once. Each works in a checkout of its own, and
+          nothing reaches your folder until you apply it. <a href="/docs/agents/">Agents</a>
         </p>
       </div>
       <div>
@@ -100,6 +115,14 @@ const next = [
         <p>
           Four permission modes and your own rules decide what the model may do, and nothing in a repository can
           widen them. <a href="/docs/permissions/">Permissions</a>
+        </p>
+      </div>
+      <div>
+        <h2>No telemetry</h2>
+        <p>
+          oclank reports nothing to its authors: no analytics, no crash reports, no update check. It talks to the
+          model endpoint you chose, and a local model keeps everything on your machine.
+          <a href="/docs/privacy/">Privacy and data</a>
         </p>
       </div>
       <div>
@@ -135,11 +158,12 @@ const next = [
     <section>
       <h2>Where it runs</h2>
       <ul class="platforms">
-        {platforms.map(([name, detail, when]) => (
+        {platforms.map(([name, detail, sandbox, when]) => (
           <li>
             <strong>{name}</strong>
             <span>{detail}</span>
-            <span class:list={['when', { soon: when !== 'now' }]}>{when}</span>
+            <span>{sandbox}</span>
+            <span class:list={['when', { soon: when === 'coming soon' }]}>{when}</span>
           </li>
         ))}
       </ul>
@@ -259,6 +283,33 @@ const next = [
   .prompt {
     color: var(--oclank-accent);
   }
+  .get {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 44rem;
+  }
+  .systems {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .systems button {
+    min-height: 2.75rem;
+    padding: 0;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .systems button:hover {
+    color: var(--sl-color-white);
+  }
+  .systems button[aria-pressed='true'] {
+    color: var(--sl-color-white);
+    border-bottom-color: var(--oclank-accent);
+  }
   .install {
     display: flex;
     flex-wrap: wrap;
@@ -366,6 +417,7 @@ const next = [
   }
   .platforms li {
     display: grid;
+    align-content: start;
     gap: 0.125rem;
     padding: 1rem 1.125rem;
     border: 1px solid var(--sl-color-hairline);
@@ -406,10 +458,34 @@ const next = [
 </style>
 
 <script>
+  // The install line for each system, with the prompt its shell shows.
+  const lines = {
+    unix: ['$', 'curl -fsSL https://oclank.ai/install.sh | sh'],
+    windows: ['>', 'irm https://oclank.ai/install.ps1 | iex'],
+  } as const;
+  type System = keyof typeof lines;
+
+  const line = document.getElementById('install-line');
+  const prompt = document.getElementById('install-prompt');
+  const systems = document.querySelectorAll<HTMLButtonElement>('.systems button');
+
+  const show = (system: System): void => {
+    const [mark, text] = lines[system];
+    if (prompt) prompt.textContent = mark;
+    if (line) line.textContent = text;
+    for (const button of systems) {
+      button.setAttribute('aria-pressed', String(button.dataset.system === system));
+    }
+  };
+
+  for (const button of systems) {
+    button.addEventListener('click', () => show(button.dataset.system === 'windows' ? 'windows' : 'unix'));
+  }
+  if (navigator.userAgent.includes('Windows')) show('windows');
+
   const copy = document.getElementById('install-copy');
   copy?.addEventListener('click', async () => {
-    const line = document.getElementById('install-line')?.textContent ?? '';
-    await navigator.clipboard.writeText(line);
+    await navigator.clipboard.writeText(line?.textContent ?? '');
     copy.textContent = 'Copied';
     window.setTimeout(() => (copy.textContent = 'Copy'), 1500);
   });

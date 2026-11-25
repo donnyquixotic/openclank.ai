@@ -1,21 +1,25 @@
 ---
 title: "Platform support"
-description: "Where oclank runs today, what each platform's sandbox is, and what's coming."
+description: "Where oclank runs, what each platform's sandbox is, and where it keeps its files."
 ---
 
-oclank is one program. This page says where it runs and how full-auto's sandbox works on each platform.
+oclank is one program for Linux, macOS and Windows, with the same commands, the same modes and sandboxed full-auto on all three.
 
 | | Linux | macOS | Windows |
 | --- | --- | --- | --- |
-| State | Supported in v0.1.0 | Supported in v0.1.0 | Beta to follow v0.1.0 |
-| Architectures | x86_64 and aarch64 | Apple silicon and Intel | To be announced |
-| Install | [The install line](../install/#macos-and-linux) | [The install line](../install/#macos-and-linux) | To be announced |
-| Full-auto's sandbox | bubblewrap with a seccomp filter | Seatbelt | To be announced |
-| Keys | The system keychain, or a file only you can read | The system keychain, or a file only you can read | To be announced |
+| Architectures | x86_64 and arm64 | Apple silicon and Intel | x64 and arm64 |
+| Install | [`install.sh`](../install/#macos-and-linux) | [`install.sh`](../install/#macos-and-linux) | [`install.ps1`](../install/#windows) |
+| Commands run in | bash | bash | PowerShell 7, or Windows PowerShell 5.1 |
+| Full-auto's sandbox | bubblewrap with a seccomp filter | Seatbelt | Microsoft Execution Containers |
+| Keys | The Secret Service keychain, or a file only you can read | Keychain, or a file only you can read | Credential Manager, or a file beside the configuration |
+| Configuration | `~/.config/oclank` | `~/.config/oclank` | `%APPDATA%\oclank` |
+| Sessions | `~/.local/share/oclank` | `~/Library/Application Support/oclank` | `%APPDATA%\oclank` |
+
+oclank is pre-release: these are the platforms of the first release, v0.1.0.
 
 ## Linux
 
-Install bubblewrap from your distribution for full-auto, for example `sudo apt install bubblewrap`. `oclank doctor` shows whether the [sandbox](../sandbox/) works on your machine.
+Install bubblewrap from your distribution for full-auto, for example `sudo apt install bubblewrap`. Some systems stop bubblewrap creating a user namespace, as Ubuntu's AppArmor restriction and some containers do; `oclank doctor` shows whether the [sandbox](../sandbox/) works on your machine and says why when it doesn't.
 
 ## macOS
 
@@ -23,9 +27,15 @@ Seatbelt is part of the system, so full-auto needs nothing more.
 
 ## Windows
 
-:::note[Coming]
-Windows builds and passes its tests, with a beta to follow v0.1.0. This section will say how to install it and how its sandbox works when the beta is out.
-:::
+Commands run in PowerShell 7 when `pwsh.exe` is on your `PATH`, and in Windows PowerShell 5.1 otherwise. Each call starts a fresh PowerShell without your profile.
+
+Full-auto runs each command in a process container of Microsoft Execution Containers (MXC). It needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later. On an earlier Windows the other three modes work as usual, and `oclank doctor` says what the sandbox is missing.
+
+A sandboxed command reads your local drives and the registry, writes only the workspace and the session's temp folder, keeps its own windows, and reaches no network unless you turn it on.
+
+oclank's Windows build keeps MXC's diagnostic events on your machine, as local Windows events that nothing uploads. [Privacy and data](../privacy/#windows-and-mxc) has the detail.
+
+The Windows binary isn't signed, so SmartScreen may warn about one downloaded in a browser. The install line checks the download against the release's `SHA256SUMS`.
 
 ## Remote app
 

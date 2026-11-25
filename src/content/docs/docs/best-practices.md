@@ -29,6 +29,10 @@ One change per session keeps the context short, the cost down and the diff revie
 
 [`/review`](../commands/#work) runs the reviewer agent, which sees the changes and none of the conversation that produced them. Review and fix until it comes back clean, then commit.
 
+## Commit before you delegate
+
+An [agent](../agents/) that changes files works in a checkout made from the last commit, so it doesn't see what you haven't committed. Commit, then hand out tasks that don't overlap: each agent's work applies only while the files it changed still match that commit in your folder.
+
 ## Watch the cost
 
 The status line shows what the session has spent and how full the context is. [`/compact`](../commands/#session) frees context when a session has run long, and [roles](../models/#roles) send side work to cheaper models. [Costs](../costs/) has the detail.

@@ -11,10 +11,11 @@ If you've used another terminal coding tool, most of what you know carries over.
 | --- | --- |
 | An instructions file: `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/oclank/`, then each one from the repository's top down to the folder you start in |
 | Skills in `SKILL.md` files | The same files, in `~/.config/oclank/skills/` or the repository's `.oclank/skills/`; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
-| Subagents | [Agents](../agents/): Markdown files in `~/.config/oclank/agents/` or `.oclank/agents/`, plus the built-in `explorer` and `reviewer` |
+| Subagents | [Agents](../agents/): Markdown files in `~/.config/oclank/agents/` or `.oclank/agents/`, plus the built-in `explorer`, `reviewer` and `worker` |
+| Background or parallel agents, each in a Git worktree | The default in a Git repository: up to six [agents](../agents/#in-the-background) at once, each writer in a checkout of its own, followed in `/tasks` and applied when you say |
 | MCP servers | [MCP servers](../mcp/), configured in your own `config.toml` |
 | Permission or approval modes | [Four modes](../permissions/#modes): `read-only`, `ask`, `auto-edit` and `full-auto`, with your own [rules](../permissions/#rules) |
-| A sandbox for commands | [The sandbox](../sandbox/), which full-auto always uses: bubblewrap on Linux, Seatbelt on macOS |
+| A sandbox for commands | [The sandbox](../sandbox/), which full-auto always uses: bubblewrap on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows |
 | Headless or non-interactive runs: `claude -p`, `codex exec`, `opencode run` | [`oclank exec`](../headless/) |
 | Resuming a conversation | `oclank --continue`, `oclank --resume <id>` or `/resume` ([Sessions](../sessions/#continuing-a-session)) |
 | Plan mode | [`/plan <task>`](../commands/#work), which explores read-only and proposes a plan to accept |
@@ -28,6 +29,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 - **A repository can't widen what the model may do.** Its `.oclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
 - **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
+- **No telemetry.** oclank sends nothing to its authors: no analytics, no crash reports, no update check. [Privacy and data](../privacy/) lists every connection it makes.
 - **No hooks or plugins in v0.1.0.** Skills, agents and MCP servers are the ways to extend it.
 
 ## A first hour

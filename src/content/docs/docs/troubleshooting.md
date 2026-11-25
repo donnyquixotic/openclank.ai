@@ -43,7 +43,9 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Full-auto won't start: the sandbox failed | bubblewrap is missing or can't create namespaces | Install bubblewrap from your distribution; `oclank doctor` shows the error |
+| Full-auto won't start: the sandbox failed | On Linux, bubblewrap is missing or can't create namespaces | Install bubblewrap from your distribution; `oclank doctor` shows the error |
+| Full-auto won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
+| An agent's work wasn't applied | A file it changed no longer matches the commit the agent started from | The message names its checkout and branch: commit there and merge the branch, or copy from its folder |
 | Full-auto won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
 | `npm install` or `cargo build` fails in full-auto | The sandbox keeps your home read-only, where their caches live | Let the model run it outside the sandbox, which asks |
 | Every command asks, even allowed ones | A rules file can't be read | The session names the file and the problem; fix it |
