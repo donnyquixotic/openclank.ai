@@ -12,7 +12,7 @@ export default defineConfig({
     starlight({
       title: 'oclank',
       description:
-        'oclank (OpenClank) is a model-agnostic coding harness for your terminal, written in Rust.',
+        'oclank (open clank) is a model-agnostic coding harness for your terminal, written in Rust.',
       // English is served without a prefix. A translation is a folder beside
       // the English pages, named for its language, and a `locales` entry.
       defaultLocale: 'root',

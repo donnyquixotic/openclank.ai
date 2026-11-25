@@ -3,7 +3,7 @@ title: Overview
 description: What oclank is, what a session does, and where to start.
 ---
 
-oclank (OpenClank) is a coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
+oclank (open clank) is a coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
 
 It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and Anthropic's Messages API.
 

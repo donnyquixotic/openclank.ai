@@ -37,7 +37,7 @@ const next = [
 <StarlightPage
   frontmatter={{
     title: 'oclank',
-    description: 'oclank (OpenClank) is a model-agnostic coding harness for your terminal, written in Rust.',
+    description: 'oclank (open clank) is a model-agnostic coding harness for your terminal, written in Rust.',
     // The tab reads "oclank" here, not the usual "page | site", which would
     // say it twice.
     head: [{ tag: 'title', content: 'oclank' }],
@@ -54,17 +54,12 @@ const next = [
             <text x={222.16 + 48.16 * index} y="100">{letter}</text>
           ))}
         </svg>
-        {/* The name in full, written as a usage line writes an optional part. */}
-        <p class="full-name">
-          <span class="sr-only">OpenClank</span>
-          <span aria-hidden="true">o<span class="optional">[pen]</span>clank</span>
-        </p>
       </div>
       <p class="headline">{headline.map((line) => <span>{line} </span>)}</p>
       <p class="tagline">
-        oclank is a model-agnostic coding harness, written in Rust. In full-auto it splits a task among agents that
-        run in parallel, edits files and runs commands without stopping to ask, and keeps every command inside your
-        operating system's sandbox.
+        oclank (open clank) is a model-agnostic coding harness, written in Rust. In full-auto mode it splits a task
+        among agents that run in parallel, edits files and runs commands without stopping to ask, and keeps every
+        command inside your operating system's sandbox.
       </p>
       <div class="get">
         {/* The script below picks Windows for a reader on Windows. */}
@@ -253,15 +248,6 @@ const next = [
   .wordmark .o {
     transform-box: view-box;
     transform-origin: 150px 78px;
-  }
-  .full-name {
-    margin-top: -0.75rem;
-    font-family: var(--__sl-font-mono);
-    font-size: var(--sl-text-base);
-    color: var(--sl-color-gray-3);
-  }
-  .optional {
-    color: var(--oclank-accent);
   }
   .headline {
     max-width: 18em;
