@@ -159,66 +159,13 @@
   color: var(--sl-color-gray-3);
 }
 
-/* The clank. The wordmark's O rolls into the p like a wheel: it turns about
-   its own centre and travels sideways by the matching distance, so its
-   lowest point stays on the line the other letters stand on. At 15 degrees
-   it touches the p, which gives a little and springs back, and the O rolls
-   home, a touch past upright before it settles.
-
-   Each wordmark sets --roll and --give in its own units, and a script adds
-   `clank` once the pointer has rested on it. On the 404 page the O falls out
-   after the knock, so a script moves the O there and adds `knocked` for the
-   p alone. Anyone who asked their system for less motion sees none of it. */
-@media (prefers-reduced-motion: no-preference) {
-  .clank .o {
-    animation: openclank-clank 0.95s both;
-  }
-  .clank .p {
-    animation: openclank-give 0.55s 0.266s both;
-  }
-  .knocked .p {
-    animation: openclank-give 0.55s both;
-  }
+/* The wordmark, in the header and on the landing and 404 pages: Open in
+   Hack's regular weight and Clank in its bold, whatever the prose is set in. */
+.brand {
+  font-family: var(--__sl-font-mono);
+  font-weight: 700;
+  white-space: nowrap;
 }
-@keyframes openclank-clank {
-  0% {
-    transform: translateX(0) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.5);
-  }
-  28% {
-    transform: translateX(var(--roll)) rotate(15deg);
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
-  }
-  72% {
-    transform: translateX(calc(var(--roll) * -0.07)) rotate(-1.05deg);
-    animation-timing-function: ease-in-out;
-  }
-  88% {
-    transform: translateX(calc(var(--roll) * 0.02)) rotate(0.3deg);
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: translateX(0) rotate(0deg);
-  }
-}
-@keyframes openclank-give {
-  0% {
-    transform: translateX(0);
-    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
-  }
-  14% {
-    transform: translateX(var(--give));
-    animation-timing-function: ease-in-out;
-  }
-  44% {
-    transform: translateX(calc(var(--give) * -0.3));
-    animation-timing-function: ease-in-out;
-  }
-  70% {
-    transform: translateX(calc(var(--give) * 0.12));
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: translateX(0);
-  }
+.brand .open {
+  font-weight: 400;
 }
