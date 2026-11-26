@@ -1,6 +1,6 @@
 {
   // The site is static files only: no Worker script runs.
-  "name": "oclank-ai",
+  "name": "openclank-ai",
   "compatibility_date": "2026-11-20",
   "assets": {
     "directory": "./dist",
