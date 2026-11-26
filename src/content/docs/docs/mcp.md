@@ -3,11 +3,11 @@ title: "MCP servers"
 description: "Configure Model Context Protocol servers and decide what their tools may do."
 ---
 
-oclank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you configure. Each server is a program oclank starts with the session and talks to over its standard input and output.
+OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you configure. Each server is a program OpenClank starts with the session and talks to over its standard input and output.
 
 ## Adding a server
 
-In your own `~/.config/oclank/config.toml`:
+In your own `~/.config/openclank/config.toml`:
 
 ```toml
 [mcp_servers.github]
@@ -27,7 +27,7 @@ env = { GITHUB_TOKEN = "${GITHUB_TOKEN}" }
 
 A server's name, the part after `mcp_servers.`, uses only letters, digits, `-` and `_`, has no `__` and doesn't end in `_`. Any other name is a configuration error naming the server, so a rule can never mean two things.
 
-A repository's `.oclank/config.toml` can't add or change a server: a server runs as you, outside the sandbox, from the moment the session starts.
+A repository's `.openclank/config.toml` can't add or change a server: a server runs as you, outside the sandbox, from the moment the session starts.
 
 ## Limiting a server to some projects
 
@@ -58,7 +58,7 @@ A call stops after 60 seconds or when you press Ctrl-C. The server is told the c
 
 ## Checking a server
 
-`oclank doctor` starts each server and lists its tools, or says why it didn't start, or that its `folders` leave it out here:
+`openclank doctor` starts each server and lists its tools, or says why it didn't start, or that its `folders` leave it out here:
 
 ```text
 ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_text_file, ...

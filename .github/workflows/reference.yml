@@ -1,7 +1,7 @@
 name: Reference
 run-name: Reference pages from ${{ inputs.ref }}
 
-# Builds oclank from the source repository at a chosen ref and writes what
+# Builds OpenClank from the source repository at a chosen ref and writes what
 # comes from the source itself: the CLI reference, the model catalog and the
 # install scripts. The result is pushed to the docs/reference branch for
 # review; nothing reaches main from here.
@@ -50,14 +50,14 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: source
-      - name: Build oclank
+      - name: Build OpenClank
         working-directory: source
-        run: cargo build --release --locked -p oclank
+        run: cargo build --release --locked -p openclank
       - name: Write the pages and copy the install scripts
         run: |
           revision=$(git -C source rev-parse --short HEAD)
-          node scripts/cli-reference.ts source/target/release/oclank "$revision"
-          python3 scripts/model-catalog.py source/crates/oclank-providers/src/catalog/seed.toml "$revision"
+          node scripts/cli-reference.ts source/target/release/openclank "$revision"
+          python3 scripts/model-catalog.py source/crates/openclank-providers/src/catalog/seed.toml "$revision"
           cp source/install.sh public/install.sh
           cp source/install.ps1 public/install.ps1
           node scripts/check-pages.ts

@@ -33,7 +33,7 @@ Outside a Git repository, or in one with no commit yet, an agent that changes fi
 
 ## A checkout of its own
 
-In a Git repository with a commit, an agent that changes files works in a checkout of its own: a Git worktree in `.oclank/worktrees/<name>`, on a branch named `oclank/<name>`, made from the last commit. Two things follow:
+In a Git repository with a commit, an agent that changes files works in a checkout of its own: a Git worktree in `.openclank/worktrees/<name>`, on a branch named `openclank/<name>`, made from the last commit. Two things follow:
 
 - **Your uncommitted changes aren't there.** The agent starts from the commit, so commit what it should build on before you delegate.
 - **Nothing it changes reaches your folder** until you apply it. Several agents can change the same repository at once without touching each other's files, or yours.
@@ -69,7 +69,7 @@ When an apply is refused, the message says where the work still is. You can comm
 
 ## Your own agents
 
-An agent is a Markdown file in `~/.config/oclank/agents/` or the repository's `.oclank/agents/`:
+An agent is a Markdown file in `~/.config/openclank/agents/` or the repository's `.openclank/agents/`:
 
 ```markdown
 ---

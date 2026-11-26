@@ -3,7 +3,7 @@ title: "Session records"
 description: "The JSON lines a session writes and exec --json prints: where they live, their common fields, and every record type."
 ---
 
-Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the conversation from it alone. [`oclank exec --json`](../headless/) prints the same lines as they're written.
+Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the conversation from it alone. [`openclank exec --json`](../headless/) prints the same lines as they're written.
 
 ## Where they live
 
@@ -11,7 +11,7 @@ Each session is one append-only file of JSON lines, one record a line. The file 
 <data directory>/sessions/<session id>/session.jsonl
 ```
 
-The [data directory](../configuration/#environment-variables) is `~/.local/share/oclank` on Linux, `~/Library/Application Support/oclank` on macOS and `%APPDATA%\oclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`.
+The [data directory](../configuration/#environment-variables) is `~/.local/share/openclank` on Linux, `~/Library/Application Support/openclank` on macOS and `%APPDATA%\openclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`.
 
 ## Every record
 
@@ -25,7 +25,7 @@ The [data directory](../configuration/#environment-variables) is `~/.local/share
 The first record is the header:
 
 ```json
-{"seq":1,"session":"019aa3c2-7b1e-7d3a-9f4e-2b6c8d0e1f2a","at":"2026-11-21T06:10:16.123Z","type":"header","schema":8,"workspace":"/home/you/projects/shop","model":{"endpoint":"openrouter","model":"anthropic/claude-sonnet-5.5","effort":null},"oclank":"0.1.0"}
+{"seq":1,"session":"019aa3c2-7b1e-7d3a-9f4e-2b6c8d0e1f2a","at":"2026-11-21T06:10:16.123Z","type":"header","schema":8,"workspace":"/home/you/projects/shop","model":{"endpoint":"openrouter","model":"anthropic/claude-sonnet-5.5","effort":null},"openclank":"0.1.0"}
 ```
 
 `schema` is the version of this format, 8 in this build. It changes only when an existing record changes meaning: a new record type keeps it, so a program reading the file should pass over a type it doesn't know. Field names are stable identifiers.
@@ -42,7 +42,7 @@ A command's or an edit's intent is written and synced to disk before it runs. A 
 
 | Type | Written when | Fields |
 | --- | --- | --- |
-| `header` | The session starts | `schema`, `workspace`, `model`, `oclank` |
+| `header` | The session starts | `schema`, `workspace`, `model`, `openclank` |
 | `child_of` | The session is a delegated agent's; follows the header | `parent`, `op` |
 | `resumed` | The session is opened again | |
 | `repair` | A torn last line was cut off on opening | `dropped_bytes` |

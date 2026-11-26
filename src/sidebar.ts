@@ -30,7 +30,7 @@ export const sections: Section[] = [
         items: pages('docs', 'docs/quickstart', 'docs/install', 'docs/coming-from'),
       },
       {
-        label: 'Use oclank',
+        label: 'Use OpenClank',
         items: pages(
           'docs/sessions',
           'docs/full-auto',

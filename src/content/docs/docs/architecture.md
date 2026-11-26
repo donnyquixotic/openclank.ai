@@ -3,14 +3,14 @@ title: "Architecture"
 description: "The four crates, the engine and its front-ends, session records, permissions and the sandbox."
 ---
 
-oclank is written in Rust, as one program built from four crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project.
+OpenClank is written in Rust, as one program built from four crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project.
 
 | Crate | Holds |
 | --- | --- |
-| `oclank-core` | The engine: commands and events, the session loop, session records, the system prompt, skills, agents, the workspace and its tools, permissions, redaction, and the provider contract |
-| `oclank-providers` | The provider adapters, OpenAI-compatible, Anthropic Messages and the built-in echo, and the model catalog |
-| `oclank-tui` | The terminal interface |
-| `oclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, and the MCP client |
+| `openclank-core` | The engine: commands and events, the session loop, session records, the system prompt, skills, agents, the workspace and its tools, permissions, redaction, and the provider contract |
+| `openclank-providers` | The provider adapters, OpenAI-compatible, Anthropic Messages and the built-in echo, and the model catalog |
+| `openclank-tui` | The terminal interface |
+| `openclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, and the MCP client |
 
 ## The engine and its front-ends
 
@@ -34,11 +34,11 @@ The file tools resolve every path against the folder the session started in, wit
 
 ## Permissions
 
-The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read-only list. Your rules live outside the repository, and a repository's `.oclank/config.toml` can only add ask and deny rules. Instructions, skills and agents are text for the model and grant nothing.
+The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read-only list. Your rules live outside the repository, and a repository's `.openclank/config.toml` can only add ask and deny rules. Instructions, skills and agents are text for the model and grant nothing.
 
 ## The sandbox
 
-In full-auto, each command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.oclank` and oclank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, and asks.
+In full-auto, each command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.openclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, and asks.
 
 ## MCP
 

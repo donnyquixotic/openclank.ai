@@ -3,7 +3,7 @@ title: "Sessions"
 description: "The interactive session: the screen, keys, approvals, views, the fullscreen view and continuing a session."
 ---
 
-`oclank` in a folder opens a session there: a conversation with the model, which reads, edits and runs commands in the folder as your [permissions](../permissions/) allow.
+`openclank` in a folder opens a session there: a conversation with the model, which reads, edits and runs commands in the folder as your [permissions](../permissions/) allow.
 
 ## The screen
 
@@ -54,11 +54,11 @@ A view changes only what you see: the model gets the same prompt and results in 
 
 ## Resizing
 
-After you change the window's width, the conversation is written again at the new width once you stop dragging: wrapped at words, its newest 10,000 rows, and a line saying so when older ones were left out. Doing so clears the terminal's screen and scrollback, including what your shell printed before `oclank` started. A change of height alone clears nothing.
+After you change the window's width, the conversation is written again at the new width once you stop dragging: wrapped at words, its newest 10,000 rows, and a line saying so when older ones were left out. Doing so clears the terminal's screen and scrollback, including what your shell printed before `openclank` started. A change of height alone clears nothing.
 
 ## The fullscreen view
 
-Set `tui = "fullscreen"` in your configuration, or Screen in `/config`, to draw the session on the terminal's alternate screen instead. The conversation then fills the screen above the input, and `oclank` scrolls it itself:
+Set `tui = "fullscreen"` in your configuration, or Screen in `/config`, to draw the session on the terminal's alternate screen instead. The conversation then fills the screen above the input, and `openclank` scrolls it itself:
 
 | Key | What it does |
 | --- | --- |
@@ -68,9 +68,9 @@ Set `tui = "fullscreen"` in your configuration, or Screen in `/config`, to draw 
 
 While you're scrolled up, new output doesn't move the view, and a line above the input says how to return. Ctrl+End, scrolling to the bottom or sending a message follows the latest again. A resize redraws at the new size and clears nothing.
 
-The mouse is captured for the wheel, so to select text hold Shift while you drag (Option in iTerm2, Fn in Terminal.app). There's no search inside `oclank`: switch Screen to scrollback in `/config`, which writes the conversation into the terminal's scrollback, and use the terminal's search there.
+The mouse is captured for the wheel, so to select text hold Shift while you drag (Option in iTerm2, Fn in Terminal.app). There's no search inside `openclank`: switch Screen to scrollback in `/config`, which writes the conversation into the terminal's scrollback, and use the terminal's search there.
 
-When you quit, the terminal shows what your shell printed before `oclank` started, followed by how to continue the conversation.
+When you quit, the terminal shows what your shell printed before `openclank` started, followed by how to continue the conversation.
 
 ## Continuing a session
 
@@ -78,8 +78,8 @@ Each session is kept in a file of its own. To continue one:
 
 | Command | Continues |
 | --- | --- |
-| `oclank --continue` | The newest session in this folder |
-| `oclank --resume <id>` | The session with that id in this folder |
+| `openclank --continue` | The newest session in this folder |
+| `openclank --resume <id>` | The session with that id in this folder |
 | `/resume` | Lists the folder's other sessions and opens the one you pick |
 
 A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it.

@@ -1,24 +1,24 @@
 ---
 title: CLI
-description: Every oclank command and option, as the program's own help prints them.
+description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `oclank 0.1.0`, at revision `2372401` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `2372401` of the source.
 
-## oclank
+## openclank
 
 ```text
 OpenClank, a terminal coding harness
 
-Usage: oclank [OPTIONS]
-       oclank <COMMAND>
+Usage: openclank [OPTIONS]
+       openclank <COMMAND>
 
 Commands:
   exec        Runs a prompt without the interface and prints what happens
   doctor      Checks the configuration and what a session needs
   setup       Picks an endpoint and a model and stores the endpoint's key
   models      Updates the model catalog
-  completion  Prints a shell's completion script for `oclank`
+  completion  Prints a shell's completion script for `openclank`
   help        Print this message or the help of the given subcommand(s)
 
 Options:
@@ -30,12 +30,12 @@ Options:
   -V, --version              Print version
 ```
 
-## oclank exec
+## openclank exec
 
 ```text
 Runs a prompt without the interface and prints what happens
 
-Usage: oclank exec [OPTIONS] [PROMPT]
+Usage: openclank exec [OPTIONS] [PROMPT]
 
 Arguments:
   [PROMPT]  The prompt; piped standard input is attached to it, or is the prompt when this is absent
@@ -50,34 +50,34 @@ Options:
   -h, --help                    Print help
 ```
 
-## oclank doctor
+## openclank doctor
 
 ```text
 Checks the configuration and what a session needs
 
-Usage: oclank doctor
+Usage: openclank doctor
 
 Options:
   -h, --help  Print help
 ```
 
-## oclank setup
+## openclank setup
 
 ```text
 Picks an endpoint and a model and stores the endpoint's key
 
-Usage: oclank setup
+Usage: openclank setup
 
 Options:
   -h, --help  Print help
 ```
 
-## oclank models
+## openclank models
 
 ```text
 Updates the model catalog
 
-Usage: oclank models <COMMAND>
+Usage: openclank models <COMMAND>
 
 Commands:
   refresh  Downloads OpenRouter's list of models, with their prices and limits, for every later session
@@ -87,23 +87,23 @@ Options:
   -h, --help  Print help
 ```
 
-## oclank models refresh
+## openclank models refresh
 
 ```text
 Downloads OpenRouter's list of models, with their prices and limits, for every later session
 
-Usage: oclank models refresh
+Usage: openclank models refresh
 
 Options:
   -h, --help  Print help
 ```
 
-## oclank completion
+## openclank completion
 
 ```text
-Prints a shell's completion script for `oclank`
+Prints a shell's completion script for `openclank`
 
-Usage: oclank completion [SHELL]
+Usage: openclank completion [SHELL]
 
 Arguments:
   [SHELL]  [default: bash] [possible values: bash, elvish, fish, powershell, zsh]

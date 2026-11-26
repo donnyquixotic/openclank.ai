@@ -1,7 +1,7 @@
 // The colours of code blocks in the dark theme and the light one: the site's
 // own blue for keywords, so a page has one blue, with green for strings and
-// amber for numbers. Each `keyword` matches --oclank-accent and each `page`
-// matches --oclank-surface in src/styles/theme.css, which is what the page
+// amber for numbers. Each `keyword` matches --openclank-accent and each `page`
+// matches --openclank-surface in src/styles/theme.css, which is what the page
 // actually paints behind code.
 
 /** The colours one code theme is made from. */
@@ -57,7 +57,7 @@ function theme(name: string, type: 'dark' | 'light', c: Palette) {
 }
 
 export const codeThemes = [
-  theme('oclank-dark', 'dark', {
+  theme('openclank-dark', 'dark', {
     page: '#161616',
     text: '#ededed',
     soft: '#c2c2c2',
@@ -67,7 +67,7 @@ export const codeThemes = [
     keyword: '#60a5fa',
     removed: '#ef8a80',
   }),
-  theme('oclank-light', 'light', {
+  theme('openclank-light', 'light', {
     page: '#f6f6f6',
     text: '#1a1a1a',
     soft: '#333333',

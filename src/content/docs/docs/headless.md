@@ -1,12 +1,12 @@
 ---
 title: "Headless mode"
-description: "Run one task with oclank exec, for scripts and CI: input, options, output and exit codes."
+description: "Run one task with openclank exec, for scripts and CI: input, options, output and exit codes."
 ---
 
-`oclank exec` runs one task without the interface, for scripts and CI. Other tools call this headless or non-interactive mode.
+`openclank exec` runs one task without the interface, for scripts and CI. Other tools call this headless or non-interactive mode.
 
 ```sh
-oclank exec "Run the tests and fix the first failure."
+openclank exec "Run the tests and fix the first failure."
 ```
 
 It starts a new session in the current folder, or continues the newest one with `--continue`, and ends when the turn does.
@@ -16,8 +16,8 @@ It starts a new session in the current folder, or continues the newest one with 
 The prompt is the argument. Piped input is read to its end and attached to it, or is the prompt when there's no argument:
 
 ```sh
-git diff | oclank exec "Review this change."
-cat task.md | oclank exec
+git diff | openclank exec "Review this change."
+cat task.md | openclank exec
 ```
 
 ## Options
@@ -25,7 +25,7 @@ cat task.md | oclank exec
 | Option | What it does |
 | --- | --- |
 | `--continue` | Continues the newest session of this folder |
-| `--model <endpoint/model>` | The model, over `OCLANK_MODEL` and the configured model |
+| `--model <endpoint/model>` | The model, over `OPENCLANK_MODEL` and the configured model |
 | `--mode <mode>` | The [mode](../permissions/), over the configured `mode` |
 | `--json` | Prints every record as a JSON line, exactly as the session file holds it |
 | `--stream` | With `--json`, also prints text, reasoning and spending as they stream |
@@ -52,7 +52,7 @@ With `--json`, each line is one record of the session, beginning with its header
 Give the job a key through the variable your endpoint reads, and choose the mode explicitly:
 
 ```sh
-oclank exec --mode auto-edit "Update the changelog for this release."
+openclank exec --mode auto-edit "Update the changelog for this release."
 ```
 
-A session file is written for each run in oclank's data directory, which a CI job can keep as an artifact.
+A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact.

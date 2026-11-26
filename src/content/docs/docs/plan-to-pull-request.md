@@ -1,6 +1,6 @@
 ---
 title: "A task from plan to pull request"
-description: "One task end to end: plan it read-only, let oclank implement it, review and fix the result, then commit and open a pull request."
+description: "One task end to end: plan it read-only, let OpenClank implement it, review and fix the result, then commit and open a pull request."
 ---
 
 This walkthrough takes one task through the whole loop. Each step is a command you can also use by itself; see [Commands](../commands/) for all of them.
@@ -79,10 +79,10 @@ The model reads the recent commits and any conventions in `AGENTS.md`, writes th
 /pr
 ```
 
-If you're on the default branch, the model first creates a branch named `oclank/<slug>`. It pushes the branch, reads the commits it adds and the repository's pull request template if there is one, and opens the pull request with `gh`, then gives you its link.
+If you're on the default branch, the model first creates a branch named `openclank/<slug>`. It pushes the branch, reads the commits it adds and the repository's pull request template if there is one, and opens the pull request with `gh`, then gives you its link.
 
 `git push` asks in every mode unless a rule of yours allows it, and a forced push never runs.
 
 ## The same loop, unattended
 
-[`oclank exec`](../headless/) runs one step without the interface, for scripts and CI. Nobody can answer a question there, so choose the mode explicitly.
+[`openclank exec`](../headless/) runs one step without the interface, for scripts and CI. Nobody can answer a question there, so choose the mode explicitly.

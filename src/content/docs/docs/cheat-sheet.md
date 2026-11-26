@@ -9,12 +9,12 @@ One page to keep open. Each section links to the full reference.
 
 | Command | Does |
 | --- | --- |
-| `oclank` | Opens a session in this folder |
-| `oclank --continue` | Continues the newest session in this folder |
-| `oclank --resume <id>` | Continues the session with that id |
-| `oclank setup` | Adds an endpoint and picks a model |
-| `oclank doctor` | Checks what a session needs, without calling a model |
-| `oclank exec "<task>"` | Runs one task without the interface |
+| `openclank` | Opens a session in this folder |
+| `openclank --continue` | Continues the newest session in this folder |
+| `openclank --resume <id>` | Continues the session with that id |
+| `openclank setup` | Adds an endpoint and picks a model |
+| `openclank doctor` | Checks what a session needs, without calling a model |
+| `openclank exec "<task>"` | Runs one task without the interface |
 
 More in the [CLI reference](../cli/).
 
@@ -100,10 +100,10 @@ More in [Headless mode](../headless/).
 
 | File | Holds |
 | --- | --- |
-| `~/.config/oclank/config.toml` | Your settings, endpoints and roles |
-| `~/.config/oclank/rules.toml` | Your permission rules |
-| `~/.config/oclank/AGENTS.md` | Your standing instructions |
+| `~/.config/openclank/config.toml` | Your settings, endpoints and roles |
+| `~/.config/openclank/rules.toml` | Your permission rules |
+| `~/.config/openclank/AGENTS.md` | Your standing instructions |
 | `<repository>/AGENTS.md` | The project's instructions |
-| `<repository>/.oclank/` | The project's skills, agents and stricter rules |
+| `<repository>/.openclank/` | The project's skills, agents and stricter rules |
 
-On Windows, `~/.config/oclank` is `%APPDATA%\oclank`. More in [Configuration](../configuration/).
+On Windows, `~/.config/openclank` is `%APPDATA%\openclank`. More in [Configuration](../configuration/).

@@ -5,9 +5,9 @@ description: "AGENTS.md files as standing instructions, and skills for one kind 
 
 ## AGENTS.md
 
-oclank reads `AGENTS.md` files as standing instructions, the convention many coding tools share. A session starts with:
+OpenClank reads `AGENTS.md` files as standing instructions, the convention many coding tools share. A session starts with:
 
-1. your personal file, `~/.config/oclank/AGENTS.md`, for how you like to work everywhere;
+1. your personal file, `~/.config/openclank/AGENTS.md`, for how you like to work everywhere;
 2. each `AGENTS.md` from the repository's top down to the folder you started in.
 
 An `AGENTS.md` deeper in the repository is added the first time the model reads a file beneath it, so a folder's own conventions arrive when the work reaches it. A file the secret patterns name is never read.
@@ -21,8 +21,8 @@ Instructions are guidance for the model. They can't change what the tools may do
 A skill is a set of instructions for one kind of task, in a `SKILL.md` file in a folder of its own:
 
 ```text
-~/.config/oclank/skills/release-notes/SKILL.md
-<repository>/.oclank/skills/release-notes/SKILL.md
+~/.config/openclank/skills/release-notes/SKILL.md
+<repository>/.openclank/skills/release-notes/SKILL.md
 ```
 
 The file starts with YAML frontmatter, then the instructions:

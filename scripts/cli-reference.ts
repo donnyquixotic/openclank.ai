@@ -1,7 +1,7 @@
-// Writes the CLI reference page from a built `oclank`: the `--help` of the
+// Writes the CLI reference page from a built `openclank`: the `--help` of the
 // program and of every command under it, word for word.
 //
-//   node scripts/cli-reference.ts <path to oclank> <source revision>
+//   node scripts/cli-reference.ts <path to openclank> <source revision>
 
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -10,11 +10,11 @@ const PAGE = 'src/content/docs/docs/cli.md';
 
 const [binary, revision] = process.argv.slice(2);
 if (!binary || !revision) {
-  console.error('usage: cli-reference.ts <path to oclank> <source revision>');
+  console.error('usage: cli-reference.ts <path to openclank> <source revision>');
   process.exit(2);
 }
 
-/** What `oclank <path> --help` prints, without trailing spaces. */
+/** What `openclank <path> --help` prints, without trailing spaces. */
 function help(path: string[]): string {
   const text = execFileSync(binary, [...path, '--help'], {
     encoding: 'utf8',
@@ -57,13 +57,13 @@ function walk(path: string[] = []): Section[] {
 const version = execFileSync(binary, ['--version'], { encoding: 'utf8' }).trim();
 const sections = walk();
 if (sections.length < 2) {
-  console.error('oclank --help listed no commands; the page was not written');
+  console.error('openclank --help listed no commands; the page was not written');
   process.exit(1);
 }
 
 const body = sections
   .map(({ path, text }) => {
-    const name = ['oclank', ...path].join(' ');
+    const name = ['openclank', ...path].join(' ');
     return `## ${name}\n\n\`\`\`text\n${text}\n\`\`\``;
   })
   .join('\n\n');
@@ -72,7 +72,7 @@ writeFileSync(
   PAGE,
   `---
 title: CLI
-description: Every oclank command and option, as the program's own help prints them.
+description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
 This page is written from the program itself: each block is what the command prints for \`--help\`. It was last written from \`${version}\`, at revision \`${revision}\` of the source.

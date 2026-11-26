@@ -2,6 +2,6 @@
 # At launch, replace both lines below with:
 #   User-agent: *
 #   Allow: /
-#   Sitemap: https://oclank.ai/sitemap-index.xml
+#   Sitemap: https://openclank.ai/sitemap-index.xml
 User-agent: *
 Disallow: /

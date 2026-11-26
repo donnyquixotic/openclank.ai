@@ -23,7 +23,7 @@ Build and test commands, layout and conventions belong in [`AGENTS.md`](../instr
 
 ## Keep tasks small
 
-One change per session keeps the context short, the cost down and the diff reviewable. Start a new session for the next task; `oclank --continue` returns to this one.
+One change per session keeps the context short, the cost down and the diff reviewable. Start a new session for the next task; `openclank --continue` returns to this one.
 
 ## Review in a fresh session
 

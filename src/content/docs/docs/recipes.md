@@ -44,12 +44,12 @@ The reviewer [agent](../agents/) sees none of your conversation, only the change
 /pr
 ```
 
-It pushes the branch and opens the pull request. On the default branch it first creates a branch named `oclank/<slug>`. [A task from plan to pull request](../plan-to-pull-request/) walks through the whole loop.
+It pushes the branch and opens the pull request. On the default branch it first creates a branch named `openclank/<slug>`. [A task from plan to pull request](../plan-to-pull-request/) walks through the whole loop.
 
 ## Hand over a whole task
 
 ```sh
-oclank exec --mode full-auto "Run the tests and fix the first failure."
+openclank exec --mode full-auto "Run the tests and fix the first failure."
 ```
 
 Commands run inside the [sandbox](../sandbox/). See [Full-auto](../full-auto/) for what still asks, which a headless run refuses instead.
@@ -68,7 +68,7 @@ The agents run at the same time, each in a checkout of its own. Ctrl+T opens `/t
 ## Review a change in CI
 
 ```sh
-git diff origin/main | oclank exec "Review this change."
+git diff origin/main | openclank exec "Review this change."
 ```
 
 [Headless mode](../headless/) has the options, the JSON output and the exit codes.
@@ -85,13 +85,13 @@ git diff origin/main | oclank exec "Review this change."
 ## Pick up where you left off
 
 ```sh
-oclank --continue
+openclank --continue
 ```
 
 ## Use a cheaper model for the side work
 
 ```toml
-# ~/.config/oclank/config.toml
+# ~/.config/openclank/config.toml
 [roles]
 agents = "local/qwen3-coder"
 ```
@@ -101,7 +101,7 @@ agents = "local/qwen3-coder"
 ## Try it without an account
 
 ```sh
-oclank exec --model echo/echo "Hello."
+openclank exec --model echo/echo "Hello."
 ```
 
 The built-in echo model repeats what you send and costs nothing.
