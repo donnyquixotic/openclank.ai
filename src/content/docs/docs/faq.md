@@ -3,9 +3,9 @@ title: "FAQ"
 description: "Short answers to the questions people ask first."
 ---
 
-## What is oclank?
+## What is OpenClank?
 
-A coding harness for your terminal. You start `oclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow. The name is open clank, shortened.
+A coding harness for your terminal. You start `openclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
 
 ## Which models does it work with?
 
@@ -13,11 +13,11 @@ Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRout
 
 ## Does it need an account or a subscription?
 
-Not with oclank. You bring a key for the endpoint you choose, or run a local model with none. The built-in `echo/echo` model needs neither.
+Not with OpenClank. You bring a key for the endpoint you choose, or run a local model with none. The built-in `echo/echo` model needs neither.
 
 ## What does it cost?
 
-oclank is free and open source, under the Apache 2.0 licence. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
+OpenClank is free and open source, under the Apache 2.0 licence. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
 
 ## Where does it run?
 
@@ -25,7 +25,7 @@ Linux, macOS and Windows, with sandboxed full-auto on all three. See [Platform s
 
 ## Does it collect telemetry?
 
-No. oclank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, and to OpenRouter's public model list when you ask for a refresh. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
+No. OpenClank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, and to OpenRouter's public model list when you ask for a refresh. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
 
 ## Can it run several agents at once?
 
@@ -49,7 +49,7 @@ On your machine, one file each. See [Privacy and data](../privacy/).
 
 ## Something doesn't work. Where do I start?
 
-Run `oclank doctor`, then see [Troubleshooting](../troubleshooting/).
+Run `openclank doctor`, then see [Troubleshooting](../troubleshooting/).
 
 ## How do I report a security problem?
 

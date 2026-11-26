@@ -1,13 +1,13 @@
 ---
 title: Model catalog
-description: The endpoints setup offers and the models oclank ships prices and limits for.
+description: The endpoints setup offers and the models OpenClank ships prices and limits for.
 ---
 
 This page is written from the catalog the program ships, at revision `2372401` of the source. A model that isn't listed still works; see [Models](../models/#the-catalog) for how to give one a price and limits.
 
 ## Endpoints
 
-The endpoints `oclank setup` offers:
+The endpoints `openclank setup` offers:
 
 | Endpoint | Protocol | Address | Key | Key variable |
 | --- | --- | --- | --- | --- |

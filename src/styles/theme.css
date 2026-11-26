@@ -24,17 +24,17 @@
 }
 
 /* Each theme sets Starlight's colours and a few of the site's own:
-   --oclank-accent   the blue
-   --oclank-surface  behind code blocks, the install line and recordings
-   --oclank-edge     the border of the install line and of buttons
+   --openclank-accent   the blue
+   --openclank-surface  behind code blocks, the install line and recordings
+   --openclank-edge     the border of the install line and of buttons
 
    The two selectors never overlap, so a theme takes nothing from the other. */
 
 /* Dark, which is also what shows before the theme is known. */
 :root:not([data-theme='light']) {
-  --oclank-accent: #60a5fa;
-  --oclank-surface: #161616;
-  --oclank-edge: #3d3d3d;
+  --openclank-accent: #60a5fa;
+  --openclank-surface: #161616;
+  --openclank-edge: #3d3d3d;
   --sl-color-white: #fafafa;
   --sl-color-gray-1: #ededed;
   --sl-color-gray-2: #c2c2c2;
@@ -44,8 +44,8 @@
   --sl-color-gray-6: #161616;
   --sl-color-black: #0a0a0a;
   --sl-color-accent-low: #172b4d;
-  --sl-color-accent: var(--oclank-accent);
-  --sl-color-accent-high: var(--oclank-accent);
+  --sl-color-accent: var(--openclank-accent);
+  --sl-color-accent-high: var(--openclank-accent);
   /* Text that sits on the accent. */
   --sl-color-text-invert: #0a0a0a;
   --sl-color-bg-nav: #0a0a0a;
@@ -58,9 +58,9 @@
 /* Light. Starlight names its colours for the dark theme, so here `white` is
    the darkest text and `black` is the page. */
 :root[data-theme='light'] {
-  --oclank-accent: #1d4ed8;
-  --oclank-surface: #f6f6f6;
-  --oclank-edge: #c9c9c9;
+  --openclank-accent: #1d4ed8;
+  --openclank-surface: #f6f6f6;
+  --openclank-edge: #c9c9c9;
   --sl-color-white: #0a0a0a;
   --sl-color-gray-1: #1a1a1a;
   --sl-color-gray-2: #333333;
@@ -71,8 +71,8 @@
   --sl-color-gray-7: #f6f6f6;
   --sl-color-black: #ffffff;
   --sl-color-accent-low: #dbeafe;
-  --sl-color-accent: var(--oclank-accent);
-  --sl-color-accent-high: var(--oclank-accent);
+  --sl-color-accent: var(--openclank-accent);
+  --sl-color-accent-high: var(--openclank-accent);
   --sl-color-text-invert: #ffffff;
   --sl-color-bg-nav: #ffffff;
   --sl-color-bg-sidebar: #ffffff;
@@ -83,7 +83,7 @@
 
 /* The current page in the sidebar is the accent on a faint tint. */
 #starlight__sidebar a[aria-current='page'] {
-  color: var(--oclank-accent);
+  color: var(--openclank-accent);
   background-color: var(--sl-color-bg-inline-code);
 }
 
@@ -102,7 +102,7 @@
   color: var(--sl-color-white);
 }
 :focus-visible {
-  outline: 2px solid var(--oclank-accent);
+  outline: 2px solid var(--openclank-accent);
 }
 
 /* A recording of the terminal, in a page or on the landing page:
@@ -120,7 +120,7 @@
   margin-block: 1.5rem;
   border: 1px solid var(--sl-color-hairline);
   border-radius: 0.5rem;
-  background: var(--oclank-surface);
+  background: var(--openclank-surface);
   overflow: hidden;
 }
 .recording video {
@@ -140,7 +140,7 @@
   justify-content: center;
   aspect-ratio: 16 / 9;
   border-style: dashed;
-  border-color: var(--oclank-edge);
+  border-color: var(--openclank-edge);
 }
 .recording[data-pending] figcaption {
   max-width: 32rem;
@@ -159,49 +159,49 @@
   color: var(--sl-color-gray-3);
 }
 
-/* The clank. The wordmark's o rolls into the c like a wheel: it turns about
+/* The clank. The wordmark's O rolls into the p like a wheel: it turns about
    its own centre and travels sideways by the matching distance, so its
-   lowest point stays on the line the other letters stand on. At 21.5 degrees
-   it touches the c, which gives a little and springs back, and the o rolls
+   lowest point stays on the line the other letters stand on. At 15 degrees
+   it touches the p, which gives a little and springs back, and the O rolls
    home, a touch past upright before it settles.
 
    Each wordmark sets --roll and --give in its own units, and a script adds
-   `clank` once the pointer has rested on it. On the 404 page the o falls out
-   after the knock, so a script moves the o there and adds `knocked` for the
-   c alone. Anyone who asked their system for less motion sees none of it. */
+   `clank` once the pointer has rested on it. On the 404 page the O falls out
+   after the knock, so a script moves the O there and adds `knocked` for the
+   p alone. Anyone who asked their system for less motion sees none of it. */
 @media (prefers-reduced-motion: no-preference) {
   .clank .o {
-    animation: oclank-clank 0.95s both;
+    animation: openclank-clank 0.95s both;
   }
-  .clank .c {
-    animation: oclank-give 0.55s 0.266s both;
+  .clank .p {
+    animation: openclank-give 0.55s 0.266s both;
   }
-  .knocked .c {
-    animation: oclank-give 0.55s both;
+  .knocked .p {
+    animation: openclank-give 0.55s both;
   }
 }
-@keyframes oclank-clank {
+@keyframes openclank-clank {
   0% {
     transform: translateX(0) rotate(0deg);
     animation-timing-function: cubic-bezier(0.55, 0, 1, 0.5);
   }
   28% {
-    transform: translateX(var(--roll)) rotate(21.5deg);
+    transform: translateX(var(--roll)) rotate(15deg);
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
   }
   72% {
-    transform: translateX(calc(var(--roll) * -0.07)) rotate(-1.5deg);
+    transform: translateX(calc(var(--roll) * -0.07)) rotate(-1.05deg);
     animation-timing-function: ease-in-out;
   }
   88% {
-    transform: translateX(calc(var(--roll) * 0.02)) rotate(0.45deg);
+    transform: translateX(calc(var(--roll) * 0.02)) rotate(0.3deg);
     animation-timing-function: ease-in-out;
   }
   100% {
     transform: translateX(0) rotate(0deg);
   }
 }
-@keyframes oclank-give {
+@keyframes openclank-give {
   0% {
     transform: translateX(0);
     animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);

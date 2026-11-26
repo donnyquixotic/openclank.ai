@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: What changed in each oclank release.
+description: What changed in each OpenClank release.
 ---
 
-oclank has no released version yet. The first release will be v0.1.0.
+OpenClank has no released version yet. The first release will be v0.1.0.

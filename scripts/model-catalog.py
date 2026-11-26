@@ -38,7 +38,7 @@ def yes(value):
 lines = [
     "---",
     "title: Model catalog",
-    "description: The endpoints setup offers and the models oclank ships prices and limits for.",
+    "description: The endpoints setup offers and the models OpenClank ships prices and limits for.",
     "---",
     "",
     "This page is written from the catalog the program ships, at revision "
@@ -47,7 +47,7 @@ lines = [
     "",
     "## Endpoints",
     "",
-    "The endpoints `oclank setup` offers:",
+    "The endpoints `openclank setup` offers:",
     "",
     "| Endpoint | Protocol | Address | Key | Key variable |",
     "| --- | --- | --- | --- | --- |",

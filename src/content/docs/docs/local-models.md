@@ -1,16 +1,16 @@
 ---
 title: "Ollama and local servers"
-description: "Run oclank against Ollama, llama.cpp, vLLM or any other server on your own machine."
+description: "Run OpenClank against Ollama, llama.cpp, vLLM or any other server on your own machine."
 ---
 
-A local server needs no key and costs nothing per token. Ollama, llama.cpp and vLLM all speak the OpenAI chat-completions protocol, which is all oclank needs.
+A local server needs no key and costs nothing per token. Ollama, llama.cpp and vLLM all speak the OpenAI chat-completions protocol, which is all OpenClank needs.
 
 ## Set it up
 
-Run `oclank setup` and choose "Ollama" or "A local server". Or add the endpoint yourself, with its address and no key:
+Run `openclank setup` and choose "Ollama" or "A local server". Or add the endpoint yourself, with its address and no key:
 
 ```toml
-# ~/.config/oclank/config.toml
+# ~/.config/openclank/config.toml
 [endpoints.ollama]
 protocol = "openai_compatible"
 base_url = "http://127.0.0.1:11434/v1"
@@ -32,7 +32,7 @@ base_url = "http://127.0.0.1:8080/v1"
 
 ## Giving it limits and a price
 
-A local model isn't in the catalog, so its cost shows as "price unknown" and oclank doesn't know its context. Add an entry:
+A local model isn't in the catalog, so its cost shows as "price unknown" and OpenClank doesn't know its context. Add an entry:
 
 ```toml
 [[models]]
@@ -54,10 +54,10 @@ A local model suits the [`agents` role](../models/#roles), which keeps exploring
 agents = "local/qwen3-coder"
 ```
 
-## Trying oclank with no server at all
+## Trying OpenClank with no server at all
 
 `echo/echo` is built in: it repeats what you send, needs no endpoint and costs nothing.
 
 ```sh
-oclank exec --model echo/echo "Hello."
+openclank exec --model echo/echo "Hello."
 ```

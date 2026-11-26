@@ -1,14 +1,14 @@
 ---
 title: "Install"
-description: "Install oclank on Linux, macOS or Windows, update it, or build it from source."
+description: "Install OpenClank on Linux, macOS or Windows, update it, or build it from source."
 ---
 
-oclank is one program, `oclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and arm64).
+OpenClank is one program, `openclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and arm64).
 
 ## macOS and Linux
 
 ```sh
-curl -fsSL https://oclank.ai/install.sh | sh
+curl -fsSL https://openclank.ai/install.sh | sh
 ```
 
 The script:
@@ -16,7 +16,7 @@ The script:
 1. works out your platform, and names it if there's no release for it;
 2. downloads the release's `SHA256SUMS` and the archive for your platform;
 3. checks the archive against its sum, and installs nothing if they differ;
-4. puts `oclank` in `~/.local/bin`, replacing an older one only once the new one has been checked;
+4. puts `openclank` in `~/.local/bin`, replacing an older one only once the new one has been checked;
 5. prints the version it installed.
 
 If `~/.local/bin` isn't on your `PATH`, the script prints the one line that adds it for your shell, naming the shell's startup file. It doesn't edit the file itself. On Ubuntu, `~/.profile` adds `~/.local/bin` once the folder exists, so logging in again also works.
@@ -24,8 +24,8 @@ If `~/.local/bin` isn't on your `PATH`, the script prints the one line that adds
 Then check it in a new terminal:
 
 ```sh
-oclank --version
-oclank doctor
+openclank --version
+openclank doctor
 ```
 
 ## Windows
@@ -33,10 +33,10 @@ oclank doctor
 In PowerShell:
 
 ```powershell
-irm https://oclank.ai/install.ps1 | iex
+irm https://openclank.ai/install.ps1 | iex
 ```
 
-The script does the same five things, and puts `oclank.exe` in `~\.local\bin`. If that folder isn't on your `PATH`, it prints the line that adds it for your user; open a new terminal afterwards.
+The script does the same five things, and puts `openclank.exe` in `~\.local\bin`. If that folder isn't on your `PATH`, it prints the line that adds it for your user; open a new terminal afterwards.
 
 The Windows binary isn't signed, so SmartScreen may warn about one downloaded in a browser. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
 
@@ -46,22 +46,22 @@ Full-auto's sandbox needs a recent Windows 11; [Platform support](../platforms/#
 
 | Variable | What it does |
 | --- | --- |
-| `OCLANK_INSTALL_DIR` | Installs into this folder instead of `~/.local/bin` |
-| `OCLANK_VERSION` | Installs this version, such as `0.1.0`, instead of the latest |
+| `OPENCLANK_INSTALL_DIR` | Installs into this folder instead of `~/.local/bin` |
+| `OPENCLANK_VERSION` | Installs this version, such as `0.1.0`, instead of the latest |
 
 For example:
 
 ```sh
-curl -fsSL https://oclank.ai/install.sh | OCLANK_INSTALL_DIR=~/bin sh
+curl -fsSL https://openclank.ai/install.sh | OPENCLANK_INSTALL_DIR=~/bin sh
 ```
 
 ```powershell
-$env:OCLANK_INSTALL_DIR = "$HOME\bin"; irm https://oclank.ai/install.ps1 | iex
+$env:OPENCLANK_INSTALL_DIR = "$HOME\bin"; irm https://openclank.ai/install.ps1 | iex
 ```
 
 ## Updating
 
-Run the install line again. It replaces `oclank` in place, and a failed download or a mismatched sum leaves the working install as it was.
+Run the install line again. It replaces `openclank` in place, and a failed download or a mismatched sum leaves the working install as it was.
 
 ## Building from source
 
@@ -70,7 +70,7 @@ With a Rust toolchain:
 ```sh
 git clone https://github.com/donnyquixotic/openclank
 cd openclank
-cargo install --locked --path crates/oclank
+cargo install --locked --path crates/openclank
 ```
 
 Build inside the repository on Windows too: its Cargo configuration is what keeps the sandbox's diagnostic events on your machine, and a Windows build without that setting fails rather than route them elsewhere.
@@ -78,12 +78,12 @@ Build inside the repository on Windows too: its Cargo configuration is what keep
 ## Shell completions
 
 ```sh
-oclank completion bash > ~/.local/share/bash-completion/completions/oclank
-oclank completion zsh  > "${fpath[1]}/_oclank"
-oclank completion fish > ~/.config/fish/completions/oclank.fish
+openclank completion bash > ~/.local/share/bash-completion/completions/openclank
+openclank completion zsh  > "${fpath[1]}/_openclank"
+openclank completion fish > ~/.config/fish/completions/openclank.fish
 ```
 
-`oclank completion` also prints scripts for elvish and PowerShell.
+`openclank completion` also prints scripts for elvish and PowerShell.
 
 ## Uninstalling
 

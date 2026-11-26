@@ -1,16 +1,16 @@
 ---
 title: "Troubleshooting"
-description: "What oclank doctor checks, and what to do about common failures."
+description: "What openclank doctor checks, and what to do about common failures."
 ---
 
-## oclank doctor
+## openclank doctor
 
-`oclank doctor` checks what a session needs, without calling a model, and says what works on this machine:
+`openclank doctor` checks what a session needs, without calling a model, and says what works on this machine:
 
 ```text
-ok    configuration        /home/you/.config/oclank/config.toml
+ok    configuration        /home/you/.config/openclank/config.toml
 ok    model                openrouter/anthropic/claude-sonnet-5.5
-ok    data                 /home/you/.local/share/oclank
+ok    data                 /home/you/.local/share/openclank
 note  commands             available; Ctrl-C and a timeout stop the command's process group
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ok    file tools           available
@@ -23,19 +23,19 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| `no configuration at ...` | Setup hasn't run | Run `oclank setup` |
-| `no model chosen: set model in ..., or pass --model` | The file has no `model` | Run `oclank setup`, or add `model = "endpoint/model"` |
+| `no configuration at ...` | Setup hasn't run | Run `openclank setup` |
+| `no model chosen: set model in ..., or pass --model` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
 | A problem naming `config.toml` and a key | The file has an unknown key or a wrong value | Fix that key; the message names it |
-| `... is not trusted; nothing was started` | You answered no to the trust question | Start `oclank` there again and answer `y` |
-| `no earlier session in ...` | `--continue` found no session in this folder | Start a new one with `oclank` |
-| `session <id> belongs to <folder>` | `--resume` named another folder's session | Run `oclank --resume <id>` from that folder |
+| `... is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and answer `y` |
+| `no earlier session in ...` | `--continue` found no session in this folder | Start a new one with `openclank` |
+| `session <id> belongs to <folder>` | `--resume` named another folder's session | Run `openclank --resume <id>` from that folder |
 
 ## Keys and endpoints
 
 | You see | Why | What to do |
 | --- | --- | --- |
 | `no keychain can be reached` | No system keychain, as on a server or in a container | Keep the key in a variable (`key = { env = "NAME" }`), or let setup keep it in a file only you can read |
-| The model doesn't answer, or a 401 | A wrong or expired key | Run `oclank setup` again for that endpoint |
+| The model doesn't answer, or a 401 | A wrong or expired key | Run `openclank setup` again for that endpoint |
 | A request fails behind a company proxy | Requests don't reach the endpoint | Set `HTTPS_PROXY`, and `NO_PROXY` for local servers |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
@@ -43,7 +43,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Full-auto won't start: the sandbox failed | On Linux, bubblewrap is missing or can't create namespaces | Install bubblewrap from your distribution; `oclank doctor` shows the error |
+| Full-auto won't start: the sandbox failed | On Linux, bubblewrap is missing or can't create namespaces | Install bubblewrap from your distribution; `openclank doctor` shows the error |
 | Full-auto won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
 | An agent's work wasn't applied | A file it changed no longer matches the commit the agent started from | The message names its checkout and branch: commit there and merge the branch, or copy from its folder |
 | Full-auto won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
@@ -57,7 +57,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 | Your shell's earlier output is gone after a resize | The conversation is written again at the new width, which clears the screen | Expected; use the [fullscreen view](../sessions/#the-fullscreen-view) to keep it |
 | Dragging selects nothing | The fullscreen view captures the mouse | Hold Shift (Option in iTerm2, Fn in Terminal.app) |
 | The terminal's search finds nothing | In fullscreen, the conversation isn't in the scrollback | Switch Screen to scrollback in `/config` |
-| Stray characters when the mouse moves, after `oclank` was killed | Nothing restored the terminal | Run `reset` |
+| Stray characters when the mouse moves, after `openclank` was killed | Nothing restored the terminal | Run `reset` |
 
 ## MCP servers
 
@@ -69,4 +69,4 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 ## Reporting a problem
 
-Each session is kept as a file in the data directory, under `sessions/`. Attaching that file, and `oclank doctor`'s output, to an issue shows what happened; keys are never written to it.
+Each session is kept as a file in the data directory, under `sessions/`. Attaching that file, and `openclank doctor`'s output, to an issue shows what happened; keys are never written to it.

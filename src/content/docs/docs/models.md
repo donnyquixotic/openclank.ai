@@ -3,11 +3,11 @@ title: "Models"
 description: "Endpoints and keys, the model catalog and its prices, effort, roles and local models."
 ---
 
-oclank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with Anthropic's Messages API. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
+OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with Anthropic's Messages API. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
 
 ## Endpoints
 
-`oclank setup` adds one for you. In `config.toml` an endpoint looks like this:
+`openclank setup` adds one for you. In `config.toml` an endpoint looks like this:
 
 ```toml
 model = "openrouter/anthropic/claude-sonnet-5.5"
@@ -37,15 +37,15 @@ A key is never written into `config.toml`, never shown on screen, and never sent
 | Where | Chooses |
 | --- | --- |
 | `model` in `config.toml` | The default |
-| `OCLANK_MODEL` | Over the default, for a shell or a script |
-| `--model` on `oclank exec` | Over both, for one run |
+| `OPENCLANK_MODEL` | Over the default, for a shell or a script |
+| `--model` on `openclank exec` | Over both, for one run |
 | `/model` in a session | From the next turn on |
 
 `/models` lists the models you can switch to, each with its price per million tokens and its context. `/model` opens the same list to pick from; `/model <name>` switches at once, and Tab completes the name.
 
 ## The catalog
 
-oclank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `oclank models refresh` updates OpenRouter's list from OpenRouter.
+OpenClank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `openclank models refresh` updates OpenRouter's list from OpenRouter.
 
 A model that isn't in the catalog still works; its cost shows as "price unknown". To give it a price and limits, add an entry:
 
@@ -85,4 +85,4 @@ A role left out falls back: the reviewer to the agents model, then to the sessio
 
 ## Local models
 
-Ollama and servers such as llama.cpp or vLLM speak the OpenAI protocol. Choose "Ollama" or "A local server" in `oclank setup`, or add an endpoint with its `base_url` and no key. Pick a model that supports tool calls, and give it enough context: Ollama's default context is small, so set `OLLAMA_CONTEXT_LENGTH` for its server.
+Ollama and servers such as llama.cpp or vLLM speak the OpenAI protocol. Choose "Ollama" or "A local server" in `openclank setup`, or add an endpoint with its `base_url` and no key. Pick a model that supports tool calls, and give it enough context: Ollama's default context is small, so set `OLLAMA_CONTEXT_LENGTH` for its server.

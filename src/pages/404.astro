@@ -1,11 +1,11 @@
 ---
-// The page for an address that leads nowhere: the wordmark loses its o. It
-// starts as the plain word, as on the landing page. Then the o rolls into
-// the c and knocks it, as in the clank, but instead of rolling back it drops
+// The page for an address that leads nowhere: the wordmark loses its O. It
+// starts as the plain word, as on the landing page. Then the O rolls into
+// the p and knocks it, as in the clank, but instead of rolling back it drops
 // out, falls over and rocks to rest on its side, once.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
-const letters = ['l', 'a', 'n', 'k'];
+const letters = ['e', 'n', 'C', 'l', 'a', 'n', 'k'];
 ---
 
 <StarlightPage
@@ -16,9 +16,9 @@ const letters = ['l', 'a', 'n', 'k'];
   }}
 >
   <div class="lost not-content">
-    <svg id="lost-mark" class="wordmark" viewBox="0 0 520 190" role="img" aria-label="clank, with its o fallen out">
-      <text id="lost-o" class="o" x="125.9" y="100">o</text>
-      <text class="c" x="174" y="100">c</text>
+    <svg id="lost-mark" class="wordmark" viewBox="0 0 570 190" role="img" aria-label="penClank, with its O fallen out">
+      <text id="lost-o" class="o" x="125.9" y="100">O</text>
+      <text class="p" x="174" y="100">p</text>
       {letters.map((letter, index) => (
         <text x={222.16 + 48.16 * index} y="100">{letter}</text>
       ))}
@@ -54,11 +54,13 @@ const letters = ['l', 'a', 'n', 'k'];
     color: var(--sl-color-white);
   }
   .wordmark {
-    width: min(32.5rem, 100%);
+    width: min(35.625rem, 100%);
     height: auto;
     overflow: visible;
-    margin-inline-start: max(-7.875rem, -24.2%);
-    /* How far the c gives when the o knocks it; theme.css has the motion. */
+    /* The pull stops short of lining the O up with the text below: it leaves
+       the room the O needs to lie in, to the left, once it has fallen. */
+    margin-inline-start: max(-4.75rem, -13.3%);
+    /* How far the p gives when the O knocks it; theme.css has the motion. */
     --give: 2.6px;
   }
   .wordmark text {
@@ -68,16 +70,16 @@ const letters = ['l', 'a', 'n', 'k'];
     font-size: 80px;
     fill: var(--sl-color-white);
   }
-  /* The page arrives with the o in its place, so nothing jumps before the
+  /* The page arrives with the O in its place, so nothing jumps before the
      script starts; the script moves it about its own centre. For anyone who
      asked their system for less motion it simply lies where it fell. */
   .wordmark .o {
     transform-box: view-box;
-    transform-origin: 150px 78px;
+    transform-origin: 150px 70.9px;
   }
   @media (prefers-reduced-motion: reduce) {
     .wordmark .o {
-      transform: translate(-34.79px, 74.75px) rotate(-90deg);
+      transform: translate(-41.42px, 81.63px) rotate(-90deg);
     }
   }
   p {
@@ -99,18 +101,18 @@ const letters = ['l', 'a', 'n', 'k'];
 </style>
 
 <script>
-  // How far below its centre the o reaches when it is turned over to the left,
-  // measured from the letter itself every five degrees: upright first, lying
-  // on its side at ninety, upside down at the end.
+  // How far below its centre the O reaches when it is turned over to the left,
+  // measured from the letter's outline every five degrees: upright first,
+  // lying on its side at ninety, upside down at the end.
   const REACH = [
-    23.13, 23.13, 23.19, 23.19, 23.19, 23.13, 23, 22.88, 22.69, 22.5,
-    22.25, 22, 21.69, 21.38, 21.06, 20.81, 20.56, 20.38, 20.25, 20.31,
-    20.44, 20.69, 20.94, 21.19, 21.44, 21.75, 22, 22.19, 22.38, 22.56,
-    22.69, 22.75, 22.81, 22.81, 22.81, 22.81, 22.81,
+    30.25, 30.24, 30.18, 30.04, 29.81, 29.48, 29.04, 28.5, 27.88, 27.16,
+    26.37, 25.52, 24.62, 23.7, 22.81, 21.96, 21.24, 20.7, 20.49, 20.7,
+    21.22, 21.95, 22.79, 23.69, 24.61, 25.51, 26.37, 27.17, 27.88, 28.51,
+    29.03, 29.45, 29.76, 30, 30.15, 30.23, 30.25,
   ];
   const STEP = 5;
 
-  // How far the o's centre has moved sideways by each of those angles when it
+  // How far the O's centre has moved sideways by each of those angles when it
   // rolls without slipping.
   const ROLLED = [0];
   for (let i = 1; i < REACH.length; i++) {
@@ -124,12 +126,12 @@ const letters = ['l', 'a', 'n', 'k'];
     return table[i] + (table[i + 1] - table[i]) * (place - i);
   }
 
-  // Where the o is, `time` seconds after it lets go: it drops from its place
+  // Where the O is, `time` seconds after it lets go: it drops from its place
   // in the word, hits the floor, falls over to the left, rocks on its side and
   // comes to rest there. Its lowest point stays on the floor from the moment
   // it lands.
   function fallen(time: number) {
-    const TOP = 78, FLOOR = 173, DROP = 0.38, END = 2.1;
+    const TOP = 70.88, FLOOR = 173, DROP = 0.38, END = 2.1;
     if (time < DROP) {
       return { dx: 0, dy: (FLOOR - at(REACH, 0) - TOP) * (time / DROP) ** 2, turn: 0 };
     }
@@ -138,11 +140,11 @@ const letters = ['l', 'a', 'n', 'k'];
     return { dx: -at(ROLLED, turn), dy: FLOOR - at(REACH, turn) - TOP, turn };
   }
 
-  // Where the o is, `time` seconds after the page is ready. It waits a beat,
-  // rolls into the c as in the clank, and from the knock it falls, giving back
+  // Where the O is, `time` seconds after the page is ready. It waits a beat,
+  // rolls into the p as in the clank, and from the knock it falls, giving back
   // the ground it rolled and its lean as it starts to drop. `knocked` is true
-  // from the moment it touches the c.
-  const HOLD = 0.7, ROLL = 0.26, REACHED = 8.8, LEAN = 21.5, BACK = 0.22;
+  // from the moment it touches the p.
+  const HOLD = 0.7, ROLL = 0.26, REACHED = 8, LEAN = 15, BACK = 0.22;
   function lost(time: number) {
     const moving = time - HOLD;
     if (moving < 0) return { dx: 0, dy: 0, turn: 0, knocked: false };
@@ -159,14 +161,14 @@ const letters = ['l', 'a', 'n', 'k'];
   const mark = document.getElementById('lost-mark');
   const o = document.getElementById('lost-o');
 
-  // Under reduced motion the stylesheet has already laid the o where it fell.
+  // Under reduced motion the stylesheet has already laid the O where it fell.
   if (mark && o && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.fonts.ready.then(() => {
       const start = performance.now();
       const frame = (now: number) => {
         const time = (now - start) / 1000;
         const to = lost(time);
-        // The c gives once, from the knock; theme.css has that motion.
+        // The p gives once, from the knock; theme.css has that motion.
         if (to.knocked) mark.classList.add('knocked');
         o.style.transform = `translate(${to.dx.toFixed(2)}px, ${to.dy.toFixed(2)}px) rotate(${(-to.turn).toFixed(2)}deg)`;
         if (time < HOLD + ROLL + 2.1) requestAnimationFrame(frame);

@@ -1,6 +1,6 @@
-# oclank.ai
+# openclank.ai
 
-The website and documentation for [oclank](https://github.com/donnyquixotic/openclank) (open clank), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
+The website and documentation for [OpenClank](https://github.com/donnyquixotic/openclank), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
 
 ## Run it
 
@@ -35,7 +35,7 @@ npm run preview  # serves dist/
 
 ## Writing pages
 
-- A page is written from the product as built, checked against `oclank --help`, the code and its tests.
+- A page is written from the product as built, checked against `openclank --help`, the code and its tests.
 - Each page starts with front matter that gives its `title` and `description`. The title is the page's heading, so the text has no `#` heading of its own.
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
@@ -64,12 +64,12 @@ Four files come from the source repository and are never edited by hand:
 
 | File | Written from |
 | --- | --- |
-| `src/content/docs/docs/cli.md` | The `--help` of `oclank` and of each of its commands |
+| `src/content/docs/docs/cli.md` | The `--help` of `openclank` and of each of its commands |
 | `src/content/docs/docs/model-catalog.md` | The catalog the program ships |
 | `public/install.sh` | The source's `install.sh` |
 | `public/install.ps1` | The source's `install.ps1` |
 
-To write them again, run the Reference workflow from the Actions tab with a branch, tag or commit of the source repository. The workflow builds `oclank` at that ref, writes the files and pushes the result to the `docs/reference` branch, where a pull request brings it to `main`.
+To write them again, run the Reference workflow from the Actions tab with a branch, tag or commit of the source repository. The workflow builds `openclank` at that ref, writes the files and pushes the result to the `docs/reference` branch, where a pull request brings it to `main`.
 
 The workflow reads the source repository with the `SOURCE_REPO_TOKEN` secret, a token that can only read that repository's contents.
 

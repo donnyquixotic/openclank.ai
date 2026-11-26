@@ -8,10 +8,10 @@ In [full-auto](../full-auto/), commands run inside the operating system's sandbo
 ## What a sandboxed command can do
 
 - **Write** only the workspace and the session's temp directory, which is the command's `$TMPDIR`, or `$env:TEMP` on Windows. Everything else is read-only.
-- **Not write** the workspace's `.git` and `.oclank`, or oclank's own files, even inside the workspace. A command doesn't run when the path to one of these goes through a link it could change.
+- **Not write** the workspace's `.git` and `.openclank`, or OpenClank's own files, even inside the workspace. A command doesn't run when the path to one of these goes through a link it could change.
 - **Reach no network,** unless you turn it on, and no other program's local socket either way. On Windows a sandboxed command keeps its own windows and reaches no other program's.
 
-The file tools are separate from the sandbox: they follow the mode and the rules, and can write `.oclank`.
+The file tools are separate from the sandbox: they follow the mode and the rules, and can write `.openclank`.
 
 An [agent](../agents/#a-checkout-of-its-own) that works in a checkout of its own has a sandbox of its own, in which that checkout is the workspace.
 
@@ -22,7 +22,7 @@ The model marks a command that needs more than the sandbox gives as one to run o
 ## The network
 
 ```toml
-# ~/.config/oclank/config.toml
+# ~/.config/openclank/config.toml
 [sandbox]
 network = true
 ```
@@ -31,7 +31,7 @@ With the network on, sandboxed commands share your network and can reach servers
 
 ## Without a sandbox
 
-Switching to full-auto first runs one command in the sandbox; if that fails, the session stays in its mode and says why. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. `oclank doctor` shows whether the sandbox works on your machine:
+Switching to full-auto first runs one command in the sandbox; if that fails, the session stays in its mode and says why. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. `openclank doctor` shows whether the sandbox works on your machine:
 
 ```text
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap

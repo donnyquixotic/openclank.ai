@@ -1,8 +1,8 @@
 ---
 // The header's title: the wordmark as text, linking home, followed by the
 // documentation's sections. The wordmark stands as a plain word. Rest the
-// pointer on it for a second, or bring the keyboard's focus to it, and the o
-// rolls into the c, knocks it and rolls back: the clank. The script below
+// pointer on it for a second, or bring the keyboard's focus to it, and the O
+// rolls into the p, knocks it and rolls back: the clank. The script below
 // also runs the landing page's large wordmark, which carries the same
 // `data-clank` mark; the motion itself is in theme.css.
 //
@@ -15,8 +15,8 @@ const current = placeOf(here)?.section;
 const onChangelog = here === '/changelog/';
 ---
 
-<a href="/" class="site-title" aria-label="oclank, home" data-clank>
-  <span class="o" aria-hidden="true">o</span><span class="c" aria-hidden="true">c</span><span aria-hidden="true">lank</span>
+<a href="/" class="site-title" aria-label="OpenClank, home" data-clank>
+  <span class="o" aria-hidden="true">O</span><span class="p" aria-hidden="true">p</span><span aria-hidden="true">enClank</span>
 </a>
 <nav class="section-links" aria-label="Sections">
   {
@@ -38,18 +38,18 @@ const onChangelog = here === '/changelog/';
     color: var(--sl-color-white);
     text-decoration: none;
     white-space: nowrap;
-    /* How far the o rolls to reach the c, and how far the c gives. */
-    --roll: 0.11em;
+    /* How far the O rolls to reach the p, and how far the p gives. */
+    --roll: 0.1em;
     --give: 0.0325em;
   }
   .site-title span {
     display: inline-block;
   }
-  /* The o turns about its own centre; the line height fixes where that
+  /* The O turns about its own centre; the line height fixes where that
      centre is within the letter's box. */
   .site-title .o {
     line-height: 1;
-    transform-origin: 50% 0.571em;
+    transform-origin: 50% 0.48em;
   }
   /* Shown where the header has room; a phone has them above the sidebar. */
   .section-links {
@@ -101,7 +101,7 @@ const onChangelog = here === '/changelog/';
     mark.addEventListener('blur', cancel);
     // It clanks once. The pointer has to leave and come back for another.
     mark.addEventListener('animationend', (event) => {
-      if ((event as AnimationEvent).animationName === 'oclank-clank') mark.classList.remove('clank');
+      if ((event as AnimationEvent).animationName === 'openclank-clank') mark.classList.remove('clank');
     });
   }
 </script>

@@ -4,15 +4,15 @@ import { sidebar } from './src/sidebar.ts';
 import { codeThemes } from './src/styles/code-themes.ts';
 
 export default defineConfig({
-  site: 'https://oclank.ai',
+  site: 'https://openclank.ai',
   // Pages link to each other as `../page/`, which resolves only when every
   // page's address ends in a slash.
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'oclank',
+      title: 'OpenClank',
       description:
-        'oclank (open clank) is a model-agnostic coding harness for your terminal, written in Rust.',
+        'OpenClank is a model-agnostic coding harness for your terminal, written in Rust.',
       // English is served without a prefix. A translation is a folder beside
       // the English pages, named for its language, and a `locales` entry.
       defaultLocale: 'root',
@@ -40,17 +40,17 @@ export default defineConfig({
         styleOverrides: {
           borderRadius: '0.375rem',
           borderColor: 'var(--sl-color-hairline)',
-          codeBackground: 'var(--oclank-surface)',
+          codeBackground: 'var(--openclank-surface)',
           codeFontFamily: 'var(--sl-font-mono)',
           frames: {
             frameBoxShadowCssValue: 'none',
-            editorTabBarBackground: 'var(--oclank-surface)',
+            editorTabBarBackground: 'var(--openclank-surface)',
             editorTabBarBorderBottomColor: 'var(--sl-color-hairline)',
-            editorActiveTabBackground: 'var(--oclank-surface)',
+            editorActiveTabBackground: 'var(--openclank-surface)',
             editorActiveTabIndicatorTopColor: 'transparent',
             editorActiveTabIndicatorBottomColor: 'transparent',
-            terminalBackground: 'var(--oclank-surface)',
-            terminalTitlebarBackground: 'var(--oclank-surface)',
+            terminalBackground: 'var(--openclank-surface)',
+            terminalTitlebarBackground: 'var(--openclank-surface)',
             terminalTitlebarBorderBottomColor: 'var(--sl-color-hairline)',
           },
         },

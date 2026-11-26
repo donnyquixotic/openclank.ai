@@ -3,7 +3,7 @@ title: "Configuration"
 description: "Every key in config.toml and rules.toml, and the environment variables."
 ---
 
-Your settings live in `~/.config/oclank/config.toml`, which `oclank setup` writes and `/config` edits, keeping your comments. A repository can't set any of them: its `.oclank/config.toml` takes only the rules described in [Permissions](../permissions/).
+Your settings live in `~/.config/openclank/config.toml`, which `openclank setup` writes and `/config` edits, keeping your comments. A repository can't set any of them: its `.openclank/config.toml` takes only the rules described in [Permissions](../permissions/).
 
 ## config.toml
 
@@ -45,7 +45,7 @@ args = ["stdio"]
 | `[sandbox] network` | `false` | Whether sandboxed commands share your network | [The sandbox](../sandbox/#the-network) |
 | `[mcp_servers.<name>]` | none | An MCP server to start with each session | [MCP servers](../mcp/) |
 
-An unknown key, a value of the wrong kind or a model that names a missing endpoint stops oclank at start, with the file and the problem named. `oclank doctor` checks the file too.
+An unknown key, a value of the wrong kind or a model that names a missing endpoint stops OpenClank at start, with the file and the problem named. `openclank doctor` checks the file too.
 
 ## /config
 
@@ -53,18 +53,18 @@ An unknown key, a value of the wrong kind or a model that names a missing endpoi
 
 ## rules.toml
 
-`~/.config/oclank/rules.toml` holds your permission rules: `allow`, `ask` and `deny` command prefixes, and the `fetch` hosts `web_fetch` reaches without asking. See [Permissions](../permissions/#rules).
+`~/.config/openclank/rules.toml` holds your permission rules: `allow`, `ask` and `deny` command prefixes, and the `fetch` hosts `web_fetch` reaches without asking. See [Permissions](../permissions/#rules).
 
 ## Environment variables
 
 | Variable | What it does |
 | --- | --- |
-| `OCLANK_MODEL` | The model, over `model` in the file |
-| `OCLANK_CONFIG_DIR` | Where the configuration lives, instead of `~/.config/oclank` (`%APPDATA%\oclank` on Windows) |
-| `OCLANK_DATA_DIR` | Where sessions and other data live, instead of `~/.local/share/oclank` (`~/Library/Application Support/oclank` on macOS, `%APPDATA%\oclank` on Windows) |
-| `OCLANK_NO_KEYCHAIN` | Set to use no system keychain, as in CI or a container |
+| `OPENCLANK_MODEL` | The model, over `model` in the file |
+| `OPENCLANK_CONFIG_DIR` | Where the configuration lives, instead of `~/.config/openclank` (`%APPDATA%\openclank` on Windows) |
+| `OPENCLANK_DATA_DIR` | Where sessions and other data live, instead of `~/.local/share/openclank` (`~/Library/Application Support/openclank` on macOS, `%APPDATA%\openclank` on Windows) |
+| `OPENCLANK_NO_KEYCHAIN` | Set to use no system keychain, as in CI or a container |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | The proxy for requests to model endpoints and for `web_fetch`, in either case |
-| `XDG_CONFIG_HOME` | Honored on Linux and macOS when `OCLANK_CONFIG_DIR` isn't set |
-| `XDG_DATA_HOME` | Honored on Linux when `OCLANK_DATA_DIR` isn't set |
+| `XDG_CONFIG_HOME` | Honored on Linux and macOS when `OPENCLANK_CONFIG_DIR` isn't set |
+| `XDG_DATA_HOME` | Honored on Linux when `OPENCLANK_DATA_DIR` isn't set |
 
-`OCLANK_INSTALL_DIR` and `OCLANK_VERSION` are read only by the [install script](../install/).
+`OPENCLANK_INSTALL_DIR` and `OPENCLANK_VERSION` are read only by the [install script](../install/).

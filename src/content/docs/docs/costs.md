@@ -3,7 +3,7 @@ title: "Costs"
 description: "How a session's cost is counted and shown, and the ways to keep it down."
 ---
 
-oclank itself is free. What a session costs is what your endpoint charges for the tokens it used.
+OpenClank itself is free. What a session costs is what your endpoint charges for the tokens it used.
 
 ## Where you see it
 

@@ -33,7 +33,7 @@ Type a command at the start of the input. `/help` lists them all in the session.
 | `/plan <task>` | Explores read-only and proposes a plan; accepting it returns to your mode and starts the work |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
 | `/commit [text]` | Commits the changes in the repository's own style |
-| `/pr [text]` | Pushes the branch and opens a pull request; on the default branch it first creates a branch named `oclank/<slug>` |
+| `/pr [text]` | Pushes the branch and opens a pull request; on the default branch it first creates a branch named `openclank/<slug>` |
 | `/review [text]` | Has the reviewer agent review the current changes |
 | `/test [text]` | Runs the tests and explains any failure |
 | `/fix [text]` | Fixes what you name, or the last review's findings |

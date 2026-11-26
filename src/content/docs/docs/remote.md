@@ -9,5 +9,5 @@ A remote client for iPhone and Android is on the way. This page will say what it
 
 Until then, two things work from anywhere you have a shell:
 
-- [`oclank --continue`](../sessions/#continuing-a-session) picks a session up again on the machine it ran on, over SSH if need be.
-- [`oclank exec`](../headless/) runs one task without the interface, for scripts and CI.
+- [`openclank --continue`](../sessions/#continuing-a-session) picks a session up again on the machine it ran on, over SSH if need be.
+- [`openclank exec`](../headless/) runs one task without the interface, for scripts and CI.
