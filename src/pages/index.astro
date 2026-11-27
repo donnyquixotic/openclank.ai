@@ -219,8 +219,8 @@ const next = [
     color: var(--sl-color-gray-2);
   }
 
-  /* The hero is centred in the page's width, and its install box spans it,
-     as the recording below does. */
+  /* The hero is centred in the page's width. The description's lines start
+     at its left edge, and the install box is as wide as its command. */
   .hero {
     border-top: 0;
     padding-block: 3rem 3.5rem;
@@ -252,6 +252,7 @@ const next = [
   .tagline {
     /* A line of this text is easier to read at about this length. */
     max-width: 46rem;
+    text-align: start;
     font-size: var(--sl-text-xl);
     line-height: 1.5;
   }
@@ -267,7 +268,8 @@ const next = [
   .get {
     display: grid;
     gap: 0.5rem;
-    justify-self: stretch;
+    justify-items: center;
+    max-width: 100%;
   }
   .systems {
     display: flex;
@@ -297,6 +299,7 @@ const next = [
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
+    max-width: 100%;
     padding: 0.875rem 1rem;
     text-align: start;
     border: 1px solid var(--openclank-edge);
@@ -304,7 +307,7 @@ const next = [
     background: var(--openclank-surface);
   }
   .install code {
-    flex: 1 1 20rem;
+    flex: 0 1 auto;
     min-width: 0;
     overflow-wrap: anywhere;
     background: none;
