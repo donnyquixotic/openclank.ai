@@ -47,7 +47,7 @@ Full-auto's sandbox needs a recent Windows 11; [Platform support](../platforms/#
 | Variable | What it does |
 | --- | --- |
 | `OPENCLANK_INSTALL_DIR` | Installs into this folder instead of `~/.local/bin` |
-| `OPENCLANK_VERSION` | Installs this version, such as `0.1.0`, instead of the latest |
+| `OPENCLANK_VERSION` | Installs this version, such as `1.0.0`, instead of the latest |
 
 For example:
 

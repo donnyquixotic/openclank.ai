@@ -30,7 +30,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 - **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
 - **No telemetry.** OpenClank sends nothing to its authors: no analytics, no crash reports, no update check. [Privacy and data](../privacy/) lists every connection it makes.
-- **No hooks or plugins in v0.1.0.** Skills, agents and MCP servers are the ways to extend it.
+- **No plugins in v1.0.0.** Skills, agents, MCP servers and hooks in your own configuration are the ways to extend it.
 
 ## A first hour
 

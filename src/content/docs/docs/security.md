@@ -5,7 +5,7 @@ description: "What OpenClank defends against, the controls it relies on, what it
 
 OpenClank runs actions a model asks for against a repository on your machine. This page says what can go wrong, what stands in the way, and where the protection stops.
 
-OpenClank is pre-release. The controls below are the design the implementation follows; until v0.1.0 ships, no security guarantee is made for any build.
+OpenClank is pre-release. The controls below are the design the implementation follows; until v1.0.0 ships, no security guarantee is made for any build.
 
 ## What can go wrong
 

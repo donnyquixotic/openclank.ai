@@ -17,7 +17,7 @@ Not with OpenClank. You bring a key for the endpoint you choose, or run a local 
 
 ## What does it cost?
 
-OpenClank is free and open source, under the Apache 2.0 licence. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
+OpenClank is free and open source, under the Apache 2.0 licence, and so is this documentation. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
 
 ## Where does it run?
 

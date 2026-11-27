@@ -15,7 +15,7 @@ OpenClank is one program for Linux, macOS and Windows, with the same commands, t
 | Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
 
-OpenClank is pre-release: these are the platforms of the first release, v0.1.0.
+OpenClank is pre-release: these are the platforms of the first release, v1.0.0.
 
 ## Linux
 
