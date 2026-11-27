@@ -25,7 +25,10 @@ export default defineConfig({
       routeMiddleware: './src/routeData.ts',
       // src/pages/404.astro is the page for an unknown address.
       disable404Route: true,
+      // src/components/SocialIcons.astro shows the GitHub icon without its
+      // link until the repository is public.
       social: [
+        { icon: 'x.com', label: 'X', href: 'https://x.com/OpenClank' },
         {
           icon: 'github',
           label: 'GitHub',
@@ -61,10 +64,11 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       components: {
-        // The wordmark and the sections in the header, the sections above
+        // The wordmark, the sections and the icons in the header, the sections above
         // the sidebar on a phone, and a page's title with its group and its
         // "Copy page" button.
         SiteTitle: './src/components/SiteTitle.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
         Sidebar: './src/components/Sidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
       },

@@ -64,11 +64,12 @@ const next = [
           <code id="install-line">curl -fsSL https://openclank.ai/install.sh | sh</code>
           <button type="button" id="install-copy">Copy</button>
         </div>
+        <p class="status">The install line works from v1.0.0, which is coming in December 2026.</p>
       </div>
       <p class="actions">
         <a class="primary" href="/docs/quickstart/">Quickstart</a>
         <a href="/docs/">Read the docs</a>
-        <span class="status">Pre-release · v1.0.0 runs on Linux, macOS and Windows · No telemetry</span>
+        <span class="status">v1.0.0 is coming in December 2026 · Linux, macOS and Windows · No telemetry</span>
       </p>
     </section>
 
@@ -172,6 +173,11 @@ const next = [
         ))}
       </ul>
     </section>
+
+    <p class="status contact">
+      Release news: <a href="https://x.com/OpenClank">@OpenClank on X</a> · Questions:
+      <a href="mailto:support@openclank.ai">support@openclank.ai</a>
+    </p>
   </div>
 </StarlightPage>
 
@@ -333,8 +339,12 @@ const next = [
     background: var(--sl-color-gray-2);
   }
   .status {
+    margin: 0;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
+  }
+  .contact a {
+    color: var(--sl-color-gray-2);
   }
 
   .recording {
