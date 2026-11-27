@@ -55,7 +55,11 @@ export default defineConfig({
           },
         },
       },
-      customCss: ['hack-font/build/web/hack-subset.css', './src/styles/theme.css'],
+      customCss: [
+        'hack-font/build/web/hack-subset.css',
+        '@fontsource-variable/manrope',
+        './src/styles/theme.css',
+      ],
       components: {
         // The wordmark and the sections in the header, the sections above
         // the sidebar on a phone, and a page's title with its group and its

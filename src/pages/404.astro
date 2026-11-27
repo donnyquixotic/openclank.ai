@@ -45,12 +45,10 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
   }
   .wordmark {
     padding-block: 1.5rem 1rem;
+    /* The nine letters fit a phone at this size. */
     font-size: clamp(2.75rem, 13vw, 4rem);
     line-height: 1;
     color: var(--sl-color-white);
-    /* The O has a little space to its left; the pull lines it up with the
-       text below. */
-    margin-inline-start: -0.06em;
   }
   p {
     margin: 0;
