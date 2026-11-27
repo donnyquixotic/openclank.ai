@@ -1,0 +1,9 @@
+{
+  "name": "openclank-ai",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node -e \"console.log('Nothing to build: site/ is served as it is.')\""
+  }
+}

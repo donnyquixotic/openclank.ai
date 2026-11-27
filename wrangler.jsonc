@@ -1,0 +1,12 @@
+{
+  // The holding page: static files only, no Worker script runs.
+  "name": "openclank-ai",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./site",
+    // Any address that isn't a file here shows the holding page, so a link
+    // into the documentation lands on it too.
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}
