@@ -36,7 +36,9 @@ Three things OpenClank starts make connections of their own:
 
 The install script downloads the release and its `SHA256SUMS` from GitHub when you run it.
 
-Two features are planned and in no build yet. Context7 in `openclank setup` would add a remote MCP server only if you answer yes, and nothing contacts Context7 unless you do. The phone remote would be off until you turn it on; this page will list what it connects to when it ships.
+Context7, which `openclank setup` and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it ([Context7](../mcp/#context7)).
+
+The phone remote is planned and in no build yet. It would be off until you turn it on, and this page will list what it connects to when it ships.
 
 ## What your provider sees
 

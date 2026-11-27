@@ -11,7 +11,7 @@ What the model may do without asking is decided by the session's mode, your rule
 | --- | --- | --- |
 | `read-only` | None: the edit tools aren't offered | Built-in read-only commands run; anything else asks, with no "don't ask again" |
 | `ask`, the default | Ask | Built-in read-only commands and your allow rules run; anything else asks |
-| `auto-edit` | Made without asking, inside the workspace | As in `ask` |
+| `auto-edit` | Made without asking, inside the workspace | As in `ask`, plus `mkdir`, `touch`, `cp` and `mv` on plain paths inside the workspace, and `rm` of files this session created; on Linux and macOS |
 | `full-auto` | Made without asking, inside the workspace | Run inside the [sandbox](../sandbox/) without asking |
 
 Choose the mode with `--mode`, with `mode` in your configuration, or during a session with `/permissions <mode>`. `/permissions` alone shows the mode and every rule in force, with the file it came from. `/plan` switches to read-only until you accept its plan.
@@ -23,14 +23,18 @@ In every mode:
 - an edit, a read or a write outside the workspace;
 - a write to a protected path: `.git`, any `.openclank/config.toml`, or OpenClank's own directories;
 - a command that names a secret file, such as `.env` or a private key;
-- `git push`;
+- `git push`, unless a rule of yours allows it, force pushes included;
+- `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't;
+- a `git` command with an option that names a program for Git to run, whatever your rules allow: a global option other than `-C` and a few harmless ones, a `<transport>::` address, `--upload-pack` or `-u`, `--receive-pack` or `--exec`, or `-s` or `--strategy`;
 - a command OpenClank can't read into its parts, such as one using shell syntax it doesn't follow;
 - a call to an [MCP server's](../mcp/) tool, unless an allow rule names it;
 - `web_fetch` of a host outside the documentation sites it reads freely, unless you've allowed the host.
 
 ## What never runs
 
-A built-in deny list that no rule lifts: `rm -rf` of `/` or `~`, `mkfs`, `dd` onto a device, and a forced `git push` (`--force`, `-f`, `--force-with-lease` or a `+ref`).
+A built-in deny list that no rule lifts: `rm -rf` of `/` or `~`, `mkfs` and `dd` onto a device.
+
+A force push isn't on it. It's a push like any other: it asks unless the [push switch](#autonomy-switches) or a rule of yours allows it, and then it runs. To keep a branch's history from being rewritten, protect the branch in your Git host's settings.
 
 A [hook](../hooks/) of yours can also refuse a call before it runs. A hook can never allow one.
 
@@ -55,7 +59,7 @@ fetch = ["docs.example.com"]
 ```
 
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
-- `fetch` lists hosts `web_fetch` reaches without asking.
+- `fetch` lists hosts `web_fetch` reaches without asking. `"*"` lets full-auto fetch any site without asking; other modes still ask.
 - "Yes, and don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. The choice names the rule it saves. `/permissions` lists it with the file it's in; edit that file to change or remove it.
 - While a rules file can't be read, every command asks, and the session says which file and why.
 
@@ -76,6 +80,14 @@ exclude = ["fixtures/keys/"]
 
 The first time you start `openclank` in a folder, it asks on a screen of its own whether you trust it: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. Choose "Trust and continue", or "No, exit". The answer is remembered, and nothing of the question is left on the screen.
 
-## Planned: autonomy switches
+## Autonomy switches
 
-Not in any build yet. For unattended full-auto, `/permissions` is planned to gain an "Autonomy" group of switches, all off by default: Git commands that change the repository, such as `commit`, `switch` and `pull`, without asking; a push to `origin` without asking; and in full-auto, `web_fetch` of any site without asking. Each would write ordinary allow rules into your own rules file and show which, and a repository couldn't turn one on.
+For full-auto left to run on its own, `/permissions` lists three switches under "Autonomy", all off by default, and offers to turn each on or off. A switch is nothing but ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those. `/permissions` shows each switch with the rules it adds and what it risks. A repository can't turn one on.
+
+| Switch | Adds | What it risks |
+| --- | --- | --- |
+| Git without asking | `allow` for `git add`, `git commit`, `git merge`, `git switch`, `git checkout`, `git branch`, `git stash`, `git fetch` and `git pull` | These run outside the sandbox as your own user account, with the repository's Git hooks, including ones a command could plant in the project. `git remote` and `git config` still ask, so `origin` can't be repointed unasked |
+| Push to origin without asking | `allow` for `git push origin` | Your commits leave this computer for `origin` unasked, and a push can delete a branch or tag there. It includes force pushes, which can rewrite a branch's history. A push to any other address still asks, and so does `--mirror` |
+| Fetch any site without asking in full-auto | `fetch` for `"*"` | A page can steer the model, and a fetch's address can carry data out |
+
+A `git` command with an option that names a program for Git to run still asks with the switches on, as [above](#what-always-asks).

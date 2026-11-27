@@ -59,7 +59,7 @@ When something starts to need you, or a turn ends, while the terminal isn't in f
 
 When the model asks to do something that needs your answer, the question opens above the input with what would happen: the command, or the change as a diff. Answer `y` for yes or `n` for no, or move to a choice and press Enter.
 
-Where a lasting answer fits, a third choice, `a`, offers it. For a command, a page or an MCP tool it reads "Yes, and don't ask again for …", naming the rule it saves, which `/permissions` then lists. For an edit it reads "Yes, and allow edits for the rest of this session". Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
+Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again for …", naming the rule it saves, which `/permissions` then lists. For an MCP tool it reads "Yes, and don't ask again for this server's tools", and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `auto-edit`, as the status line then shows; that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
 
 ## Output
 

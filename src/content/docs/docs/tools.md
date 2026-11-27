@@ -55,8 +55,18 @@ These documentation hosts are fetched without asking:
 | `developer.mozilla.org` | `docs.python.org` | `pypi.org` |
 | `nodejs.org` | `www.npmjs.com` | `go.dev` |
 | `pkg.go.dev` | `learn.microsoft.com` | `docs.github.com` |
+| `react.dev` | `www.typescriptlang.org` | `vuejs.org` |
+| `svelte.dev` | `nextjs.org` | `angular.dev` |
+| `tailwindcss.com` | `docs.djangoproject.com` | `fastapi.tiangolo.com` |
+| `kotlinlang.org` | `docs.swift.org` | `dart.dev` |
+| `api.flutter.dev` | `docs.ruby-lang.org` | `www.php.net` |
+| `en.cppreference.com` | `docs.astral.sh` | `docs.docker.com` |
+| `kubernetes.io` | `git-scm.com` | `www.postgresql.org` |
+| `www.sqlite.org` | `developer.android.com` | `developer.apple.com` |
+| `docs.aws.amazon.com` | `cloud.google.com` | `docs.npmjs.com` |
+| `docs.anthropic.com` | `platform.openai.com` |  |
 
-The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any other host asks, unless a `fetch` [rule](../permissions/#rules) of yours names it.
+The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any other host asks, unless a `fetch` [rule](../permissions/#rules) of yours names it, or in full-auto the [switch](../permissions/#autonomy-switches) that fetches any site is on.
 
 ## Planning and delegating
 

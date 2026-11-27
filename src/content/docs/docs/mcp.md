@@ -93,6 +93,16 @@ npx -p mcp-remote@latest mcp-remote-client https://mcp.notion.com/mcp
 
 `mcp-remote` is fetched from npm, runs as you, outside the sandbox, and keeps its sign-in under `~/.mcp-auth`. It isn't part of OpenClank.
 
+## Context7
+
+[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. `openclank setup` offers it as its last question, and `/mcp` offers it while it isn't configured. To add it yourself:
+
+```sh
+openclank mcp context7
+```
+
+That adds it at `https://mcp.context7.com/mcp` and allows its tools in your own `rules.toml`, so its calls don't ask; it starts with your next session. If `CONTEXT7_API_KEY` is set, it's sent as the token, for higher limits; without one, Context7 works with lower limits, and the line it prints says how to add a key later. Your library questions are sent to Context7, run by Upstash, under [its privacy policy](https://upstash.com/privacy). Nothing reaches Context7 unless you add it.
+
 ## Which way a service works
 
 As each service documented it in November 2026:
@@ -166,7 +176,7 @@ A server acts as you, outside the sandbox, so each call asks, in every mode, ful
 - in read-only mode every call asks, and offers no "don't ask again";
 - while a rules file can't be read, every call asks.
 
-"Don't ask again" saves the tool's own rule.
+"Yes, and don't ask again for this server's tools" saves one rule for the whole server, such as `mcp__github`.
 
 A call stops after 60 seconds or when you press Ctrl-C. The server is told the call was cancelled, and the result says it may still take effect, so check before asking again.
 
@@ -188,6 +198,3 @@ A remote server gets the calls the model makes to its tools, with their argument
 
 Signing in through a browser from OpenClank itself, and a server's resources and prompts. Only tools are used.
 
-## Planned
-
-Not in any build yet: `openclank setup` and `/mcp` are planned to offer [Context7](https://context7.com), a documentation server for coding agents, as one question you can answer yes or no. If you accept, it's added as a remote server like any other, at `https://mcp.context7.com/mcp`, with its read-only tools allowed. Nothing contacts Context7 unless you accept. Also planned: the first question for a server's tool offering "always allow this server's tools", saved as one rule.

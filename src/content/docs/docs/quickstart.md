@@ -31,14 +31,16 @@ Then check it in a new terminal with `openclank --version`. [Install](../install
 openclank setup
 ```
 
-Setup asks four things:
+Setup asks:
 
-1. **The endpoint.** OpenRouter, OpenAI, Anthropic, a local server, Ollama, LM Studio, Google Gemini, DeepSeek, or another endpoint that speaks the OpenAI or the Anthropic protocol. Enter its number; the first is the default.
-2. **A name for it,** such as `openrouter`. Models are then named `endpoint/model`, the endpoint's name followed by the model's name on that endpoint.
-3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server, Ollama or LM Studio can go without one, and for those setup also asks for the address, with the usual one filled in. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
-4. **The model,** from the endpoint's list with prices per million tokens, or by the name the endpoint uses. For a model OpenClank doesn't know, its cost shows as "price unknown".
+1. **The endpoint.** OpenRouter, OpenAI, Anthropic, a local server, Ollama, LM Studio, Google Gemini, DeepSeek, or another endpoint that speaks the OpenAI or the Anthropic protocol. Enter its number; the first is the default. A named endpoint takes its own name, such as `openrouter`, and models are then named `endpoint/model`: the endpoint's name followed by the model's name there.
+2. **For some endpoints, its address and a name.** For a local server, Ollama or LM Studio, setup asks for the address, with the usual one filled in. For another OpenAI- or Anthropic-compatible endpoint, it asks for a name of your own and the address.
+3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server, Ollama or LM Studio can go without one. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
+4. **The model,** from the endpoint's list with prices per million tokens, one of them marked as recommended, or by the name the endpoint uses. For a model OpenClank doesn't know, its cost shows as "price unknown".
 
-Setup tries the model with a short request and says whether it answered; if it didn't, it asks before saving anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. Run it again to add another endpoint or change the default model.
+Setup tries the model with a short request and says whether it answered; if it didn't, it asks before saving anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where.
+
+Last, it asks whether to add [Context7](../mcp/#context7), up-to-date library documentation for agents; Enter means yes. Nothing reaches Context7 unless you say yes. Run setup again to add another endpoint or change the default model.
 
 To try OpenClank without any account, use the built-in echo model, which repeats what you send and costs nothing:
 
@@ -64,7 +66,7 @@ Some first things to try:
 - "What does this project do?" OpenClank reads files without asking.
 - "Add a test for the price rounding, and run the tests." It asks before each edit and each command that changes something; answer `y` for yes, `n` for no, or `a` for "Yes, and don't ask again", which adds a rule.
 - `/diff` shows what changed, and `/undo` takes back the last turn's file changes.
-- `/help` lists every command.
+- `/help` lists every command, and the keys used most.
 
 Press Esc to stop a turn, and Ctrl+C twice or Ctrl+D on an empty input to quit. `openclank --continue` picks up the newest session in the folder again.
 

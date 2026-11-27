@@ -31,11 +31,14 @@ Full-auto is not "anything goes". These ask in every mode, [full-auto included](
 - an edit, a read or a write outside the workspace;
 - a write to `.git`, a `.openclank/config.toml` or OpenClank's own directories;
 - a command that names a secret file;
-- `git push`;
+- `git push`, unless the push switch or a rule of yours allows it;
+- `git push --mirror`, whatever your rules allow;
 - a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`;
 - a call to an MCP server's tool, unless an allow rule names it.
 
-A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules. Switches that let Git and a push to `origin` run without asking are [planned](../permissions/#planned-autonomy-switches), off by default; until then, allow rules of your own do it.
+A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules.
+
+To leave full-auto running with nobody to answer, the [autonomy switches](../permissions/#autonomy-switches) in `/permissions` let Git's everyday commands, a push to `origin` and fetching any site run without asking. They're off by default, and each says what it risks.
 
 :::caution
 `--no-sandbox` runs full-auto's commands as you, without the sandbox and without asking. Use it only where you would let the model run anything.
