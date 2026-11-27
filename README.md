@@ -96,3 +96,7 @@ The workflow reads the source repository with the `SOURCE_REPO_TOKEN` secret, a 
 ## Deploying
 
 Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx wrangler deploy`, as the Worker `openclank-ai`. A push to a branch other than `main` gets a preview address of its own. `public/robots.txt` keeps the site out of search until launch.
+
+## License
+
+Apache-2.0, the same as [OpenClank](https://github.com/donnyquixotic/openclank) itself, for the site's code and the documentation's text alike; see [LICENSE](LICENSE).

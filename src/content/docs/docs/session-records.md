@@ -25,7 +25,7 @@ The [data directory](../configuration/#environment-variables) is `~/.local/share
 The first record is the header:
 
 ```json
-{"seq":1,"session":"019aa3c2-7b1e-7d3a-9f4e-2b6c8d0e1f2a","at":"2026-11-21T06:10:16.123Z","type":"header","schema":8,"workspace":"/home/you/projects/shop","model":{"endpoint":"openrouter","model":"anthropic/claude-sonnet-5.5","effort":null},"openclank":"0.1.0"}
+{"seq":1,"session":"019aa3c2-7b1e-7d3a-9f4e-2b6c8d0e1f2a","at":"2026-11-21T06:10:16.123Z","type":"header","schema":8,"workspace":"/home/you/projects/shop","model":{"endpoint":"openrouter","model":"anthropic/claude-sonnet-5.5","effort":null},"openclank":"1.0.0"}
 ```
 
 `schema` is the version of this format, 8 in this build. It changes only when an existing record changes meaning: a new record type keeps it, so a program reading the file should pass over a type it doesn't know. Field names are stable identifiers.
