@@ -8,15 +8,15 @@ OpenClank is written in Rust, as one program built from four crates. Dependencie
 | Crate | Holds |
 | --- | --- |
 | `openclank-core` | The engine: commands and events, the session loop, session records, the system prompt, skills, agents, the workspace and its tools, permissions, redaction, and the provider contract |
-| `openclank-providers` | The provider adapters, OpenAI-compatible, Anthropic Messages and the built-in echo, and the model catalog |
+| `openclank-providers` | The provider adapters, OpenAI-compatible, Anthropic Messages and the built-in echo, the model catalog, `web_fetch`'s client and the client for remote MCP servers |
 | `openclank-tui` | The terminal interface |
-| `openclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, and the MCP client |
+| `openclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, the runner for hooks, and the MCP client |
 
 ## The engine and its front-ends
 
 The engine runs a session and knows nothing of terminals. A front-end sends it commands, such as a message, an approval's answer, a cancel or a mode switch, and receives events: records as they're written, and transient ones such as streaming text and the cost so far. The interface and `exec` are two front-ends of the same engine, which is why a view shows the same things in both.
 
-A turn is a loop: the engine sends the conversation and the tools on offer to the model, streams the reply, and runs each tool call the reply makes, deciding each one first. It ends when the model answers without calling a tool, at the step limit, or on a cancel.
+A turn is a loop: the engine sends the conversation and the tools on offer to the model, streams the reply, and runs each tool call the reply makes, deciding each one first. It ends when the model answers without calling a tool, or on a cancel.
 
 ## Session records
 
@@ -42,4 +42,8 @@ In full-auto, each command runs in the operating system's sandbox: bubblewrap wi
 
 ## MCP
 
-The MCP client starts each configured server in its own process group, speaks JSON-RPC over its standard input and output, and offers the server's tools to the engine beside its own. The engine decides each call as it decides a command run outside the sandbox. When the session ends, each server's group is stopped.
+The MCP client starts each configured local server in its own process group and speaks JSON-RPC over its standard input and output, or reaches a remote one at its address over streamable HTTP, and offers the server's tools to the engine beside its own. The engine decides each call as it decides a command run outside the sandbox. When the session ends, each local server's group is stopped.
+
+## Hooks
+
+The engine runs your hooks at three points: before a tool call, after it, and when a turn ends. Each is a command the program runs as you, outside the sandbox, with the call as JSON on its standard input; its exit code and output can refuse the call, add to its result, or start another turn, and each run is recorded. A hook can't allow a call: the permission policy still decides.

@@ -12,14 +12,16 @@ If you've used another terminal coding tool, most of what you know carries over.
 | An instructions file: `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/openclank/`, then each one from the repository's top down to the folder you start in |
 | Skills in `SKILL.md` files | The same files, in `~/.config/openclank/skills/` or the repository's `.openclank/skills/`; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
 | Subagents | [Agents](../agents/): Markdown files in `~/.config/openclank/agents/` or `.openclank/agents/`, plus the built-in `explorer`, `reviewer` and `worker` |
-| Background or parallel agents, each in a Git worktree | The default in a Git repository: up to six [agents](../agents/#in-the-background) at once, each writer in a checkout of its own, followed in `/tasks` and applied when you say |
-| MCP servers | [MCP servers](../mcp/), configured in your own `config.toml` |
+| Background or parallel agents, each in a Git worktree | The default in a Git repository: six [agents](../agents/#in-the-background) at once by default, each writer in a checkout of its own, followed in `/tasks` and applied when you say |
+| MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session |
+| Hooks: `PreToolUse`, `PostToolUse`, `Stop` | The same events and fields, as [hooks](../hooks/) in your own `config.toml` |
+| `/goal` | [`/goal <condition>`](../sessions/#goals), checked by a judge after each turn |
 | Permission or approval modes | [Four modes](../permissions/#modes): `read-only`, `ask`, `auto-edit` and `full-auto`, with your own [rules](../permissions/#rules) |
 | A sandbox for commands | [The sandbox](../sandbox/), which full-auto always uses: bubblewrap on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows |
 | Headless or non-interactive runs: `claude -p`, `codex exec`, `opencode run` | [`openclank exec`](../headless/) |
 | Resuming a conversation | `openclank --continue`, `openclank --resume <id>` or `/resume` ([Sessions](../sessions/#continuing-a-session)) |
-| Plan mode | [`/plan <task>`](../commands/#work), which explores read-only and proposes a plan to accept |
-| `/model`, `/compact`, `/cost`, `/diff`, `/review` | The same names ([Commands](../commands/)) |
+| Plan mode | [`/plan <task>`](../commands/#session), which explores read-only and proposes a plan to accept |
+| `/model`, `/effort`, `/clear`, `/compact`, `/cost`, `/diff`, `/review`, `/theme`, `/mcp` | The same names ([Commands](../commands/)) |
 | Checkpoints or rewind | `/undo`, which puts back the files the last turn changed |
 | A settings file | [`config.toml` and `rules.toml`](../configuration/) in `~/.config/openclank/`, also editable in the session with `/config` |
 
@@ -37,5 +39,5 @@ If you've used another terminal coding tool, most of what you know carries over.
 1. Run [`openclank setup`](../quickstart/) and point it at the endpoint you already pay for.
 2. Start `openclank` in a project that has an `AGENTS.md`, or run `/init` to draft one.
 3. Copy your skills into `~/.config/openclank/skills/`; each keeps its `SKILL.md`.
-4. Add your MCP servers under `[mcp_servers]` in `config.toml`.
+4. Add your MCP servers with `openclank mcp add`, and your hooks under `[[hooks.<event>]]` in `config.toml`.
 5. Keep the [Cheat sheet](../cheat-sheet/) open for the first day.

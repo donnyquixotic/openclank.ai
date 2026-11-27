@@ -49,7 +49,7 @@ Start with `read-only`, or with `ask` and an allow rule for the commands the job
 | Code | Means |
 | --- | --- |
 | 0 | The run completed, even if a call was refused along the way |
-| 1 | The run failed: no model, a provider error, or a turn that was interrupted or reached its step limit |
+| 1 | The run failed: no model, a provider error, or a turn that was interrupted |
 | 130 | The run was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 

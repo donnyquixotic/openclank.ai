@@ -1,15 +1,16 @@
 ---
 title: "From your phone"
-description: "Reach a session from your phone: over SSH today, and in your phone's browser when the built-in remote ships."
+description: "A built-in remote for your phone's browser is planned. Over your home network, an SSH app reaches a session with no setup in OpenClank."
 ---
 
-A session runs on your computer. There are two ways to reach it from a phone:
+:::note[Coming soon]
+A built-in remote is planned: your phone's browser would show a running session, encrypted end to end, through a relay you run yourself. It's built last and may not be in v1.0.0, so this page will describe it once it ships.
+:::
 
-- **SSH, today.** An SSH app on the phone opens the same terminal session. It needs nothing from OpenClank, and this page covers it.
-- **The built-in remote, coming.** Your phone's browser shows the session through a relay you run, encrypted end to end. [Remote with your own relay](../remote-relay/) describes it as designed.
+Until then, and whenever you'd rather not run a relay, an SSH app on your phone reaches a session on a computer on your home network. It needs nothing from OpenClank, so it will work with any OpenClank build once OpenClank is released.
 
 :::note[To be confirmed before release]
-The recipes on this page are written from each tool's own documentation and haven't been run end to end yet.
+The steps below are written from each tool's own documentation and haven't been run end to end yet.
 :::
 
 ## On your home network, with SSH
@@ -50,57 +51,9 @@ If you'd rather not use tmux, [`openclank --continue`](../sessions/#continuing-a
 
 A system keychain is often locked in an SSH session. Keep that endpoint's key in a file or an environment variable instead, with `key = "file"` or `key = { env = "NAME" }`; see [Endpoints](../models/#endpoints).
 
-## Away from home
+### Away from home
 
-The same SSH session works from anywhere once the phone can reach the computer. Three ways, none of which opens your computer to the internet at large:
-
-### A private network
-
-A private network gives your phone an address for the computer wherever you are, after which everything above works unchanged.
-
-- **Tailscale** is the quick trial: install it on both devices and sign in. It tells you in ten minutes whether a phone terminal suits you.
-- **WireGuard on a small server of your own.** Install [WireGuard](https://www.wireguard.com/quickstart/) on the server, the computer and the phone. The server listens on one UDP port, and the computer and the phone are its two peers. Allow SSH on the computer from the WireGuard range as well as the home range.
-- **headscale** runs Tailscale's network on your own server: start [headscale](https://github.com/juanfont/headscale) there, then sign the computer and the phone in to it with Tailscale's ordinary apps.
-
-### A relay you run, with a plain SSH tunnel
-
-This needs a server with a public address and an account on it for the tunnel. On the computer, kept running by a systemd user service or `autossh`:
-
-```sh
-ssh -N -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes \
-    -R 127.0.0.1:2222:localhost:22 tunnel@your-server
-```
-
-On the phone, connect to the computer through the server: host `127.0.0.1`, port `2222`, with `your-server` set as the jump host. In OpenSSH's terms:
-
-```text
-Host desk
-    HostName 127.0.0.1
-    Port 2222
-    User you
-    ProxyJump tunnel@your-server
-```
-
-Check first that your SSH app supports a jump host. The server only forwards; the computer still checks the phone's key.
-
-[upterm](https://github.com/owenthereal/upterm) is the packaged form of the same idea, and its README covers running your own relay.
-
-### A web page
-
-A terminal in the phone's browser, for when you'd rather not use an SSH app. With [ttyd](https://github.com/tsl0922/ttyd), bound to the computer itself so nothing is exposed until you put something in front of it:
-
-```sh
-ttyd --writable --interface lo --port 7681 tmux new -A -s openclank
-```
-
-- **Through your server:** forward port 7681 as in the tunnel above, and put a web server such as Caddy in front on the server with your domain, which gets its certificate by itself. Add ttyd's `--credential user:password` so the page asks who you are.
-- **Over a private network:** open `http://<the computer's private address>:7681`. The network encrypts the traffic, but the browser still counts the page as insecure, so copying to the clipboard may not work.
-
-To get a Home screen icon, open the HTTPS page in the phone's browser and choose "Add to Home screen".
-
-## What to check on a phone
-
-Whichever way you choose, try these before you rely on it: a narrow screen, scrolling back, paste and dictation, and what happens when the connection drops. On a web page, check too that the on-screen keyboard offers Esc, Ctrl and the arrow keys, which a session uses.
+The same works over a private network, such as Tailscale or WireGuard, which gives your phone an address for the computer wherever you are.
 
 ## Without a session open
 

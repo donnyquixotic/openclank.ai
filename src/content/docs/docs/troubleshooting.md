@@ -15,6 +15,7 @@ note  commands             available; Ctrl-C and a timeout stop the command's pr
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ok    file tools           available
 ok    mcp github           4 tools: mcp__github__search_issues, ...
+ok    hook PostToolUse     `cargo fmt` for Edit|Write
 ```
 
 Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work.
@@ -26,7 +27,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 | `no configuration at ...` | Setup hasn't run | Run `openclank setup` |
 | `no model chosen: set model in ..., or pass --model` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
 | A problem naming `config.toml` and a key | The file has an unknown key or a wrong value | Fix that key; the message names it |
-| `... is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and answer `y` |
+| `... is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and choose "Trust and continue" |
 | `no earlier session in ...` | `--continue` found no session in this folder | Start a new one with `openclank` |
 | `session <id> belongs to <folder>` | `--resume` named another folder's session | Run `openclank --resume <id>` from that folder |
 
@@ -54,9 +55,10 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Your shell's earlier output is gone after a resize | The conversation is written again at the new width, which clears the screen | Expected; use the [fullscreen view](../sessions/#the-fullscreen-view) to keep it |
-| Dragging selects nothing | The fullscreen view captures the mouse | Hold Shift (Option in iTerm2, Fn in Terminal.app) |
-| The terminal's search finds nothing | In fullscreen, the conversation isn't in the scrollback | Switch Screen to scrollback in `/config` |
+| A selection isn't on the clipboard | No clipboard program is installed, or over SSH the terminal doesn't accept copies sent through it | Install `wl-copy`, `xclip` or `xsel` on Linux, or allow clipboard access in the terminal's settings; the line after a copy says which way it went |
+| The terminal's search finds nothing | The conversation is drawn on its own screen, not in the terminal's scrollback | Switch Screen to scrollback in `/config` |
+| Your shell's earlier output is gone after a resize, in scrollback | The conversation is written again at the new width, which clears the screen | Expected; the default full screen keeps it |
+| Colors run together | The terminal's palette maps several colors alike | Pick `dark` or `light` with `/theme`, or set [`[colors]`](../configuration/#colors) |
 | Stray characters when the mouse moves, after `openclank` was killed | Nothing restored the terminal | Run `reset` |
 
 ## MCP servers
@@ -66,6 +68,17 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 | `MCP server <name> didn't start` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
 | `not started here: outside its folders` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
 | `MCP tools left out: more than one is named ...` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
+| `the server refused the token (HTTP 401)` | The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in | Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in) |
+
+`/mcp` in a session lists each server and whether it started.
+
+## Hooks
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| A call refused by "one of the user's hooks" | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows; change the hook or its `matcher` if it shouldn't have |
+| `hook ... isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
+| A hook seems never to run | Its `matcher` doesn't match the tool's hook name | Match `Bash`, `PowerShell`, `Edit`, `Write` or an `mcp__` name |
 
 ## Reporting a problem
 

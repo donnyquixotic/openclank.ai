@@ -24,16 +24,19 @@ This is by design, and it is a claim about OpenClank itself: the program on your
 | The model endpoint you configured | The conversation: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when `openclank setup` tries a model |
 | A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
 | `openrouter.ai` | A request for its public list of models, with no key | Only when you run `openclank models refresh` |
-| A remote MCP server you configured | The list of its tools, each call's arguments, and the token or headers you set for it | When a session starts, and when the model calls one of its tools; [what a remote server receives](../mcp/#what-a-remote-server-receives) has the detail |
+| A remote MCP server you configured | The list of its tools, each call's arguments, and the token or headers you set for it | When a session starts or `openclank doctor` checks it, and when the model calls one of its tools; [what a remote server receives](../mcp/#what-a-remote-server-receives) has the detail |
 
 Each request carries the header `User-Agent: openclank/<version>`. A model request also carries that endpoint's key, which goes to that endpoint and nowhere else: OpenClank follows no redirect with it. OpenClank adds no header that names an app, a site or a user, and uses a proxy only when your environment names one.
 
-Two things OpenClank starts make connections of their own:
+Three things OpenClank starts make connections of their own:
 
 - **Commands.** A command the model runs, such as `git push` or `npm install`, reaches what that command reaches, as your [mode and rules](../permissions/) allow. In full-auto, sandboxed commands reach no network unless you turn it on.
 - **Local MCP servers.** A local [MCP server](../mcp/) is a program you configured, which OpenClank starts on your machine and speaks to over its standard input and output. What a server sends elsewhere is that server's business, and a call to one of its tools asks unless an allow rule names it.
+- **Hooks.** A [hook](../hooks/) is a command you put in your own configuration, and it reaches what that command reaches.
 
 The install script downloads the release and its `SHA256SUMS` from GitHub when you run it.
+
+Two features are planned and in no build yet. Context7 in `openclank setup` would add a remote MCP server only if you answer yes, and nothing contacts Context7 unless you do. The phone remote would be off until you turn it on; this page will list what it connects to when it ships.
 
 ## What your provider sees
 
@@ -47,9 +50,10 @@ A [local model](../local-models/) keeps all of it on your machine.
 | --- | --- | --- | --- |
 | Configuration and rules | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions, one file of JSON lines each | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
+| What you sent, for Up and Ctrl+R in later sessions: `history.jsonl`, each line with its project folder | The same data folder | The same | The same |
 | Keys | The system keychain, or a file only you can read beside the configuration | The same | Credential Manager, or a file beside the configuration |
 
-A [session's record](../session-records/) holds everything the session did, and it is never uploaded. A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, on screen, in `exec` output and in requests it is replaced by a marker.
+A [session's record](../session-records/) holds everything the session did, and it is never uploaded. A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, the prompt history, on screen, in `exec` output and in requests it is replaced by a marker.
 
 ## Windows and MXC
 

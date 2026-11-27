@@ -18,7 +18,7 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 - **Reads and searches** the project without asking.
 - **Edits files and runs commands** as the session's [mode](./permissions/) and your rules allow, and asks for the rest.
 - **Runs commands in a sandbox** in full-auto, so that the [operating system](./sandbox/), not a prompt, keeps a command in bounds.
-- **Delegates to agents in parallel,** up to six at once, each in a [checkout of its own](./agents/) whose work you apply or discard.
+- **Delegates to agents in parallel,** six at once by default, each in a [checkout of its own](./agents/) whose work you apply or discard.
 - **Plans, reviews, tests, commits and opens pull requests** with [commands](./commands/) such as `/plan`, `/review` and `/pr`.
 - **Keeps a record** of everything it did, which you can [continue](./sessions/#continuing-a-session) later.
 
@@ -33,7 +33,7 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 
 | You want to | Read |
 | --- | --- |
-| Learn the keys, views and how to resume | [Sessions](./sessions/) |
+| Learn the screen, the keys, goals and how to resume | [Sessions](./sessions/) |
 | See every slash command | [Commands](./commands/) |
 | Add an endpoint, a local model or a role | [Models](./models/), with a page each for [OpenRouter](./openrouter/), [OpenAI](./openai/), [Anthropic](./anthropic/) and [local models](./local-models/) |
 | Know what a session will cost | [Costs](./costs/) |
@@ -43,11 +43,11 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 | Copy a task that works | [Recipes](./recipes/) and [Best practices](./best-practices/) |
 | Teach it your project's conventions | [Instructions and skills](./instructions-and-skills/) |
 | Give it more tools | [MCP servers](./mcp/) |
+| Run your own checks around its work | [Hooks](./hooks/) |
 | Look up a setting, an option or a key | [Configuration](./configuration/), the [CLI](./cli/), [Keyboard shortcuts](./keys/) and the [Cheat sheet](./cheat-sheet/) |
 | See what the model can do | [Tools](./tools/) |
 | Check a model's price and limits | [Model catalog](./model-catalog/) |
 | Read a session from a program | [Session records](./session-records/) |
-| Fix something that isn't working | [Troubleshooting](./troubleshooting/) |
 | Understand how it's built | [Architecture](./architecture/) |
 | Know what leaves your machine | [Privacy and data](./privacy/) |
 | Fix something that doesn't work | [Troubleshooting](./troubleshooting/) and the [FAQ](./faq/) |

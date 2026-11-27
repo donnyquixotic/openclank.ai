@@ -45,6 +45,6 @@ $ARGUMENTS
 
 ### Built-in skills
 
-`/commit`, `/pr`, `/review`, `/test` and `/fix` are built in, and you invoke them; see [Commands](../commands/#work). A skill of yours or the project's with the same name replaces one.
+`/commit`, `/pr`, `/review`, `/test` and `/fix` are built in, and you invoke them; see [Commands](../commands/#built-in-skills). A skill of yours or the project's with the same name replaces one.
 
 Like instructions, skills are guidance and grant no permissions.

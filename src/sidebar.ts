@@ -58,11 +58,11 @@ export const sections: Section[] = [
       },
       {
         label: 'Customize',
-        items: pages('docs/instructions-and-skills', 'docs/agents', 'docs/mcp'),
+        items: pages('docs/instructions-and-skills', 'docs/agents', 'docs/mcp', 'docs/hooks'),
       },
       {
         label: 'Platforms',
-        items: pages('docs/platforms', 'docs/remote', 'docs/remote-relay'),
+        items: pages('docs/platforms', 'docs/remote'),
       },
     ],
   },

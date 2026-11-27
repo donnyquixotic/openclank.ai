@@ -63,7 +63,7 @@ The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
 | `todo` | Keeps a short list of the task's steps, shown to you. Each call replaces the whole list | `items`, each with `text` and a `status` of `pending`, `in_progress` or `done` | 50 items of 500 characters |
-| `delegate` | Hands a task to an [agent](../agents/), which works in a session of its own and returns only its final message. In the background the call returns at once, and the report arrives later as a message | `agent`, `task` | Six background agents at once |
+| `delegate` | Hands a task to an [agent](../agents/), which works in a session of its own and returns only its final message. In the background the call returns at once, and the report arrives later as a message | `agent`, `task` | Six background agents at once by default; [`max_agents`](../configuration/) sets the number |
 
 An agent can be given every tool but `delegate`, so an agent delegates to none.
 

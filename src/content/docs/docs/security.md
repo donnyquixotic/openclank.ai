@@ -24,6 +24,7 @@ Four actors matter:
 - **A sandbox in full-auto.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and its temporary files, `.git` and the project's configuration are read-only, and there is no network unless you turn it on in your own configuration. Without a working sandbox, full-auto refuses to start unless you pass `--no-sandbox`, which the session then shows.
 - **Approvals run as you.** What you approve on a prompt runs outside the sandbox, as you.
 - **Secret files stay out.** The file tools leave out files named by the secret patterns. OpenClank's own keys are kept out of the commands' environment, bound to their endpoints, and replaced by a marker in session records, on screen, in `exec` output and in requests.
+- **Extensions from your own configuration only.** [MCP servers](../mcp/) and [hooks](../hooks/) come from your configuration, never a repository's. Each MCP tool call asks unless an allow rule names it, and a hook can refuse a call but never allow one. Both run as you, outside the sandbox.
 - **Pushing asks.** `git push` asks by default, and a rule of your own can allow it. A forced push is refused by a built-in rule that no rule lifts.
 - **A visible cost.** The status line shows what the session has spent, counted from the usage each endpoint reports. A model without a known price shows its cost as unknown.
 
@@ -32,6 +33,7 @@ Four actors matter:
 - **Running without the sandbox.** With `--no-sandbox`, full-auto runs commands as you: use it only where you trust the repository.
 - **Detecting misleading instructions.** Instruction files are guidance and never authority, and tool results are labelled as data, but OpenClank does not detect text written to mislead the model.
 - **A secret the model was allowed to read.** If the model writes one into a file you then commit, reviewing the diff is the control.
+- **What your MCP servers and hooks do.** They're programs you chose, running as you; check what one sends before you add it.
 - **Anything remote beyond your own credentials.**
 
 ## Reporting a vulnerability

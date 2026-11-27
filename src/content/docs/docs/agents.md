@@ -5,7 +5,7 @@ description: "Delegating tasks to agents that run in parallel, each in a session
 
 The model can hand a task to an agent with its `delegate` tool. An agent runs in a session of its own, with its own prompt, tools and model, and sees nothing of your conversation: the task it's given is all it knows. Its final message is the result the model gets back.
 
-Agents run in the background, up to six at once, so the model can start several on independent tasks and go on working while they run.
+Agents run in the background, six at once by default, so the model can start several on independent tasks and go on working while they run.
 
 <figure class="recording" data-pending>
   <figcaption>Three agents on one task, followed in <code>/tasks</code>.</figcaption>
@@ -25,7 +25,7 @@ Agents run in the background, up to six at once, so the model can start several 
 
 An agent that can't change files, such as `explorer` or `reviewer`, always runs in the background. In a Git repository with at least one commit, every other agent does too. The `delegate` call returns at once, the model goes on with its own work, and the agent's report arrives later as a message. A report that arrives between turns starts a turn, so the model picks it up without you asking.
 
-Up to six background agents run at once.
+Six background agents run at once by default. `max_agents` in your [configuration](../configuration/), or Agents at once in `/config`, sets the number, from 1 to 20. A delegation past it doesn't start, and the model is told to start it once one of the others reports.
 
 A background agent starts with the mode and the rules in force at that moment. Switching the mode afterwards doesn't reach it. A lasting answer, such as "don't ask again", holds for the session and for every agent from its next step.
 

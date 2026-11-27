@@ -1,9 +1,9 @@
 ---
 title: "Keyboard shortcuts"
-description: "Every key in a session, on an approval, in /tasks and in the fullscreen view."
+description: "Every key in a session, on the screen, on an approval and in /tasks."
 ---
 
-`/help` lists the commands and keys in the session itself.
+`/help` lists the commands and keys in the session itself, and `?` on an empty input does too.
 
 ## In a session
 
@@ -11,25 +11,43 @@ description: "Every key in a session, on an approval, in /tasks and in the fulls
 | --- | --- |
 | Enter | Sends the input |
 | Alt+Enter, Ctrl+J, or a `\` at the end of a line | Starts a new line in the input |
-| Up and Down | Move between the input's lines; past the first or the last, recall earlier messages |
+| Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project |
+| Up, while a message is queued | Takes the queued message back into the input |
+| Ctrl+R | Searches what you sent earlier in this project |
 | Tab | On a `/model` line, completes the model's name as far as the models agree, or lists the ones that match |
-| Ctrl-C or Esc | Stops the turn that's running |
+| Esc | Stops the turn that's running, when the view is at the bottom |
 | Esc Esc | Clears the input, which stays in the history |
-| Ctrl+R | Searches what you sent earlier |
+| Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
+| Ctrl+D | Quits, when the input is empty |
+| Ctrl+O | Shows long output whole, or collapses it again |
 | Ctrl+T | Opens [`/tasks`](#in-tasks) |
+| Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
 | Shift+Tab | Switches to ask, auto-edit or read-only in turn |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
 | `?` | Lists the commands and keys, when the input is empty |
-| Ctrl-C | With no turn running, clears the input, or quits when it's empty |
-| Ctrl-D | Quits, when the input is empty |
+
+## On the screen
+
+| Key or action | What it does |
+| --- | --- |
+| PgUp and PgDn | Move half a screen |
+| The mouse wheel | Moves three rows a notch |
+| Ctrl+Home and Ctrl+End | Jump to the start and to the latest |
+| Esc or End, while scrolled up | Jumps to the latest |
+| Dragging across text | Selects it, and copies it when you let go |
+| Ctrl+C, while text is selected | Copies it |
+| Right-click | Pastes the clipboard into the input |
+
+An open approval, menu or search takes Esc before the screen does. With [`tui = "scrollback"`](../sessions/#the-scrollback-screen), scrolling, selecting and pasting are the terminal's own.
 
 ## On an approval
 
 | Key | What it does |
 | --- | --- |
 | `y` | Yes |
+| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or "Yes, and allow edits for the rest of this session" |
 | `n` | No |
-| Up and Down, then Enter | Pick a choice, such as "don't ask again" |
+| Up and Down, then Enter | Pick a choice |
 
 Keys typed just before the question appeared don't answer it.
 
@@ -47,18 +65,11 @@ Keys typed just before the question appeared don't answer it.
 | `d` | Discards the selected agent's work, after asking |
 | Esc | Closes the list |
 
-In an agent's thread, Esc returns to the session and Ctrl-C stops the agent.
+In an agent's thread, Esc returns to the session and Ctrl+C stops the agent.
 
-## In the fullscreen view
+## In /config
 
-With [`tui = "fullscreen"`](../sessions/#the-fullscreen-view):
-
-| Key | What it does |
-| --- | --- |
-| PgUp and PgDn | Move half a screen |
-| Ctrl+Home and Ctrl+End | Jump to the start and to the latest |
-| The mouse wheel | Moves three rows a notch |
-| Shift while you drag (Option in iTerm2, Fn in Terminal.app) | Selects text |
+Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes.
 
 ## In a message
 

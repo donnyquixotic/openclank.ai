@@ -57,7 +57,8 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read-
 
 | Type | Written when | Fields |
 | --- | --- | --- |
-| `user_input` | Input arrives | `text`; `source`: `tui`, `stdin`, `exec_arg` or `delegate`; `state`: `immediate` or `queued` |
+| `user_input` | Input arrives | `text`; `source`: `tui`, `stdin`, `exec_arg`, `delegate`, `goal` for a goal's next turn, or `hook` for a `Stop` hook's reason; `state`: `immediate` or `queued` |
+| `input_delivered` | A running turn took queued input at a step | `inputs` |
 | `file_attached` | An input named a file as `@path` | `input`, `path`, `text` |
 | `image_attached` | An input named an image | `input`, `path`, `kind`, `data` as base64 |
 | `skill_loaded` | An input invoked a skill as `/name` | `input`, `name`, `path`, `text` |
@@ -76,7 +77,7 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read-
 | `model_output` | An attempt produced output | `op`, `attempt`, `content`, `partial`, `truncated_output` |
 | `request_outcome` | An attempt ended | `op`; `attempt`; `status`: `completed`, `cancelled` or `error`; `error`; `usage`; `cost_usd`; `stop_reason` |
 | `compacted` | Earlier turns were replaced by a summary | `op`, `kept_from`, `summary` |
-| `turn_finished` | A turn ends | `turn`; `reason`: `completed`, `cancelled`, `error`, `max_steps` or `interrupted`; `steps`; `usage`; `cost_usd` |
+| `turn_finished` | A turn ends | `turn`; `reason`: `completed`, `cancelled`, `error` or `interrupted`; `steps`; `usage`; `cost_usd` |
 
 `usage` counts tokens as the endpoint reported them: `input`, `output`, `cache_read` and `cache_write`. Money is a decimal string of US dollars. A request's `cost_usd` is null when the model has no known price. A turn's `cost_usd` is an object: `usd`, the cost of the usage whose price is known, and `unpriced`, whether some usage had none.
 
@@ -91,7 +92,8 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read-
 | `approval_answered` | You answer it | `op`; `answer`: `yes`, `no` or `always`; `always` |
 | `tool_intent` | The call is about to run | `op`, `tool`, `args`, `sandbox` |
 | `tool_outcome` | The call ends | `op`, `status`, `reason`, `error`, `exit`, `duration_ms`, `result`, `edit` |
-| `delegated` | A `delegate` call started an agent in its own session | `op`, `child`, `agent` |
+| `delegated` | A `delegate` call started an agent in its own session | `op`, `child`, `agent`; for a background agent `label`, such as `explorer-2`; for one in its own checkout `checkout`, with `path`, `branch` and `base` |
+| `hook_ran` | One of your [hooks](../hooks/) ran | `op`, absent at a turn's end; `event`; `command`; `result`; `duration_ms` |
 
 A `tool_outcome`'s `status` is one of:
 
@@ -105,7 +107,26 @@ A `tool_outcome`'s `status` is one of:
 | `not_executed` | It never ran |
 | `interrupted` | The session ended after its intent and before its outcome, so it may have completed |
 
-`reason` is `rule`, `protected_path`, `secret_exclusion`, `user`, `rejected` for a call that arrived broken, or `not_offered` for a call that named no tool the turn offered. `result` is the text the model received. For a command, `sandbox` on the intent says where it ran: `sandboxed`, `sandboxed_with_network` or `outside`.
+`reason` is `rule`, `protected_path`, `secret_exclusion`, `user`, `rejected` for a call that arrived broken, `not_offered` for a call that named no tool the turn offered, or `hook` for a call a hook refused. `result` is the text the model received. For a command, `sandbox` on the intent says where it ran: `sandboxed`, `sandboxed_with_network` or `outside`.
+
+A `hook_ran` record's `result` is an object whose `result` field says what the hook did: `nothing`, `refused` with `reason`, `added` with `text`, `continued` with `reason`, `ended`, or `failed` with `why`.
+
+### Agents and background commands
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `agent_report` | A background agent ended | `child`, `label`; `ending`: `finished`, `failed`, `stopped` or `interrupted`; `text`, its final message; `files` it changed in its checkout |
+| `background_command_ended` | A background command ended | `op`; `ending`: `exited`, `stopped` or `interrupted`; `exit`; `text` |
+| `apply_started` | Applying an agent's work began | `child`, `label`, `files`, each with `op` and `path` |
+| `applied` | The work landed in full | `child`, `label`, `files` |
+| `apply_failed` | The apply failed and what it wrote was put back | `child`; `unrestored`, any files that couldn't be |
+| `discarded` | You discarded an agent's checkout | `child` |
+
+### Goals
+
+| Type | Written when | Fields |
+| --- | --- | --- |
+| `goal` | A [goal](../sessions/#goals) is set, judged or stopped | `goal`: `set` with `condition`; `verdict` with `op`, `verdict` (`met`, `not_met` or `impossible`) and `reason`; or `stopped` with `why` |
 
 ### Undo
 
