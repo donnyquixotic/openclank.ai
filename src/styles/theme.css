@@ -88,7 +88,7 @@
   background-color: var(--sl-color-bg-inline-code);
 }
 
-/* The header's GitHub mark takes the text's colour: white on the dark theme,
+/* The header's icons take the text's colour: white on the dark theme,
    black on the light one. */
 .social-icons a {
   color: var(--sl-color-white);

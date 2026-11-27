@@ -33,15 +33,12 @@ const links = (config.social ?? []).map((link) => ({
 }
 
 <style>
+  /* A link's colour comes from src/styles/theme.css, as the text's. */
   a,
   .held {
     display: flex;
     padding: 0.5em;
     margin: -0.5em;
-    color: var(--sl-color-text-accent);
-  }
-  a:hover {
-    color: var(--sl-color-white);
   }
   .held {
     position: relative;
