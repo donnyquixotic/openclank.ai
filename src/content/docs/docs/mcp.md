@@ -75,7 +75,7 @@ env_http_headers = { Authorization = "ATLASSIAN_AUTH" }
 
 Atlassian's personal API token works only if your organization's administrator has turned API tokens on for its MCP server.
 
-If the server refuses the token, OpenClank says so before the session starts, names the server, and carries on without its tools.
+If the server refuses the token, OpenClank says so before the session starts, names the server, and carries on without its tools: "the server refused the token (HTTP 401)", with a pointer to `mcp-remote` for a server that only takes a browser sign-in.
 
 ## Add a server that only takes a browser sign-in
 
@@ -118,7 +118,7 @@ openclank mcp list
 openclank mcp remove linear
 ```
 
-A server you add or remove takes effect with your next session.
+A server you add or remove takes effect with your next session. In a session, `/mcp` lists your servers and whether each started here, with how many tools it offers, or why it didn't start.
 
 ## Settings
 
@@ -187,3 +187,7 @@ A remote server gets the calls the model makes to its tools, with their argument
 ## Not supported
 
 Signing in through a browser from OpenClank itself, and a server's resources and prompts. Only tools are used.
+
+## Planned
+
+Not in any build yet: `openclank setup` and `/mcp` are planned to offer [Context7](https://context7.com), a documentation server for coding agents, as one question you can answer yes or no. If you accept, it's added as a remote server like any other, at `https://mcp.context7.com/mcp`, with its read-only tools allowed. Nothing contacts Context7 unless you accept. Also planned: the first question for a server's tool offering "always allow this server's tools", saved as one rule.

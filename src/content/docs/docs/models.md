@@ -27,6 +27,7 @@ base_url = "http://127.0.0.1:8080/v1"
 | `protocol` | `openai_compatible` or `anthropic_messages` |
 | `base_url` | Where requests go |
 | `key` | `"keychain"` for the system keychain, `"file"` for a file only you can read beside the configuration, or `{ env = "NAME" }` for an environment variable; leave it out for a server that takes no key |
+| `dialect` | Written by setup for some providers: how their protocol differs, such as how effort is asked for. Leave it as setup wrote it |
 
 A key is never written into `config.toml`, never shown on screen, and never sent to a command: the variables that hold keys are left out of every command's environment.
 
@@ -81,7 +82,7 @@ tools = true
 
 ## Effort
 
-For a model that reasons, `effort` sets how hard: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set it in `config.toml` or in `/config`, where it applies from the next turn.
+For a model that reasons, `effort` sets how hard: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either applies from the next turn, and the status line shows the level beside the model.
 
 ## Roles
 
@@ -92,6 +93,7 @@ Some work can use a different model from the session's:
 planner = "openrouter/anthropic/claude-opus-5.5"
 reviewer = "openrouter/openai/gpt-6.1-sol"
 agents = "local/qwen3-coder"
+judge = "openrouter/anthropic/claude-haiku-5.5"
 ```
 
 | Role | Used for |
@@ -99,8 +101,9 @@ agents = "local/qwen3-coder"
 | `planner` | `/plan`, until the plan is accepted or the mode changes |
 | `reviewer` | The reviewer agent, unless it names a model of its own |
 | `agents` | Every other agent without a model of its own |
+| `judge` | Checking a [goal](../sessions/#goals)'s condition after each turn |
 
-A role left out falls back: the reviewer to the agents model, then to the session's model; the planner and agents to the session's model. `/config` shows what each falls back to.
+A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. `/config` shows what the planner, reviewer and agents fall back to.
 
 ## Local models
 

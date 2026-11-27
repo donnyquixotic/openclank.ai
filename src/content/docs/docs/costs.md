@@ -12,7 +12,7 @@ OpenClank itself is free. What a session costs is what your endpoint charges for
 | The status line | What the session has spent so far, and how full the model's context is |
 | `/cost` | What the session has spent |
 | `/models` | Each model you can switch to, with its price per million tokens and its context |
-| The `verbose` [view](../sessions/#views) | Each request's tokens and cost |
+| [Output](../sessions/#output) set to `verbose` | Each request's tokens and cost |
 
 ## How it's counted
 
@@ -23,7 +23,8 @@ The cost is counted from the usage each endpoint reports, at the prices in the [
 - **Compact.** As the context fills, the conversation is compacted automatically into a summary; `/compact` does it now.
 - **Keep tasks small.** A new session for a new task starts with an empty context.
 - **Use roles.** [Roles](../models/#roles) send planning, reviewing and other agents' work to models of their own, which can be cheaper or local.
-- **Lower the effort.** For a model that reasons, [`effort`](../models/#effort) sets how hard it thinks.
+- **Lower the effort.** For a model that reasons, [`effort`](../models/#effort) sets how hard it thinks, and `/effort` changes it for the session.
+- **Watch a goal.** A [goal](../sessions/#goals) runs turn after turn until its condition is met, and each turn, and the judge's check after it, spends tokens. A cheaper [`judge` role](../models/#roles) lowers the second.
 - **Run side work locally.** A [local model](../local-models/) costs nothing per token.
 
 ## Trying things for nothing

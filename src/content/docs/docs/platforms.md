@@ -31,7 +31,7 @@ Commands run in PowerShell 7 when `pwsh.exe` is on your `PATH`, and in Windows P
 
 Full-auto runs each command in a process container of Microsoft Execution Containers (MXC). It needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later. On an earlier Windows the other three modes work as usual, and `openclank doctor` says what the sandbox is missing.
 
-A sandboxed command reads your local drives and the registry, writes only the workspace and the session's temp folder, keeps its own windows, and reaches no network unless you turn it on.
+A sandboxed command reads your local drives and the registry, writes only the workspace and the session's temp folder, keeps its own windows, and reaches no network unless you turn it on. It can't read a drive without NTFS-style permissions, such as a disc or a FAT or exFAT stick; approve a command that needs one to run outside the sandbox.
 
 OpenClank's Windows build keeps MXC's diagnostic events on your machine, as local Windows events that nothing uploads. [Privacy and data](../privacy/#windows-and-mxc) has the detail.
 
@@ -39,4 +39,4 @@ The Windows binary isn't signed, so SmartScreen may warn about one downloaded in
 
 ## From your phone
 
-An SSH app on your phone reaches a session today; [From your phone](../remote/) has the steps. A built-in remote, which shows a session in your phone's browser through a [relay you run](../remote-relay/), is coming.
+A built-in remote, which would show a session in your phone's browser through a relay you run, is planned and may not be in v1.0.0. Over your home network, an SSH app on your phone reaches a session with no setup in OpenClank; [From your phone](../remote/) has the steps.

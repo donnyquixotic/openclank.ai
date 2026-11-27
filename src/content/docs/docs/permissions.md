@@ -32,6 +32,8 @@ In every mode:
 
 A built-in deny list that no rule lifts: `rm -rf` of `/` or `~`, `mkfs`, `dd` onto a device, and a forced `git push` (`--force`, `-f`, `--force-with-lease` or a `+ref`).
 
+A [hook](../hooks/) of yours can also refuse a call before it runs. A hook can never allow one.
+
 ## How a command is decided
 
 A command line is split at the shell's operators into the simple commands it runs. Then:
@@ -54,7 +56,7 @@ fetch = ["docs.example.com"]
 
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
 - `fetch` lists hosts `web_fetch` reaches without asking.
-- "Don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. You can edit the rule before saving it.
+- "Yes, and don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. The choice names the rule it saves. `/permissions` lists it with the file it's in; edit that file to change or remove it.
 - While a rules file can't be read, every command asks, and the session says which file and why.
 
 ## What a repository can set
@@ -72,4 +74,8 @@ exclude = ["fixtures/keys/"]
 
 ## Trusting a folder
 
-The first time you start `openclank` in a folder, it asks whether you trust it: a session reads the folder's instructions and runs the commands you allow there, and Git's own configuration in it can run programs too. The answer is remembered.
+The first time you start `openclank` in a folder, it asks on a screen of its own whether you trust it: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. Choose "Trust and continue", or "No, exit". The answer is remembered, and nothing of the question is left on the screen.
+
+## Planned: autonomy switches
+
+Not in any build yet. For unattended full-auto, `/permissions` is planned to gain an "Autonomy" group of switches, all off by default: Git commands that change the repository, such as `commit`, `switch` and `pull`, without asking; a push to `origin` without asking; and in full-auto, `web_fetch` of any site without asking. Each would write ordinary allow rules into your own rules file and show which, and a repository couldn't turn one on.

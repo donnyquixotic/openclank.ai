@@ -15,6 +15,7 @@ One page to keep open. Each section links to the full reference.
 | `openclank setup` | Adds an endpoint and picks a model |
 | `openclank doctor` | Checks what a session needs, without calling a model |
 | `openclank exec "<task>"` | Runs one task without the interface |
+| `openclank mcp add <name> -- <command>` | Adds an MCP server; `--url <url>` for one at an address |
 
 More in the [CLI reference](../cli/).
 
@@ -24,6 +25,7 @@ More in the [CLI reference](../cli/).
 | --- | --- |
 | `/help` | Lists the commands and keys |
 | `/plan <task>` | Explores read-only and proposes a plan |
+| `/goal <condition>` | Keeps working until the condition is met |
 | `/test` | Runs the tests and explains any failure |
 | `/review` | Has the reviewer agent review the current changes |
 | `/fix [text]` | Fixes what you name, or the last review's findings |
@@ -33,10 +35,14 @@ More in the [CLI reference](../cli/).
 | `/undo` | Puts back the files the last turn changed |
 | `/tasks` | What needs you, the background agents and commands, the todo list |
 | `/model [name]` | Switches the model |
+| `/effort` | Picks how hard the model reasons |
 | `/permissions [mode]` | Shows or switches the mode |
-| `/config` | Opens your settings |
+| `/config` | Opens your settings and the session's status |
+| `/mcp` | Lists your MCP servers and whether they started |
+| `/theme` | Picks the colors |
 | `/cost` | What this session has spent |
 | `/compact` | Frees context |
+| `/clear` | Starts a new conversation |
 | `/resume` | Opens another of this folder's sessions |
 
 More in [Commands](../commands/).
@@ -47,12 +53,14 @@ More in [Commands](../commands/).
 | --- | --- |
 | Enter | Sends |
 | Alt+Enter or Ctrl+J | New line |
-| Ctrl-C or Esc | Stops the turn |
-| Ctrl-D | Quits, on an empty input |
+| Esc or Ctrl+C | Stops the turn |
+| Ctrl+C twice, or Ctrl+D | Quits, on an empty input |
+| Ctrl+O | Shows long output whole |
 | Ctrl+T | Opens `/tasks` |
 | Ctrl+R | Searches what you sent earlier |
 | Shift+Tab | Switches the mode: ask, auto-edit, read-only |
-| `y` and `n` | Answer an approval |
+| `y`, `a` and `n` | Answer an approval: yes, yes and don't ask again, no |
+| Drag, right-click | Copy a selection, paste |
 
 More in [Keyboard shortcuts](../keys/).
 
@@ -100,7 +108,7 @@ More in [Headless mode](../headless/).
 
 | File | Holds |
 | --- | --- |
-| `~/.config/openclank/config.toml` | Your settings, endpoints and roles |
+| `~/.config/openclank/config.toml` | Your settings, endpoints, roles, MCP servers and hooks |
 | `~/.config/openclank/rules.toml` | Your permission rules |
 | `~/.config/openclank/AGENTS.md` | Your standing instructions |
 | `<repository>/AGENTS.md` | The project's instructions |

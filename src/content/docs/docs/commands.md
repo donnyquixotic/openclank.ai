@@ -3,43 +3,48 @@ title: "Commands"
 description: "Every slash command, and the !command and @path syntax."
 ---
 
-Type a command at the start of the input. `/help` lists them all in the session.
+Type a command at the start of the input. `/` opens a menu of them, and `/help` lists them all in the session.
 
 ## Session
 
 | Command | What it does |
 | --- | --- |
-| `/help` | Lists the commands and keys |
+| `/plan <task>` | Explores read-only and proposes a plan; accepting it returns to your mode and starts the work |
+| `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. See [Goals](../sessions/#goals) |
+| `/init [text]` | Has the model draft an `AGENTS.md` for the project |
+| `/resume [number]` | Lists this folder's other sessions and opens the one you pick |
+| `/clear` | Starts a new conversation; this one stays for `/resume` |
+| `/compact` | Summarizes the earlier turns to free context |
+| `/undo` | Puts back the files the last turn changed; again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, it asks first. Applying an agent's work is a turn of its own, which `/undo` takes back |
+| `/diff` | Shows the working tree's changes, untracked files included |
+| `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |
+| `/cost` | What this session has spent |
+
+## Settings
+
+| Command | What it does |
+| --- | --- |
 | `/model [name]` | Opens a list of the models you can switch to, or switches to the one named; Tab completes the name |
+| `/effort` | Picks how hard this session's model reasons, for a model that takes an effort level |
+| `/theme` | Picks the colors: `auto`, `dark`, `light` or `terminal`, saved for later sessions |
 | `/models` | Lists the models you can switch to, with their prices and context |
 | `/permissions [mode]` | Shows the mode and every rule in force, or switches the mode |
-| `/config` | Opens your settings, which change and save as you pick them; also lists the files they come from |
-| `/resume [number]` | Lists this folder's other sessions and opens the one you pick |
-| `/cost` | What this session has spent |
-| `/compact` | Summarizes the earlier turns to free context |
-| `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |
+| `/config` | Opens a panel with two tabs: Config, your settings, which save as you pick them; and Status, the version, the model, the sandbox, your endpoints, and the files your settings, rules and instructions come from |
+| `/mcp` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers |
+| `/help` | Lists the commands and keys |
 
-## Changes
+## Built-in skills
 
 | Command | What it does |
 | --- | --- |
-| `/diff` | Shows the working tree's changes, untracked files included |
-| `/undo` | Puts back the files the last turn changed; again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, it asks first. Applying an agent's work is a turn of its own, which `/undo` takes back |
-
-## Work
-
-| Command | What it does |
-| --- | --- |
-| `/plan <task>` | Explores read-only and proposes a plan; accepting it returns to your mode and starts the work |
-| `/init [text]` | Has the model draft an `AGENTS.md` for the project |
+| `/review [text]` | Has the reviewer agent review the current changes |
+| `/fix [text]` | Fixes what you name, or the last review's findings |
+| `/test [text]` | Runs the tests and explains any failure |
 | `/commit [text]` | Commits the changes in the repository's own style |
 | `/pr [text]` | Pushes the branch and opens a pull request; on the default branch it first creates a branch named `openclank/<slug>` |
-| `/review [text]` | Has the reviewer agent review the current changes |
-| `/test [text]` | Runs the tests and explains any failure |
-| `/fix [text]` | Fixes what you name, or the last review's findings |
 | `/<skill> [text]` | Runs one of your [skills](../instructions-and-skills/) with your text |
 
-`/commit`, `/pr`, `/review`, `/test` and `/fix` are built-in skills. A skill of yours or the project's with the same name replaces one.
+A skill of yours or the project's with the same name as a built-in skill replaces it.
 
 ## In a message
 

@@ -65,6 +65,29 @@ Add rate limiting to the three API services. Give each service to a worker agent
 
 The agents run at the same time, each in a checkout of its own. Ctrl+T opens `/tasks`, where Enter opens an agent's thread, `a` applies its work to your folder and `d` discards it. [Agents](../agents/) has the rest.
 
+## Keep going until the tests pass
+
+```text
+/permissions auto-edit
+/goal cargo test passes with no failures
+```
+
+After each turn a judge checks the condition, and the session carries on until it's met. Commands still ask in `auto-edit`; add an allow rule for the test command, or use full-auto, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
+
+## Format after every edit
+
+```toml
+# ~/.config/openclank/config.toml
+[[hooks.PostToolUse]]
+matcher = "Edit|Write"
+
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "cargo fmt"
+```
+
+[Hooks](../hooks/) has the other events, and how a hook refuses a command.
+
 ## Review a change in CI
 
 ```sh

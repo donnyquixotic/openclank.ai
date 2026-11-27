@@ -9,7 +9,7 @@ A coding harness for your terminal. You start `openclank` in a project's folder 
 
 ## Which models does it work with?
 
-Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRouter](../openrouter/), [OpenAI](../openai/), [Ollama or a local server](../local-models/), and [Anthropic's](../anthropic/) Messages API.
+Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRouter](../openrouter/), [OpenAI](../openai/), Google Gemini, DeepSeek, [Ollama, LM Studio or a local server](../local-models/), and any that speaks [Anthropic's](../anthropic/) Messages protocol. `openclank setup` offers each of these by name; see [Models](../models/#what-setup-offers).
 
 ## Does it need an account or a subscription?
 
@@ -29,7 +29,7 @@ No. OpenClank sends nothing to its authors: no analytics, no crash reports, no u
 
 ## Can it run several agents at once?
 
-Yes. The model can hand tasks to up to six [agents](../agents/) in the background. In a Git repository each agent that changes files works in a checkout of its own, and nothing reaches your folder until you apply it from `/tasks`.
+Yes. The model can hand tasks to [agents](../agents/) in the background, six at once by default. In a Git repository each agent that changes files works in a checkout of its own, and nothing reaches your folder until you apply it from `/tasks`.
 
 ## Is it safe to let it run unattended?
 
@@ -38,6 +38,10 @@ Yes. The model can hand tasks to up to six [agents](../agents/) in the backgroun
 ## Can a repository change what the model is allowed to do?
 
 Only to make it stricter. Your modes, rules and endpoints live outside the repository, and nothing in a repository, a skill or an instructions file can widen them. See [Permissions](../permissions/#what-a-repository-can-set).
+
+## Can I use it from my phone?
+
+A built-in remote is planned, and may not be in v1.0.0. Over your home network, an SSH app reaches a session; see [From your phone](../remote/).
 
 ## Where are my sessions kept?
 

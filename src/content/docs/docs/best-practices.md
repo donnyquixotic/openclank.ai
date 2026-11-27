@@ -11,7 +11,7 @@ Name the outcome and how to check it: "Round prices to the nearest cent in the c
 
 ## Plan before a large change
 
-[`/plan <task>`](../commands/#work) explores read-only and proposes the steps, the files each one changes, and how the result will be checked. Reading a plan costs far less than undoing a wrong change.
+[`/plan <task>`](../commands/#session) explores read-only and proposes the steps, the files each one changes, and how the result will be checked. Reading a plan costs far less than undoing a wrong change.
 
 ## Give the project an AGENTS.md
 
@@ -27,7 +27,7 @@ One change per session keeps the context short, the cost down and the diff revie
 
 ## Review in a fresh session
 
-[`/review`](../commands/#work) runs the reviewer agent, which sees the changes and none of the conversation that produced them. Review and fix until it comes back clean, then commit.
+[`/review`](../commands/#built-in-skills) runs the reviewer agent, which sees the changes and none of the conversation that produced them. Review and fix until it comes back clean, then commit.
 
 ## Commit before you delegate
 

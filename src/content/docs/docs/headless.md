@@ -33,9 +33,9 @@ cat task.md | openclank exec
 
 Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, that means edits and commands other than read-only ones are refused; use `auto-edit` to allow edits, and `full-auto` to run commands in the sandbox.
 
-## Output
+## What it prints
 
-Without `--json`, the answer streams to standard output as text. Standard error shows errors and what your configured [view](../sessions/#views) shows of the rest, such as each command and edit. On a terminal, control characters in the output are shown as placeholders.
+Without `--json`, the answer streams to standard output as text. Standard error shows errors and what your [output](../sessions/#output) setting shows of the rest, such as each command and edit. On a terminal, control characters in the output are shown as placeholders.
 
 With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
 
@@ -44,7 +44,7 @@ With `--json`, each line is one record of the session, beginning with its header
 | Code | Means |
 | --- | --- |
 | 0 | The turn completed |
-| 1 | A failure, or a turn that ended at its step limit or was interrupted |
+| 1 | A failure, or a turn that ended in an error or was interrupted |
 | 130 | The turn was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
@@ -56,7 +56,7 @@ Give the job a key through the variable your endpoint reads, and choose the mode
 openclank exec --mode auto-edit "Update the changelog for this release."
 ```
 
-A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact.
+A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact. Your [hooks](../hooks/) run here as in a session.
 
 ## On a schedule
 

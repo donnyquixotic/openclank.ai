@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `2372401` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `583a8586` of the source.
 
 ## openclank
 
@@ -18,6 +18,7 @@ Commands:
   doctor      Checks the configuration and what a session needs
   setup       Picks an endpoint and a model and stores the endpoint's key
   models      Updates the model catalog
+  mcp         Adds, lists and removes the MCP servers in your configuration
   completion  Prints a shell's completion script for `openclank`
   help        Print this message or the help of the given subcommand(s)
 
@@ -93,6 +94,66 @@ Options:
 Downloads OpenRouter's list of models, with their prices and limits, for every later session
 
 Usage: openclank models refresh
+
+Options:
+  -h, --help  Print help
+```
+
+## openclank mcp
+
+```text
+Adds, lists and removes the MCP servers in your configuration
+
+Usage: openclank mcp <COMMAND>
+
+Commands:
+  add     Adds a server that each session starts, `openclank mcp add <name> -- <command> [args...]`, or reaches, `openclank mcp add <name> --url <url>`
+  list    Lists the servers in your configuration
+  remove  Removes a server from your configuration
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+```
+
+## openclank mcp add
+
+```text
+Adds a server that each session starts, `openclank mcp add <name> -- <command> [args...]`, or reaches, `openclank mcp add <name> --url <url>`
+
+Usage: openclank mcp add [OPTIONS] <NAME> [-- <COMMAND>...]
+
+Arguments:
+  <NAME>        Its name: letters, digits, `-` and `_`
+  [COMMAND]...  The command that starts it, and its arguments, after `--`
+
+Options:
+      --env <KEY=VALUE>             A variable set for the server, as `KEY=VALUE`; repeat it for more. A `${VAR}` in a value is read from your environment
+      --url <URL>                   The address of a server reached over streamable HTTP: https, or http to this machine
+      --bearer-token-env-var <VAR>  The variable holding the token sent to the address as `Authorization: Bearer`
+  -h, --help                        Print help
+```
+
+## openclank mcp list
+
+```text
+Lists the servers in your configuration
+
+Usage: openclank mcp list
+
+Options:
+  -h, --help  Print help
+```
+
+## openclank mcp remove
+
+```text
+Removes a server from your configuration
+
+Usage: openclank mcp remove <NAME>
+
+Arguments:
+  <NAME>
 
 Options:
   -h, --help  Print help

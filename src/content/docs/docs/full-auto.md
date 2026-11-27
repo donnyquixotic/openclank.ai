@@ -35,7 +35,7 @@ Full-auto is not "anything goes". These ask in every mode, [full-auto included](
 - a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`;
 - a call to an MCP server's tool, unless an allow rule names it.
 
-A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules.
+A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules. Switches that let Git and a push to `origin` run without asking are [planned](../permissions/#planned-autonomy-switches), off by default; until then, allow rules of your own do it.
 
 :::caution
 `--no-sandbox` runs full-auto's commands as you, without the sandbox and without asking. Use it only where you would let the model run anything.
@@ -43,7 +43,7 @@ A short [built-in deny list](../permissions/#what-never-runs) never runs at all,
 
 ## Agents at work
 
-Full-auto is where delegating pays off. The model can split a task and hand the parts to [agents](../agents/), which run in the background, up to six at once, while it goes on with its own part.
+Full-auto is where delegating pays off. The model can split a task and hand the parts to [agents](../agents/), which run in the background, six at once by default, while it goes on with its own part.
 
 - **Each agent that changes files gets a checkout of its own** in a Git repository with a commit: a worktree on its own branch, made from the last commit. Agents don't touch each other's files, or yours.
 - **Each has a sandbox of its own.** An agent's commands are sandboxed as the model's are, around its checkout.
@@ -59,3 +59,4 @@ An agent starts with the mode in force when it was delegated to, so start full-a
 - Leave the sandbox's network off unless the task needs it.
 - Add [allow rules](../permissions/#rules) for the commands that would otherwise ask, such as your test command.
 - Watch the cost in the status line, or use [`openclank exec`](../headless/) and read the session's record afterwards.
+- To keep it working until a check passes, give it a [goal](../sessions/#goals).
