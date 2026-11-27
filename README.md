@@ -56,7 +56,7 @@ The files go in `public/recordings/`. Nothing plays until the reader presses pla
 
 ## Pages still to write
 
-A section that waits on the product is marked with a note titled "To be written", "Coming" or "Coming soon". `grep -rn ':::note\[' src/content` lists them.
+A section that waits on the product is marked with a note titled "Coming" or "To be written", and one whose recipes haven't been run yet with "To be confirmed before release". `grep -rn ':::note\[' src/content` lists them.
 
 ## Generated pages
 

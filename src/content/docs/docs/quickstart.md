@@ -29,9 +29,9 @@ openclank setup
 
 Setup asks four things:
 
-1. **The endpoint.** OpenRouter, OpenAI, Anthropic, a local server, Ollama, or another OpenAI-compatible endpoint. Enter its number; the first is the default.
+1. **The endpoint.** OpenRouter, OpenAI, Anthropic, a local server, Ollama, LM Studio, Google Gemini, DeepSeek, or another endpoint that speaks the OpenAI or the Anthropic protocol. Enter its number; the first is the default.
 2. **A name for it,** such as `openrouter`. Models are then named `endpoint/model`, the endpoint's name followed by the model's name on that endpoint.
-3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server or Ollama can go without one. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
+3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server, Ollama or LM Studio can go without one. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
 4. **The model,** from the endpoint's list with prices per million tokens, or by the name the endpoint uses. For a model OpenClank doesn't know, its cost shows as "price unknown".
 
 Setup tries the model with a short request and says whether it answered; if it didn't, it asks before saving anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. Run it again to add another endpoint or change the default model.

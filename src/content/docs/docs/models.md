@@ -1,9 +1,9 @@
 ---
 title: "Models"
-description: "Endpoints and keys, the model catalog and its prices, effort, roles and local models."
+description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort and roles."
 ---
 
-OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with Anthropic's Messages API. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
+OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with any that speaks Anthropic's Messages protocol, Anthropic's own included. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
 
 ## Endpoints
 
@@ -31,6 +31,25 @@ base_url = "http://127.0.0.1:8080/v1"
 A key is never written into `config.toml`, never shown on screen, and never sent to a command: the variables that hold keys are left out of every command's environment.
 
 `echo/echo` is built in: it repeats what you send, needs no endpoint, and costs nothing.
+
+## What setup offers
+
+`openclank setup` lists these, each with its address filled in:
+
+| Choice | Protocol | Address | Key |
+| --- | --- | --- | --- |
+| [OpenRouter](../openrouter/) | OpenAI-compatible | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
+| [OpenAI](../openai/) | OpenAI-compatible | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
+| [Anthropic](../anthropic/) | Anthropic Messages | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
+| [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
+| [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |
+| [LM Studio](../local-models/) | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional |
+| Google Gemini | OpenAI-compatible | `https://generativelanguage.googleapis.com/v1beta/openai` | `GEMINI_API_KEY` |
+| DeepSeek | OpenAI-compatible | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` |
+| Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required |
+| Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required |
+
+The variable in the last column is the one setup suggests when you'd rather not paste the key.
 
 ## Choosing a model
 
@@ -85,4 +104,40 @@ A role left out falls back: the reviewer to the agents model, then to the sessio
 
 ## Local models
 
-Ollama and servers such as llama.cpp or vLLM speak the OpenAI protocol. Choose "Ollama" or "A local server" in `openclank setup`, or add an endpoint with its `base_url` and no key. Pick a model that supports tool calls, and give it enough context: Ollama's default context is small, so set `OLLAMA_CONTEXT_LENGTH` for its server.
+Ollama, LM Studio and servers such as llama.cpp or vLLM speak the OpenAI protocol. Choose "Ollama", "LM Studio" or "A local server" in `openclank setup`, or add an endpoint with its `base_url` and no key. Pick a model that supports tool calls, and give it enough context: Ollama's default context is small, so set `OLLAMA_CONTEXT_LENGTH` for its server.
+
+More in [Ollama, LM Studio and local servers](../local-models/).
+
+## Open-weight models and their makers' gateways
+
+OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. A maker's own gateway matters for price, for a subscription, or for keeping traffic with one vendor. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
+
+:::note[To be confirmed before release]
+These addresses are as each provider documented them in November 2026, and haven't each been tried with OpenClank. Check the provider's own page before relying on one.
+:::
+
+| Gateway | Address | Protocol | Notes |
+| --- | --- | --- | --- |
+| Moonshot (Kimi) | `https://api.moonshot.ai/v1` | OpenAI-compatible; an Anthropic-compatible address too | [Documentation](https://platform.kimi.ai/docs/get-your-api-key) |
+| MiniMax | `https://api.minimax.io/anthropic` | Anthropic-compatible | [Documentation](https://platform.minimax.io/docs/api-reference/text-anthropic-api) |
+| Z.ai (GLM) | `https://api.z.ai/api/paas/v4` | OpenAI-compatible | |
+| Mistral | `https://api.mistral.ai/v1` | OpenAI-compatible | |
+| Alibaba Model Studio (Qwen) | An address of your own workspace, ending `/compatible-mode/v1` | OpenAI-compatible | The address contains your workspace's ID, so setup can't offer it ([documentation](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope)) |
+| Ollama Cloud | `https://ollama.com/v1` | OpenAI-compatible | Needs an Ollama account ([documentation](https://docs.ollama.com/cloud)) |
+
+Hosts of many open models each have an OpenAI-compatible address as well: [Novita](https://docs.novita.ai/guides/llm-api), [DeepInfra](https://docs.deepinfra.com/chat/overview), [Nebius](https://docs.tokenfactory.nebius.com/quickstart) and [Nvidia](https://docs.api.nvidia.com/nim/reference/llm-apis), and Groq, Cerebras, Together, Fireworks, Chutes and Baseten.
+
+## Subscription coding plans
+
+Some makers sell a monthly plan for coding tools instead of charging per token. Whether such a plan may be used with OpenClank is the maker's decision, not OpenClank's. As each plan's own page put it in November 2026:
+
+| Plan | May other tools use it? | Source |
+| --- | --- | --- |
+| MiniMax M Plan | Yes: it gives an API key for the tools you already use | [Introduction](https://platform.minimax.io/docs/m-plan/intro) |
+| Kimi Code, a Kimi membership benefit | Yes: subscribers can get an API key for third-party tools | [Overview](https://www.kimi.com/code/docs/en/) |
+| Alibaba Coding Plan | Yes, for interactive use only: not for scripts, backends or anything unattended | [Coding plan](https://www.alibabacloud.com/help/en/model-studio/coding-plan) |
+| Z.ai GLM Coding Plan | No: only within the tools Z.ai supports officially | [Usage policy](https://docs.z.ai/devpack/usage-policy) |
+
+Two cautions. Alibaba's wording would cover an interactive OpenClank session and exclude [`openclank exec` on a schedule](../scheduled-runs/). And this table reflects each plan's overview page, not its full terms of service; read those before you pay.
+
+Anthropic's plans work differently: see [the monthly credit](../anthropic/#the-monthly-api-credit-in-max-ultra-and-team-plans).

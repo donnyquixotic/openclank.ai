@@ -1,33 +1,147 @@
 ---
 title: "MCP servers"
-description: "Configure Model Context Protocol servers and decide what their tools may do."
+description: "Add Model Context Protocol servers, on your machine or at an address, and decide what their tools may do."
 ---
 
-OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you configure. Each server is a program OpenClank starts with the session and talks to over its standard input and output.
+OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you add. A server is either a program OpenClank starts with the session and talks to over its standard input and output, or an address it reaches over HTTPS.
 
-## Adding a server
+:::note[To be confirmed before release]
+The addresses of the services named on this page, and the browser sign-in recipe, come from each service's own documentation. They haven't been run against the live servers yet.
+:::
 
-In your own `~/.config/openclank/config.toml`:
+## Add a local server
+
+A local server is a program OpenClank starts with your session. Put its command after `--`:
+
+```sh
+openclank mcp add playwright -- npx -y @playwright/mcp@latest
+```
+
+That one gives the model a browser, for pages `web_fetch` can't read. The command writes this to `~/.config/openclank/config.toml`, which you can also edit yourself:
 
 ```toml
-[mcp_servers.github]
-command = "github-mcp-server"
-args = ["stdio"]
-env = { GITHUB_TOKEN = "${GITHUB_TOKEN}" }
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
 ```
+
+A server that needs a secret takes it from your environment, never from the file. Pass it with `--env` and keep the value in a variable:
+
+```sh
+openclank mcp add github --env 'GITHUB_PERSONAL_ACCESS_TOKEN=${GITHUB_TOKEN}' -- \
+  docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server
+```
+
+Check what a server sends before you add it. Chrome DevTools' server, for example, reports usage statistics to Google unless you pass the flag shown:
+
+```toml
+[mcp_servers.chrome]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--no-usage-statistics"]
+```
+
+A local server runs as you, outside the sandbox. Add only ones you trust.
+
+## Add a remote server with a token
+
+A remote server lives at an address. Create a token or API key in the service's own settings, export it in your shell, and name the variable:
+
+```sh
+export LINEAR_API_KEY=...
+openclank mcp add linear --url https://mcp.linear.app/mcp --bearer-token-env-var LINEAR_API_KEY
+```
+
+```toml
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+bearer_token_env_var = "LINEAR_API_KEY"
+```
+
+OpenClank reads the variable when the session starts and sends its value as `Authorization: Bearer`. The token is never written to your configuration. The address must use `https`; plain `http` is accepted only for a server on your own machine.
+
+The same shape works for any service that takes a token, GitHub's hosted server at `https://api.githubcopilot.com/mcp/` among them.
+
+Some services want a different header. Name the header and the variable that holds its value:
+
+```sh
+export ATLASSIAN_AUTH="Basic $(printf '%s' 'you@example.com:YOUR_API_TOKEN' | base64 | tr -d '\n')"
+```
+
+```toml
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v2/mcp"
+env_http_headers = { Authorization = "ATLASSIAN_AUTH" }
+```
+
+Atlassian's personal API token works only if your organization's administrator has turned API tokens on for its MCP server.
+
+If the server refuses the token, OpenClank says so before the session starts, names the server, and carries on without its tools.
+
+## Add a server that only takes a browser sign-in
+
+Some hosted servers, Notion's, Vercel's and Sentry's among them, sign you in through a browser. OpenClank doesn't do that itself. [`mcp-remote`](https://github.com/geelen/mcp-remote), a small community program that needs Node, does it and passes the server through as a local one:
+
+```sh
+openclank mcp add notion -- npx -y mcp-remote https://mcp.notion.com/mcp
+```
+
+Sign in once from a shell before your first session, so the browser step doesn't run into the ten seconds a server has to start:
+
+```sh
+npx -p mcp-remote@latest mcp-remote-client https://mcp.notion.com/mcp
+```
+
+`mcp-remote` is fetched from npm, runs as you, outside the sandbox, and keeps its sign-in under `~/.mcp-auth`. It isn't part of OpenClank.
+
+## Which way a service works
+
+As each service documented it in November 2026:
+
+| How it signs you in | Services |
+| --- | --- |
+| A token or API key | GitHub, GitLab, Linear, Stripe, Cloudflare, Supabase, Airtable, Context7 |
+| A token, once an administrator allows it | Atlassian |
+| A browser sign-in, through `mcp-remote` | Notion, Sentry, Vercel |
+| An app you register with the service first, then `mcp-remote` with `--static-oauth-client-info` | Asana, HubSpot |
+| Only clients the company has registered | Slack, Google Workspace, Figma's remote server |
+
+Figma's desktop app offers a local address instead:
+
+```sh
+openclank mcp add figma-desktop --url http://127.0.0.1:3845/mcp
+```
+
+## List and remove
+
+```sh
+openclank mcp list
+openclank mcp remove linear
+```
+
+A server you add or remove takes effect with your next session.
+
+## Settings
+
+Each server is a `[mcp_servers.<name>]` table in your own `config.toml`.
 
 | Key | What it does |
 | --- | --- |
-| `command` | The program to start |
+| `command` | For a local server: the program to start |
 | `args` | Its arguments |
 | `env` | Variables set for it; `${NAME}` is read from your environment |
 | `cwd` | Where it starts; the workspace when absent |
+| `url` | For a remote server: its address, over `https`, or `http` to this machine |
+| `bearer_token_env_var` | The variable holding the token sent as `Authorization: Bearer` |
+| `env_http_headers` | Other headers, each with the variable its value is read from |
+| `http_headers` | Other headers with fixed values; keep secrets out of these |
 | `enabled_tools` | The only tools offered, by the server's own names; all when absent |
 | `folders` | The folders it starts in, each absolute or under `~/`; every folder when absent |
 
+A server has either a `command` or a `url`, not both.
+
 A server's name, the part after `mcp_servers.`, uses only letters, digits, `-` and `_`, has no `__` and doesn't end in `_`. Any other name is a configuration error naming the server, so a rule can never mean two things.
 
-A repository's `.openclank/config.toml` can't add or change a server: a server runs as you, outside the sandbox, from the moment the session starts.
+A repository's `.openclank/config.toml` can't add or change a server: a server acts as you, outside the sandbox, from the moment the session starts.
 
 ## Limiting a server to some projects
 
@@ -45,7 +159,7 @@ Each tool is offered to the model as `mcp__<server>__<tool>`, such as `mcp__gith
 
 ## Calls ask
 
-A server runs as you, outside the sandbox, so each call asks, in every mode, full-auto included:
+A server acts as you, outside the sandbox, so each call asks, in every mode, full-auto included:
 
 - an allow rule naming the tool (`mcp__github__search_issues`) or its whole server (`mcp__github`) lets it run without asking, except in read-only mode;
 - a deny rule refuses it in every mode, and an ask rule always asks;
@@ -58,14 +172,18 @@ A call stops after 60 seconds or when you press Ctrl-C. The server is told the c
 
 ## Checking a server
 
-`openclank doctor` starts each server and lists its tools, or says why it didn't start, or that its `folders` leave it out here:
+`openclank doctor` starts or reaches each server and lists its tools, or says why it couldn't, or that its `folders` leave it out here:
 
 ```text
 ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_text_file, ...
 ```
 
-A server that fails to start in a session gets a line before the session starts, and the session goes on without its tools. When the session ends, each server is stopped, along with anything it started.
+A server has ten seconds to start and list its tools. One that fails in a session gets a line before the session starts, and the session goes on without its tools. When the session ends, each local server is stopped, along with anything it started.
+
+## What a remote server receives
+
+A remote server gets the calls the model makes to its tools, with their arguments, and the token or headers you named for it. OpenClank follows no redirect from a server's address, so those headers reach that server alone. [Privacy and data](../privacy/) lists every connection OpenClank makes.
 
 ## Not supported
 
-Servers over HTTP, OAuth sign-in, and a server's resources and prompts. Only tools are used.
+Signing in through a browser from OpenClank itself, and a server's resources and prompts. Only tools are used.

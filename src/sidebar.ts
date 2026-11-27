@@ -36,6 +36,7 @@ export const sections: Section[] = [
           'docs/full-auto',
           'docs/plan-to-pull-request',
           'docs/headless',
+          'docs/scheduled-runs',
           'docs/recipes',
           'docs/best-practices',
         ),
@@ -61,7 +62,7 @@ export const sections: Section[] = [
       },
       {
         label: 'Platforms',
-        items: pages('docs/platforms', 'docs/remote'),
+        items: pages('docs/platforms', 'docs/remote', 'docs/remote-relay'),
       },
     ],
   },

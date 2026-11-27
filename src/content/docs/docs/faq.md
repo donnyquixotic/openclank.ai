@@ -25,7 +25,7 @@ Linux, macOS and Windows, with sandboxed full-auto on all three. See [Platform s
 
 ## Does it collect telemetry?
 
-No. OpenClank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, and to OpenRouter's public model list when you ask for a refresh. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
+No. OpenClank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, to any remote MCP server you configured, and to OpenRouter's public model list when you ask for a refresh. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
 
 ## Can it run several agents at once?
 
