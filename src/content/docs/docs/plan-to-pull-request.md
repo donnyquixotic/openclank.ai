@@ -81,7 +81,7 @@ The model reads the recent commits and any conventions in `AGENTS.md`, writes th
 
 If you're on the default branch, the model first creates a branch named `openclank/<slug>`. It pushes the branch, reads the commits it adds and the repository's pull request template if there is one, and opens the pull request with `gh`, then gives you its link.
 
-`git push` asks in every mode unless a rule of yours allows it, and a forced push never runs.
+`git push` asks in every mode unless the [push switch](../permissions/#autonomy-switches) or a rule of yours allows it.
 
 ## The same loop, unattended
 

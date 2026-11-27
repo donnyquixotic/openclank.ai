@@ -3,7 +3,7 @@ title: "Keyboard shortcuts"
 description: "Every key in a session, on the screen, on an approval and in /tasks."
 ---
 
-`/help` lists the commands and keys in the session itself, and `?` on an empty input does too.
+`/help` in the session lists the commands and the keys used most, and `?` on an empty input does too. This page has every key.
 
 ## In a session
 
@@ -45,7 +45,7 @@ An open approval, menu or search takes Esc before the screen does. With [`tui = 
 | Key | What it does |
 | --- | --- |
 | `y` | Yes |
-| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or "Yes, and allow edits for the rest of this session" |
+| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `auto-edit` |
 | `n` | No |
 | Up and Down, then Enter | Pick a choice |
 

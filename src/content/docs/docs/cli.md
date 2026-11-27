@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `583a8586` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `c5c5ff04` of the source.
 
 ## openclank
 
@@ -107,10 +107,11 @@ Adds, lists and removes the MCP servers in your configuration
 Usage: openclank mcp <COMMAND>
 
 Commands:
-  add     Adds a server that each session starts, `openclank mcp add <name> -- <command> [args...]`, or reaches, `openclank mcp add <name> --url <url>`
-  list    Lists the servers in your configuration
-  remove  Removes a server from your configuration
-  help    Print this message or the help of the given subcommand(s)
+  add       Adds a server that each session starts, `openclank mcp add <name> -- <command> [args...]`, or reaches, `openclank mcp add <name> --url <url>`
+  list      Lists the servers in your configuration
+  remove    Removes a server from your configuration
+  context7  Adds Context7, up-to-date library documentation for agents, and allows its tools
+  help      Print this message or the help of the given subcommand(s)
 
 Options:
   -h, --help  Print help
@@ -154,6 +155,17 @@ Usage: openclank mcp remove <NAME>
 
 Arguments:
   <NAME>
+
+Options:
+  -h, --help  Print help
+```
+
+## openclank mcp context7
+
+```text
+Adds Context7, up-to-date library documentation for agents, and allows its tools
+
+Usage: openclank mcp context7
 
 Options:
   -h, --help  Print help

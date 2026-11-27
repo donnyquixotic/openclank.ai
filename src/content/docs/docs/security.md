@@ -25,7 +25,7 @@ Four actors matter:
 - **Approvals run as you.** What you approve on a prompt runs outside the sandbox, as you.
 - **Secret files stay out.** The file tools leave out files named by the secret patterns. OpenClank's own keys are kept out of the commands' environment, bound to their endpoints, and replaced by a marker in session records, on screen, in `exec` output and in requests.
 - **Extensions from your own configuration only.** [MCP servers](../mcp/) and [hooks](../hooks/) come from your configuration, never a repository's. Each MCP tool call asks unless an allow rule names it, and a hook can refuse a call but never allow one. Both run as you, outside the sandbox.
-- **Pushing asks.** `git push` asks by default, and a rule of your own can allow it. A forced push is refused by a built-in rule that no rule lifts.
+- **Pushing asks.** `git push` asks by default, force pushes included. The push switch or a rule of your own can allow it, and then force pushes run too, so protect branches you never want rewritten in your Git host's settings. `git push --mirror` asks whatever your rules allow.
 - **A visible cost.** The status line shows what the session has spent, counted from the usage each endpoint reports. A model without a known price shows its cost as unknown.
 
 ## What is not covered
