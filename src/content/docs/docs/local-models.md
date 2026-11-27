@@ -1,13 +1,13 @@
 ---
-title: "Ollama and local servers"
-description: "Run OpenClank against Ollama, llama.cpp, vLLM or any other server on your own machine."
+title: "Ollama, LM Studio and local servers"
+description: "Run OpenClank against Ollama, LM Studio, llama.cpp, vLLM or any other server on your own machine."
 ---
 
-A local server needs no key and costs nothing per token. Ollama, llama.cpp and vLLM all speak the OpenAI chat-completions protocol, which is all OpenClank needs.
+A local server needs no key and costs nothing per token. Ollama, LM Studio, llama.cpp and vLLM all speak the OpenAI chat-completions protocol, which is all OpenClank needs.
 
 ## Set it up
 
-Run `openclank setup` and choose "Ollama" or "A local server". Or add the endpoint yourself, with its address and no key:
+Run `openclank setup` and choose "Ollama", "LM Studio" or "A local server". Or add the endpoint yourself, with its address and no key:
 
 ```toml
 # ~/.config/openclank/config.toml
@@ -23,6 +23,7 @@ base_url = "http://127.0.0.1:8080/v1"
 | Server | The address setup offers |
 | --- | --- |
 | Ollama | `http://127.0.0.1:11434/v1` |
+| LM Studio | `http://127.0.0.1:1234/v1` |
 | A local server, such as llama.cpp or vLLM | `http://127.0.0.1:8080/v1` |
 
 ## Choosing a model that works

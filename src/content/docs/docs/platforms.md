@@ -37,6 +37,6 @@ OpenClank's Windows build keeps MXC's diagnostic events on your machine, as loca
 
 The Windows binary isn't signed, so SmartScreen may warn about one downloaded in a browser. The install line checks the download against the release's `SHA256SUMS`.
 
-## Remote app
+## From your phone
 
-A [remote app](../remote/) for iPhone and Android is coming.
+An SSH app on your phone reaches a session today; [From your phone](../remote/) has the steps. A built-in remote, which shows a session in your phone's browser through a [relay you run](../remote-relay/), is coming.

@@ -38,6 +38,8 @@ OpenClank is pre-release. The first release, v0.1.0, runs on Linux, macOS and Wi
 | Add an endpoint, a local model or a role | [Models](./models/), with a page each for [OpenRouter](./openrouter/), [OpenAI](./openai/), [Anthropic](./anthropic/) and [local models](./local-models/) |
 | Know what a session will cost | [Costs](./costs/) |
 | Run it from a script or in CI | [Headless mode](./headless/) |
+| Run it on a timer, unattended | [Scheduled runs](./scheduled-runs/) |
+| Reach a session from your phone | [From your phone](./remote/) |
 | Copy a task that works | [Recipes](./recipes/) and [Best practices](./best-practices/) |
 | Teach it your project's conventions | [Instructions and skills](./instructions-and-skills/) |
 | Give it more tools | [MCP servers](./mcp/) |

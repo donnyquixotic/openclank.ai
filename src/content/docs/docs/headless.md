@@ -46,6 +46,7 @@ With `--json`, each line is one record of the session, beginning with its header
 | 0 | The turn completed |
 | 1 | A failure, or a turn that ended at its step limit or was interrupted |
 | 130 | The turn was cancelled, as by Ctrl-C |
+| 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
 ## In CI
 
@@ -56,3 +57,7 @@ openclank exec --mode auto-edit "Update the changelog for this release."
 ```
 
 A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact.
+
+## On a schedule
+
+[Scheduled runs](../scheduled-runs/) has recipes for cron, a systemd timer and Task Scheduler, and what a job needs for its key.
