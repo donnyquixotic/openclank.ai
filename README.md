@@ -71,6 +71,8 @@ The workflow reads the source repository with the `SOURCE_REPO_TOKEN` secret, a 
 
 The Announce workflow posts a release to [@OpenClank on X](https://x.com/OpenClank), with a link to the site. Run it from the Actions tab, on `main`, with the release's tag, once the release is published and its pages are on the site. It prints the post; it sends it only when "send" is ticked, so run it once without to read the post first. "tags", ticked by default, ends the post with `#opensource #agenticcoding`; untick it for a small release. `node scripts/announce.ts v1.0.0` prints the same post locally.
 
+A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file, `announcements/vX.Y.Z.txt`, holding the text to go above the link.
+
 The account's four keys are secrets of an environment named `x`: `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN` and `X_ACCESS_TOKEN_SECRET`. X bills each post to the account's credits.
 
 ## Layout

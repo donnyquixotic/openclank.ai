@@ -4,15 +4,17 @@
 //   node scripts/announce.ts v1.0.0 --send     posts it
 //   node scripts/announce.ts v1.0.0 --tags     ends the post with the hashtags
 //
-// The post is one line and the site's address, and with --tags the
-// hashtags under them. The line is the third argument when there is one;
-// else "OpenClank v1.0.0 is out."
+// The post is some text and the site's address, and with --tags the
+// hashtags under them. The text is the third argument when there is one;
+// else what announcements/v1.0.0.txt holds, for a release that has such a
+// file; else "OpenClank v1.0.0 is out."
 //
 // Sending signs the request with OAuth 1.0a, from four values in the
 // environment: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN and
 // X_ACCESS_TOKEN_SECRET. X bills each post to the account's credits.
 
 import { createHmac, randomBytes } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 
 const SITE = 'https://openclank.ai';
 /** Where a release is published. It is checked before a post is sent, not linked. */
@@ -78,7 +80,11 @@ export function post(version: string, line?: string, tags = false): string {
   if (!/^v\d+\.\d+\.\d+$/.test(version)) {
     throw new Error(`"${version}" isn't a release's tag, such as v1.0.0`);
   }
-  const first = line?.trim() || `OpenClank ${version} is out.`;
+  const written = `announcements/${version}.txt`;
+  const first =
+    line?.trim() ||
+    (existsSync(written) ? readFileSync(written, 'utf8').trim() : '') ||
+    `OpenClank ${version} is out.`;
   const last = tags ? `\n\n${TAGS}` : '';
   const length = [...first].length + 2 + LINK_LENGTH + [...last].length;
   if (length > LIMIT) {

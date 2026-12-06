@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       line:
-        description: The post's first line; empty for "OpenClank vX.Y.Z is out."
+        description: The post's text; empty for the release's file in announcements/, or else "OpenClank vX.Y.Z is out."
         required: false
         type: string
       tags:
