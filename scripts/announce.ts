@@ -4,7 +4,7 @@
 //   node scripts/announce.ts v1.0.0 --send     posts it
 //   node scripts/announce.ts v1.0.0 --tags     ends the post with the hashtags
 //
-// The post is one line and the release's address, and with --tags the
+// The post is one line and the site's address, and with --tags the
 // hashtags under them. The line is the third argument when there is one;
 // else "OpenClank v1.0.0 is out."
 //
@@ -14,13 +14,15 @@
 
 import { createHmac, randomBytes } from 'node:crypto';
 
+const SITE = 'https://openclank.ai';
+/** Where a release is published. It is checked before a post is sent, not linked. */
 const RELEASES = 'https://github.com/donnyquixotic/openclank/releases/tag/';
 const ENDPOINT = 'https://api.x.com/2/tweets';
 /** X's limit for a post, and what any link counts as towards it. */
 const LIMIT = 280;
 const LINK_LENGTH = 23;
-/** The hashtags a post can end with. X recommends no more than two; these are three by choice. */
-const TAGS = '#opensource #OpenClank #AgenticCoding';
+/** The hashtags a post can end with. X recommends no more than two. */
+const TAGS = '#opensource #agenticcoding';
 
 /** The account's four OAuth 1.0a values. */
 interface Credentials {
@@ -82,7 +84,7 @@ export function post(version: string, line?: string, tags = false): string {
   if (length > LIMIT) {
     throw new Error(`the post is ${length} characters, and X takes ${LIMIT}`);
   }
-  return `${first}\n\n${RELEASES}${version}${last}`;
+  return `${first}\n\n${SITE}${last}`;
 }
 
 /** The four values from the environment, or the names of the missing ones. */
@@ -109,7 +111,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  // The release has to be there to link to.
+  // The release has to be published before it is announced.
   const release = await fetch(`${RELEASES}${version}`, { method: 'HEAD' });
   if (!release.ok) {
     throw new Error(`there is no published release ${version} (${release.status})`);

@@ -15,7 +15,7 @@ on:
         required: false
         type: string
       tags:
-        description: "End the post with #opensource #OpenClank #AgenticCoding"
+        description: "End the post with #opensource #agenticcoding"
         required: true
         type: boolean
         default: true
