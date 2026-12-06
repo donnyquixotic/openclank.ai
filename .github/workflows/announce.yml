@@ -1,0 +1,72 @@
+name: Announce
+
+# Posts a release announcement to @OpenClank on X. It runs only by hand, from
+# the Actions tab, once a release is published and its pages are on the site.
+# Unless "send" is ticked it prints the post and sends nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The release's tag, such as v1.0.0
+        required: true
+        type: string
+      line:
+        description: The post's first line; empty for "OpenClank vX.Y.Z is out."
+        required: false
+        type: string
+      send:
+        description: Post it. Unticked, the post is only printed.
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: announce
+
+jobs:
+  # What the post will say. It reads no secret.
+  preview:
+    name: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Print the post
+        env:
+          VERSION: ${{ inputs.version }}
+          LINE: ${{ inputs.line }}
+        run: node scripts/announce.ts "$VERSION" "$LINE"
+
+  # The account's keys are in the "x" environment, which only this job names
+  # and which is limited to main.
+  post:
+    name: post
+    if: inputs.send && github.ref == 'refs/heads/main'
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: x
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Post to X
+        env:
+          VERSION: ${{ inputs.version }}
+          LINE: ${{ inputs.line }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: node scripts/announce.ts "$VERSION" "$LINE" --send

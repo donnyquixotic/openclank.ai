@@ -1,0 +1,140 @@
+// Posts a release announcement to @OpenClank on X.
+//
+//   node scripts/announce.ts v1.0.0            prints the post and stops
+//   node scripts/announce.ts v1.0.0 --send     posts it
+//
+// The post is one line and the release's address. The line is the third
+// argument when there is one; else "OpenClank v1.0.0 is out."
+//
+// Sending signs the request with OAuth 1.0a, from four values in the
+// environment: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN and
+// X_ACCESS_TOKEN_SECRET. X bills each post to the account's credits.
+
+import { createHmac, randomBytes } from 'node:crypto';
+
+const RELEASES = 'https://github.com/donnyquixotic/openclank/releases/tag/';
+const ENDPOINT = 'https://api.x.com/2/tweets';
+/** X's limit for a post, and what any link counts as towards it. */
+const LIMIT = 280;
+const LINK_LENGTH = 23;
+
+/** The account's four OAuth 1.0a values. */
+interface Credentials {
+  apiKey: string;
+  apiSecret: string;
+  accessToken: string;
+  accessTokenSecret: string;
+}
+
+/** Percent-encoding as OAuth 1.0a wants it, which is stricter than a URL's. */
+function encode(value: string): string {
+  return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+}
+
+/**
+ * The `Authorization` header for a request. `parameters` are the ones in the
+ * address's query and in a form body; a JSON body takes no part in the
+ * signature.
+ */
+export function authorization(
+  method: string,
+  url: string,
+  parameters: Record<string, string>,
+  credentials: Credentials,
+  nonce: string,
+  timestamp: string,
+): string {
+  const oauth: Record<string, string> = {
+    oauth_consumer_key: credentials.apiKey,
+    oauth_nonce: nonce,
+    oauth_signature_method: 'HMAC-SHA1',
+    oauth_timestamp: timestamp,
+    oauth_token: credentials.accessToken,
+    oauth_version: '1.0',
+  };
+  const signed = Object.entries({ ...parameters, ...oauth })
+    .map(([key, value]) => [encode(key), encode(value)])
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([key, value]) => `${key}=${value}`)
+    .join('&');
+  const base = [method.toUpperCase(), encode(url), encode(signed)].join('&');
+  const key = `${encode(credentials.apiSecret)}&${encode(credentials.accessTokenSecret)}`;
+  oauth.oauth_signature = createHmac('sha1', key).update(base).digest('base64');
+  const header = Object.entries(oauth)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([name, value]) => `${encode(name)}="${encode(value)}"`)
+    .join(', ');
+  return `OAuth ${header}`;
+}
+
+/** The post for a release, or the reason there can't be one. */
+export function post(version: string, line?: string): string {
+  if (!/^v\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error(`"${version}" isn't a release's tag, such as v1.0.0`);
+  }
+  const first = line?.trim() || `OpenClank ${version} is out.`;
+  const length = [...first].length + 2 + LINK_LENGTH;
+  if (length > LIMIT) {
+    throw new Error(`the post is ${length} characters, and X takes ${LIMIT}`);
+  }
+  return `${first}\n\n${RELEASES}${version}`;
+}
+
+/** The four values from the environment, or the names of the missing ones. */
+function credentials(): Credentials {
+  const names = ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET'];
+  const missing = names.filter((name) => !process.env[name]);
+  if (missing.length > 0) {
+    throw new Error(`not set: ${missing.join(', ')}`);
+  }
+  const [apiKey, apiSecret, accessToken, accessTokenSecret] = names.map((name) => process.env[name] as string);
+  return { apiKey, apiSecret, accessToken, accessTokenSecret };
+}
+
+async function main(): Promise<void> {
+  const [version = '', ...rest] = process.argv.slice(2);
+  const send = rest.includes('--send');
+  const line = rest.find((argument) => argument !== '--send');
+  const text = post(version, line);
+
+  console.log(text);
+  if (!send) {
+    console.log('\nNot sent: this was a dry run.');
+    return;
+  }
+
+  // The release has to be there to link to.
+  const release = await fetch(`${RELEASES}${version}`, { method: 'HEAD' });
+  if (!release.ok) {
+    throw new Error(`there is no published release ${version} (${release.status})`);
+  }
+
+  const response = await fetch(ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Authorization: authorization(
+        'POST',
+        ENDPOINT,
+        {},
+        credentials(),
+        randomBytes(16).toString('hex'),
+        Math.floor(Date.now() / 1000).toString(),
+      ),
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ text }),
+  });
+  const body = await response.text();
+  if (!response.ok) {
+    throw new Error(`X answered ${response.status}: ${body}`);
+  }
+  const id = (JSON.parse(body) as { data?: { id?: string } }).data?.id;
+  console.log(`\nPosted: https://x.com/OpenClank/status/${id}`);
+}
+
+if (import.meta.main) {
+  main().catch((error: unknown) => {
+    console.error(`announce: ${error instanceof Error ? error.message : String(error)}`);
+    process.exit(1);
+  });
+}
