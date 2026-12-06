@@ -2,9 +2,11 @@
 //
 //   node scripts/announce.ts v1.0.0            prints the post and stops
 //   node scripts/announce.ts v1.0.0 --send     posts it
+//   node scripts/announce.ts v1.0.0 --tags     ends the post with the hashtags
 //
-// The post is one line and the release's address. The line is the third
-// argument when there is one; else "OpenClank v1.0.0 is out."
+// The post is one line and the release's address, and with --tags the
+// hashtags under them. The line is the third argument when there is one;
+// else "OpenClank v1.0.0 is out."
 //
 // Sending signs the request with OAuth 1.0a, from four values in the
 // environment: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN and
@@ -17,6 +19,8 @@ const ENDPOINT = 'https://api.x.com/2/tweets';
 /** X's limit for a post, and what any link counts as towards it. */
 const LIMIT = 280;
 const LINK_LENGTH = 23;
+/** The hashtags a post can end with. X recommends no more than two; these are three by choice. */
+const TAGS = '#opensource #OpenClank #AgenticCoding';
 
 /** The account's four OAuth 1.0a values. */
 interface Credentials {
@@ -68,16 +72,17 @@ export function authorization(
 }
 
 /** The post for a release, or the reason there can't be one. */
-export function post(version: string, line?: string): string {
+export function post(version: string, line?: string, tags = false): string {
   if (!/^v\d+\.\d+\.\d+$/.test(version)) {
     throw new Error(`"${version}" isn't a release's tag, such as v1.0.0`);
   }
   const first = line?.trim() || `OpenClank ${version} is out.`;
-  const length = [...first].length + 2 + LINK_LENGTH;
+  const last = tags ? `\n\n${TAGS}` : '';
+  const length = [...first].length + 2 + LINK_LENGTH + [...last].length;
   if (length > LIMIT) {
     throw new Error(`the post is ${length} characters, and X takes ${LIMIT}`);
   }
-  return `${first}\n\n${RELEASES}${version}`;
+  return `${first}\n\n${RELEASES}${version}${last}`;
 }
 
 /** The four values from the environment, or the names of the missing ones. */
@@ -94,8 +99,9 @@ function credentials(): Credentials {
 async function main(): Promise<void> {
   const [version = '', ...rest] = process.argv.slice(2);
   const send = rest.includes('--send');
-  const line = rest.find((argument) => argument !== '--send');
-  const text = post(version, line);
+  const tags = rest.includes('--tags');
+  const line = rest.find((argument) => !argument.startsWith('--'));
+  const text = post(version, line, tags);
 
   console.log(text);
   if (!send) {

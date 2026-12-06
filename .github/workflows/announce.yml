@@ -14,6 +14,11 @@ on:
         description: The post's first line; empty for "OpenClank vX.Y.Z is out."
         required: false
         type: string
+      tags:
+        description: "End the post with #opensource #OpenClank #AgenticCoding"
+        required: true
+        type: boolean
+        default: true
       send:
         description: Post it. Unticked, the post is only printed.
         required: true
@@ -43,7 +48,8 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           LINE: ${{ inputs.line }}
-        run: node scripts/announce.ts "$VERSION" "$LINE"
+          TAGS: ${{ inputs.tags && '--tags' || '' }}
+        run: node scripts/announce.ts "$VERSION" "$LINE" $TAGS
 
   # The account's keys are in the "x" environment, which only this job names
   # and which is limited to main.
@@ -69,4 +75,5 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-        run: node scripts/announce.ts "$VERSION" "$LINE" --send
+          TAGS: ${{ inputs.tags && '--tags' || '' }}
+        run: node scripts/announce.ts "$VERSION" "$LINE" $TAGS --send
