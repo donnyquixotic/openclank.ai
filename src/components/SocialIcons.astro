@@ -45,13 +45,16 @@ const links = (config.social ?? []).map((link) => ({
     color: var(--sl-color-gray-4);
     cursor: default;
   }
+  /* At the foot of the phone's menu the icons are at the left edge and the
+     bottom, so the note opens above its icon and runs to the right, no wider
+     than the screen has room for. */
   .tip {
     position: absolute;
-    top: calc(100% + 0.25rem);
-    right: 0;
+    bottom: calc(100% + 0.25rem);
+    left: 0;
     z-index: 10;
     width: max-content;
-    max-width: 16rem;
+    max-width: min(16rem, 100vw - 6rem);
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--sl-color-hairline);
     border-radius: 0.375rem;
@@ -61,6 +64,16 @@ const links = (config.social ?? []).map((link) => ({
     background: var(--openclank-surface);
     visibility: hidden;
     opacity: 0;
+  }
+  /* In the header, which has the icons from here up, they are at the right
+     edge and the top: the note opens below and runs to the left. */
+  @media (min-width: 50rem) {
+    .tip {
+      top: calc(100% + 0.25rem);
+      bottom: auto;
+      right: 0;
+      left: auto;
+    }
   }
   .held:hover .tip,
   .held:focus-visible .tip {

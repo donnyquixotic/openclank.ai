@@ -9,7 +9,8 @@ const here = Astro.url.pathname;
 const current = placeOf(here)?.section ?? sections[0];
 ---
 
-<nav class="section-switch" aria-label="Sections">
+{/* Starlight puts the sidebar inside a `nav` of its own, so this is a group within it. */}
+<div class="section-switch" role="group" aria-label="Sections">
   {
     sections.map((section) => (
       <a href={addressOf(section.home)} aria-current={section === current ? 'true' : undefined}>
@@ -17,9 +18,9 @@ const current = placeOf(here)?.section ?? sections[0];
       </a>
     ))
   }
-</nav>
+</div>
 
-<Default><slot /></Default>
+<Default />
 
 <style>
   .section-switch {
