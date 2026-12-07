@@ -1,7 +1,8 @@
 name: Checks
 
-# Checks every pull request: the pages' front matter, the links between them
-# and the sidebar, and that the site builds from the locked dependencies.
+# Checks every pull request: the types, the pages' front matter, the links
+# between them and the sidebar, and that the site builds from the locked
+# dependencies.
 # Cloudflare builds the site it serves itself.
 #
 # It also runs by hand on a branch, which is how the Reference workflow has
@@ -32,9 +33,9 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      - name: Check the pages
-        run: node scripts/check-pages.ts
       - name: Install the locked dependencies
         run: npm ci
+      - name: Check the types and the pages
+        run: npm run check
       - name: Build the site
         run: npm run build

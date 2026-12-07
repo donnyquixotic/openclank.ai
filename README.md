@@ -30,7 +30,7 @@ npm run preview  # serves dist/
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
 
-`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. It runs on each pull request, which also builds the site from the locked dependencies; `main` takes a change only when both pass.
+`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
 
 ## Recordings
 
@@ -94,12 +94,13 @@ The account's four keys are secrets of an environment named `x`, which only runs
 | `src/routeData.ts` | Gives each page the sidebar of its own section |
 | `src/lib/pages.ts` | The pages as Markdown, for `llms.txt` and each page's Markdown copy |
 | `src/content.config.ts` | The content collection the pages are read from |
-| `src/components/` | The header's title and section links, the sections above the sidebar on a phone, and a page's title with its "Copy page" button |
+| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone, the header's icons, and a page's title with its "Copy page" button |
+| `src/site.ts` | The site's address and description, and the picture a shared link shows |
 | `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, and how a recording looks |
 | `src/styles/code-themes.ts` | The colours of code blocks in each theme |
 | `astro.config.ts` | The site's settings and the locales |
 | `public/` | Files served as they are, and `_headers`, the headers Cloudflare sends with them |
-| `scripts/` | The programs that write the generated pages, the page checker and the announcer |
+| `scripts/` | The programs that write the generated pages, the page checker, the announcer, and `social-card.ts`, which draws `public/og.png` |
 | `announcements/` | The text of a release's announcement, for a release that has one |
 | `.github/workflows/checks.yml` | The checks every pull request has to pass |
 | `.github/workflows/reference.yml` | The workflow that writes the generated pages |
