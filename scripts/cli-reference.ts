@@ -4,7 +4,7 @@
 //   node scripts/cli-reference.ts <path to openclank> <source revision>
 
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const PAGE = 'src/content/docs/docs/cli.md';
 
@@ -58,6 +58,18 @@ const version = execFileSync(binary, ['--version'], { encoding: 'utf8' }).trim()
 const sections = walk();
 if (sections.length < 2) {
   console.error('openclank --help listed no commands; the page was not written');
+  process.exit(1);
+}
+
+// The commands are read out of the help's layout. If a later clap lays it out
+// another way, they would silently go missing: a page with fewer commands
+// than the one it replaces is written only when asked for.
+const before = existsSync(PAGE) ? (readFileSync(PAGE, 'utf8').match(/^## openclank\b/gm) ?? []).length : 0;
+if (sections.length < before && !process.env.ALLOW_FEWER_COMMANDS) {
+  console.error(
+    `openclank --help listed ${sections.length} commands and the page has ${before}; ` +
+      'set ALLOW_FEWER_COMMANDS=1 if commands were removed',
+  );
   process.exit(1);
 }
 

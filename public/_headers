@@ -1,3 +1,23 @@
+# Every address: HTTPS only from the first visit on, no guessing a file's type
+# from its bytes, and no showing the site inside another one's frame.
+#
+# The site loads nothing from another origin. The pages' own inline scripts
+# and styles, and the search's WebAssembly, are what the two "unsafe" words
+# of the content security policy allow. The policy only reports for now: a
+# breach shows in the browser's console and blocks nothing. Once the console
+# stays quiet on the served site, rename the header to Content-Security-Policy.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# A built file's name holds a hash of what is in it, so it never changes.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Each install script is shown as text when opened in a browser, and a new
 # release's script is served as soon as it is deployed.
 /install.sh

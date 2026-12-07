@@ -1,9 +1,14 @@
 name: Checks
 
-# Checks the pages of every pull request: front matter, links between pages
-# and the sidebar. Cloudflare builds the site itself.
+# Checks every pull request: the pages' front matter, the links between them
+# and the sidebar, and that the site builds from the locked dependencies.
+# Cloudflare builds the site it serves itself.
+#
+# It also runs by hand on a branch, which is how the Reference workflow has
+# its own branch checked: a push made with a workflow's token starts none.
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +21,7 @@ jobs:
   pages:
     name: pages
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,5 +31,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
+          cache: npm
       - name: Check the pages
         run: node scripts/check-pages.ts
+      - name: Install the locked dependencies
+        run: npm ci
+      - name: Build the site
+        run: npm run build
