@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem with OpenClank itself
+    url: https://github.com/donnyquixotic/openclank/issues/new/choose
+    about: This repository holds the website and the documentation. Report a bug in the program, or ask for a feature, in the OpenClank repository.
+  - name: Security vulnerability
+    url: https://github.com/donnyquixotic/openclank/security/advisories/new
+    about: Report a vulnerability privately, as described in SECURITY.md.

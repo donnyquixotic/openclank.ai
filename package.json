@@ -5,7 +5,7 @@
   "private": true,
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -13,10 +13,10 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.1",
+    "@astrojs/starlight": "^0.43.2",
     "@fontsource-variable/manrope": "^5.3.0",
-    "astro": "^7.2.10",
+    "astro": "^7.4.14",
     "hack-font": "^3.3.0",
-    "sharp": "^0.34.2"
+    "sharp": "^0.35.6"
   }
 }

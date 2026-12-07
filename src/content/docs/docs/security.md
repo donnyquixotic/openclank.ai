@@ -38,4 +38,4 @@ Four actors matter:
 
 ## Reporting a vulnerability
 
-Report a vulnerability privately, by email to don@don.live. Once the repository is public, at the first release, [GitHub's private vulnerability reporting](https://github.com/donnyquixotic/openclank/security/advisories/new) for it works too. Don't open a public issue for a security problem. Reports are acknowledged within three days, and a confirmed report gets a fix or a mitigation plan within thirty days.
+Report a vulnerability privately, by email to security@openclank.ai. Once the repository is public, at the first release, [GitHub's private vulnerability reporting](https://github.com/donnyquixotic/openclank/security/advisories/new) for it works too. Don't open a public issue for a security problem. Reports are acknowledged within three days, and a confirmed report gets a fix or a mitigation plan within thirty days.
