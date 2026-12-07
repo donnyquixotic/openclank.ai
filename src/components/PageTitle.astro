@@ -5,11 +5,12 @@
 // slash; src/pages/docs/[name].md.ts writes them. Other pages, such as the
 // changelog and the landing page, get Starlight's own title.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { copyOf } from '../lib/pages.ts';
 import { placeOf } from '../sidebar.ts';
 
 const here = Astro.url.pathname;
 const place = placeOf(here);
-const copy = here === '/docs/' ? '/docs/index.md' : here.startsWith('/docs/') ? `${here.replace(/\/$/, '')}.md` : undefined;
+const copy = copyOf(here);
 ---
 
 {
@@ -77,16 +78,28 @@ const copy = here === '/docs/' ? '/docs/index.md' : here.startsWith('/docs/') ? 
 </style>
 
 <script>
-  // Copies the page's Markdown. If the copy can't be fetched or the browser
-  // refuses the clipboard, the button opens the Markdown instead.
+  // Copies the page's Markdown. Safari lets a page write to the clipboard only
+  // while it is handling the click, and that is over by the time the Markdown
+  // has been fetched. So where the browser has ClipboardItem, the clipboard is
+  // handed a promise of the text during the click; elsewhere it gets the text
+  // once it has arrived. If the copy can't be fetched or the browser refuses
+  // the clipboard, the button opens the Markdown instead.
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-page]')) {
     const address = button.dataset.copyPage ?? '';
     const label = button.textContent;
+    const markdown = async (): Promise<string> => {
+      const response = await fetch(address);
+      if (!response.ok) throw new Error(String(response.status));
+      return response.text();
+    };
     button.addEventListener('click', async () => {
       try {
-        const response = await fetch(address);
-        if (!response.ok) throw new Error(String(response.status));
-        await navigator.clipboard.writeText(await response.text());
+        if (typeof ClipboardItem === 'undefined') {
+          await navigator.clipboard.writeText(await markdown());
+        } else {
+          const text = markdown().then((text) => new Blob([text], { type: 'text/plain' }));
+          await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]);
+        }
         button.textContent = 'Copied';
         window.setTimeout(() => (button.textContent = label), 2000);
       } catch {

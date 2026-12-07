@@ -15,7 +15,10 @@
 
 import { createHmac, randomBytes } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
+// The repository, found from this file, so the script runs from any folder.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://openclank.ai';
 /** Where a release is published. It is checked before a post is sent, not linked. */
 const RELEASES = 'https://github.com/donnyquixotic/openclank/releases/tag/';
@@ -75,20 +78,42 @@ export function authorization(
   return `OAuth ${header}`;
 }
 
+/**
+ * What some text counts as towards X's limit. X counts a character of the
+ * Latin, Greek, Cyrillic and other scripts up to U+10FF, and general
+ * punctuation, as one, and any other, such as a CJK character or an emoji, as
+ * two. X counts an emoji made of several joined characters as two in all; this
+ * counts each of them, so it can say a post is too long when X would take it,
+ * and never the reverse.
+ */
+export function weight(text: string): number {
+  let total = 0;
+  for (const character of text.normalize('NFC')) {
+    const code = character.codePointAt(0) ?? 0;
+    const one =
+      code <= 0x10ff ||
+      (code >= 0x2000 && code <= 0x200d) ||
+      (code >= 0x2010 && code <= 0x201f) ||
+      (code >= 0x2032 && code <= 0x2037);
+    total += one ? 1 : 2;
+  }
+  return total;
+}
+
 /** The post for a release, or the reason there can't be one. */
 export function post(version: string, line?: string, tags = false): string {
   if (!/^v\d+\.\d+\.\d+$/.test(version)) {
     throw new Error(`"${version}" isn't a release's tag, such as v1.0.0`);
   }
-  const written = `announcements/${version}.txt`;
+  const written = `${ROOT}announcements/${version}.txt`;
   const first =
     line?.trim() ||
     (existsSync(written) ? readFileSync(written, 'utf8').trim() : '') ||
     `OpenClank ${version} is out.`;
   const last = tags ? `\n\n${TAGS}` : '';
-  const length = [...first].length + 2 + LINK_LENGTH + [...last].length;
+  const length = weight(first) + 2 + LINK_LENGTH + weight(last);
   if (length > LIMIT) {
-    throw new Error(`the post is ${length} characters, and X takes ${LIMIT}`);
+    throw new Error(`the post counts as ${length} characters, and X takes ${LIMIT}`);
   }
   return `${first}\n\n${SITE}${last}`;
 }
@@ -108,6 +133,12 @@ async function main(): Promise<void> {
   const [version = '', ...rest] = process.argv.slice(2);
   const send = rest.includes('--send');
   const tags = rest.includes('--tags');
+  // Anything else that begins with `--` is a mistyped option or a text that
+  // would be taken for one, and neither should pass unnoticed.
+  const unknown = rest.find((argument) => argument.startsWith('--') && !['--send', '--tags'].includes(argument));
+  if (unknown !== undefined) {
+    throw new Error(`"${unknown}" is no option; the options are --send and --tags, and a post's text can't begin with --`);
+  }
   const line = rest.find((argument) => !argument.startsWith('--'));
   const text = post(version, line, tags);
 

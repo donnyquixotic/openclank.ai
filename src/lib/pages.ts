@@ -8,19 +8,43 @@ type Page = CollectionEntry<'docs'>;
 
 const PREFIX = 'docs';
 
+/** A page's slug from its id: a folder's `index` page has the folder's own slug. */
+function slugOf(page: Page): string {
+  return page.id.replace(/\/index$/, '');
+}
+
+/**
+ * The name under /docs/ of the page with a slug: `install`, or `index` for
+ * the overview. A page outside the documentation, such as the changelog, has
+ * none.
+ */
+function nameOfSlug(slug: string): string | undefined {
+  if (slug === PREFIX) return 'index';
+  return slug.startsWith(`${PREFIX}/`) ? slug.slice(PREFIX.length + 1) : undefined;
+}
+
 /** A page's name under /docs/: `install`, or `index` for the overview. */
 export function nameOf(page: Page): string {
-  const id = page.id.replace(/\/index$/, '');
-  return id === PREFIX ? 'index' : id.slice(PREFIX.length + 1);
+  return nameOfSlug(slugOf(page)) ?? 'index';
+}
+
+/**
+ * The address of the Markdown copy of the page at an address: the page at
+ * `/docs/install/` has its copy at `/docs/install.md`. A page outside the
+ * documentation has none.
+ */
+export function copyOf(pathname: string): string | undefined {
+  const name = nameOfSlug(pathname.replace(/^\/+|\/+$/g, ''));
+  return name === undefined ? undefined : `/${PREFIX}/${name}.md`;
 }
 
 /** The published documentation pages, by the slug the sidebar lists them under. */
 export async function pagesBySlug(): Promise<Map<string, Page>> {
-  const pages = await getCollection('docs', ({ id, data }) => {
-    const slug = id.replace(/\/index$/, '');
-    return !data.draft && (slug === PREFIX || slug.startsWith(`${PREFIX}/`));
-  });
-  return new Map(pages.map((page) => [page.id.replace(/\/index$/, ''), page]));
+  const pages = await getCollection(
+    'docs',
+    (page) => !page.data.draft && nameOfSlug(slugOf(page)) !== undefined,
+  );
+  return new Map(pages.map((page) => [slugOf(page), page]));
 }
 
 /** The sidebar's groups with their documentation pages, in order. */
@@ -36,12 +60,15 @@ export async function groups(): Promise<{ label: string; pages: Page[] }[]> {
 
 /**
  * A page as Markdown: its title as the heading, and its links to other pages
- * pointed at their `.md` copies, which sit side by side under /docs/.
+ * pointed at their `.md` copies. The copies sit side by side under /docs/, so
+ * one links to another by its name alone. A file served from anywhere else,
+ * as /llms-full.txt is, passes the address of /docs/ as `base`, and its links
+ * are whole addresses.
  */
-export function markdown(page: Page): string {
+export function markdown(page: Page, base: URL | string = ''): string {
   const body = (page.body ?? '').replace(
     /\]\(\.\.?\/([a-z][a-z0-9-]*)\/(#[^)]*)?\)/g,
-    (_match, name: string, fragment = '') => `](${name}.md${fragment})`,
+    (_match, name: string, fragment = '') => `](${base}${name}.md${fragment})`,
   );
   return `# ${page.data.title}\n\n${body.trim()}\n`;
 }

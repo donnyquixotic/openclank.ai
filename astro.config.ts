@@ -1,18 +1,33 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { sidebar } from './src/sidebar.ts';
+import { card, description, site } from './src/site.ts';
 import { codeThemes } from './src/styles/code-themes.ts';
 
+const meta = (property: string, content: string) => ({
+  tag: 'meta' as const,
+  attrs: { property, content },
+});
+
 export default defineConfig({
-  site: 'https://openclank.ai',
+  site,
   // Pages link to each other as `../page/`, which resolves only when every
   // page's address ends in a slash.
   trailingSlash: 'always',
   integrations: [
     starlight({
       title: 'OpenClank',
-      description:
-        'OpenClank is a model-agnostic coding harness for your terminal, written in Rust.',
+      description,
+      // The picture a link to any page shows where it is shared. Starlight
+      // asks for a large card but names no picture; scripts/social-card.ts
+      // draws this one. A picture's address has to be a whole one.
+      head: [
+        meta('og:image', new URL(card.path, site).href),
+        meta('og:image:width', String(card.width)),
+        meta('og:image:height', String(card.height)),
+        meta('og:image:alt', card.alt),
+        { tag: 'meta', attrs: { name: 'twitter:image', content: new URL(card.path, site).href } },
+      ],
       // English is served without a prefix. A translation is a folder beside
       // the English pages, named for its language, and a `locales` entry.
       defaultLocale: 'root',
@@ -59,8 +74,6 @@ export default defineConfig({
         },
       },
       customCss: [
-        'hack-font/build/web/hack-subset.css',
-        '@fontsource-variable/manrope',
         './src/styles/theme.css',
       ],
       components: {

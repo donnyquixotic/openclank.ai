@@ -3,19 +3,20 @@
 
 import type { APIRoute } from 'astro';
 import { groups, nameOf } from '../lib/pages';
+import { description } from '../site.ts';
 
 export const GET: APIRoute = async ({ site }) => {
   const sections = (await groups()).map(({ label, pages }) => {
     const links = pages.map((page) => {
       const address = new URL(`/docs/${nameOf(page)}.md`, site);
-      const description = page.data.description ? `: ${page.data.description}` : '';
-      return `- [${page.data.title}](${address})${description}`;
+      const about = page.data.description ? `: ${page.data.description}` : '';
+      return `- [${page.data.title}](${address})${about}`;
     });
     return `## ${label}\n\n${links.join('\n')}`;
   });
   const text = [
     '# OpenClank',
-    '> OpenClank is a model-agnostic coding harness for your terminal, written in Rust.',
+    `> ${description}`,
     `Each page below is plain Markdown. All of them in one file: ${new URL('/llms-full.txt', site)}`,
     ...sections,
   ].join('\n\n');

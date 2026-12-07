@@ -1,0 +1,35 @@
+---
+// The wordmark standing in for a page's heading, on the landing page and the
+// 404 page. The page's own title stays for screen readers, so the wordmark
+// itself is hidden from them.
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  /** The size of the letters, as a CSS length. */
+  size: string;
+}
+
+const { size } = Astro.props;
+---
+
+<p class="wordmark" style={`font-size: ${size}`}><Wordmark /></p>
+
+<style is:global>
+  h1#_top {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<style>
+  /* The drawing has less room above its letters than a line of text has, and
+     the space around it makes up the difference. */
+  .wordmark {
+    padding-block: calc(1.5rem + 0.1em) calc(1rem - 0.115em);
+    color: var(--sl-color-white);
+  }
+</style>

@@ -2,6 +2,7 @@
 // The page for an address that leads nowhere: the wordmark, what happened,
 // and two ways on.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import WordmarkHeading from '../components/WordmarkHeading.astro';
 ---
 
 <StarlightPage
@@ -12,7 +13,8 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
   }}
 >
   <div class="lost not-content">
-    <p class="wordmark brand" aria-hidden="true"><span class="open">Open</span>Clank</p>
+    {/* The nine letters fit a phone at this size. */}
+    <WordmarkHeading size="clamp(2.75rem, 13vw, 4rem)" />
     <p class="code">404 · page not found</p>
     <p>There is no page at this address. It may be mistyped, or the page may have moved.</p>
     <p class="links">
@@ -22,18 +24,6 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
   </div>
 </StarlightPage>
 
-<style is:global>
-  /* The wordmark stands in for the heading; the title stays for screen readers. */
-  h1#_top {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-</style>
-
 <style>
   .lost {
     max-width: 65rem;
@@ -41,13 +31,6 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     padding-block: 3rem 5rem;
     display: grid;
     gap: 1.25rem;
-    color: var(--sl-color-white);
-  }
-  .wordmark {
-    padding-block: 1.5rem 1rem;
-    /* The nine letters fit a phone at this size. */
-    font-size: clamp(2.75rem, 13vw, 4rem);
-    line-height: 1;
     color: var(--sl-color-white);
   }
   p {

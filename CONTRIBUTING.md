@@ -14,7 +14,7 @@ npm run dev
 ## What a change has to pass
 
 ```sh
-node scripts/check-pages.ts   # front matter, links between pages, the sidebar
+npm run check                 # the types, then front matter, links between pages and the sidebar
 npm run build                 # the site builds
 ```
 
