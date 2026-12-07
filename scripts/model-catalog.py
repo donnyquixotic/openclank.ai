@@ -1,13 +1,18 @@
 """Writes the model catalog page from the catalog the program ships.
 
     python3 scripts/model-catalog.py <path to seed.toml> <source revision>
+
+It is Python, where the site's other scripts are TypeScript, because Python
+reads TOML with its standard library and Node has no TOML parser of its own.
 """
 
 import sys
 import tomllib
 from pathlib import Path
 
-PAGE = Path("src/content/docs/docs/model-catalog.md")
+PAGE = "src/content/docs/docs/model-catalog.md"
+# The repository, found from this file, so the script runs from any folder.
+ROOT = Path(__file__).resolve().parent.parent
 
 if len(sys.argv) != 3:
     sys.exit("usage: model-catalog.py <path to seed.toml> <source revision>")
@@ -35,6 +40,11 @@ def yes(value):
     return "Yes" if value else "No"
 
 
+def cell(text):
+    """Text for a table's cell, where a bare `|` would end the cell."""
+    return str(text).replace("|", "\\|")
+
+
 lines = [
     "---",
     "title: Model catalog",
@@ -53,11 +63,11 @@ lines = [
     "| --- | --- | --- | --- | --- |",
 ]
 for preset in presets:
-    address = f"`{preset['base_url']}`" if "base_url" in preset else "You give it"
-    variable = f"`{preset['key_env']}`" if "key_env" in preset else "–"
+    address = f"`{cell(preset['base_url'])}`" if "base_url" in preset else "You give it"
+    variable = f"`{cell(preset['key_env'])}`" if "key_env" in preset else "–"
     lines.append(
-        f"| {preset['name']} | {PROTOCOLS.get(preset['protocol'], preset['protocol'])} "
-        f"| {address} | {KEYS.get(preset['key'], preset['key'])} | {variable} |"
+        f"| {cell(preset['name'])} | {cell(PROTOCOLS.get(preset['protocol'], preset['protocol']))} "
+        f"| {address} | {cell(KEYS.get(preset['key'], preset['key']))} | {variable} |"
     )
 
 lines += [
@@ -79,6 +89,8 @@ for endpoint in dict.fromkeys(model["endpoint"] for model in models):
     for model in models:
         if model["endpoint"] != endpoint:
             continue
+        if "prices" not in model:
+            sys.exit(f"{seed_path}: the model {model['model']} has no prices; the page was not written")
         prices = model["prices"]
         notes = [
             note
@@ -86,12 +98,12 @@ for endpoint in dict.fromkeys(model["endpoint"] for model in models):
             if model.get(flag)
         ]
         lines.append(
-            f"| `{model['model']}` | {model['name']} | {model['context']:,} | {model['max_output']:,} "
+            f"| `{cell(model['model'])}` | {cell(model['name'])} | {model['context']:,} | {model['max_output']:,} "
             f"| {price(prices, 'input')} | {price(prices, 'output')} "
             f"| {price(prices, 'cache_read')} | {price(prices, 'cache_write')} "
             f"| {yes(model.get('images'))} | {yes(model.get('reasoning') == 'effort')} "
             f"| {', '.join(notes)} |"
         )
 
-PAGE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+(ROOT / PAGE).write_text("\n".join(lines) + "\n", encoding="utf-8")
 sys.stdout.write(f"{PAGE}: {len(presets)} endpoints and {len(models)} models at {revision}\n")

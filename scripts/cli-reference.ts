@@ -5,8 +5,11 @@
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const PAGE = 'src/content/docs/docs/cli.md';
+// The repository, found from this file, so the script runs from any folder.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const [binary, revision] = process.argv.slice(2);
 if (!binary || !revision) {
@@ -64,7 +67,8 @@ if (sections.length < 2) {
 // The commands are read out of the help's layout. If a later clap lays it out
 // another way, they would silently go missing: a page with fewer commands
 // than the one it replaces is written only when asked for.
-const before = existsSync(PAGE) ? (readFileSync(PAGE, 'utf8').match(/^## openclank\b/gm) ?? []).length : 0;
+const page = `${ROOT}${PAGE}`;
+const before = existsSync(page) ? (readFileSync(page, 'utf8').match(/^## openclank\b/gm) ?? []).length : 0;
 if (sections.length < before && !process.env.ALLOW_FEWER_COMMANDS) {
   console.error(
     `openclank --help listed ${sections.length} commands and the page has ${before}; ` +
@@ -81,7 +85,7 @@ const body = sections
   .join('\n\n');
 
 writeFileSync(
-  PAGE,
+  `${ROOT}${PAGE}`,
   `---
 title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
