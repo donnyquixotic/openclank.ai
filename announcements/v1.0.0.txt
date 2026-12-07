@@ -1,0 +1,7 @@
+OpenClank v1.0.0 is out.
+
+Automated agentic coding in your terminal:
+• Any model, cloud or local
+• Full-auto in an OS sandbox
+• Agents in parallel
+• No telemetry
