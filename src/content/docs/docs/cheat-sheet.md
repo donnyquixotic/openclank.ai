@@ -15,6 +15,8 @@ One page to keep open. Each section links to the full reference.
 | `openclank setup` | Adds an endpoint and picks a model |
 | `openclank doctor` | Checks what a session needs, without calling a model |
 | `openclank exec "<task>"` | Runs one task without the interface |
+| `openclank --model <endpoint/model>` | Opens a session on that model |
+| `openclank --remote` | Opens a session with the [phone remote](../remote/) on |
 | `openclank mcp add <name> -- <command>` | Adds an MCP server; `--url <url>` for one at an address |
 
 More in the [CLI reference](../cli/).
@@ -44,6 +46,8 @@ More in the [CLI reference](../cli/).
 | `/compact` | Frees context |
 | `/clear` | Starts a new conversation |
 | `/resume` | Opens another of this folder's sessions |
+| `/remote` | Uses this session from your phone |
+| `/exit`, `/quit` | Quits |
 
 More in [Commands](../commands/).
 

@@ -39,4 +39,4 @@ The Windows binary isn't signed, so SmartScreen may warn about one downloaded in
 
 ## From your phone
 
-A built-in remote, which would show a session in your phone's browser through a relay you run, is planned and may not be in v1.0.0. Over your home network, an SSH app on your phone reaches a session with no setup in OpenClank; [From your phone](../remote/) has the steps.
+`/remote` shows a running session in your phone's browser, on Android or an iPhone, through a relay you run: `openclank relay` on a server of your own, or on your computer behind Tailscale or a Cloudflare Tunnel. Over your home network, an SSH app on your phone reaches a session with no setup in OpenClank. [From your phone](../remote/) has the steps for each.

@@ -11,6 +11,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | --- | --- |
 | `/plan <task>` | Explores read-only and proposes a plan; accepting it returns to your mode and starts the work |
 | `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. See [Goals](../sessions/#goals) |
+| `/remote [line]` | Turns the [phone remote](../remote/) on and shows the QR code that pairs a phone; with the relay's line after it the first time. While remote is on, it shows a new code and a panel to forget a phone or turn remote off |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
 | `/resume [number]` | Lists this folder's other sessions and opens the one you pick |
 | `/clear` | Starts a new conversation; this one stays for `/resume` |
@@ -19,6 +20,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/diff` | Shows the working tree's changes, untracked files included |
 | `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |
 | `/cost` | What this session has spent |
+| `/exit`, `/quit` | Quits |
 
 ## Settings
 
@@ -32,6 +34,8 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/config` | Opens a panel with two tabs: Config, your settings, which save as you pick them; and Status, the version, the model, the sandbox, your endpoints, and the files your settings, rules and instructions come from |
 | `/mcp` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers, and offers [Context7](../mcp/#context7) while it isn't configured |
 | `/help` | Lists the commands and keys |
+
+Anything else that starts with `/` and isn't a command or a skill is refused, not sent: "/name isn't a command; /help lists them. Start with a space to send it as a message."
 
 ## Built-in skills
 

@@ -24,6 +24,7 @@ This is by design, and it is a claim about OpenClank itself: the program on your
 | The model endpoint you configured | The conversation: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when `openclank setup` tries a model |
 | A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
 | `openrouter.ai` | A request for its public list of models, with no key | Only when you run `openclank models refresh` |
+| The relay you configured for the [phone remote](../remote/) | The session's screen and what the phone sends back, encrypted end to end between your computer and a phone you paired; the relay sees encrypted bytes, their sizes and timing, and the addresses connecting. The relay's secret goes with the connection, to prove this computer to it | Only while you have remote on, with `/remote` or `--remote` |
 | A remote MCP server you configured | The list of its tools, each call's arguments, and the token or headers you set for it | When a session starts or `openclank doctor` checks it, and when the model calls one of its tools; [what a remote server receives](../mcp/#what-a-remote-server-receives) has the detail |
 
 Each request carries the header `User-Agent: openclank/<version>`. A model request also carries that endpoint's key, which goes to that endpoint and nowhere else: OpenClank follows no redirect with it. OpenClank adds no header that names an app, a site or a user, and uses a proxy only when your environment names one.
@@ -38,7 +39,12 @@ The install script downloads the release and its `SHA256SUMS` from GitHub when y
 
 Context7, which `openclank setup` and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it ([Context7](../mcp/#context7)).
 
-The phone remote is planned and in no build yet. It would be off until you turn it on, and this page will list what it connects to when it ships.
+The [phone remote](../remote/) is off until you turn it on. Beside the relay in the table:
+
+- **`openclank relay`** is the relay itself, which you run on a server of your own or which a session starts on your computer for a tunnel. It makes no connection of its own, with one exception: `openclank relay --domain` contacts Let's Encrypt, the certificate authority, for its certificate, and Let's Encrypt connects back to the server to check the name.
+- **Your phone's browser** loads the page from that relay and connects only to it. The page loads nothing from anywhere else.
+- **Your phone browser's push service** gets nothing: this build sends no notifications to the phone.
+- **A tunnel** in front of a relay on your computer, such as Tailscale or Cloudflare, is a program you run, and carries what the relay does.
 
 ## What your provider sees
 
@@ -53,7 +59,7 @@ A [local model](../local-models/) keeps all of it on your machine.
 | Configuration and rules | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions, one file of JSON lines each | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
 | What you sent, for Up and Ctrl+R in later sessions: `history.jsonl`, each line with its project folder | The same data folder | The same | The same |
-| Keys | The system keychain, or a file only you can read beside the configuration | The same | Credential Manager, or a file beside the configuration |
+| Keys, and the phone remote's secrets | The system keychain, or a file only you can read beside the configuration | The same | Credential Manager, or a file beside the configuration |
 
 A [session's record](../session-records/) holds everything the session did, and it is never uploaded. A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, the prompt history, on screen, in `exec` output and in requests it is replaced by a marker.
 

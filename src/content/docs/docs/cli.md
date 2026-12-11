@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `c5c5ff04` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `3a05ebd0` of the source.
 
 ## openclank
 
@@ -19,16 +19,20 @@ Commands:
   setup       Picks an endpoint and a model and stores the endpoint's key
   models      Updates the model catalog
   mcp         Adds, lists and removes the MCP servers in your configuration
+  relay       Serves the relay a session and its phone's page connect through
+  remote      Forgets the phones paired for remote
   completion  Prints a shell's completion script for `openclank`
   help        Print this message or the help of the given subcommand(s)
 
 Options:
-      --resume <SESSION_ID>  Continues a session of this directory, by its id
-      --continue             Continues the newest session of this directory
-      --mode <MODE>          The permission mode to start in, over the configured `mode`; ask by default [possible values: read-only, ask, auto-edit, full-auto]
-      --no-sandbox           Runs full-auto's commands as you, without the sandbox or asking
-  -h, --help                 Print help
-  -V, --version              Print version
+      --resume <SESSION_ID>     Continues a session of this directory, by its id
+      --continue                Continues the newest session of this directory
+      --mode <MODE>             The permission mode to start in, over the configured `mode`; ask by default [possible values: read-only, ask, auto-edit, full-auto]
+      --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
+      --no-sandbox              Runs full-auto's commands as you, without the sandbox or asking
+      --remote                  Turns remote on as the session starts, for your phone
+  -h, --help                    Print help
+  -V, --version                 Print version
 ```
 
 ## openclank exec
@@ -168,6 +172,50 @@ Adds Context7, up-to-date library documentation for agents, and allows its tools
 Usage: openclank mcp context7
 
 Options:
+  -h, --help  Print help
+```
+
+## openclank relay
+
+```text
+Serves the relay a session and its phone's page connect through
+
+Usage: openclank relay [OPTIONS]
+
+Options:
+      --domain <DOMAIN>  Serves this domain on ports 443 and 80, with a certificate from Let's Encrypt
+      --local            Serves only this machine, for a tunnel in front of it
+      --port <PORT>      The port `--local` serves [default: 7443]
+  -h, --help             Print help
+```
+
+## openclank remote
+
+```text
+Forgets the phones paired for remote
+
+Usage: openclank remote <COMMAND>
+
+Commands:
+  forget  Forgets a paired phone, or every one with `--all`; one connected to a session is cut off at once
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+```
+
+## openclank remote forget
+
+```text
+Forgets a paired phone, or every one with `--all`; one connected to a session is cut off at once
+
+Usage: openclank remote forget [OPTIONS] [NAME]
+
+Arguments:
+  [NAME]  The phone's name, as `/remote` lists it
+
+Options:
+      --all
   -h, --help  Print help
 ```
 

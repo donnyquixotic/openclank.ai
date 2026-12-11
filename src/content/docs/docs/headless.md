@@ -20,6 +20,14 @@ git diff | openclank exec "Review this change."
 cat task.md | openclank exec
 ```
 
+A prompt that starts with `/goal ` runs a [goal](../sessions/#goals): turn after turn until the judge says its condition is met.
+
+```sh
+openclank exec --mode full-auto "/goal all tests pass"
+```
+
+It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next".
+
 ## Options
 
 | Option | What it does |
@@ -43,8 +51,8 @@ With `--json`, each line is one record of the session, beginning with its header
 
 | Code | Means |
 | --- | --- |
-| 0 | The turn completed |
-| 1 | A failure, or a turn that ended in an error or was interrupted |
+| 0 | The turn completed, or the goal was met |
+| 1 | A failure, a turn that ended in an error or was interrupted, or a goal that ended any other way than met |
 | 130 | The turn was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 

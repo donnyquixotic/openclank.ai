@@ -25,7 +25,7 @@ Linux, macOS and Windows, with sandboxed full-auto on all three. See [Platform s
 
 ## Does it collect telemetry?
 
-No. OpenClank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, to any remote MCP server you configured, and to OpenRouter's public model list when you ask for a refresh. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
+No. OpenClank sends nothing to its authors: no analytics, no crash reports, no update check, no account. It connects to the model endpoint you chose, to pages the model fetches, to any remote MCP server you configured, to OpenRouter's public model list when you ask for a refresh, and, while you have the phone remote on, to the relay you run for it. Your endpoint's provider sees what a session sends it, under its own terms. [Privacy and data](../privacy/) lists every connection.
 
 ## Can it run several agents at once?
 
@@ -41,7 +41,7 @@ Only to make it stricter. Your modes, rules and endpoints live outside the repos
 
 ## Can I use it from my phone?
 
-A built-in remote is planned, and may not be in v1.0.0. Over your home network, an SSH app reaches a session; see [From your phone](../remote/).
+Yes. `/remote` shows a running session in your phone's browser, paired once with a QR code and encrypted end to end through a relay you run, on your own server or behind a tunnel. It's off until you turn it on. Over your home network, an SSH app reaches a session with no relay at all. See [From your phone](../remote/).
 
 ## Where are my sessions kept?
 

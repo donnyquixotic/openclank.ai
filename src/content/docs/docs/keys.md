@@ -47,6 +47,7 @@ An open approval, menu or search takes Esc before the screen does. With [`tui = 
 | `y` | Yes |
 | `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `auto-edit` |
 | `n` | No |
+| `o` | On a question from an agent, opens that agent's thread |
 | Up and Down, then Enter | Pick a choice |
 
 Keys typed just before the question appeared don't answer it.
