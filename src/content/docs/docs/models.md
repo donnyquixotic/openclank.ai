@@ -58,7 +58,7 @@ The variable in the last column is the one setup suggests when you'd rather not 
 | --- | --- |
 | `model` in `config.toml` | The default |
 | `OPENCLANK_MODEL` | Over the default, for a shell or a script |
-| `--model` on `openclank exec` | Over both, for one run |
+| `--model`, on `openclank` or `openclank exec` | Over both, for one session or one run |
 | `/model` in a session | From the next turn on |
 
 `/models` lists the models you can switch to, each with its price per million tokens and its context. `/model` opens the same list to pick from; `/model <name>` switches at once, and Tab completes the name.
@@ -67,7 +67,13 @@ The variable in the last column is the one setup suggests when you'd rather not 
 
 OpenClank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `openclank models refresh` updates OpenRouter's list from OpenRouter.
 
-A model that isn't in the catalog still works; its cost shows as "price unknown". To give it a price and limits, add an entry:
+A model that isn't in the catalog still works. It starts with what OpenClank assumes of a model it doesn't know: a context of 32,768 tokens, an output limit of 8,192, tool calls, no images, no effort level and no price, so its cost shows as "price unknown". One line says so in the session's first lines, on `openclank exec`'s standard error and in `openclank doctor`:
+
+```text
+`far/stub` isn't in the catalog, so it runs with 32768 tokens of context and 8192 of output, no images or reasoning, and price unknown; a [[models]] entry in config.toml describes it
+```
+
+To give it a price and its real limits, add an entry:
 
 ```toml
 [[models]]
@@ -77,8 +83,22 @@ name = "Qwen3 Coder"
 context = 131072
 max_output = 32768
 prices = { input = "0", output = "0" }
+images = false
 tools = true
+reasoning = "none"
 ```
+
+| Key | What it says |
+| --- | --- |
+| `endpoint`, `model` | The model the entry describes, as your endpoint's name and the model's name there. Only these two are required |
+| `name` | The name shown for it; the model's own name when left out |
+| `context`, `max_output` | Its context and the most it writes in one reply, in tokens |
+| `prices` | Dollars per million tokens, as strings: `input` and `output`, and `cache_read` and `cache_write` where the endpoint charges for them. Left out, the price is unknown |
+| `images` | Whether it takes images |
+| `tools` | Whether it takes tool calls |
+| `reasoning` | How it's told how hard to reason: `"none"`, `"effort"` for an effort level, or `"budget"` for a token budget |
+
+A key left out of an entry gets the assumed value above.
 
 ## Effort
 

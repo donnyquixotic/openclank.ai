@@ -33,7 +33,7 @@ base_url = "http://127.0.0.1:8080/v1"
 
 ## Giving it limits and a price
 
-A local model isn't in the catalog, so its cost shows as "price unknown" and OpenClank doesn't know its context. Add an entry:
+Setup writes a catalog entry for the model you name. A local model added by hand isn't in the catalog, so it [starts with assumed limits](../models/#the-catalog), a context of 32,768 tokens among them, which may not be what your server gives it. Its turns cost nothing: the status line shows its tokens. To give it its real limits, add an entry:
 
 ```toml
 [[models]]
@@ -43,7 +43,9 @@ name = "Qwen3 Coder"
 context = 131072
 max_output = 32768
 prices = { input = "0", output = "0" }
+images = false
 tools = true
+reasoning = "none"
 ```
 
 ## Using it for the side work

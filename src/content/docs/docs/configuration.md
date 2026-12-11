@@ -14,6 +14,7 @@ effort = "high"
 output = "normal"
 tui = "fullscreen"
 theme = "auto"
+usage = "cost"
 max_agents = 6
 env_exclude = ["AWS_SECRET_ACCESS_KEY"]
 
@@ -41,6 +42,7 @@ args = ["stdio"]
 | `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose`. `view`, its older name, is still read | [Sessions](../sessions/#output) |
 | `tui` | `fullscreen` | Where the session draws: `fullscreen` or `scrollback` | [Sessions](../sessions/#the-scrollback-screen) |
 | `theme` | `auto` | The colors: `auto`, `dark`, `light` or `terminal` | [Sessions](../sessions/#themes) |
+| `usage` | `cost` | What the status line shows of the session's use: `cost`, `tokens` or `both`. A model on this computer shows its tokens whatever this says | [Costs](../costs/#where-you-see-it) |
 | `[colors]` | none | Colors of your own for parts of the screen, on top of the theme | [Below](#colors) |
 | `max_agents` | `6` | How many background agents run at once, from 1 to 20 | [Agents](../agents/#in-the-background) |
 | `env_exclude` | none | Variables left out of every command's environment, beside the ones holding keys | |
@@ -50,6 +52,7 @@ args = ["stdio"]
 | `[sandbox] network` | `false` | Whether sandboxed commands share your network | [The sandbox](../sandbox/#the-network) |
 | `[mcp_servers.<name>]` | none | An MCP server to start or reach with each session | [MCP servers](../mcp/) |
 | `[[hooks.<event>]]` | none | Commands that run before and after tool calls and when a turn ends | [Hooks](../hooks/) |
+| `[remote]` | none | The phone remote's relay, which `/remote` writes | [Below](#remote) |
 
 An unknown key, a value of the wrong kind or a model that names a missing endpoint stops OpenClank at start, with the file and the problem named. `openclank doctor` checks the file too.
 
@@ -65,11 +68,30 @@ needs_you = "#ffaf00"
 
 The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `added` and `removed`: a finished step's mark, the working mark, what waits on you, failures and errors, secondary text, headings and inline code in a reply, and a diff's added and removed lines. A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. `NO_COLOR` turns color off whatever this says.
 
+## Remote
+
+`[remote]` holds where the [phone remote](../remote/) connects. `/remote` writes it from the relay's line you paste, so you rarely edit it by hand:
+
+```toml
+[remote]
+address = "https://phone.example.com"
+relay = "wss://phone.example.com"
+```
+
+| Key | What it sets |
+| --- | --- |
+| `address` | The page your phone opens: an `https` address |
+| `relay` | The relay the session joins: your server's `wss://` address, or `"local"` for one the session starts on this computer, behind a tunnel |
+| `port` | The port a `"local"` relay serves, 7443 unless set |
+| `secrets` | Where the remote's secrets are kept, `"keychain"` or `"file"`, written when the first one is kept |
+
+`address` and `relay` go together. The relay's secret is never in this file.
+
 ## /config
 
 `/config` in a session opens a panel with two tabs; Tab switches between them.
 
-- **Config** lists eleven settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the sandbox's network, the screen, the theme, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen and the theme also apply to the running session, and the rest from the next one. If the file can't be read, the panel says so and changes nothing.
+- **Config** lists twelve settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest from the next one. If the file can't be read, the panel says so and changes nothing.
 - **Status** shows the version, the session's model, whether the sandbox is ready, your endpoints and where each one's key is kept, and the files your configuration, rules and personal instructions come from.
 
 ## rules.toml
@@ -82,7 +104,7 @@ The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `ad
 | --- | --- |
 | `OPENCLANK_MODEL` | The model, over `model` in the file |
 | `OPENCLANK_CONFIG_DIR` | Where the configuration lives, instead of `~/.config/openclank` (`%APPDATA%\openclank` on Windows) |
-| `OPENCLANK_DATA_DIR` | Where sessions and other data live, instead of `~/.local/share/openclank` (`~/Library/Application Support/openclank` on macOS, `%APPDATA%\openclank` on Windows) |
+| `OPENCLANK_DATA_DIR` | Where sessions and other data live, and where `openclank relay` keeps its certificate and its secret's hash, instead of `~/.local/share/openclank` (`~/Library/Application Support/openclank` on macOS, `%APPDATA%\openclank` on Windows) |
 | `OPENCLANK_NO_KEYCHAIN` | Set to use no system keychain, as in CI or a container |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | The proxy for requests to model endpoints, remote MCP servers and `web_fetch`, in either case |
 | `NO_COLOR` | Set to draw without color |
