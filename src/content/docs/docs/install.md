@@ -32,6 +32,8 @@ openclank --version
 openclank doctor
 ```
 
+On Linux, full-auto needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution.
+
 ## Windows
 
 In PowerShell:

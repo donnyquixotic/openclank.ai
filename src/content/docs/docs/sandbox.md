@@ -5,6 +5,8 @@ description: "How full-auto runs commands in the operating system's sandbox, and
 
 In [full-auto](../full-auto/), commands run inside the operating system's sandbox without asking: bubblewrap on Linux, Seatbelt on macOS, and Microsoft Execution Containers (MXC) on Windows. The sandbox, not a prompt, is what keeps a command in bounds.
 
+Sent here by a message that the sandbox is unavailable? [If the sandbox is unavailable](#if-the-sandbox-is-unavailable) says what to do for each cause.
+
 ## What a sandboxed command can do
 
 - **Write** only the workspace and the session's temp directory, which is the command's `$TMPDIR`, or `$env:TEMP` on Windows. Everything else is read-only.
@@ -39,10 +41,68 @@ note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 
 | Platform | The sandbox | What it needs |
 | --- | --- | --- |
-| Linux | bubblewrap, with a seccomp filter | bubblewrap from your distribution, for example `sudo apt install bubblewrap`, and a system that lets it create a user namespace |
+| Linux | bubblewrap, with a seccomp filter | bubblewrap from your distribution, for example `sudo apt install bubblewrap`, and a system that lets it [create a user namespace](#the-system-stops-bubblewrap-creating-a-user-namespace) |
 | macOS | Seatbelt | Nothing: it is part of the system |
 | Windows | Microsoft Execution Containers, a process container for each command | Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later |
 
-Where the sandbox isn't available, the other three modes work as usual, and full-auto says what is missing.
+## If the sandbox is unavailable
 
-`--no-sandbox` runs full-auto's commands as you, without the sandbox and without asking. The session then says so: "The sandbox is off: commands run as you, without asking." Use it only where you would let the model run anything.
+`openclank doctor` says so on its sandbox line, with the cause and what to do:
+
+```text
+note  sandbox              unavailable: bubblewrap isn't installed. Install your distribution's bubblewrap package (with apt: sudo apt install bubblewrap), then switch to full-auto again; or start with --no-sandbox, which runs commands as you
+```
+
+Switching to full-auto is refused with the same sentence, as `sandbox unavailable: …`, and the session stays in its mode; `openclank exec --mode full-auto` stops with it. Full-auto never falls back to running commands without the sandbox; only `--no-sandbox`, which you choose, does that. The other three modes work as usual. Once you've fixed the cause, switch to full-auto again: it looks for the sandbox anew, so there's no need to restart the session.
+
+### bubblewrap isn't installed
+
+Install your distribution's `bubblewrap` package:
+
+| Distribution | Command |
+| --- | --- |
+| Debian and Ubuntu | `sudo apt install bubblewrap` |
+| Fedora | `sudo dnf install bubblewrap` |
+| Arch | `sudo pacman -S bubblewrap` |
+| openSUSE | `sudo zypper install bubblewrap` |
+
+OpenClank runs the first `bwrap` on your `PATH`.
+
+### The system stops bubblewrap creating a user namespace
+
+**On Ubuntu,** AppArmor lets a program create a user namespace only if a profile allows it. Ubuntu 23.10 brought the restriction in, switched off; [Ubuntu 24.04 LTS](https://documentation.ubuntu.com/release-notes/24.04/#unprivileged-user-namespace-restrictions) turned it on, and later releases keep it. Ubuntu's first answer is a profile for the one program, and for bubblewrap Ubuntu ships one, `bwrap-userns-restrict`: bubblewrap may create its namespaces, and the commands it runs get no capabilities in them, so it can't be used to get around the restriction. The profile applies to `/usr/bin/bwrap`, the bubblewrap Ubuntu's package installs.
+
+- **Ubuntu 24.04 LTS** ships the profile in the `apparmor-profiles` package, switched off. To turn it on:
+
+  ```sh
+  sudo apt install apparmor-profiles
+  sudo cp /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/
+  sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+  ```
+
+  It stays on after a reboot. Then switch to full-auto again.
+- **Ubuntu 25.10 and later,** 26.04 LTS among them, ship the profile switched on in the `apparmor` package, so Ubuntu's bubblewrap works as installed. If `doctor` still says this, the first `bwrap` on your `PATH` isn't `/usr/bin/bwrap`, as with one you built yourself; `command -v bwrap` shows which it is.
+
+Ubuntu also documents a switch that lifts the restriction for the whole system:
+
+```sh
+echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+```
+
+That lasts until you restart; Ubuntu's release notes also give the file that keeps it. It loosens far more than bubblewrap: every program you run can create user namespaces again, and with them reach kernel interfaces otherwise kept for root, which kernel exploits have repeatedly used. Ubuntu notes that the switch gives no protection against those exploits. Prefer the profile.
+
+**In a container,** the container has to allow user namespaces. That is the container's setting, made where you start it, not OpenClank's.
+
+### Windows without MXC
+
+`this Windows has no MXC sandbox` means Windows is older than the sandbox needs. Update Windows to a build [Platform support](../platforms/#windows) lists, then switch to full-auto again.
+
+### When there's nothing to fix
+
+When the line says the sandbox has no socket filter for this processor, that bubblewrap, MXC or Seatbelt failed, or that Windows refused to sandbox commands that can read a Dev Drive, there's no fix to make, and full-auto here needs `--no-sandbox`.
+
+`--no-sandbox` means commands run as you, with no sandbox and without asking, and the session says so: "The sandbox is off: commands run as you, without asking." Use it only where you'd run those commands yourself.
+
+:::note[What has been tried]
+The messages here are the program's own. On Ubuntu 24.04 with the restriction on, with `bwrap-userns-restrict` in `/etc/apparmor.d`, `openclank doctor` says the sandbox works, the commands bubblewrap runs are confined by the profile, and the profile is still in force after a restart. The commands that put the profile there, Ubuntu 26.04 and 25.10, containers, and the install commands on Debian, Fedora, Arch and openSUSE haven't been run: the package names are checked against each distribution's package lists, and the 25.10 and 26.04 profile against their `apparmor` packages.
+:::

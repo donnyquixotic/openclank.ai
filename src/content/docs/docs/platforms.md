@@ -19,7 +19,7 @@ OpenClank is pre-release: these are the platforms of the first release, v1.0.0, 
 
 ## Linux
 
-Install bubblewrap from your distribution for full-auto, for example `sudo apt install bubblewrap`. Some systems stop bubblewrap creating a user namespace, as Ubuntu's AppArmor restriction and some containers do; `openclank doctor` shows whether the [sandbox](../sandbox/) works on your machine and says why when it doesn't.
+Full-auto needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution. Some systems stop bubblewrap creating a user namespace, as Ubuntu's AppArmor restriction and some containers do; `openclank doctor` shows whether the [sandbox](../sandbox/) works on your machine and says why when it doesn't.
 
 ## macOS
 
