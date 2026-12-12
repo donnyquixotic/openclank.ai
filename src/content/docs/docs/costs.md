@@ -16,7 +16,7 @@ OpenClank itself is free. What a session costs is what your endpoint charges for
 
 ## How it's counted
 
-The cost is counted from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. A model without a known price shows "price unknown" with its tokens; [give it a price](../models/#the-catalog) to fix that. A model on this computer, at a loopback address, spends nothing, so the status line shows its tokens alone, whatever Usage says.
+The cost is counted from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. A model without a known price shows "price unknown" with its tokens; [give it a price](../models/#the-catalog) to fix that. A model on this computer, at a loopback address, spends nothing, so the status line shows its tokens alone, whatever Usage says; the line a turn ends with and `/cost` show its tokens too.
 
 ## Keeping it down
 

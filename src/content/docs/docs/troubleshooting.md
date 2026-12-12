@@ -38,6 +38,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 | `no keychain can be reached` | No system keychain, as on a server or in a container | Keep the key in a variable (`key = { env = "NAME" }`), or let setup keep it in a file only you can read |
 | The model doesn't answer, or a 401 | A wrong or expired key | Run `openclank setup` again for that endpoint |
 | A request fails behind a company proxy | Requests don't reach the endpoint | Set `HTTPS_PROXY`, and `NO_PROXY` for local servers |
+| `couldn't connect to 127.0.0.1:11434: connection refused` | Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve | Start the server, or correct the endpoint's `base_url` |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
 ## Commands and the sandbox
@@ -68,6 +69,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 | `MCP server <name> didn't start` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
 | `not started here: outside its folders` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
 | `MCP tools left out: more than one is named ...` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
+| `couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor` | The server's address can't be reached | Check the server's `url` and your network |
 | `the server refused the token (HTTP 401)` | The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in | Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in) |
 
 `/mcp` in a session lists each server and whether it started.

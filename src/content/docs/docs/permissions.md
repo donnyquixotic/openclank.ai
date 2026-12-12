@@ -82,7 +82,7 @@ The first time you start `openclank` in a folder, it asks on a screen of its own
 
 ## Autonomy switches
 
-For full-auto left to run on its own, `/permissions` lists three switches under "Autonomy", all off by default, and offers to turn each on or off. A switch is nothing but ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those. `/permissions` shows each switch with the rules it adds and what it risks. A repository can't turn one on.
+For full-auto left to run on its own, `/permissions` lists three switches under "Autonomy", all off by default, and offers to turn each on or off. A switch is nothing but ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those, even one you'd written yourself before. `/permissions` shows each switch with the rules it adds and what it risks. A repository can't turn one on.
 
 | Switch | Adds | What it risks |
 | --- | --- | --- |

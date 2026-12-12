@@ -26,7 +26,7 @@ A prompt that starts with `/goal ` runs a [goal](../sessions/#goals): turn after
 openclank exec --mode full-auto "/goal all tests pass"
 ```
 
-It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next".
+It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next". Nobody can approve a call here, so a goal judged not met after a turn in which a call needed an approval ends at once, with "a call needed an approval, which exec can't ask for; fix it, then run /goal again"; choose a mode that lets the work run.
 
 ## Options
 
