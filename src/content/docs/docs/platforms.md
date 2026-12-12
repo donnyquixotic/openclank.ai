@@ -39,4 +39,4 @@ Release binaries are signed: on macOS with a Developer ID and notarized by Apple
 
 ## From your phone
 
-`/remote` shows a running session in your phone's browser, on Android or an iPhone, through a relay you run: `openclank relay` on a server of your own, or on your computer behind Tailscale or a Cloudflare Tunnel. Over your home network, an SSH app on your phone reaches a session with no setup in OpenClank. [From your phone](../remote/) has the steps for each.
+`/remote` shows a running session in your phone's browser, on Android or an iPhone, through a relay you run: `openclank relay` on a server of your own, or on your computer behind Tailscale or a Cloudflare Tunnel. [From your phone](../remote/) has the steps for each. Over your home network, an SSH app on your phone reaches a session with no setup in OpenClank: [Over SSH at home](../remote-ssh/).
