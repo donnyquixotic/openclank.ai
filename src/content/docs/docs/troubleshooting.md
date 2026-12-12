@@ -45,7 +45,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Full-auto won't start: the sandbox failed | On Linux, bubblewrap is missing or can't create namespaces | Install bubblewrap from your distribution; `openclank doctor` shows the error |
+| Full-auto won't start: `sandbox unavailable: bubblewrap isn't installed` | OpenClank found no `bwrap`, full-auto's sandbox on Linux, on your `PATH` | Install your distribution's `bubblewrap` package, then switch to full-auto again. [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution, and the fix when bubblewrap can't create a user namespace |
 | Full-auto won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
 | An agent's work wasn't applied | A file it changed no longer matches the commit the agent started from | The message names its checkout and branch: commit there and merge the branch, or copy from its folder |
 | Full-auto won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
