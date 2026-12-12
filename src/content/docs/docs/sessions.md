@@ -106,7 +106,7 @@ The condition starts the first turn. After each turn a judge, the session's mode
 
 ## A new conversation
 
-`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again.
+`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with.
 
 ## The scrollback screen
 

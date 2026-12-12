@@ -128,7 +128,7 @@ openclank mcp list
 openclank mcp remove linear
 ```
 
-A server you add or remove takes effect with your next session. In a session, `/mcp` lists your servers and whether each started here, with how many tools it offers, or why it didn't start.
+Removing a server also takes the rule that allowed its tools, `mcp__<name>`, out of your `rules.toml` and each project's saved rules. A server you add or remove takes effect with your next session. In a session, `/mcp` lists your servers and whether each started here, with how many tools it offers, or why it didn't start.
 
 ## Settings
 
@@ -138,7 +138,7 @@ Each server is a `[mcp_servers.<name>]` table in your own `config.toml`.
 | --- | --- |
 | `command` | For a local server: the program to start |
 | `args` | Its arguments |
-| `env` | Variables set for it; `${NAME}` is read from your environment |
+| `env` | Variables set for it; `${NAME}` is read from your environment. Beside these, the program gets the environment a command gets: without your configured keys, the `env_exclude` names and the `OPENCLANK_*` variables |
 | `cwd` | Where it starts; the workspace when absent |
 | `url` | For a remote server: its address, over `https`, or `http` to this machine |
 | `bearer_token_env_var` | The variable holding the token sent as `Authorization: Bearer` |
