@@ -36,6 +36,12 @@ Four actors matter:
 - **What your MCP servers and hooks do.** They're programs you chose, running as you; check what one sends before you add it.
 - **Anything remote beyond your own credentials.**
 
+## The phone remote
+
+The [phone remote](../remote/) is off until you turn it on. The session never listens on the network: it connects out to a relay you run, which forwards bytes it can't read. A paired phone has your keyboard's power, and [From your phone](../remote/#security-and-privacy) lists who can see or do what.
+
+The session is encrypted end to end with Noise. Reconnecting mixes in a pre-shared key the phone made when it paired: the phone keeps it beside its own key in the page's storage, and your computer keeps it with its own remote key, in the keychain or in a private file in the configuration's `keys` folder. A pre-shared key protects recorded sessions if X25519 is later broken, as WireGuard's optional key does. Its limits: the key never changes, so someone who later takes it from the phone or the computer, and can break X25519, can read every recorded session of that phone; and the relay's HTTPS has no such key, so someone who can break today's public-key cryptography as it happens could serve your phone a changed page.
+
 ## Reporting a vulnerability
 
 Report a vulnerability privately, by email to security@openclank.ai. Once the repository is public, at the first release, [GitHub's private vulnerability reporting](https://github.com/donnyquixotic/openclank/security/advisories/new) for it works too. Don't open a public issue for a security problem. Reports are acknowledged within three days, and a confirmed report gets a fix or a mitigation plan within thirty days.

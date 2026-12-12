@@ -41,7 +41,7 @@ Only to make it stricter. Your modes, rules and endpoints live outside the repos
 
 ## Can I use it from my phone?
 
-Yes. `/remote` shows a running session in your phone's browser, paired once with a QR code and encrypted end to end through a relay you run, on your own server or behind a tunnel. It's off until you turn it on. Over your home network, an SSH app reaches a session with no relay at all. See [From your phone](../remote/).
+Yes. `/remote` shows a running session in your phone's browser, paired once with a QR code and encrypted end to end through a relay you run, on your own server or behind a tunnel. It's off until you turn it on. See [From your phone](../remote/). Over your home network, an SSH app reaches a session with no relay at all: [Over SSH at home](../remote-ssh/).
 
 ## Where are my sessions kept?
 

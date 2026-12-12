@@ -62,7 +62,7 @@ export const sections: Section[] = [
       },
       {
         label: 'Platforms',
-        items: pages('docs/platforms', 'docs/remote'),
+        items: pages('docs/platforms', 'docs/remote', 'docs/remote-ssh'),
       },
     ],
   },
