@@ -25,9 +25,10 @@ This is by design, and it is a claim about OpenClank itself: the program on your
 | A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
 | `openrouter.ai` | A request for its public list of models, with no key | Only when you run `openclank models refresh` |
 | The relay you configured for the [phone remote](../remote/) | The session's screen and what the phone sends back, encrypted end to end between your computer and a phone you paired; the relay sees encrypted bytes, their sizes and timing, and the addresses connecting. The relay's secret goes with the connection, to prove this computer to it | Only while you have remote on, with `/remote` or `--remote` |
+| The page address you configured for the [phone remote](../remote/) | One plain GET for the page, with no cookies, no secret and no pairing code, which follows no redirect; through a tunnel, it reaches the tunnel first | Once each time `/remote` or `--remote` shows a code, after the session has joined the relay, to check that the page can be reached |
 | A remote MCP server you configured | The list of its tools, each call's arguments, and the token or headers you set for it | When a session starts or `openclank doctor` checks it, and when the model calls one of its tools; [what a remote server receives](../mcp/#what-a-remote-server-receives) has the detail |
 
-Each request carries the header `User-Agent: openclank/<version>`. A model request also carries that endpoint's key, which goes to that endpoint and nowhere else: OpenClank follows no redirect with it. OpenClank adds no header that names an app, a site or a user, and uses a proxy only when your environment names one.
+A request to a model endpoint, a web page, `openrouter.ai` or a remote MCP server carries the header `User-Agent: openclank/<version>`; the phone remote's connections, to the relay and to its page, carry none. A model request also carries that endpoint's key, which goes to that endpoint and nowhere else: OpenClank follows no redirect with it. OpenClank adds no header that names an app, a site or a user, and uses a proxy only when your environment names one.
 
 Three things OpenClank starts make connections of their own:
 
@@ -39,7 +40,7 @@ The install script downloads the release and its `SHA256SUMS` from GitHub when y
 
 Context7, which `openclank setup` and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it ([Context7](../mcp/#context7)).
 
-The [phone remote](../remote/) is off until you turn it on. Beside the relay in the table:
+The [phone remote](../remote/) is off until you turn it on. Beside the relay and its page in the table:
 
 - **`openclank relay`** is the relay itself, which you run on a server of your own or which a session starts on your computer for a tunnel. It makes no connection of its own, with one exception: `openclank relay --domain` contacts Let's Encrypt, the certificate authority, for its certificate, and Let's Encrypt connects back to the server to check the name.
 - **Your phone's browser** loads the page from that relay and connects only to it. The page loads nothing from anywhere else.
