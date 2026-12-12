@@ -86,7 +86,8 @@ You write database migrations for this project. Each one is reversible...
 - Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` can name MCP tools too, such as `mcp__github__search_issues`.
 - An agent whose `tools` leave out both `edit` and `write` can't change files, so it runs in the background everywhere and needs no checkout.
 - Without `model`, the agent uses the `reviewer` or `agents` [role](../models/#roles), then the session's model. `model: inherit` uses the session's model whatever the roles say.
-- A name in both folders is yours. A file named `explorer`, `reviewer` or `worker` replaces the built-in one.
+- A name in both folders is the project's: its `.openclank/agents/` wins over yours. A file named `explorer`, `reviewer` or `worker` in either replaces the built-in one.
+- Skills collide the other way round: a [skill](../instructions-and-skills/#which-skill-wins) of yours wins over the project's.
 
 ## What an agent may do
 

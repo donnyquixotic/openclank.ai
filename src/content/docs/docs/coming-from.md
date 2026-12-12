@@ -10,7 +10,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 | You know | In OpenClank |
 | --- | --- |
 | An instructions file: `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/openclank/`, then each one from the repository's top down to the folder you start in |
-| Skills in `SKILL.md` files | The same files, in `~/.config/openclank/skills/` or the repository's `.openclank/skills/`; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
+| Skills in `SKILL.md` files | The same files, in `~/.config/openclank/skills/` or the repository's `.openclank/skills/`, and in `.agents/skills/` in your home folder or the repository, where Codex keeps them; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
 | Subagents | [Agents](../agents/): Markdown files in `~/.config/openclank/agents/` or `.openclank/agents/`, plus the built-in `explorer`, `reviewer` and `worker` |
 | Background or parallel agents, each in a Git worktree | The default in a Git repository: six [agents](../agents/#in-the-background) at once by default, each writer in a checkout of its own, followed in `/tasks` and applied when you say |
 | MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session |
@@ -31,6 +31,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 - **A repository can't widen what the model may do.** Its `.openclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
 - **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
+- **Skills in `.agents/skills/` work as they are; `.claude/skills/` isn't read.** Codex's `~/.agents/skills/` and a repository's `.agents/skills/` are read as is. Claude Code's skills have to be copied or moved to one of the [skills folders](../instructions-and-skills/#skills).
 - **No telemetry.** OpenClank sends nothing to its authors: no analytics, no crash reports, no update check. [Privacy and data](../privacy/) lists every connection it makes.
 - **No plugins in v1.0.0.** Skills, agents, MCP servers and hooks in your own configuration are the ways to extend it.
 
@@ -38,6 +39,6 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 1. Run [`openclank setup`](../quickstart/) and point it at the endpoint you already pay for.
 2. Start `openclank` in a project that has an `AGENTS.md`, or run `/init` to draft one.
-3. Copy your skills into `~/.config/openclank/skills/`; each keeps its `SKILL.md`.
+3. Skills already in `~/.agents/skills/` work as they are. Copy any others, such as those in `~/.claude/skills/`, into `~/.config/openclank/skills/` or `~/.agents/skills/`; each keeps its `SKILL.md`.
 4. Add your MCP servers with `openclank mcp add`, and your hooks under `[[hooks.<event>]]` in `config.toml`.
 5. Keep the [Cheat sheet](../cheat-sheet/) open for the first day.

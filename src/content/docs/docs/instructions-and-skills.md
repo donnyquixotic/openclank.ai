@@ -25,6 +25,13 @@ A skill is a set of instructions for one kind of task, in a `SKILL.md` file in a
 <repository>/.openclank/skills/release-notes/SKILL.md
 ```
 
+Skills are also read from `.agents/skills/` in your home folder and in the repository, the folders other tools such as Codex read, so a skill kept there works in each without a copy:
+
+```text
+~/.agents/skills/release-notes/SKILL.md
+<repository>/.agents/skills/release-notes/SKILL.md
+```
+
 The file starts with YAML frontmatter, then the instructions:
 
 ```markdown
@@ -40,8 +47,19 @@ $ARGUMENTS
 
 - Each skill's name and description go in the model's prompt, and the model reads the whole file when it decides to use one.
 - You invoke one yourself with `/release-notes`, and the text after it replaces `$ARGUMENTS`.
-- A skill in the repository and one of yours with the same name: yours wins.
 - A skill can't take the name of a built-in command such as `/model`; one that tries is skipped, with a line saying so.
+- A skills folder of the repository's that leads outside it, through a link, is left out, with a line saying so.
+
+### Which skill wins
+
+When two skills have the same name, the first of these folders wins:
+
+1. `~/.config/openclank/skills/`
+2. `~/.agents/skills/`
+3. `<repository>/.openclank/skills/`
+4. `<repository>/.agents/skills/`
+
+So a skill of yours wins over the project's, and within yours or the project's, OpenClank's own folder wins. [Agents](../agents/#your-own-agents) collide the other way round: the project's agent wins over yours.
 
 ### Built-in skills
 

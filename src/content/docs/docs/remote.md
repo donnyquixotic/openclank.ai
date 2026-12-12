@@ -28,7 +28,7 @@ A Cloudflare quick tunnel needs no account and no domain. Its address changes ev
    ```text
    /remote local https://<the address it printed>
    ```
-   A QR code appears.
+   A QR code appears once the relay has answered the session's first attempt to join it.
 3. Scan the code with your phone's camera, check that the four-digit code on the phone is the one your desk shows, and choose **Pair it**. [Pair your phone](#pair-your-phone) has each step.
 
 To stop, choose **Turn off** from `/remote` and stop `cloudflared` with Ctrl+C.
@@ -134,7 +134,7 @@ The relay runs on your own computer, only while remote is on, and a tunnel to po
 Your domain has to be on Cloudflare first. These steps follow Cloudflare's [Create a tunnel (dashboard)](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/).
 
 1. **Create the tunnel.** In the Cloudflare dashboard, go to **Networking** > **Tunnels**, select **Create a tunnel**, give it a name, and select **Create Tunnel**.
-2. **Install the connector as a service.** Choose your computer's operating system, copy the installation command the dashboard shows, and run it in a terminal on your computer. It installs `cloudflared` as a service with this tunnel's token (`cloudflared service install`), so the tunnel starts with the computer. Wait until the dashboard shows the tunnel connected, then select **Continue**.
+2. **Install the connector as a service.** Choose your computer's operating system, copy the installation command the dashboard shows, and run it in a terminal on your computer. The command contains the tunnel's token, so treat it like a password and don't paste it anywhere else. It installs `cloudflared` as a service with this tunnel's token (`cloudflared service install`), so the tunnel starts with the computer. Wait until the dashboard shows the tunnel connected, then select **Continue**.
 3. **Add the public hostname.** On the tunnel's **Routes** tab, select **Add route**, then **Published application**. Enter a subdomain such as `phone` and select your **Domain**. In **Service URL**, enter:
    ```text
    http://localhost:7443
@@ -157,14 +157,14 @@ Type `/remote` in the session, or start it with `openclank --remote`, and open t
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Cloudflare's "Error 1033" on the phone | The tunnel's connector isn't running on your computer, or connectors for two different tunnels are | Start the connector for this tunnel, and stop any other. The dashboard's **Networking** > **Tunnels** shows whether it's `Healthy` |
+| Cloudflare's "Error 1033" on the phone, or "it answered 530" in the line under the QR code at the desk | The tunnel's connector isn't running on your computer, or connectors for two different tunnels are. Cloudflare answers 530 for the page while its connector is down, and shows the phone Error 1033 | Start the connector for this tunnel, and stop any other. The dashboard's **Networking** > **Tunnels** shows whether it's `Healthy` |
 | The page never loads, or Cloudflare shows another error | The tunnel is running but the relay isn't: remote is off, or the session ended | Type `/remote` in a session |
 
 ## Pair your phone
 
 Once for each phone:
 
-1. Type `/remote`. A QR code appears, with its link written under it.
+1. Type `/remote`. A QR code appears, with its link written under it. When remote is turning on, the code waits until the relay has answered the session's first attempt to join it; until then the status line says `remote connecting`.
 2. Scan it with the phone's camera. The page opens and shows a four-digit code.
 3. Your desk asks: 'Pair the phone "Android phone"? Pair it only if it shows 4821.' (an iPhone is "iPhone"). Check that the code matches, then choose **Pair it**. The question starts on **Don't pair it**, so a stray Enter pairs nobody.
 4. Add the page to your Home screen.
@@ -197,7 +197,7 @@ A pairing code is good for five minutes and one phone, and never works without y
 
 The session is encrypted end to end with Noise, and reconnecting mixes in a pre-shared key made at pairing; the [security model](../security/#the-phone-remote) says what that key protects and where it stops.
 
-While remote is on, OpenClank also talks to the relay you configured, and `openclank relay --domain` contacts Let's Encrypt for its certificate; [Privacy and data](../privacy/#every-connection-openclank-makes) lists both. Nothing goes to OpenClank's authors. Provider keys are never shown on either screen. Remote settings come only from your own configuration, never a project's.
+While remote is on, OpenClank also talks to the relay you configured and, once each time it shows a QR code, opens the page's address to check that it can be reached; `openclank relay --domain` contacts Let's Encrypt for its certificate. [Privacy and data](../privacy/#every-connection-openclank-makes) lists each. Nothing goes to OpenClank's authors. Provider keys are never shown on either screen. Remote settings come only from your own configuration, never a project's.
 
 ## When something goes wrong
 
@@ -206,7 +206,8 @@ While remote is on, OpenClank also talks to the relay you configured, and `openc
 | You see | Why | What to do |
 | --- | --- | --- |
 | "Paste your relay's line after /remote: …" | Remote has no relay yet | Type `/remote` and the line your relay printed, or `local` and your tunnel's `https` address |
-| The QR code opens a page that never loads | The tunnel or the relay isn't running. With a relay on your computer the desk can look fine all the same, since the session talks to its own relay without the tunnel | Start the tunnel; see your route's "If it doesn't work" |
+| The QR code opens a page that never loads | The tunnel or the relay isn't running. With a relay on your computer the status line can look fine all the same, since the session talks to its own relay without the tunnel | If "This computer couldn't open …" appears under the code, as in the next row, this computer couldn't open the page either. Start your tunnel or check your relay; see your route's "If it doesn't work" |
+| "This computer couldn't open …: …. If your phone can't either, start your tunnel." under the QR code; with your own server, "… check your relay." | Once the session has joined the relay, it opens the page's address once from this computer, and that failed: it gave no answer within five seconds ("it timed out"), couldn't connect, or answered with an error, such as "it answered 530" from a Cloudflare tunnel whose connector isn't running. The check can fail on some networks while your phone still reaches the page, which is why the code is shown anyway | Try the code. If the phone can't open the page either, start your tunnel, or check your relay; with Cloudflare, see "Error 1033" in [Cloudflare Tunnel](#cloudflare-tunnel)'s "If it doesn't work" |
 | "This code has expired. /remote shows a new one." | Five minutes passed, or it was used | `/remote` shows a new one |
 | "Scan the code /remote shows at your computer to pair this phone." | The page has no pairing, for example after the browser cleared its storage | Pair again, and forget its old entry at the desk |
 | "This phone isn't paired. Scan the code /remote shows to pair it." | It was forgotten at the desk | Scan the code `/remote` shows to pair it again |
@@ -223,6 +224,7 @@ While remote is on, OpenClank also talks to the relay you configured, and `openc
 | You see | Why | What to do |
 | --- | --- | --- |
 | "Remote: can't reach the relay" at the desk | The relay or the network is down | The session carries on and retries by itself |
+| "Remote can't reach the relay at …; check that it's running." under the QR code | Your server's relay didn't answer the session's first attempt to join it: it's stopped, or the network is down. The code is shown anyway | Start the relay on the server (`sudo systemctl start openclank-relay` with the service file); the session retries by itself |
 | "Remote: the relay refused this computer" | The relay's line is wrong or was replaced | Type `/remote` and the relay's line again |
 | "Update the relay: it serves another version of OpenClank than your computer runs." on the phone | The server's `openclank` is a different version from your computer's | Install the same version on the server |
 | The relay stops: "listening on 0.0.0.0:443: Permission denied …" | Ports below 1024 need root | Run it as root, as the service file does, or grant it `CAP_NET_BIND_SERVICE` |

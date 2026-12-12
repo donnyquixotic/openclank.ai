@@ -117,5 +117,6 @@ More in [Headless mode](../headless/).
 | `~/.config/openclank/AGENTS.md` | Your standing instructions |
 | `<repository>/AGENTS.md` | The project's instructions |
 | `<repository>/.openclank/` | The project's skills, agents and stricter rules |
+| `~/.agents/skills/`, `<repository>/.agents/skills/` | Skills other tools such as Codex read too |
 
-On Windows, `~/.config/openclank` is `%APPDATA%\openclank`. More in [Configuration](../configuration/).
+On Windows, `~/.config/openclank` is `%APPDATA%\openclank`, and `~/.agents` is in your home folder, `%USERPROFILE%\.agents`. More in [Configuration](../configuration/).
