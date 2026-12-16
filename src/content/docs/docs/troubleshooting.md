@@ -14,11 +14,21 @@ ok    data                 /home/you/.local/share/openclank
 note  commands             available; Ctrl-C and a timeout stop the command's process group
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ok    file tools           available
+note  clipboard            copies with wl-copy, pastes with wl-paste
 ok    mcp github           4 tools: mcp__github__search_issues, ...
 ok    hook PostToolUse     `cargo fmt` for Edit|Write
 ```
 
 Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work.
+
+The `clipboard` line says what is installed, not what a copy would reach:
+
+| It says | Means |
+| --- | --- |
+| `copies with <program>, pastes with <program>` | A copy and a paste run these programs |
+| `no clipboard program: install <package>; until then copies are sent to the terminal as OSC 52` | No clipboard program is installed on this Linux desktop; the package is `wl-clipboard` on Wayland, `xclip or xsel` on X11 |
+| `no clipboard program here; copies are sent to the terminal as OSC 52` | No clipboard program is installed, and there's none to name for this system |
+| `over SSH: copies are sent to your terminal as OSC 52` | The session runs over SSH, where a program would set the remote machine's clipboard, not yours |
 
 ## Starting
 
@@ -56,7 +66,10 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| A selection isn't on the clipboard | No clipboard program is installed, or over SSH the terminal doesn't accept copies sent through it | Install `wl-copy`, `xclip` or `xsel` on Linux, or allow clipboard access in the terminal's settings; the line after a copy says which way it went |
+| `Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift`, and the selection isn't on the clipboard | No clipboard program is installed, so the copy was sent to the terminal as OSC 52, which some terminals ignore, GNOME's Terminal and Ptyxis among them | Install `wl-clipboard` on Wayland, or `xclip` or `xsel` on X11, as the line says. Meanwhile, hold Shift while you drag to use the terminal's own selection |
+| `Sent to the terminal (OSC 52), not confirmed`, over SSH, and the selection isn't on the clipboard | Over SSH every copy goes through the terminal, and this one doesn't accept it | Allow clipboard access in the terminal's settings, or hold Shift while you drag |
+| `Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V` | Right-click reads the clipboard through a clipboard program, and none is installed | Install the package the line names; meanwhile paste with the terminal's own paste |
+| `Couldn't read the clipboard over SSH: use your terminal's own paste` | Over SSH, right-click can't read your clipboard | Paste with the terminal's own paste, such as Ctrl+Shift+V |
 | The terminal's search finds nothing | The conversation is drawn on its own screen, not in the terminal's scrollback | Switch Screen to scrollback in `/config` |
 | Your shell's earlier output is gone after a resize, in scrollback | The conversation is written again at the new width, which clears the screen | Expected; the default full screen keeps it |
 | Colors run together | The terminal's palette maps several colors alike | Pick `dark` or `light` with `/theme`, or set [`[colors]`](../configuration/#colors) |

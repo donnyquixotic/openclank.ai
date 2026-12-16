@@ -33,7 +33,9 @@ With the network on, sandboxed commands share your network and can reach servers
 
 ## Without a sandbox
 
-Switching to full-auto first runs one command in the sandbox; if that fails, the session stays in its mode and says why. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. `openclank doctor` shows whether the sandbox works on your machine:
+A session started in another mode doesn't look for the sandbox: its start screen says `○ sandbox  checked when you switch to full-auto`, and Sandbox in `/config`'s Status tab says `checked when you switch to full-auto`. Switching to full-auto, with `/permissions full-auto` or in `/config`, first runs one command in the sandbox. If that works, the switch leaves one line, `Mode: full-auto · sandbox ready`, and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
+
+`openclank doctor` shows whether the sandbox works on your machine without a session:
 
 ```text
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
@@ -101,8 +103,8 @@ That lasts until you restart; Ubuntu's release notes also give the file that kee
 
 When the line says the sandbox has no socket filter for this processor, that bubblewrap, MXC or Seatbelt failed, or that Windows refused to sandbox commands that can read a Dev Drive, there's no fix to make, and full-auto here needs `--no-sandbox`.
 
-`--no-sandbox` means commands run as you, with no sandbox and without asking, and the session says so: "The sandbox is off: commands run as you, without asking." Use it only where you'd run those commands yourself.
+`--no-sandbox` means commands run as you, with no sandbox and without asking, and the session says so: "The sandbox is off: commands run as you, without asking." When you switch to full-auto, that line follows `Mode: full-auto`. Use it only where you'd run those commands yourself.
 
 :::note[What has been tried]
-The messages here are the program's own. On Ubuntu 24.04 with the restriction on, with `bwrap-userns-restrict` in `/etc/apparmor.d`, `openclank doctor` says the sandbox works, the commands bubblewrap runs are confined by the profile, and the profile is still in force after a restart. The commands that put the profile there, Ubuntu 26.04 and 25.10, containers, and the install commands on Debian, Fedora, Arch and openSUSE haven't been run: the package names are checked against each distribution's package lists, and the 25.10 and 26.04 profile against their `apparmor` packages.
+The messages here are the program's own. On Ubuntu 24.04 with the restriction on, with `bwrap-userns-restrict` in `/etc/apparmor.d`, `openclank doctor` says the sandbox works, the commands bubblewrap runs are confined by the profile, and the profile is still in force after a restart. On Ubuntu 26.04.1, with bubblewrap 0.11.1, the restriction on and `bwrap-userns-restrict` switched on as it ships, `openclank doctor` says the sandbox works and full-auto runs with no setup: a write inside the project and reading commands run without asking, a write to the home folder fails and asks, and the network is blocked. The commands that put the profile there, Ubuntu 25.10, containers, and the install commands on Debian, Fedora, Arch and openSUSE haven't been run: the package names are checked against each distribution's package lists, and the 25.10 profile against its `apparmor` package.
 :::

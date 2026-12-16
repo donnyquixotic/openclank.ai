@@ -36,7 +36,10 @@ description: "Every key in a session, on the screen, on an approval and in /task
 | Esc or End, while scrolled up | Jumps to the latest |
 | Dragging across text | Selects it, and copies it when you let go |
 | Ctrl+C, while text is selected | Copies it |
-| Right-click | Pastes the clipboard into the input |
+| Shift while dragging | Selects with the terminal's own selection instead |
+| Right-click | Pastes the clipboard into the input, through the same clipboard program as a copy; with none, it says what to install, and your terminal's own paste, such as Ctrl+Shift+V, still works |
+
+[Copy and paste](../sessions/#copy-and-paste) says which program each uses and what the line after a copy means.
 
 An open approval, menu or search takes Esc before the screen does. With [`tui = "scrollback"`](../sessions/#the-scrollback-screen), scrolling, selecting and pasting are the terminal's own.
 

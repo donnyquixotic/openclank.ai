@@ -30,7 +30,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/effort` | Picks how hard this session's model reasons, for a model that takes an effort level |
 | `/theme` | Picks the colors: `auto`, `dark`, `light` or `terminal`, saved for later sessions |
 | `/models` | Lists the models you can switch to, with their prices and context |
-| `/permissions [mode]` | Shows the mode, every rule in force and the [autonomy switches](../permissions/#autonomy-switches), which it offers to turn on or off; or switches the mode |
+| `/permissions [mode]` | Opens a [panel](../permissions/#the-permissions-panel) of the mode, every rule in force and the autonomy switches, which it offers to turn on or off; or switches the mode |
 | `/config` | Opens a panel with two tabs: Config, your settings, which save as you pick them; and Status, the version, the model, the sandbox, your endpoints, and the files your settings, rules and instructions come from |
 | `/mcp` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers, and offers [Context7](../mcp/#context7) while it isn't configured |
 | `/help` | Lists the commands and keys |

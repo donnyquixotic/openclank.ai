@@ -14,7 +14,17 @@ What the model may do without asking is decided by the session's mode, your rule
 | `auto-edit` | Made without asking, inside the workspace | As in `ask`, plus `mkdir`, `touch`, `cp` and `mv` on plain paths inside the workspace, and `rm` of files this session created; on Linux and macOS |
 | `full-auto` | Made without asking, inside the workspace | Run inside the [sandbox](../sandbox/) without asking |
 
-Choose the mode with `--mode`, with `mode` in your configuration, or during a session with `/permissions <mode>`. `/permissions` alone shows the mode and every rule in force, with the file it came from. `/plan` switches to read-only until you accept its plan.
+Choose the mode with `--mode`, with `mode` in your configuration, or during a session with `/permissions <mode>` or in `/config`. A change leaves one line in the conversation, such as `Mode: auto-edit`. A switch to full-auto leaves `Mode: full-auto · sandbox ready`, since it checks the [sandbox](../sandbox/#without-a-sandbox) first; one refused shows only why. `/plan` switches to read-only until you accept its plan.
+
+## The /permissions panel
+
+`/permissions` alone opens a panel headed `Permissions  in full at https://openclank.ai/docs/permissions`, this page. It shows:
+
+- **Mode,** the mode in force, then `switch with /permissions read-only, ask, auto-edit or full-auto`.
+- **Rules,** every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A problem reading a rules file follows, marked `!`.
+- **Autonomy,** `off by default; turning one off removes its rules, yours too`: each of the three [switches](#autonomy-switches), `on` or `off`, with the rules it adds and a line of what it risks.
+
+Under the panel is a list: `Keep as it is`, which is selected first, so Enter at once changes nothing, then `Turn on:` or `Turn off:` and each switch's name. The panel shows only while that list is open, and closing it with Esc leaves nothing in the conversation. Turning a switch leaves one line, such as `Turned on: Git without asking` or `Turned off: Git without asking`. Where OpenClank has no configuration directory to keep the switches in, the panel has no Autonomy and no list, and Esc closes it.
 
 ## What always asks
 
@@ -82,12 +92,12 @@ The first time you start `openclank` in a folder, it asks on a screen of its own
 
 ## Autonomy switches
 
-For full-auto left to run on its own, `/permissions` lists three switches under "Autonomy", all off by default, and offers to turn each on or off. A switch is nothing but ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those, even one you'd written yourself before. `/permissions` shows each switch with the rules it adds and what it risks. A repository can't turn one on.
+For full-auto left to run on its own, `/permissions` lists three switches under "Autonomy", all off by default, and offers to turn each on or off. A switch is nothing but ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those, even one you'd written yourself before. The [panel](#the-permissions-panel) shows each switch with the rules it adds and a line of what it risks; the table says it in full. A repository can't turn one on.
 
 | Switch | Adds | What it risks |
 | --- | --- | --- |
-| Git without asking | `allow` for `git add`, `git commit`, `git merge`, `git switch`, `git checkout`, `git branch`, `git stash`, `git fetch` and `git pull` | These run outside the sandbox as your own user account, with the repository's Git hooks, including ones a command could plant in the project. `git remote` and `git config` still ask, so `origin` can't be repointed unasked |
-| Push to origin without asking | `allow` for `git push origin` | Your commits leave this computer for `origin` unasked, and a push can delete a branch or tag there. It includes force pushes, which can rewrite a branch's history. A push to any other address still asks, and so does `--mirror` |
+| Git without asking | `allow` for `git add`, `git commit`, `git merge`, `git switch`, `git checkout`, `git branch`, `git stash`, `git fetch` and `git pull` | A convenience, not a boundary. These run outside the sandbox as your own user account, with the repository's Git hooks: a sandboxed command can plant a hook in the project, or a nested repository whose hooks a later fetch or pull runs. Fetch and pull reach any address, not only `origin`. `git remote` and `git config` still ask, so `origin` can't be repointed unasked |
+| Push to origin without asking | `allow` for `git push origin` | Your commits leave this computer for `origin` unasked, and a push can delete a branch or tag there. It includes force pushes, which can rewrite a branch's history; protect branches you never want rewritten in your Git host's settings. A push to any other address still asks, and so does `--mirror` |
 | Fetch any site without asking in full-auto | `fetch` for `"*"` | A page can steer the model, and a fetch's address can carry data out |
 
 A `git` command with an option that names a program for Git to run still asks with the switches on, as [above](#what-always-asks).
