@@ -19,7 +19,7 @@ Build and test commands, layout and conventions belong in [`AGENTS.md`](../instr
 
 ## Start in ask, then loosen
 
-`ask`, the default, shows every edit as a diff and every command before it runs. When a command keeps coming up, "don't ask again" saves an allow [rule](../permissions/#rules) for that project. Move to `auto-edit` or [full-auto](../full-auto/) once the rules fit how you work.
+`ask`, the default, shows every edit as a diff, and every command before it runs except built-in read-only ones and those your rules allow. When a command keeps coming up, "don't ask again" saves an allow [rule](../permissions/#rules) for that project. Move to `auto-edit` or [full-auto](../full-auto/) once the rules fit how you work.
 
 ## Keep tasks small
 

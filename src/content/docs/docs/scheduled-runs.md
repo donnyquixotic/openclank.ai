@@ -53,6 +53,8 @@ Start with `read-only`, or with `ask` and an allow rule for the commands the job
 | 130 | The run was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
+To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does.
+
 ## Keys in a job
 
 A job runs outside your desktop session, so on Linux the keychain may not be reachable. Name a variable for the key in your configuration, and set it in the job:

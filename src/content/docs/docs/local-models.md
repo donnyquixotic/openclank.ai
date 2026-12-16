@@ -3,7 +3,7 @@ title: "Ollama, LM Studio and local servers"
 description: "Run OpenClank against Ollama, LM Studio, llama.cpp, vLLM or any other server on your own machine."
 ---
 
-A local server needs no key and costs nothing per token. Ollama, LM Studio, llama.cpp and vLLM all speak the OpenAI chat-completions protocol, which is all OpenClank needs.
+A local server costs nothing per token, and most need no key; setup asks, and an empty answer means none. Ollama, LM Studio, llama.cpp and vLLM all speak the OpenAI chat-completions protocol. Pick a model that supports tool calls: without them a session can't read, edit or run anything.
 
 ## Set it up
 
@@ -28,7 +28,6 @@ base_url = "http://127.0.0.1:8080/v1"
 
 ## Choosing a model that works
 
-- **Tool calls.** The model has to support them; a session can't read, edit or run anything without.
 - **Context.** Ollama's default context is small. Set `OLLAMA_CONTEXT_LENGTH` for its server.
 
 ## Giving it limits and a price

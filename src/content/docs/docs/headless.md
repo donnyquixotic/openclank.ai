@@ -58,11 +58,21 @@ With `--json`, each line is one record of the session, beginning with its header
 
 ## In CI
 
-Give the job a key through the variable your endpoint reads, and choose the mode explicitly:
+Give the job a key through the variable your endpoint reads, and choose the mode explicitly. A run that completes exits 0 even if a call was refused along the way, so to fail the job then, print the records with `--json` and look for a refused call. Run the project's own tests as a step of their own, rather than take the run's word for them. In GitHub Actions:
 
-```sh
-openclank exec --mode auto-edit "Update the changelog for this release."
+```yaml
+- name: Update the changelog
+  run: |
+    openclank exec --mode auto-edit --json "Update the changelog for this release." > run.jsonl
+    if jq -se 'any(.[]; .type == "tool_outcome" and .status == "denied")' run.jsonl > /dev/null; then
+      echo "A call was refused." >&2
+      exit 1
+    fi
+- name: Test
+  run: cargo test
 ```
+
+This sees the session's own calls; an agent's refused calls are in the agent's own session file.
 
 A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact. Your [hooks](../hooks/) run here as in a session.
 

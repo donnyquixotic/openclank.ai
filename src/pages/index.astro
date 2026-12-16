@@ -30,7 +30,7 @@ const platforms = [
   ['Linux', 'x86_64 and arm64', 'Sandbox: bubblewrap', 'v1.0.0'],
   ['macOS', 'Apple silicon and Intel', 'Sandbox: Seatbelt', 'v1.0.0'],
   ['Windows', 'x64 and arm64', 'Sandbox: Microsoft Execution Containers', 'v1.0.0'],
-  ['Remote', "Your phone's browser", 'A running session, through a relay you run', 'coming soon'],
+  ['Remote', "Your phone's browser", 'A running session, through a relay you run', 'v1.0.0'],
 ];
 const next = [
   ['Quickstart', 'Set up a model and run your first session.', '/docs/quickstart/'],
@@ -57,8 +57,8 @@ const next = [
       <p class="headline">{headline.map((line) => <span>{line} </span>)}</p>
       <p class="tagline">
         OpenClank is a model-agnostic coding harness, written in Rust. In full-auto mode it splits a task
-        among agents that run in parallel, edits files and runs commands without stopping to ask, and keeps every
-        command inside your operating system's sandbox.
+        among agents that run in parallel, edits files, and runs commands in your operating system's sandbox without
+        stopping to ask. The few that need to leave the sandbox ask first, unless your own rules allow them.
       </p>
       <div class="get">
         {/* The script below picks Windows for a reader on Windows. */}
@@ -105,15 +105,16 @@ const next = [
       <div>
         <h2>Agents in parallel</h2>
         <p>
-          The model hands parts of a task to as many as six agents at once. Each works in a checkout of its own, and
-          nothing reaches your folder until you apply it. <a href="/docs/agents/">Agents</a>
+          The model hands parts of a task to as many as six agents at once. In a Git repository, each agent that
+          changes files works in a checkout of its own, and nothing it changes there reaches your folder until you
+          apply it. <a href="/docs/agents/">Agents</a>
         </p>
       </div>
       <div>
         <h2>Any model</h2>
         <p>
-          Any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a
-          local server, or Anthropic's Messages API. <a href="/docs/models/">Models</a>
+          Any model that can call tools, at an endpoint that speaks the OpenAI chat-completions protocol, such as
+          OpenRouter, OpenAI, Ollama or a local server, or Anthropic's Messages API. <a href="/docs/models/">Models</a>
         </p>
       </div>
       <div>
@@ -127,8 +128,9 @@ const next = [
         <h2>No telemetry</h2>
         <p>
           OpenClank reports nothing to its authors: no analytics, no crash reports, no update check. It talks to the
-          model endpoint you chose, and a local model keeps everything on your machine.
-          <a href="/docs/privacy/">Privacy and data</a>
+          model endpoint you chose. With a local model, the model's requests stay on your machine; web pages and
+          remote MCP servers you use still get theirs.
+          <a href="/docs/privacy/#every-connection-openclank-makes">Privacy and data</a>
         </p>
       </div>
       <div>
@@ -169,7 +171,7 @@ const next = [
             <strong>{name}</strong>
             <span>{detail}</span>
             <span>{sandbox}</span>
-            <span class:list={['when', { soon: when === 'coming soon' }]}>{when}</span>
+            <span class="when">{when}</span>
           </li>
         ))}
       </ul>
@@ -432,9 +434,6 @@ const next = [
   .platforms .when {
     margin-top: 0.5rem;
     color: var(--openclank-accent);
-  }
-  .platforms .when.soon {
-    color: var(--sl-color-gray-3);
   }
   .next {
     grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));

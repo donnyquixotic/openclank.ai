@@ -33,7 +33,7 @@ Yes. The model can hand tasks to [agents](../agents/) in the background, six at 
 
 ## Is it safe to let it run unattended?
 
-[Full-auto](../full-auto/) runs every command inside the operating system's sandbox, and a short list of actions asks in every mode. Read the [security model](../security/) for what that covers and where it stops.
+[Full-auto](../full-auto/) runs commands inside the operating system's sandbox, and a short list of actions asks in every mode. What you approve, and what your own rules let leave the sandbox, such as the Git commands an [autonomy switch](../permissions/#autonomy-switches) allows, runs outside it, as you. Read the [security model](../security/) for what that covers and where it stops.
 
 ## Can a repository change what the model is allowed to do?
 
