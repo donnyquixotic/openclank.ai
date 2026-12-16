@@ -3,7 +3,7 @@ title: "Full-auto"
 description: "Hand over a whole task: what full-auto does without asking, what still asks, and how the sandbox keeps commands in bounds."
 ---
 
-Full-auto is the mode for handing over a whole task. The model edits files and runs commands without stopping to ask, every command runs inside the operating system's [sandbox](../sandbox/), and the model can split the work among [agents](../agents/) that run in parallel.
+Full-auto is the mode for handing over a whole task. The model edits files and runs commands in the operating system's [sandbox](../sandbox/) without stopping to ask, and can split the work among [agents](../agents/) that run in parallel. The few commands that [need more than the sandbox gives](../sandbox/#commands-that-need-more) ask first, unless your own rules allow them.
 
 <figure class="recording" data-pending>
   <figcaption>Full-auto on a real task, with parallel agents followed in <code>/tasks</code>.</figcaption>
@@ -33,7 +33,7 @@ Full-auto is not "anything goes". These ask in every mode, [full-auto included](
 - a command that names a secret file;
 - `git push`, unless the push switch or a rule of yours allows it;
 - `git push --mirror`, whatever your rules allow;
-- a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`;
+- a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`, unless your allow rules cover it;
 - a call to an MCP server's tool, unless an allow rule names it.
 
 A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules.

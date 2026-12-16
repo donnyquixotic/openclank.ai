@@ -38,7 +38,7 @@ The permission policy is code, never a file the model or a repository can change
 
 ## The sandbox
 
-In full-auto, each command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.openclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, and asks.
+In full-auto, a command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.openclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, as you, and asks unless your allow rules cover it.
 
 ## MCP
 

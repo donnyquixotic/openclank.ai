@@ -63,12 +63,16 @@ export async function groups(): Promise<{ label: string; pages: Page[] }[]> {
  * pointed at their `.md` copies. The copies sit side by side under /docs/, so
  * one links to another by its name alone. A file served from anywhere else,
  * as /llms-full.txt is, passes the address of /docs/ as `base`, and its links
- * are whole addresses.
+ * are whole addresses. A recording still to be made, a `figure` marked
+ * `data-pending`, is left out: it holds only a caption, for a frame that only
+ * the HTML page shows.
  */
 export function markdown(page: Page, base: URL | string = ''): string {
-  const body = (page.body ?? '').replace(
-    /\]\(\.\.?\/([a-z][a-z0-9-]*)\/(#[^)]*)?\)/g,
-    (_match, name: string, fragment = '') => `](${base}${name}.md${fragment})`,
-  );
+  const body = (page.body ?? '')
+    .replace(/<figure class="recording" data-pending>[\s\S]*?<\/figure>\n*/g, '')
+    .replace(
+      /\]\(\.\.?\/([a-z][a-z0-9-]*)\/(#[^)]*)?\)/g,
+      (_match, name: string, fragment = '') => `](${base}${name}.md${fragment})`,
+    );
   return `# ${page.data.title}\n\n${body.trim()}\n`;
 }
