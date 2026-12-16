@@ -18,13 +18,22 @@ While a turn runs, a small `•` beside it fades in and out, or pulses in the `t
 | Ctrl+Home and Ctrl+End | Jump to the start and to the latest |
 | Dragging across text | Selects it, and copies it to the clipboard when you let go |
 | Ctrl+C, while text is selected | Copies it |
+| Shift while dragging | Selects with the terminal's own selection instead |
 | Right-click | Pastes the clipboard into the input |
 
 While you're scrolled up, new output doesn't move the view, and a "Jump to bottom" row at the foot counts what's new. Esc, End, Ctrl+End or a click on that row returns to the latest, as do scrolling to the bottom and sending a message. A resize redraws at the new size and clears nothing.
 
-Copying uses your system's clipboard program, such as `pbcopy`, `wl-copy`, `xclip` or `xsel`, or PowerShell on Windows. Over SSH, or where none of those is installed, the copy goes through the terminal, which applies it if it allows that.
-
 When you quit, the terminal shows what your shell printed before `openclank` started, followed by how to continue the conversation.
+
+### Copy and paste
+
+Copying runs your system's clipboard program: `pbcopy` on macOS, `wl-copy` on Wayland, `xclip` or `xsel` on X11, whichever is installed, or PowerShell on Windows. The line after the copy names it, as in `Copied with wl-copy`.
+
+Over SSH, or where no clipboard program is installed, the copy is sent to the terminal as OSC 52 instead. Some terminals apply it, kitty for example, and some don't, such as GNOME's Terminal and Ptyxis, and nothing confirms it either way, so the line says `Sent to the terminal (OSC 52), not confirmed`. Where no program is installed on a Linux desktop, it says what to install: `Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift` on Wayland, and `xclip or xsel` in its place on X11. A program that's installed but fails gives its error after `not confirmed`.
+
+Holding Shift while you drag uses the terminal's own selection instead of OpenClank's. On Linux that works in the terminals built on VTE, GNOME's Terminal and Ptyxis among them, and in kitty, WezTerm, xterm and VS Code's terminal.
+
+Right-click reads the clipboard through the same programs: `pbpaste`, `wl-paste`, `xclip` or `xsel`, or PowerShell. With none installed it says `Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V`, or `xclip or xsel` on X11, and your terminal's own paste works meanwhile. Over SSH it says `Couldn't read the clipboard over SSH: use your terminal's own paste`. `openclank doctor` shows which programs a copy and a paste would run, on its [`clipboard` line](../troubleshooting/#openclank-doctor).
 
 ## Keys
 

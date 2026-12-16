@@ -17,7 +17,7 @@ Full-auto is the mode for handing over a whole task. The model edits files and r
 | For one headless run | `openclank exec --mode full-auto "..."` |
 | As your default | `mode = "full-auto"` in [`config.toml`](../configuration/) |
 
-Switching to full-auto first runs one command in the sandbox. If that fails, the session stays in its mode and says why. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows; [Platform support](../platforms/) says what each needs.
+Switching to full-auto, with `/permissions full-auto` or in `/config`, first runs one command in the sandbox. If that works, the switch leaves one line, `Mode: full-auto · sandbox ready`. If it fails, the session stays in its mode and shows only why. Until you switch, the start screen says `○ sandbox  checked when you switch to full-auto`. Full-auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows; [Platform support](../platforms/) says what each needs.
 
 ## What it does without asking
 
@@ -38,10 +38,10 @@ Full-auto is not "anything goes". These ask in every mode, [full-auto included](
 
 A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules.
 
-To leave full-auto running with nobody to answer, the [autonomy switches](../permissions/#autonomy-switches) in `/permissions` let Git's everyday commands, a push to `origin` and fetching any site run without asking. They're off by default, and each says what it risks.
+To leave full-auto running with nobody to answer, the [autonomy switches](../permissions/#autonomy-switches) in `/permissions` let Git's everyday commands, a push to `origin` and fetching any site run without asking. They're off by default, and the Permissions page says what each risks.
 
 :::caution
-`--no-sandbox` runs full-auto's commands as you, without the sandbox and without asking. Use it only where you would let the model run anything.
+`--no-sandbox` runs full-auto's commands as you, without the sandbox and without asking. A switch to full-auto then leaves `Mode: full-auto`, followed by "The sandbox is off: commands run as you, without asking." Use it only where you would let the model run anything.
 :::
 
 ## Agents at work
