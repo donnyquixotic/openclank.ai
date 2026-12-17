@@ -137,7 +137,7 @@ A continued session shows the conversation so far. Anything that was interrupted
 
 ## Cost and context
 
-The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent. As the context fills, the conversation is compacted automatically into a summary sized to the model's window; `/compact` does it now.
+The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent. As the context fills, the conversation is compacted automatically into a summary sized to the model's window; `/compact` does it now. Text after it says what that summary keeps, as in `/compact keep the API decisions`; it applies to that one summary, and automatic compaction doesn't use it.
 
 [Costs](../costs/) says how the figure is counted and how to keep it down.
 

@@ -49,6 +49,7 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | The model doesn't answer, or a 401 | A wrong or expired key | Run `openclank setup` again for that endpoint |
 | A request fails behind a company proxy | Requests don't reach the endpoint | Set `HTTPS_PROXY`, and `NO_PROXY` for local servers |
 | `couldn't connect to 127.0.0.1:11434: connection refused` | Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve | Start the server, or correct the endpoint's `base_url` |
+| Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.` | The model, or its server, doesn't support tool calls. A model that does can also miss the call once | Pick a model that supports tool calls. If yours should, run `openclank setup` again |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
 ## Commands and the sandbox

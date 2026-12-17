@@ -19,7 +19,7 @@ An [agent](../agents/#a-checkout-of-its-own) that works in a checkout of its own
 
 ## Commands that need more
 
-The model marks a command that needs more than the sandbox gives as one to run outside it. Every Git command that writes `.git`, such as `git add`, `git commit`, `git switch` or `git fetch`, is one. A command to run outside asks, as in ask mode, unless your allow rules cover every part of it. A built-in read-only command doesn't run outside without asking either, since a sandboxed command could have replaced the program it starts.
+The model marks a command that needs more than the sandbox gives as one to run outside it. Every Git command that writes `.git`, such as `git add`, `git commit`, `git switch` or `git fetch`, is one. A command to run outside asks, as in ask mode, unless your allow rules cover every part of it. A built-in read-only command doesn't run outside without asking either, since a sandboxed command could have replaced the program it starts. With the sandbox on, any command you approve runs outside it, so every command prompt in full-auto reads "Run outside the sandbox?", and an agent's names it, as in "explorer wants to run this outside the sandbox".
 
 ## The network
 

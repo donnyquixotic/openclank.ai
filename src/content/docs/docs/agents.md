@@ -65,6 +65,13 @@ When an agent that worked in a checkout ends, its report names the checkout and 
 - **Apply** (`a`) brings everything the agent changed, its commits and its uncommitted edits alike, into your folder as uncommitted changes. It is all or nothing: if one of those files no longer matches that commit in your folder, nothing is applied and the work stays in its checkout. An apply is a turn of its own, so `/undo` takes it back. Once everything has landed, the checkout and its branch are removed.
 - **Discard** (`d`) removes the checkout and its branch.
 
+To read an agent's work before you apply it, stage everything in its checkout and compare it with the commit it started from. Run this in your folder; a plain `git diff` in the checkout leaves out the agent's commits and its new files:
+
+```sh
+git -C .openclank/worktrees/<name> add -A
+git -C .openclank/worktrees/<name> diff --cached $(git merge-base HEAD openclank/<name>)
+```
+
 When an apply is refused, the message says where the work still is. You can commit there and merge the branch, or copy from its folder.
 
 ## Your own agents
