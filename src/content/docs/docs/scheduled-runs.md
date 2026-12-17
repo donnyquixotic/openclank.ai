@@ -21,13 +21,14 @@ The prompt is the argument, and piped input is attached to it:
 git log --since=yesterday | openclank exec "Summarize these commits."
 ```
 
-The answer goes to standard output, and errors go to standard error. Three options matter most to a job:
+The answer goes to standard output, and errors go to standard error. Four options matter most to a job:
 
 | Option | What it does |
 | --- | --- |
 | `--json` | Prints every record as a JSON line, for when another program reads the output |
 | `--continue` | Carries on the folder's newest session, so a daily job can keep one conversation going |
 | `--model <endpoint/model>` | Picks the model for this run, over the configured one |
+| `--max-budget-usd <USD>` | Stops the run once it has spent this many dollars; see [A spending limit](../headless/#a-spending-limit) |
 
 [Headless mode](../headless/) has the rest.
 
@@ -49,11 +50,11 @@ Start with `read-only`, or with `ask` and an allow rule for the commands the job
 | Code | Means |
 | --- | --- |
 | 0 | The run completed, even if a call was refused along the way |
-| 1 | The run failed: no model, a provider error, or a turn that was interrupted |
+| 1 | The run failed: no model, a provider error, a turn that was interrupted, or the run reached its spending limit |
 | 130 | The run was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
-To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does.
+To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does. To limit a run's time on Linux, run it as `timeout 30m openclank exec "..."`; `timeout` then exits 124, or `exec`'s own 143 with `--preserve-status`.
 
 ## Keys in a job
 
