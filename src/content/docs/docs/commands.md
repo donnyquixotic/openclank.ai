@@ -15,7 +15,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
 | `/resume [number]` | Lists this folder's other sessions and opens the one you pick |
 | `/clear` | Starts a new conversation; this one stays for `/resume` |
-| `/compact` | Summarizes the earlier turns to free context |
+| `/compact [focus]` | Summarizes the earlier turns to free context; text after it says what the summary keeps |
 | `/undo` | Puts back the files the last turn changed; again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, it asks first. Applying an agent's work is a turn of its own, which `/undo` takes back |
 | `/diff` | Shows the working tree's changes, untracked files included |
 | `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |

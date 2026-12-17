@@ -38,7 +38,7 @@ Setup asks:
 3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server, Ollama or LM Studio can go without one. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
 4. **The model,** from the endpoint's list with prices per million tokens, one of them marked as recommended, or by the name the endpoint uses. For a model OpenClank doesn't know, its cost shows as "price unknown".
 
-Setup tries the model with a short request and says whether it answered; if it didn't, it asks before saving anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where.
+Setup tries the model with a short request that offers it a tool, which nothing runs. "It answered and called the tool." means the model works here. "It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls." means it may not, and setup saves it anyway; "It answered." alone means the reply was cut short before any call. If the model didn't answer, setup asks before saving anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where.
 
 Last, it asks whether to add [Context7](../mcp/#context7), up-to-date library documentation for agents; Enter means yes. Nothing reaches Context7 unless you say yes. Run setup again to add another endpoint or change the default model.
 

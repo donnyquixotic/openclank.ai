@@ -65,6 +65,32 @@ Add rate limiting to the three API services. Give each service to a worker agent
 
 The agents run at the same time, each in a checkout of its own. Ctrl+T opens `/tasks`, where Enter opens an agent's thread, `a` applies its work to your folder and `d` discards it. [Agents](../agents/) has the rest.
 
+## Compare two models on one task
+
+:::note[To be confirmed before release]
+This recipe has been run with one local model under two endpoint names, not yet with two different models.
+:::
+
+Make an agent for each model, in `.openclank/agents/`. With no `tools` line, each gets every tool but `delegate`, so both can edit:
+
+```markdown
+---
+name: try-a
+description: Does the task it is given.
+model: anthropic/claude-sonnet-5-5
+---
+
+Do the task you are given, and report what you changed.
+```
+
+`try-b.md` is the same, with `name: try-b` and another `model`, such as `openai/gpt-6.1-sol`. Commit, then ask:
+
+```text
+Give try-a and try-b the same task, word for word: add input validation to the signup form.
+```
+
+In a Git repository with a commit, each works in a checkout of its own. [Read each one's work](../agents/#bringing-the-work-back) with Git, then in `/tasks` apply the one you prefer with `a` and discard the other with `d`; `/undo` takes an applied one back. You pay for both models' work, and a model outside the catalog shows "price unknown" instead of a cost.
+
 ## Keep going until the tests pass
 
 ```text
