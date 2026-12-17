@@ -26,6 +26,7 @@ The cost is counted from the usage each endpoint reports, at the prices in the [
 - **Lower the effort.** For a model that reasons, [`effort`](../models/#effort) sets how hard it thinks, and `/effort` changes it for the session.
 - **Watch a goal.** A [goal](../sessions/#goals) runs turn after turn until its condition is met, and each turn, and the judge's check after it, spends tokens. A cheaper [`judge` role](../models/#roles) lowers the second.
 - **Run side work locally.** A [local model](../local-models/) costs nothing per token.
+- **Limit a headless run.** [`--max-budget-usd`](../headless/#a-spending-limit) stops an `openclank exec` run at a dollar amount. It's for `exec` runs only: there's no limit in the interface or in `config.toml`.
 
 ## Trying things for nothing
 

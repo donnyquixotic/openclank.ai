@@ -26,7 +26,7 @@ A prompt that starts with `/goal ` runs a [goal](../sessions/#goals): turn after
 openclank exec --mode full-auto "/goal all tests pass"
 ```
 
-It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next". Nobody can approve a call here, so a goal judged not met after a turn in which a call needed an approval ends at once, with "a call needed an approval, which exec can't ask for; fix it, then run /goal again"; choose a mode that lets the work run.
+It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next", or, at a [spending limit](#a-spending-limit), with the line that stops it there. Nobody can approve a call here, so a goal judged not met after a turn in which a call needed an approval ends at once, with "a call needed an approval, which exec can't ask for; fix it, then run /goal again"; choose a mode that lets the work run.
 
 ## Options
 
@@ -38,6 +38,7 @@ It exits 0 when the goal is met. Otherwise it exits 1, and standard error says w
 | `--json` | Prints every record as a JSON line, exactly as the session file holds it |
 | `--stream` | With `--json`, also prints text, reasoning and spending as they stream |
 | `--no-sandbox` | Runs full-auto's commands as you, without the [sandbox](../sandbox/) |
+| `--max-budget-usd <USD>` | Sends no further request once the run has spent this many dollars; see [A spending limit](#a-spending-limit) |
 
 Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, that means edits and commands other than read-only ones are refused; use `auto-edit` to allow edits, and `full-auto` to run commands in the sandbox.
 
@@ -47,12 +48,26 @@ Without `--json`, the answer streams to standard output as text. Standard error 
 
 With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
 
+## A spending limit
+
+```sh
+openclank exec --mode full-auto --max-budget-usd 5.00 "/goal all tests pass"
+```
+
+The limit counts everything the run spends: its agents, the goal's judge, compaction and retries included. Each run starts from zero, `--continue` too. Once it's reached, no further request is sent, agents still running are stopped, and files already changed stay. Standard error then says:
+
+```text
+openclank: stopped at the $5.00 limit; to go on: openclank exec --continue --max-budget-usd 5.00 "<what to do next>"
+```
+
+Replies already on their way can take the run past the limit, by up to one reply each from the main model and every running agent, so it's an estimate, not a billing guarantee. A model with no price isn't counted, and standard error says so the first time a run uses one, as in "openclank: acme/model has no price, so the $5.00 limit can't count it; add one under [[models]]"; [give it a price](../models/#the-catalog) for the limit to hold it. A local model costs nothing. With `--json`, the stop is an `error` record of class `budget`, while the no-price line still goes to standard error.
+
 ## Exit codes
 
 | Code | Means |
 | --- | --- |
-| 0 | The turn completed, or the goal was met |
-| 1 | A failure, a turn that ended in an error or was interrupted, or a goal that ended any other way than met |
+| 0 | The turn completed, or the goal was met, even if that last reply passed the [spending limit](#a-spending-limit) |
+| 1 | A failure, a turn that ended in an error or was interrupted, a run stopped at its spending limit, or a goal that ended any other way than met |
 | 130 | The turn was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
