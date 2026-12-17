@@ -72,7 +72,7 @@ Give the job a key through the variable your endpoint reads, and choose the mode
   run: cargo test
 ```
 
-This sees the session's own calls; an agent's refused calls are in the agent's own session file.
+The output has the records of any agents the run starts too, so a refused call of theirs also fails the job.
 
 A session file is written for each run in OpenClank's data directory, which a CI job can keep as an artifact. Your [hooks](../hooks/) run here as in a session.
 
