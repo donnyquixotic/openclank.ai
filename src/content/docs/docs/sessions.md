@@ -76,7 +76,7 @@ A message you send while a turn is running is recorded at once and shown as queu
 
 ## In the background
 
-The model can hand tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input counts what needs you, what is running and what is left to do. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one.
+The model can hand tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input says "working" while a turn runs, and counts what needs you, what is running and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one.
 
 When something starts to need you, or a turn ends, while the terminal isn't in focus, the session rings the terminal's bell once. The tab's title shows the session's state and the folder.
 
@@ -93,8 +93,8 @@ How much a session shows is set by Output, `output` in your configuration or in 
 | Output | Shows |
 | --- | --- |
 | `minimal` | Replies, approvals, errors and the todo list, with one line per edit, write, command and delegation |
-| `normal`, the default | Minimal's, with each edit's and write's diff, each command's output and what a delegation returned in place of their lines |
-| `verbose` | Normal's, plus a line for each file lookup, the model's reasoning summaries, and each request's tokens and cost |
+| `normal`, the default | Minimal's, with each edit's and write's diff and each command's output in place of their lines |
+| `verbose` | Normal's, plus a line for each file lookup, what a delegation returned, the model's reasoning summaries, and each request's tokens and cost |
 
 In `minimal` and `normal`, a long result shows its first three lines and a count of the rest; Ctrl+O shows it whole. Replies render Markdown, tables included.
 

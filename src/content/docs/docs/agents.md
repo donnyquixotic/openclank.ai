@@ -46,7 +46,7 @@ In [full-auto](../full-auto/), an agent's commands run in the session's [sandbox
 
 ## Following the work: /tasks
 
-A line above the input counts what needs you, what is running in the background and what is left to do. `/tasks`, or Ctrl+T, opens the list: what needs you first, then what is running, then what has ended, each with its state and time, followed by the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
+A line above the input says "working" while a turn runs, and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list: what needs you first, then what is running, then what has ended, each with its state and time, followed by the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
 
 | Key | In `/tasks` |
 | --- | --- |
