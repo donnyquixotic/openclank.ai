@@ -55,10 +55,6 @@ On your machine, one file each. See [Privacy and data](../privacy/).
 
 Run `openclank doctor`, then see [Troubleshooting](../troubleshooting/). If that doesn't settle it, write to [support@openclank.ai](mailto:support@openclank.ai).
 
-## When is the first release?
-
-v1.0.0 is coming in December 2026. The source repository becomes public then, and [@OpenClank on X](https://x.com/OpenClank) will announce it.
-
 ## How do I report a security problem?
 
 Privately; the [security model](../security/#reporting-a-vulnerability) says how.

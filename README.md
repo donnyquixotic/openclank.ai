@@ -68,7 +68,7 @@ To write them again, run the Reference workflow with a branch, tag or commit of 
 
 The source's release workflow can start it with that same command as its last step, given a token that may run this repository's workflows.
 
-While the source repository is private the workflow reads it with the `SOURCE_REPO_TOKEN` secret, a token that can only read that repository's contents. Once it is public, delete the secret: the workflow then reads it with its own token.
+The workflow reads the source repository with its own token. It uses the `SOURCE_REPO_TOKEN` secret instead while that secret exists; it was needed while the source repository was private, and can be deleted.
 
 `scripts/model-catalog.py` needs Python 3.11 or newer.
 
@@ -122,12 +122,10 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 
 ## Deploying
 
-Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx wrangler deploy`, as the Worker `openclank-ai`. A push to a branch other than `main` gets a preview address of its own. `public/robots.txt` keeps the site out of search until launch.
+Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx wrangler deploy`, as the Worker `openclank-ai`. A push to a branch other than `main` gets a preview address of its own.
 
-## At launch
+## After launch
 
-- `public/robots.txt`: replace the two lines that keep the site out of search, as the file says.
-- `src/components/SocialIcons.astro`: set `repositoryIsPublic` to `true`, so the GitHub icon links to the repository.
 - Delete the `SOURCE_REPO_TOKEN` secret.
 - `public/_headers`: once the browser's console reports no breach of the content security policy, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`.
 

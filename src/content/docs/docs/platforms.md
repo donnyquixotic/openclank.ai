@@ -15,8 +15,6 @@ OpenClank is one program for Linux, macOS and Windows, with the same commands, t
 | Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
 
-OpenClank is pre-release: these are the platforms of the first release, v1.0.0, which is coming in December 2026.
-
 ## Linux
 
 Full-auto needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution. Some systems stop bubblewrap creating a user namespace, as Ubuntu's AppArmor restriction and some containers do; `openclank doctor` shows whether the [sandbox](../sandbox/) works on your machine and says why when it doesn't.

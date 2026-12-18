@@ -1,13 +1,13 @@
 ---
 // The header's icons, and the ones at the foot of the menu on a phone.
 //
-// Until OpenClank's first release its repository is private, so the GitHub
-// icon is shown but isn't a link: it says when the repository opens. At the
-// release, set `repositoryIsPublic` to true and it links like the others.
+// While `repositoryIsPublic` is false the GitHub icon is shown but isn't a
+// link, and says when the repository opens. It is true, so the icon links
+// like the others.
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
 
-const repositoryIsPublic = false;
+const repositoryIsPublic = true;
 const waiting = 'Public at release. Follow @OpenClank on X for the announcement.';
 
 const links = (config.social ?? []).map((link) => ({

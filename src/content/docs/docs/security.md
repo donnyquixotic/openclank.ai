@@ -5,8 +5,6 @@ description: "What OpenClank defends against, the controls it relies on, what it
 
 OpenClank runs actions a model asks for against a repository on your machine. This page says what can go wrong, what stands in the way, and where the protection stops.
 
-OpenClank is pre-release. The controls below are the design the implementation follows; until v1.0.0 ships, no security guarantee is made for any build.
-
 ## What can go wrong
 
 Four actors matter:
@@ -44,4 +42,4 @@ The session is encrypted end to end with Noise. Reconnecting mixes in a pre-shar
 
 ## Reporting a vulnerability
 
-Report a vulnerability privately, by email to security@openclank.ai. Once the repository is public, at the first release, [GitHub's private vulnerability reporting](https://github.com/donnyquixotic/openclank/security/advisories/new) for it works too. Don't open a public issue for a security problem. Reports are acknowledged within three days, and a confirmed report gets a fix or a mitigation plan within thirty days.
+Report a vulnerability privately, by email to security@openclank.ai or through [GitHub's private vulnerability reporting](https://github.com/donnyquixotic/openclank/security/advisories/new). Don't open a public issue for a security problem. Reports are acknowledged within three days, and a confirmed report gets a fix or a mitigation plan within thirty days.
