@@ -38,18 +38,20 @@ A recording of the terminal is a `figure` with the class `recording`, in a page'
 
 ```html
 <figure class="recording">
-  <video controls preload="none" poster="/recordings/name.png" src="/recordings/name.webm"></video>
+  <video controls preload="none" width="1600" height="900" poster="/recordings/name.png">
+    <source src="/recordings/name.webm" type="video/webm">
+    <source src="/recordings/name.mp4" type="video/mp4">
+  </video>
   <figcaption>What the recording shows.</figcaption>
 </figure>
 ```
 
-The files go in `public/recordings/`. Nothing plays until the reader presses play. Until a recording exists, leave the video out and mark the figure `data-pending`; its caption then shows in a frame the size the recording will take.
+The files go in `public/recordings/`: the poster, a WebM and an MP4 for browsers that don't play WebM. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with an `img`, which has its own `alt`, in the video's place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
 
 ## What is still to come
 
 | To find | Run |
 | --- | --- |
-| Recordings still to make | `grep -rn data-pending src` |
 | Sections that wait on the product, under a note titled "Coming" or "To be written", and recipes not yet run, under "To be confirmed before release" | `grep -rn ':::note\[' src/content` |
 
 ## Generated pages

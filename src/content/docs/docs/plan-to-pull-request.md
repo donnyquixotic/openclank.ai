@@ -7,10 +7,6 @@ This walkthrough takes one task through the whole loop. Each step is a command y
 
 It assumes you have [set up a model](../quickstart/) and that the project is a Git repository. The last step uses GitHub's `gh` program.
 
-<figure class="recording" data-pending>
-  <figcaption>One task, from /plan to /pr.</figcaption>
-</figure>
-
 ## 1. Plan
 
 Start a session in the project, and describe the task after `/plan`:

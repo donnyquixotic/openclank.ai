@@ -5,8 +5,12 @@ description: "Hand over a whole task: what full-auto does without asking, what s
 
 Full-auto is the mode for handing over a whole task. The model edits files and runs commands in the operating system's [sandbox](../sandbox/) without stopping to ask, and can split the work among [agents](../agents/) that run in parallel. The few commands that [need more than the sandbox gives](../sandbox/#commands-that-need-more) ask first, unless your own rules allow them.
 
-<figure class="recording" data-pending>
-  <figcaption>Full-auto on a real task, with parallel agents followed in <code>/tasks</code>.</figcaption>
+<figure class="recording">
+  <video controls preload="none" width="1600" height="900" poster="/recordings/full-auto.png">
+    <source src="/recordings/full-auto.webm" type="video/webm">
+    <source src="/recordings/full-auto.mp4" type="video/mp4">
+  </video>
+  <figcaption>Full-auto on one task in a sample project, split among three agents: the list in <code>/tasks</code>, one agent's thread, the result once the tests pass, and <code>/diff</code>.</figcaption>
 </figure>
 
 ## Start it
