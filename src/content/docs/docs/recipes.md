@@ -69,10 +69,6 @@ The agents run at the same time, in your folder, each on its own service's files
 
 Run the same task with each model in a folder of its own, then compare the two results with Git.
 
-:::note[To be confirmed before release]
-This recipe hasn't been run with two different models yet.
-:::
-
 From your repository, with the work committed, make two folders on branches of their own. `git worktree add` makes each from your last commit; two clones of the repository work as well:
 
 ```sh
