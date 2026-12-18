@@ -28,15 +28,22 @@ presets, models = seed["presets"], seed["models"]
 if not presets or not models:
     sys.exit(f"{seed_path}: no presets or no models; the page was not written")
 
-# Each snapshot entry gives its prices to the first seed model of the same
-# name, as `Catalog::seed` in the source does.
+# Each snapshot entry gives its prices to the seed model on the same
+# endpoint with the same name, as `Catalog::seed` in the source does.
 snapshot_path = Path(seed_path).with_name("models_dev.jsonl")
 with open(snapshot_path, encoding="utf-8") as file:
     for line in file:
         if not line.strip():
             continue
         entry = json.loads(line)
-        held = next((model for model in models if model["model"] == entry["model"]), None)
+        held = next(
+            (
+                model
+                for model in models
+                if (model["endpoint"], model["model"]) == (entry["endpoint"], entry["model"])
+            ),
+            None,
+        )
         if held is not None and "prices" in entry:
             held["prices"] = entry["prices"]
 
