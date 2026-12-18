@@ -3,7 +3,7 @@ title: Model catalog
 description: The endpoints setup offers and the models OpenClank ships prices and limits for.
 ---
 
-This page is written from the catalog the program ships, at revision `0e239130` of the source. A model that isn't listed still works; see [Models](../models/#the-catalog) for how to give one a price and limits.
+This page is written from the catalog the program ships, at revision `1bbae8da` of the source. A model that isn't listed still works; see [Models](../models/#the-catalog) for how to give one a price and limits.
 
 ## Endpoints
 
@@ -12,13 +12,18 @@ The endpoints `openclank setup` offers:
 | Endpoint | Protocol | Address | Key | Key variable |
 | --- | --- | --- | --- | --- |
 | OpenRouter | OpenAI-compatible | `https://openrouter.ai/api/v1` | Required | `OPENROUTER_API_KEY` |
-| OpenAI | OpenAI Responses | `https://api.openai.com/v1` | Required | `OPENAI_API_KEY` |
 | Anthropic | Anthropic Messages | `https://api.anthropic.com` | Required | `ANTHROPIC_API_KEY` |
-| A local server | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional | – |
-| Ollama | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional | – |
-| LM Studio | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional | – |
-| Google Gemini | OpenAI-compatible | `https://generativelanguage.googleapis.com/v1beta/openai` | Required | `GEMINI_API_KEY` |
 | DeepSeek | OpenAI-compatible | `https://api.deepseek.com` | Required | `DEEPSEEK_API_KEY` |
+| Google Gemini | OpenAI-compatible | `https://generativelanguage.googleapis.com/v1beta/openai` | Required | `GEMINI_API_KEY` |
+| OpenAI | OpenAI Responses | `https://api.openai.com/v1` | Required | `OPENAI_API_KEY` |
+| xAI | OpenAI Responses | `https://api.grok.com/v1` | Required | `XAI_API_KEY` |
+| Fireworks AI | OpenAI-compatible | `https://api.fireworks.ai/inference/v1` | Required | `FIREWORKS_API_KEY` |
+| Groq | OpenAI-compatible | `https://api.groq.com/openai/v1` | Required | `GROQ_API_KEY` |
+| Hugging Face | OpenAI-compatible | `https://router.huggingface.co/v1` | Required | `HF_TOKEN` |
+| Together AI | OpenAI-compatible | `https://api.together.ai/v1` | Required | `TOGETHER_API_KEY` |
+| LM Studio | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional | – |
+| Ollama | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional | – |
+| A local server | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional | – |
 | Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required | – |
 | Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required | – |
 

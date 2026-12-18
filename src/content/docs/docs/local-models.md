@@ -7,7 +7,7 @@ A local server costs nothing per token, and most need no key; setup asks, and an
 
 ## Set it up
 
-Run `openclank setup` and choose "Ollama", "LM Studio" or "A local server". Or add the endpoint yourself, with its address and no key:
+Run `openclank setup` and choose "Ollama", "LM Studio" or "A local server". Setup asks the server which models it serves, and lists them to pick by number; you can also type a name it didn't list. A server that can't say, or lists none, leaves you to type the name. Or add the endpoint yourself, with its address and no key:
 
 ```toml
 # ~/.config/openclank/config.toml

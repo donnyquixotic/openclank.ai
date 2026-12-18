@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `0e239130` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `1bbae8da` of the source.
 
 ## openclank
 

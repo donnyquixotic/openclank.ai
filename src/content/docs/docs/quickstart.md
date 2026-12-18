@@ -33,14 +33,16 @@ openclank setup
 
 Setup asks:
 
-1. **The endpoint.** OpenRouter, OpenAI, Anthropic, a local server, Ollama, LM Studio, Google Gemini, DeepSeek, or another endpoint that speaks the OpenAI or the Anthropic protocol. Enter its number; the first is the default. A named endpoint takes its own name, such as `openrouter`, and models are then named `endpoint/model`: the endpoint's name followed by the model's name there.
+1. **The endpoint.** OpenRouter comes first; then the model makers Anthropic, DeepSeek, Google Gemini, OpenAI and xAI; the hosts of open models Fireworks AI, Groq, Hugging Face and Together AI; the servers on your machine, LM Studio, Ollama and a local server; and last, another endpoint that speaks the OpenAI or the Anthropic protocol. [What setup offers](../models/#what-setup-offers) has the numbered list. Enter its number; the first, OpenRouter, is the default. A named endpoint takes its own name, such as `openrouter`, and models are then named `endpoint/model`: the endpoint's name followed by the model's name there.
 2. **For some endpoints, its address and a name.** For a local server, Ollama or LM Studio, setup asks for the address, with the usual one filled in. For another OpenAI- or Anthropic-compatible endpoint, it asks for a name of your own and the address.
 3. **The key.** Paste it, or give `$NAME` for an environment variable that holds it. A local server, Ollama or LM Studio can go without one. A pasted key goes into the system keychain; if the keychain can't take it, setup says so and keeps it in a file only you can read.
-4. **The model,** from the endpoint's list with prices per million tokens, one of them marked as recommended, or by the name the endpoint uses. For a model OpenClank doesn't know, its cost shows as "price unknown".
+4. **The model.** Where OpenClank has a list for the endpoint, setup shows it with prices per million tokens and one model marked as recommended: enter a number, or the name the endpoint uses for any other model. For Ollama, LM Studio or a local server, it lists the models the server says it serves. Otherwise, as for xAI and the hosts of open models, it asks for the name: `Model, as the endpoint names it:`. For a model OpenClank doesn't know, setup says so: its cost shows as "price unknown", with assumed limits you can change in the configuration.
 
 Setup tries the model with a short request that offers it a tool, which nothing runs. "It answered and called the tool." means the model works here. "It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls." means it may not, and setup saves it anyway; "It answered." alone means the reply was cut short before any call. If the model didn't answer, setup asks before saving anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where.
 
-Last, it asks whether to add [Context7](../mcp/#context7), up-to-date library documentation for agents; Enter means yes. Nothing reaches Context7 unless you say yes. Run setup again to add another endpoint or change the default model.
+The first time, when there's no configuration yet, setup last asks whether to add [Context7](../mcp/#context7), up-to-date library documentation for agents; Enter means yes. Nothing reaches Context7 unless you say yes.
+
+Run setup again to add another endpoint or change the default model; it then asks nothing about Context7. `/mcp` in a session, or `openclank mcp context7`, adds Context7 later.
 
 To try OpenClank without any account, use the built-in echo model, which repeats what you send and costs nothing:
 

@@ -38,7 +38,7 @@ Three things OpenClank starts make connections of their own:
 
 The install script downloads the release and its `SHA256SUMS` from GitHub when you run it.
 
-Context7, which `openclank setup` and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it ([Context7](../mcp/#context7)).
+Context7, which the first `openclank setup` and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it ([Context7](../mcp/#context7)).
 
 The [phone remote](../remote/) is off until you turn it on. Beside the relay and its page in the table:
 
