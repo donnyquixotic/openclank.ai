@@ -74,13 +74,20 @@ While the source repository is private the workflow reads it with the `SOURCE_RE
 
 ## Announcing a release
 
-The Announce workflow posts a release to [@OpenClank on X](https://x.com/OpenClank), with a link to the site. Run it from the Actions tab, on `main`, with the release's tag, once the release is published and its pages are on the site. It prints the post; it sends it only when "send" is ticked, so run it once without to read the post first. "tags", ticked by default, ends the post with `#opensource #agenticcoding`; untick it for a small release. `node scripts/announce.ts v1.0.0` prints the same post locally.
+`scripts/announce.ts` posts a release to [@OpenClank on X](https://x.com/OpenClank), with a link to the site. It is run by hand, on your own computer, once the release is published and its pages are on the site:
 
-A release is announced once. A sent post leaves the tag `announced/vX.Y.Z` in this repository, and the workflow refuses to post a release that has it; delete the tag to announce the release again.
+```sh
+node scripts/announce.ts v1.0.0 --tags          # prints the post
+node scripts/announce.ts v1.0.0 --tags --send   # posts it
+```
+
+Without `--send` it only prints the post, so run it once that way to read it. `--tags` ends the post with `#opensource #agenticcoding`; leave it off for a small release.
+
+With `--send` it prints an address and opens it in your browser, where X asks whether the app may post for the account you are signed in to. Approve it as @OpenClank and the post goes out. The permission lasts for that one run and is kept nowhere. It needs the app's two values from X's developer console in the environment, `X_CLIENT_ID` and `X_CLIENT_SECRET`, and the app has to list `http://127.0.0.1:8739/callback` among its callback addresses (`X_REDIRECT_URI` names another). X bills each post to the account's credits.
+
+A release is announced once. A sent post leaves the tag `announced/vX.Y.Z` in this repository, and the script refuses to post a release that has it; delete the tag to announce the release again.
 
 A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file, `announcements/vX.Y.Z.txt`, holding the text to go above the link.
-
-The account's four keys are secrets of an environment named `x`, which only runs from `main`: `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN` and `X_ACCESS_TOKEN_SECRET`. X bills each post to the account's credits.
 
 ## Layout
 
@@ -104,7 +111,6 @@ The account's four keys are secrets of an environment named `x`, which only runs
 | `announcements/` | The text of a release's announcement, for a release that has one |
 | `.github/workflows/checks.yml` | The checks every pull request has to pass |
 | `.github/workflows/reference.yml` | The workflow that writes the generated pages |
-| `.github/workflows/announce.yml` | The workflow that announces a release on X |
 | `.github/assets/` | The wordmark at the top of this page, for a dark and a light theme |
 | `wrangler.jsonc` | The Cloudflare deployment: static files from `dist/` |
 
