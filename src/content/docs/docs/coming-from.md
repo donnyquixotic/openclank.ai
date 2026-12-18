@@ -27,7 +27,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 ## What's different
 
-- **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, OpenAI's Responses API, or Anthropic's Messages API, and a model is named `endpoint/model`.
+- **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, OpenAI's Responses API, as OpenAI and xAI offer it, or Anthropic's Messages API, and a model is named `endpoint/model`.
 - **A repository can't widen what the model may do.** Its `.openclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
 - **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.

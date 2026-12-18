@@ -95,7 +95,7 @@ npx -p mcp-remote@latest mcp-remote-client https://mcp.notion.com/mcp
 
 ## Context7
 
-[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. `openclank setup` offers it as its last question, and `/mcp` offers it while it isn't configured. To add it yourself:
+[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. The first `openclank setup`, run with no configuration yet, offers it as its last question; setup run again doesn't ask. `/mcp` offers it while it isn't configured. To add it yourself:
 
 ```sh
 openclank mcp context7

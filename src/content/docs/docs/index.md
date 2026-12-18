@@ -5,7 +5,7 @@ description: What OpenClank is, what a session does, and where to start.
 
 OpenClank is a coding harness for your terminal. You start `openclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
 
-It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Ollama or a local server, OpenAI's Responses API, and Anthropic's Messages API.
+It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Groq, Ollama or a local server; OpenAI's Responses API, as OpenAI and xAI offer it; and Anthropic's Messages API.
 
 OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 and runs on Linux, macOS and Windows, with sandboxed full-auto on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
 

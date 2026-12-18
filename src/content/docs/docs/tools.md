@@ -3,18 +3,18 @@ title: "Tools"
 description: "The tools OpenClank offers the model: what each does, its arguments and limits, and when it asks."
 ---
 
-The model works through eleven built-in tools, and through the tools of any [MCP servers](../mcp/) you configure. Whether a call runs, asks or is refused is decided by your [permissions](../permissions/), never by the tool.
+The model works through twelve built-in tools, and through the tools of any [MCP servers](../mcp/) you configure. Whether a call runs, asks or is refused is decided by your [permissions](../permissions/), never by the tool.
 
 ## Reading
 
-Paths are relative to the workspace, the folder the session started in. These four skip files that `.gitignore` leaves out and files the secret patterns name. A read outside the workspace asks.
+Paths are relative to the workspace, the folder the session started in. `list`, `glob` and `grep` skip files that `.gitignore` leaves out, and none of the four opens a file the secret patterns name. A read outside the workspace asks.
 
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
-| `read` | Reads a text file, or a range of its lines, numbered from 1 | `path`; `offset`, the first line; `limit`, the most lines | 2,000 lines a call |
-| `list` | Lists one directory; directories end with `/` | `path`, the workspace when absent | |
-| `glob` | Finds files by a name pattern such as `**/*.rs`, newest first | `pattern`; `path`, where to search | |
-| `grep` | Searches file contents with a regular expression, and returns `path:line: text` for each match | `pattern`; `path`; `glob`, to narrow the files; `ignore_case` | Skips binary files |
+| `read` | Reads a text file, or a range of its lines, numbered from 1 | `path`; `offset`, the first line; `limit`, the most lines | 2,000 lines and 100 KiB a call; a line is cut at 2,000 characters; a file over 16 MiB is refused |
+| `list` | Lists one directory; directories end with `/` | `path`, the workspace when absent | 1,000 entries |
+| `glob` | Finds files by a name pattern such as `**/*.rs`, newest first | `pattern`; `path`, where to search | 1,000 paths |
+| `grep` | Searches file contents with a regular expression, and returns `path:line: text` for each match | `pattern`; `path`; `glob`, to narrow the files; `ignore_case` | 200 matching lines; skips binary files and files over 16 MiB |
 
 A path is at most 4,096 characters and a pattern 1,024. A `glob` or `grep` call stops after 60 seconds, and a `read` or `list` call after 30.
 
@@ -25,15 +25,15 @@ A path is at most 4,096 characters and a pattern 1,024. A `glob` or `grep` call 
 | `edit` | Replaces one exact string in a file the model has read. The string must occur exactly once | `path`, `old_string`, `new_string` | Each string at most 64 KiB |
 | `write` | Creates a file, or replaces a whole file the model has read that hasn't changed since | `path`, `content` | Content at most 256 KiB |
 
-In read-only mode these two aren't offered at all. An edit whose string isn't found, or is found more than once, fails, and the model reads the file again before retrying. If the file changed since it was read, the edit still applies when the string matches exactly once. `/undo` puts back what a turn's edits and writes changed.
+In read-only mode these two aren't offered at all. An edit whose string isn't found fails, and the model reads the file again; one whose string is found more than once fails, and the model retries with more of the text around it. If the file changed since it was read, the edit still applies when the string matches exactly once. `/undo` puts back what a turn's edits and writes changed.
 
 ## Running commands
 
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
-| `shell` | Runs a command in the workspace, with bash on Linux and macOS and PowerShell on Windows, and returns its exit status and output | `command`; `timeout_s`; `background`; `outside_sandbox` | Stops after 120 seconds by default, 600 at most; a background command has no timeout |
+| `shell` | Runs a command in the workspace, with bash on Linux and macOS, or `sh` where there's no bash, and PowerShell 7 on Windows, or Windows PowerShell 5.1 where there's no PowerShell 7; returns its exit status and output | `command`; `timeout_s`; `background`; `outside_sandbox` | Stops after 120 seconds by default, 3,600 at most; a background command has no timeout |
 | `stop_command` | Stops a command started with `background`, and what it started | `id`, the one its `shell` result gave | |
-| `read_output` | Reads any part of a command's whole output, when the result was cut, or a background command's output so far | `id`, the number the cut result gives; `offset` and `limit`, in lines | 2,000 lines a call |
+| `read_output` | Reads any part of a command's whole output, when the result was cut, or a background command's output so far | `id`, the number the cut result or the background command's start gives; `offset` and `limit`, in lines | 2,000 lines a call |
 
 Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl-C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the conversation, with a note, and up to 8 MiB of it is kept for `read_output`.
 
@@ -43,7 +43,7 @@ In full-auto, `outside_sandbox` marks a command that needs more than the [sandbo
 
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
-| `web_fetch` | Fetches a web page and returns its text | `url` | Downloads at most 5 MiB, and returns at most 100 KiB of text |
+| `web_fetch` | Fetches a web page and returns its text | `url` | Downloads at most 5 MiB, and returns at most 100 KiB of text; stops after 60 seconds |
 
 `http` is upgraded to `https`. A redirect to another host isn't followed: the result names the target, for the model to fetch next if it's wanted.
 
@@ -73,10 +73,10 @@ The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
 | `todo` | Keeps a short list of the task's steps, shown to you. Each call replaces the whole list | `items`, each with `text` and a `status` of `pending`, `in_progress` or `done` | 50 items of 500 characters |
-| `delegate` | Hands a task to an [agent](../agents/), which works in a session of its own and returns only its final message. In the background the call returns at once, and the report arrives later as a message | `agent`, `task` | Six background agents at once by default; [`max_agents`](../configuration/) sets the number |
+| `delegate` | Hands a task to an [agent](../agents/), which works in a session of its own, in your folder, and returns only its final message. The call returns at once, and the report arrives later as a message | `agent`, `task` | Six agents at once by default; [`max_agents`](../configuration/) sets the number, up to 20 |
 
 An agent can be given every tool but `delegate`, so an agent delegates to none.
 
 ## MCP tools
 
-Each tool of a configured server is offered as `mcp__<server>__<tool>`. A server runs as you, outside the sandbox, so its calls ask in every mode unless an allow rule names the tool or its server. See [MCP servers](../mcp/#calls-ask).
+Each tool of a configured server is offered as `mcp__<server>__<tool>`. A server runs as you, outside the sandbox, so its calls ask in every mode unless an allow rule names the tool or its server; in read-only mode they always ask. See [MCP servers](../mcp/#calls-ask).

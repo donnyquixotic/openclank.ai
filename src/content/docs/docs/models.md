@@ -3,7 +3,7 @@ title: "Models"
 description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort and roles."
 ---
 
-OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Ollama or a local server, with OpenAI's Responses API, and with any endpoint that speaks Anthropic's Messages protocol, Anthropic's own included. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
+OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Groq, Ollama or a local server; with OpenAI's Responses API, as OpenAI and xAI offer it; and with any endpoint that speaks Anthropic's Messages protocol, Anthropic's own included. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
 
 ## Endpoints
 
@@ -36,20 +36,29 @@ A key is never written into `config.toml`, never shown on screen, and never sent
 
 ## What setup offers
 
-`openclank setup` lists these, each with its address filled in:
+`openclank setup` lists these, numbered in this order, each with its address filled in. OpenRouter, the first, is the default:
 
 | Choice | Protocol | Address | Key |
 | --- | --- | --- | --- |
-| [OpenRouter](../openrouter/) | OpenAI-compatible | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
-| [OpenAI](../openai/) | OpenAI Responses | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
-| [Anthropic](../anthropic/) | Anthropic Messages | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
-| [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
-| [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |
-| [LM Studio](../local-models/) | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional |
-| Google Gemini | OpenAI-compatible | `https://generativelanguage.googleapis.com/v1beta/openai` | `GEMINI_API_KEY` |
-| DeepSeek | OpenAI-compatible | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` |
-| Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required |
-| Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required |
+| 1. [OpenRouter](../openrouter/) | OpenAI-compatible | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
+| 2. [Anthropic](../anthropic/) | Anthropic Messages | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
+| 3. DeepSeek | OpenAI-compatible | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` |
+| 4. Google Gemini | OpenAI-compatible | `https://generativelanguage.googleapis.com/v1beta/openai` | `GEMINI_API_KEY` |
+| 5. [OpenAI](../openai/) | OpenAI Responses | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
+| 6. xAI | OpenAI Responses | `https://api.grok.com/v1` | `XAI_API_KEY` |
+| 7. Fireworks AI | OpenAI-compatible | `https://api.fireworks.ai/inference/v1` | `FIREWORKS_API_KEY` |
+| 8. Groq | OpenAI-compatible | `https://api.groq.com/openai/v1` | `GROQ_API_KEY` |
+| 9. Hugging Face | OpenAI-compatible | `https://router.huggingface.co/v1` | `HF_TOKEN` |
+| 10. Together AI | OpenAI-compatible | `https://api.together.ai/v1` | `TOGETHER_API_KEY` |
+| 11. [LM Studio](../local-models/) | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional |
+| 12. [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |
+| 13. [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
+| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required |
+| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required |
+
+A choice uses the API its vendor recommends: the Responses API for OpenAI and xAI, and the Messages API for Anthropic. The hosts of open models and the servers on your machine use chat completions, their main API, as Google Gemini and DeepSeek do at their OpenAI-compatible addresses; so does an endpoint whose address you give.
+
+OpenClank has no list of models for xAI or for the four hosts of open models, so setup asks for the model's name, as each names it, and its price shows as unknown until you [give it one](#the-catalog).
 
 The variable in the last column is the one setup suggests when you'd rather not paste the key.
 
@@ -149,7 +158,7 @@ These addresses are as each provider documented them in November 2026, and haven
 | Alibaba Model Studio (Qwen) | An address of your own workspace, ending `/compatible-mode/v1` | OpenAI-compatible | The address contains your workspace's ID, so setup can't offer it ([documentation](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope)) |
 | Ollama Cloud | `https://ollama.com/v1` | OpenAI-compatible | Needs an Ollama account ([documentation](https://docs.ollama.com/cloud)) |
 
-Hosts of many open models each have an OpenAI-compatible address as well: [Novita](https://docs.novita.ai/guides/llm-api), [DeepInfra](https://docs.deepinfra.com/chat/overview), [Nebius](https://docs.tokenfactory.nebius.com/quickstart) and [Nvidia](https://docs.api.nvidia.com/nim/reference/llm-apis), and Groq, Cerebras, Together, Fireworks, Chutes and Baseten.
+Setup offers four hosts of many open models by name: Fireworks AI, Groq, Hugging Face and Together AI. Others have an OpenAI-compatible address as well: [Novita](https://docs.novita.ai/guides/llm-api), [DeepInfra](https://docs.deepinfra.com/chat/overview), [Nebius](https://docs.tokenfactory.nebius.com/quickstart) and [Nvidia](https://docs.api.nvidia.com/nim/reference/llm-apis), and Cerebras, Chutes and Baseten.
 
 ## Subscription coding plans
 
