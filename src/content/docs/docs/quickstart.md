@@ -68,7 +68,7 @@ Some first things to try:
 - `/diff` shows what changed, and `/undo` takes back the last turn's file changes.
 - `/help` lists every command, and the keys used most.
 
-Press Esc to stop a turn, and Ctrl+C twice or Ctrl+D on an empty input to quit. `openclank --continue` picks up the newest session in the folder again.
+Press Esc to stop a turn, and Ctrl+C twice or Ctrl+D on an empty input to quit. `openclank --continue` picks up the session you used last in the folder.
 
 <figure class="recording" data-pending>
   <figcaption>A first session, from the trust question to the first approved edit.</figcaption>

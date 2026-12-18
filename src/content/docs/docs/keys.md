@@ -1,6 +1,6 @@
 ---
 title: "Keyboard shortcuts"
-description: "Every key in a session, on the screen, on an approval and in /tasks."
+description: "Every key in a session, on the screen, on an approval, in /tasks, in search and in /diff."
 ---
 
 `/help` in the session lists the commands and the keys used most, and `?` on an empty input does too. This page has every key.
@@ -20,6 +20,7 @@ description: "Every key in a session, on the screen, on an approval and in /task
 | Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
+| Ctrl+F | Searches the conversation, or the thread open in its place, in the full-screen view; `/find <words>` does too |
 | Ctrl+T | Opens [`/tasks`](#in-tasks) |
 | Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
 | Shift+Tab | Switches to ask, auto-edit or read-only in turn |
@@ -65,11 +66,35 @@ Keys typed just before the question appeared don't answer it.
 | Enter | Opens the selected agent's thread, or the selected command's output |
 | `x` | Stops the selected task |
 | `X` | Stops every agent |
-| `a` | Applies the selected agent's work to your folder |
-| `d` | Discards the selected agent's work, after asking |
 | Esc | Closes the list |
 
-In an agent's thread, Esc returns to the session and Ctrl+C stops the agent.
+In an agent's thread, Esc returns to the session and Ctrl+C stops the agent. In the full-screen view a thread scrolls with the keys [on the screen](#on-the-screen).
+
+## In search
+
+Ctrl+F or `/find <words>` opens [search](../sessions/#search) in the full-screen view. Typing searches again with each letter.
+
+| Key | What it does |
+| --- | --- |
+| Up | Goes to an older match |
+| Down | Goes to a newer one |
+| Enter | Closes search and keeps the view at the match |
+| Esc | Closes search and puts the view back where it was |
+
+## In /diff
+
+| Key | What it does |
+| --- | --- |
+| Up and Down | Move through the list of files; in scrollback, scroll an open file |
+| Enter | Opens the selected file |
+| Left and Right | Go to the file before or after the one open |
+| Esc | Goes back from a file to the list, closes the list, or stops the reading |
+
+In the full-screen view an open file scrolls with the keys [on the screen](#on-the-screen); in scrollback, PgUp and PgDn scroll it too.
+
+## In /resume and /fork
+
+In `/resume`, typing narrows the list and Backspace widens it again. In both lists, Up and Down move, Enter picks, and Esc closes.
 
 ## In /config
 

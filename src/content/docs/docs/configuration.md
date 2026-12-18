@@ -46,7 +46,7 @@ args = ["stdio"]
 | `[colors]` | none | Colors of your own for parts of the screen, on top of the theme | [Below](#colors) |
 | `max_agents` | `6` | How many background agents run at once, from 1 to 20 | [Agents](../agents/#in-the-background) |
 | `env_exclude` | none | Variables left out of every command's environment, beside the ones holding keys | |
-| `[endpoints.<name>]` | none | An endpoint and where its key is kept | [Models](../models/#endpoints) |
+| `[endpoints.<name>]` | none | An endpoint: its `protocol`, `openai_compatible`, `openai_responses` or `anthropic_messages`; its address; and where its key is kept. `reasoning_summaries = false` stops an `openai_responses` endpoint asking for reasoning summaries | [Models](../models/#endpoints) |
 | `[[models]]` | none | Catalog entries for models the catalog lacks, or overrides | [Models](../models/#the-catalog) |
 | `[roles]` | none | `planner`, `reviewer`, `agents` and `judge` models | [Models](../models/#roles) |
 | `[sandbox] network` | `false` | Whether sandboxed commands share your network | [The sandbox](../sandbox/#the-network) |

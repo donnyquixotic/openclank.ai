@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `6938135` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `0e239130` of the source.
 
 ## openclank
 
@@ -26,7 +26,7 @@ Commands:
 
 Options:
       --resume <SESSION_ID>     Continues a session of this directory, by its id
-      --continue                Continues the newest session of this directory
+      --continue                Continues the session of this directory used last
       --mode <MODE>             The permission mode to start in, over the configured `mode`; ask by default [possible values: read-only, ask, auto-edit, full-auto]
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
       --no-sandbox              Runs full-auto's commands as you, without the sandbox or asking
@@ -46,7 +46,7 @@ Arguments:
   [PROMPT]  The prompt; piped standard input is attached to it, or is the prompt when this is absent
 
 Options:
-      --continue                Continues the newest session of this directory
+      --continue                Continues the session of this directory used last
       --json                    Print every record as a JSON line, exactly as the session file holds it
       --stream                  With --json, also print text, reasoning and spending as they stream
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model

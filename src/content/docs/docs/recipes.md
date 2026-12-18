@@ -63,33 +63,39 @@ Commit first, since each agent starts from the last commit. Then say how to spli
 Add rate limiting to the three API services. Give each service to a worker agent, then review what they did.
 ```
 
-The agents run at the same time, each in a checkout of its own. Ctrl+T opens `/tasks`, where Enter opens an agent's thread, `a` applies its work to your folder and `d` discards it. [Agents](../agents/) has the rest.
+The agents run at the same time, in your folder, each on its own service's files. Ctrl+T opens `/tasks`, where Enter opens an agent's thread and `x` stops one. [Agents](../agents/) has the rest.
 
 ## Compare two models on one task
 
+Run the same task with each model in a folder of its own, then compare the two results with Git.
+
 :::note[To be confirmed before release]
-This recipe has been run with one local model under two endpoint names, not yet with two different models.
+This recipe hasn't been run with two different models yet.
 :::
 
-Make an agent for each model, in `.openclank/agents/`. With no `tools` line, each gets every tool but `delegate`, so both can edit:
+From your repository, with the work committed, make two folders on branches of their own. `git worktree add` makes each from your last commit; two clones of the repository work as well:
 
-```markdown
----
-name: try-a
-description: Does the task it is given.
-model: anthropic/claude-sonnet-5-5
----
-
-Do the task you are given, and report what you changed.
+```sh
+git worktree add ../try-a
+git worktree add ../try-b
 ```
 
-`try-b.md` is the same, with `name: try-b` and another `model`, such as `openai/gpt-6.1-sol`. Commit, then ask:
+A folder made this way has none of your ignored files, such as `.env` or installed dependencies; copy in what the build needs. Then run the task in each, word for word, with a different `--model`:
 
-```text
-Give try-a and try-b the same task, word for word: add input validation to the signup form.
+```sh
+(cd ../try-a && openclank exec --mode auto-edit --model anthropic/claude-sonnet-5-5 "Add input validation to the signup form.")
+(cd ../try-b && openclank exec --mode auto-edit --model openai/gpt-6.1-sol "Add input validation to the signup form.")
 ```
 
-In a Git repository with a commit, each works in a checkout of its own. [Read each one's work](../agents/#bringing-the-work-back) with Git, then in `/tasks` apply the one you prefer with `a` and discard the other with `d`; `/undo` takes an applied one back. You pay for both models' work, and a model outside the catalog shows "price unknown" instead of a cost.
+`auto-edit` lets each run edit files, while commands other than read-only ones are refused; use `full-auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
+
+```sh
+git -C ../try-a add -A && git -C ../try-a commit -m "try-a"
+git -C ../try-b add -A && git -C ../try-b commit -m "try-b"
+git diff try-a try-b
+```
+
+Merge the one you prefer with `git merge try-a`, then remove the folders with `git worktree remove ../try-a` and `git worktree remove ../try-b`. You pay for both runs.
 
 ## Keep going until the tests pass
 

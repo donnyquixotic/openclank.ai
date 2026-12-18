@@ -3,7 +3,7 @@ title: "Models"
 description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort and roles."
 ---
 
-OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and with any that speaks Anthropic's Messages protocol, Anthropic's own included. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
+OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Ollama or a local server, with OpenAI's Responses API, and with any endpoint that speaks Anthropic's Messages protocol, Anthropic's own included. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
 
 ## Endpoints
 
@@ -24,10 +24,11 @@ base_url = "http://127.0.0.1:8080/v1"
 
 | Key | What it does |
 | --- | --- |
-| `protocol` | `openai_compatible` or `anthropic_messages` |
+| `protocol` | `openai_compatible` for chat completions, `openai_responses` for OpenAI's Responses API, or `anthropic_messages` |
 | `base_url` | Where requests go |
 | `key` | `"keychain"` for the system keychain, `"file"` for a file only you can read beside the configuration, or `{ env = "NAME" }` for an environment variable; leave it out for a server that takes no key |
 | `dialect` | Written by setup for some providers: how their protocol differs, such as how effort is asked for. Leave it as setup wrote it |
+| `reasoning_summaries` | For `openai_responses`: `false` stops asking for summaries of the model's reasoning, for an organization OpenAI hasn't verified. Asked for when absent |
 
 A key is never written into `config.toml`, never shown on screen, and never sent to a command: the variables that hold keys are left out of every command's environment.
 
@@ -40,7 +41,7 @@ A key is never written into `config.toml`, never shown on screen, and never sent
 | Choice | Protocol | Address | Key |
 | --- | --- | --- | --- |
 | [OpenRouter](../openrouter/) | OpenAI-compatible | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
-| [OpenAI](../openai/) | OpenAI-compatible | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
+| [OpenAI](../openai/) | OpenAI Responses | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
 | [Anthropic](../anthropic/) | Anthropic Messages | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
 | [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
 | [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |

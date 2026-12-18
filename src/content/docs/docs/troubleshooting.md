@@ -38,7 +38,7 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | `no model chosen: set model in ..., or pass --model` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
 | A problem naming `config.toml` and a key | The file has an unknown key or a wrong value | Fix that key; the message names it |
 | `... is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and choose "Trust and continue" |
-| `no earlier session in ...` | `--continue` found no session in this folder | Start a new one with `openclank` |
+| `no earlier session in ...` | `--continue` found no session in this folder that you sent something in | Start a new one with `openclank` |
 | `session <id> belongs to <folder>` | `--resume` named another folder's session | Run `openclank --resume <id>` from that folder |
 
 ## Keys and endpoints
@@ -49,6 +49,7 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | The model doesn't answer, or a 401 | A wrong or expired key | Run `openclank setup` again for that endpoint |
 | A request fails behind a company proxy | Requests don't reach the endpoint | Set `HTTPS_PROXY`, and `NO_PROXY` for local servers |
 | `couldn't connect to 127.0.0.1:11434: connection refused` | Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve | Start the server, or correct the endpoint's `base_url` |
+| `the connection failed after sending: no response in time`, or `…: the response went silent` | The endpoint sent nothing for 300 seconds: before its reply began, or in the middle of it. A reply that keeps arriving is never cut, however long it takes | Check that the endpoint, or the local server, is still working, then ask again |
 | Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.` | The model, or its server, doesn't support tool calls. A model that does can also miss the call once | Pick a model that supports tool calls. If yours should, run `openclank setup` again |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
@@ -58,7 +59,6 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | --- | --- | --- |
 | Full-auto won't start: `sandbox unavailable: bubblewrap isn't installed` | OpenClank found no `bwrap`, full-auto's sandbox on Linux, on your `PATH` | Install your distribution's `bubblewrap` package, then switch to full-auto again. [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution, and the fix when bubblewrap can't create a user namespace |
 | Full-auto won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
-| An agent's work wasn't applied | A file it changed no longer matches the commit the agent started from | The message names its checkout and branch: commit there and merge the branch, or copy from its folder |
 | Full-auto won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
 | `npm install` or `cargo build` fails in full-auto | The sandbox keeps your home read-only, where their caches live | Let the model run it outside the sandbox, which asks |
 | Every command asks, even allowed ones | A rules file can't be read | The session names the file and the problem; fix it |
