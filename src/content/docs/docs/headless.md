@@ -9,7 +9,7 @@ description: "Run one task with openclank exec, for scripts and CI: input, optio
 openclank exec "Run the tests and fix the first failure."
 ```
 
-It starts a new session in the current folder, or continues the newest one with `--continue`, and ends when the turn does.
+It starts a new session in the current folder, or continues the one of this folder used last with `--continue`, and ends when the turn does.
 
 ## Input
 
@@ -32,7 +32,7 @@ It exits 0 when the goal is met. Otherwise it exits 1, and standard error says w
 
 | Option | What it does |
 | --- | --- |
-| `--continue` | Continues the newest session of this folder |
+| `--continue` | Continues the session of this folder used last |
 | `--model <endpoint/model>` | The model, over `OPENCLANK_MODEL` and the configured model |
 | `--mode <mode>` | The [mode](../permissions/), over the configured `mode` |
 | `--json` | Prints every record as a JSON line, exactly as the session file holds it |
@@ -41,6 +41,8 @@ It exits 0 when the goal is met. Otherwise it exits 1, and standard error says w
 | `--max-budget-usd <USD>` | Sends no further request once the run has spent this many dollars; see [A spending limit](#a-spending-limit) |
 
 Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, that means edits and commands other than read-only ones are refused; use `auto-edit` to allow edits, and `full-auto` to run commands in the sandbox.
+
+[Agents](../agents/) the model starts work as they do in the terminal: in the background, in this folder, beside each other. The run waits for them before it ends, so their work is in the folder when it does.
 
 ## What it prints
 

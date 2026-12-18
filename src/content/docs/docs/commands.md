@@ -13,11 +13,13 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. See [Goals](../sessions/#goals) |
 | `/remote [line]` | Turns the [phone remote](../remote/) on and shows the QR code that pairs a phone; with the relay's line after it the first time. While remote is on, it shows a new code and a panel to forget a phone or turn remote off |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
-| `/resume [number]` | Lists this folder's other sessions and opens the one you pick |
+| `/resume [number]` | Lists this folder's other sessions, last used first, and opens the one you pick; typing narrows the list. See [Continuing a session](../sessions/#continuing-a-session) |
 | `/clear` | Starts a new conversation; this one stays for `/resume` |
 | `/compact [focus]` | Summarizes the earlier turns to free context; text after it says what the summary keeps |
-| `/undo` | Puts back the files the last turn changed; again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, it asks first. Applying an agent's work is a turn of its own, which `/undo` takes back |
-| `/diff` | Shows the working tree's changes, untracked files included |
+| `/undo` | Puts back the files the last turn changed; again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, it asks first |
+| `/diff` | Opens a list of the files changed since the last commit, untracked files included, and Enter reads one; it opens during a turn too. See [Reviewing changes](../sessions/#reviewing-changes-diff) |
+| `/find <words>` | Searches the conversation, or the thread open in its place, in the full-screen view; Ctrl+F does too. See [Search](../sessions/#search) |
+| `/fork` | Continues in a copy of the conversation, whole or from one of your messages; the original stays as it is. See [Forking a conversation](../sessions/#forking-a-conversation) |
 | `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |
 | `/cost` | What this session has spent |
 | `/exit`, `/quit` | Quits |

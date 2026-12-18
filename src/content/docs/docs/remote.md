@@ -175,6 +175,7 @@ A pairing code is good for five minutes and one phone, and never works without y
 
 - **Typing:** the text box at the bottom sends a whole prompt, so dictation, autocorrect and paste work as usual. Your draft at the desk isn't touched.
 - **The key row:** Esc, Ctrl+C, Tab, Shift+Tab, the arrows, Page Up and Page Down, and Enter, for what a phone keyboard doesn't have.
+- **Search:** `/find <words>` from the text box [searches](../sessions/#search) the phone's view; the key row's arrows, Enter and Esc do the rest.
 - **Approvals:** the first answer counts, from the desk or the phone.
 - **One phone at a time.** Another phone or browser tab that opens the page takes over; the first shows "Opened on another device. Tap here to take it back."
 - **One session at a time.** With several sessions open, only the one where you last ran `/remote` has it; the others say "Remote moved to another session".

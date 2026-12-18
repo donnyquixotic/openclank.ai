@@ -26,7 +26,7 @@ The answer goes to standard output, and errors go to standard error. Four option
 | Option | What it does |
 | --- | --- |
 | `--json` | Prints every record as a JSON line, for when another program reads the output |
-| `--continue` | Carries on the folder's newest session, so a daily job can keep one conversation going |
+| `--continue` | Carries on the session of this folder used last, so a daily job can keep one conversation going |
 | `--model <endpoint/model>` | Picks the model for this run, over the configured one |
 | `--max-budget-usd <USD>` | Stops the run once it has spent this many dollars; see [A spending limit](../headless/#a-spending-limit) |
 

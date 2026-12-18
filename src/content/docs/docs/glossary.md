@@ -6,12 +6,10 @@ description: "The words these pages use, each in a sentence."
 | Term | Means |
 | --- | --- |
 | Agent | A helper the model hands a task to. It runs in a session of its own, usually in the background, and reports back. See [Agents](../agents/) |
-| Apply | Bringing an agent's work from its checkout into your folder, as uncommitted changes |
 | `AGENTS.md` | A file of standing instructions, yours or a project's. See [Instructions and skills](../instructions-and-skills/) |
 | Approval | A question the session asks before an action that needs your answer |
 | Background | Running while the session goes on: an agent, or a command such as a dev server. `/tasks` lists both |
 | Catalog | The list of models OpenClank ships prices and limits for. See the [Model catalog](../model-catalog/) |
-| Checkout | An agent's own copy of the repository: a Git worktree on its own branch, made from the last commit |
 | Compaction | Replacing a session's earlier turns with a summary to free context |
 | Context | What the model can see at once, counted in tokens |
 | Effort | How hard a model that reasons should think: `low`, `medium`, `high` or `max` |

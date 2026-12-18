@@ -46,19 +46,19 @@ To leave full-auto running with nobody to answer, the [autonomy switches](../per
 
 ## Agents at work
 
-Full-auto is where delegating pays off. The model can split a task and hand the parts to [agents](../agents/), which run in the background, six at once by default, while it goes on with its own part.
+Full-auto is the mode to delegate in. The model can split a task and hand the parts to [agents](../agents/), which run in the background, six at once by default, while it goes on with its own part.
 
-- **Each agent that changes files gets a checkout of its own** in a Git repository with a commit: a worktree on its own branch, made from the last commit. Agents don't touch each other's files, or yours.
-- **Each has a sandbox of its own.** An agent's commands are sandboxed as the model's are, around its checkout.
-- **Nothing lands until you apply it.** An agent's report names its checkout; you apply its work to your folder, or discard it.
+- **They work in your folder,** beside each other, so the model gives each one its own files. Work that can't be split by file goes better with one agent at a time.
+- **Their commands run in the sandbox,** as the model's do.
+- **Their changes land in your folder as they make them.** There's nothing to apply; `/diff` shows the changes, and `/undo` takes back only those to files the turn itself changed. [Agents](../agents/#in-your-folder) says what sharing the folder means.
 
-`/tasks`, or Ctrl+T, lists what needs you, what is running and what has ended. From there, Enter opens an agent's thread, `x` stops it, `a` applies its work and `d` discards it. [Agents](../agents/#following-the-work-tasks) has every key.
+`/tasks`, or Ctrl+T, lists what needs you, what is running and what has ended. From there, Enter opens an agent's thread and `x` stops it. [Agents](../agents/#following-the-work-tasks) has every key.
 
 An agent starts with the mode in force when it was delegated to, so start full-auto first, then hand over the task.
 
 ## Before you leave it running
 
-- Start in a project's folder, on a branch, with the work committed. Agents start from the last commit, so uncommitted changes aren't in their checkouts.
+- Start in a project's folder, on a branch, with the work committed, so Git can restore what `/undo` doesn't.
 - Leave the sandbox's network off unless the task needs it.
 - Add [allow rules](../permissions/#rules) for the commands that would otherwise ask, such as your test command.
 - Watch the cost in the status line, or use [`openclank exec`](../headless/) and read the session's record afterwards.

@@ -2,10 +2,14 @@
 
     python3 scripts/model-catalog.py <path to seed.toml> <source revision>
 
+The seed's models take their prices from the models.dev snapshot beside it,
+`models_dev.jsonl`, as the program's own catalog does.
+
 It is Python, where the site's other scripts are TypeScript, because Python
 reads TOML with its standard library and Node has no TOML parser of its own.
 """
 
+import json
 import sys
 import tomllib
 from pathlib import Path
@@ -24,8 +28,21 @@ presets, models = seed["presets"], seed["models"]
 if not presets or not models:
     sys.exit(f"{seed_path}: no presets or no models; the page was not written")
 
+# Each snapshot entry gives its prices to the first seed model of the same
+# name, as `Catalog::seed` in the source does.
+snapshot_path = Path(seed_path).with_name("models_dev.jsonl")
+with open(snapshot_path, encoding="utf-8") as file:
+    for line in file:
+        if not line.strip():
+            continue
+        entry = json.loads(line)
+        held = next((model for model in models if model["model"] == entry["model"]), None)
+        if held is not None and "prices" in entry:
+            held["prices"] = entry["prices"]
+
 PROTOCOLS = {
     "openai_compatible": "OpenAI-compatible",
+    "openai_responses": "OpenAI Responses",
     "anthropic_messages": "Anthropic Messages",
 }
 KEYS = {"required": "Required", "optional": "Optional"}
@@ -75,7 +92,9 @@ lines += [
     "## Models",
     "",
     "Prices are US dollars per million tokens. Where a model has no cache price, "
-    "cached tokens are charged at its input price. Context and max output are in tokens.",
+    "cached tokens are charged at its input price. Where Notes give a higher price over a number "
+    "of input tokens, a request whose input, cached tokens included, is over it is charged at the "
+    "higher prices for the whole request. Context and max output are in tokens.",
 ]
 names = {preset["id"]: preset["name"] for preset in presets}
 for endpoint in dict.fromkeys(model["endpoint"] for model in models):
@@ -97,12 +116,17 @@ for endpoint in dict.fromkeys(model["endpoint"] for model in models):
             for flag, note in (("recommended", "Recommended"), ("open_weight", "Open weights"))
             if model.get(flag)
         ]
+        notes += [
+            f"Over {tier['above']:,} input tokens: {price(tier['prices'], 'input')} in, "
+            f"{price(tier['prices'], 'output')} out"
+            for tier in prices.get("tiers", [])
+        ]
         lines.append(
             f"| `{cell(model['model'])}` | {cell(model['name'])} | {model['context']:,} | {model['max_output']:,} "
             f"| {price(prices, 'input')} | {price(prices, 'output')} "
             f"| {price(prices, 'cache_read')} | {price(prices, 'cache_write')} "
             f"| {yes(model.get('images'))} | {yes(model.get('reasoning') == 'effort')} "
-            f"| {', '.join(notes)} |"
+            f"| {'; '.join(notes)} |"
         )
 
 (ROOT / PAGE).write_text("\n".join(lines) + "\n", encoding="utf-8")

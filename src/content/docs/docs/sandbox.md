@@ -15,7 +15,7 @@ Sent here by a message that the sandbox is unavailable? [If the sandbox is unava
 
 The file tools are separate from the sandbox: they follow the mode and the rules, and can write `.openclank`.
 
-An [agent](../agents/#a-checkout-of-its-own) that works in a checkout of its own has a sandbox of its own, in which that checkout is the workspace.
+An [agent](../agents/#in-your-folder)'s commands run in the same sandbox, with the same workspace.
 
 ## Commands that need more
 

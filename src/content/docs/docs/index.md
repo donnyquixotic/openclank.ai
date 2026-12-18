@@ -5,7 +5,7 @@ description: What OpenClank is, what a session does, and where to start.
 
 OpenClank is a coding harness for your terminal. You start `openclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
 
-It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, OpenAI, Ollama or a local server, and Anthropic's Messages API.
+It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Ollama or a local server, OpenAI's Responses API, and Anthropic's Messages API.
 
 OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 and runs on Linux, macOS and Windows, with sandboxed full-auto on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
 
@@ -18,7 +18,7 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 - **Reads and searches** the project without asking.
 - **Edits files and runs commands** as the session's [mode](./permissions/) and your rules allow, and asks for the rest.
 - **Runs commands in a sandbox** in full-auto, so that the [operating system](./sandbox/), not a prompt, keeps a command in bounds.
-- **Delegates to agents in parallel,** six at once by default, each in a [checkout of its own](./agents/) whose work you apply or discard.
+- **Delegates to agents in parallel,** six at once by default, which [work in your folder](./agents/) in the background while you go on.
 - **Plans, reviews, tests, commits and opens pull requests** with [commands](./commands/) such as `/plan`, `/review` and `/pr`.
 - **Keeps a record** of everything it did, which you can [continue](./sessions/#continuing-a-session) later.
 

@@ -12,7 +12,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 | An instructions file: `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/openclank/`, then each one from the repository's top down to the folder you start in |
 | Skills in `SKILL.md` files | The same files, in `~/.config/openclank/skills/` or the repository's `.openclank/skills/`, and in `.agents/skills/` in your home folder or the repository, where Codex keeps them; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
 | Subagents | [Agents](../agents/): Markdown files in `~/.config/openclank/agents/` or `.openclank/agents/`, plus the built-in `explorer`, `reviewer` and `worker` |
-| Background or parallel agents, each in a Git worktree | The default in a Git repository: six [agents](../agents/#in-the-background) at once by default, each writer in a checkout of its own, followed in `/tasks` and applied when you say |
+| Background or parallel agents | Always: six [agents](../agents/#in-the-background) at once by default, working in your folder, followed in `/tasks`. An agent can't be given a Git worktree of its own |
 | MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session |
 | Hooks: `PreToolUse`, `PostToolUse`, `Stop` | The same events and fields, as [hooks](../hooks/) in your own `config.toml` |
 | `/goal` | [`/goal <condition>`](../sessions/#goals), checked by a judge after each turn |
@@ -27,7 +27,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 ## What's different
 
-- **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, or Anthropic's Messages API, and a model is named `endpoint/model`.
+- **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, OpenAI's Responses API, or Anthropic's Messages API, and a model is named `endpoint/model`.
 - **A repository can't widen what the model may do.** Its `.openclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
 - **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.

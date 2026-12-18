@@ -10,7 +10,7 @@ One page to keep open. Each section links to the full reference.
 | Command | Does |
 | --- | --- |
 | `openclank` | Opens a session in this folder |
-| `openclank --continue` | Continues the newest session in this folder |
+| `openclank --continue` | Continues the session of this folder used last |
 | `openclank --resume <id>` | Continues the session with that id |
 | `openclank setup` | Adds an endpoint and picks a model |
 | `openclank doctor` | Checks what a session needs, without calling a model |
@@ -33,7 +33,7 @@ More in the [CLI reference](../cli/).
 | `/fix [text]` | Fixes what you name, or the last review's findings |
 | `/commit` | Commits in the repository's own style |
 | `/pr` | Pushes the branch and opens a pull request |
-| `/diff` | Shows the working tree's changes |
+| `/diff` | Lists the changed files; Enter reads one |
 | `/undo` | Puts back the files the last turn changed |
 | `/tasks` | What needs you, the background agents and commands, the todo list |
 | `/model [name]` | Switches the model |
@@ -45,7 +45,9 @@ More in the [CLI reference](../cli/).
 | `/cost` | What this session has spent |
 | `/compact` | Frees context |
 | `/clear` | Starts a new conversation |
-| `/resume` | Opens another of this folder's sessions |
+| `/resume` | Opens another of this folder's sessions; typing narrows the list |
+| `/fork` | Continues in a copy of the conversation |
+| `/find <words>` | Searches the screen |
 | `/remote` | Uses this session from your phone |
 | `/exit`, `/quit` | Quits |
 
@@ -61,6 +63,7 @@ More in [Commands](../commands/).
 | Ctrl+C twice, or Ctrl+D | Quits, on an empty input |
 | Ctrl+O | Shows long output whole |
 | Ctrl+T | Opens `/tasks` |
+| Ctrl+F | Searches the screen |
 | Ctrl+R | Searches what you sent earlier |
 | Shift+Tab | Switches the mode: ask, auto-edit, read-only |
 | `y`, `a` and `n` | Answer an approval: yes, yes and don't ask again, no |
@@ -74,8 +77,6 @@ More in [Keyboard shortcuts](../keys/).
 | --- | --- |
 | Enter | Opens an agent's thread |
 | `x`, `X` | Stops the selected task, or every agent |
-| `a` | Applies an agent's work to your folder |
-| `d` | Discards it |
 
 More in [Agents](../agents/).
 
@@ -103,7 +104,7 @@ More in [Permissions](../permissions/).
 | --- | --- |
 | `--model <endpoint/model>` | The model for this run |
 | `--mode <mode>` | The mode for this run |
-| `--continue` | Continues the newest session of this folder |
+| `--continue` | Continues the session of this folder used last |
 | `--json` | Prints every record as a JSON line |
 
 More in [Headless mode](../headless/).

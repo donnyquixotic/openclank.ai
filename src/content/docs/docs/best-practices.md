@@ -31,7 +31,7 @@ One change per session keeps the context short, the cost down and the diff revie
 
 ## Commit before you delegate
 
-An [agent](../agents/) that changes files works in a checkout made from the last commit, so it doesn't see what you haven't committed. Commit, then hand out tasks that don't overlap: each agent's work applies only while the files it changed still match that commit in your folder.
+[Agents](../agents/) that change files work in your folder, beside each other. Hand out tasks that don't touch the same files, and commit first: `/undo` takes back an agent's changes only to files the turn itself changed, and Git restores the rest.
 
 ## Watch the cost
 

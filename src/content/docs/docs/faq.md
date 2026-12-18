@@ -9,7 +9,7 @@ A coding harness for your terminal. You start `openclank` in a project's folder 
 
 ## Which models does it work with?
 
-Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRouter](../openrouter/), [OpenAI](../openai/), Google Gemini, DeepSeek, [Ollama, LM Studio or a local server](../local-models/), and any that speaks [Anthropic's](../anthropic/) Messages protocol. `openclank setup` offers each of these by name; see [Models](../models/#what-setup-offers).
+Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRouter](../openrouter/), Google Gemini, DeepSeek, [Ollama, LM Studio or a local server](../local-models/); [OpenAI](../openai/), over its Responses API; and any endpoint that speaks [Anthropic's](../anthropic/) Messages protocol. `openclank setup` offers each of these by name; see [Models](../models/#what-setup-offers).
 
 ## Does it need an account or a subscription?
 
@@ -29,7 +29,7 @@ No. OpenClank sends nothing to its authors: no analytics, no crash reports, no u
 
 ## Can it run several agents at once?
 
-Yes. The model can hand tasks to [agents](../agents/) in the background, six at once by default. In a Git repository each agent that changes files works in a checkout of its own, and nothing reaches your folder until you apply it from `/tasks`.
+Yes. The model can hand tasks to [agents](../agents/) in the background, six at once by default. They work in your folder, beside each other, and `/tasks` follows them.
 
 ## Is it safe to let it run unattended?
 

@@ -1,6 +1,6 @@
 ---
 title: "Sessions"
-description: "The interactive session: the screen, keys, approvals, output, goals, scrollback and continuing a session."
+description: "The interactive session: the screen, search, keys, approvals, reviewing changes, output, goals, scrollback, continuing and forking a session."
 ---
 
 `openclank` in a folder opens a session there: a conversation with the model, which reads, edits and runs commands in the folder as your [permissions](../permissions/) allow.
@@ -23,6 +23,8 @@ While a turn runs, a small `•` beside it fades in and out, or pulses in the `t
 
 While you're scrolled up, new output doesn't move the view, and a "Jump to bottom" row at the foot counts what's new. Esc, End, Ctrl+End or a click on that row returns to the latest, as do scrolling to the bottom and sending a message. A resize redraws at the new size and clears nothing.
 
+An agent's thread, or a background command's output, opened from `/tasks` takes the conversation's place and scrolls with the same keys. It opens at its newest line and follows it until you scroll up; Esc returns to the conversation where you left it.
+
 When you quit, the terminal shows what your shell printed before `openclank` started, followed by how to continue the conversation.
 
 ### Copy and paste
@@ -34,6 +36,19 @@ Over SSH, or where no clipboard program is installed, the copy is sent to the te
 Holding Shift while you drag uses the terminal's own selection instead of OpenClank's. On Linux that works in the terminals built on VTE, GNOME's Terminal and Ptyxis among them, and in kitty, WezTerm, xterm and VS Code's terminal.
 
 Right-click reads the clipboard through the same programs: `pbpaste`, `wl-paste`, `xclip` or `xsel`, or PowerShell. With none installed it says `Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V`, or `xclip or xsel` on X11, and your terminal's own paste works meanwhile. Over SSH it says `Couldn't read the clipboard over SSH: use your terminal's own paste`. `openclank doctor` shows which programs a copy and a paste would run, on its [`clipboard` line](../troubleshooting/#openclank-doctor).
+
+### Search
+
+Ctrl+F, or `/find <words>`, searches what's on the screen: the conversation, or the thread or command output open in its place. It matches the words as typed, ignoring case, and searches again with each letter. The foot of the screen shows where you are, as in `Find: retry · 3 of 7 · ↑↓ match · Enter keep · Esc back`:
+
+| Key | In search |
+| --- | --- |
+| Up | Goes to an older match |
+| Down | Goes to a newer one |
+| Enter | Closes search and keeps the view at the match |
+| Esc | Closes search and puts the view back where it was |
+
+The current match is shown reversed and the others underlined. While search is open, long output shows whole, so a match inside it can be seen, and a reply that's still arriving is searched as it comes. Search works only in the full-screen view: in [scrollback](#the-scrollback-screen), `/find` says "In scrollback, find with your terminal's own search."
 
 ## Keys
 
@@ -48,6 +63,7 @@ Right-click reads the clipboard through the same programs: `pbpaste`, `wl-paste`
 | Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
+| Ctrl+F | Searches the screen; see [Search](#search) |
 | Ctrl+T | Opens `/tasks` |
 | Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
 | Shift+Tab | Switches to ask, auto-edit or read-only in turn |
@@ -113,13 +129,21 @@ The condition starts the first turn. After each turn a judge, the session's mode
 
 `/goal` alone shows the goal and how many turns it has taken; `/goal clear` ends it.
 
+## Reviewing changes: /diff
+
+`/diff` opens a list of the files changed since the last commit, untracked files included, under a heading such as "Changes since the last commit · 5 files · +214 -37". Each file shows its lines added and removed, or that it's `new`, `deleted`, `binary`, a `link`, a `submodule` or a `repository` inside yours.
+
+Up and Down move, Enter opens the file, and Esc closes the list. An open file shows its diff, or a new file's lines, up to 8 MB; Left and Right go to the file before or after it, and Esc goes back to the list. In the full-screen view the file takes the conversation's place and scrolls as the conversation does; in scrollback, Up, Down, PgUp and PgDn scroll it.
+
+`/diff` opens during a turn too, with "Reading changes…" while the changes are read; Esc stops the reading. An approval that arrives meanwhile comes first. Nothing `/diff` shows goes into the conversation, and the model never sees it. With nothing changed it says "No changes since the last commit.", and outside a Git repository "This folder isn't in a Git repository, so /diff has nothing to compare with."
+
 ## A new conversation
 
 `/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with.
 
 ## The scrollback screen
 
-To draw the session under what your shell printed instead, set `tui = "scrollback"` in your configuration, or Screen in `/config`. Finished lines then go into the terminal's own scrollback, so the terminal's scrolling, selection and search work on the whole conversation, and the keys for scrolling, selecting and pasting above are the terminal's own.
+To draw the session under what your shell printed instead, set `tui = "scrollback"` in your configuration, or Screen in `/config`. Finished lines then go into the terminal's own scrollback, so the terminal's scrolling, selection and search work on the whole conversation, and the keys for scrolling, selecting and pasting above are the terminal's own. Search is the terminal's own too, and an agent's thread is shown below the conversation instead of in its place.
 
 After you change the window's width in scrollback, the conversation is written again at the new width once you stop dragging: wrapped at words, its newest 10,000 rows, and a line saying so when older ones were left out. Doing so clears the terminal's screen and scrollback, including what your shell printed before `openclank` started. A change of height alone clears nothing.
 
@@ -129,11 +153,23 @@ Each session is kept in a file of its own. To continue one:
 
 | Command | Continues |
 | --- | --- |
-| `openclank --continue` | The newest session in this folder |
+| `openclank --continue` | The session of this folder used last, passing over sessions you sent nothing in |
 | `openclank --resume <id>` | The session with that id in this folder |
 | `/resume` | Lists the folder's other sessions and opens the one you pick |
 
-A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it.
+`/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list. A session open in another terminal stays there: picking it says "That session is open in another terminal."
+
+A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it. A session from an older build in which you applied or discarded an agent's work still opens, and shows those lines, such as "Applied worker-1's changes to your folder: 2 files"; `/undo` doesn't take such an apply back.
+
+## Forking a conversation
+
+`/fork` continues in a copy of the conversation and leaves the original as it is. It lists "From here", for the whole conversation, then the messages of yours that began a turn, newest first. Picking a message copies the conversation up to just before it, and puts that message in the new session's input, unsent, to send as it is or change.
+
+The fork opens as a resumed session does, in the mode the original ended in, with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. Reads you allowed for the session outside the folder stay allowed in the fork; resuming the fork later asks again, as resuming any session does.
+
+While a turn, an agent or a background command runs, or a message waits to be sent, `/fork` says "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /fork again."
+
+In `/resume`, a fork is listed as `fork · ` and your first message since the fork, once you've sent one.
 
 ## Cost and context
 
