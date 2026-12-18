@@ -6,7 +6,7 @@ description: "Add Model Context Protocol servers, on your machine or at an addre
 OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you add. A server is either a program OpenClank starts with the session and talks to over its standard input and output, or an address it reaches over HTTPS.
 
 :::note[To be confirmed before release]
-The addresses of the services named on this page, and the browser sign-in recipe, come from each service's own documentation. They haven't been run against the live servers yet.
+Each address on this page matches its service's documentation and answered as an MCP server in December 2026, Context7's without a key. OpenClank itself hasn't been run against these servers yet, with a token or through the browser sign-in recipe.
 :::
 
 ## Add a local server
@@ -93,6 +93,8 @@ npx -p mcp-remote@latest mcp-remote-client https://mcp.notion.com/mcp
 
 `mcp-remote` is fetched from npm, runs as you, outside the sandbox, and keeps its sign-in under `~/.mcp-auth`. It isn't part of OpenClank.
 
+On Notion's Business and Enterprise plans, a workspace owner can create an MCP token instead, which works as [a token](#add-a-remote-server-with-a-token) does at the same address, with no browser sign-in.
+
 ## Context7
 
 [Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. The first `openclank setup`, run with no configuration yet, offers it as its last question; setup run again doesn't ask. `/mcp` offers it while it isn't configured. To add it yourself:
@@ -111,7 +113,7 @@ As each service documented it in November 2026:
 | --- | --- |
 | A token or API key | GitHub, GitLab, Linear, Stripe, Cloudflare, Supabase, Airtable, Context7 |
 | A token, once an administrator allows it | Atlassian |
-| A browser sign-in, through `mcp-remote` | Notion, Sentry, Vercel |
+| A browser sign-in, through `mcp-remote` | Notion (or a token, on its Business and Enterprise plans), Sentry, Vercel |
 | An app you register with the service first, then `mcp-remote` with `--static-oauth-client-info` | Asana, HubSpot |
 | Only clients the company has registered | Slack, Google Workspace, Figma's remote server |
 

@@ -5,10 +5,6 @@ description: "Run OpenClank unattended with cron, a systemd timer or Task Schedu
 
 [`openclank exec`](../headless/) runs one prompt without the interface, so cron, a systemd timer or Task Scheduler can run OpenClank unattended: a nightly dependency check, a morning summary of what changed, a weekly sweep of TODO comments.
 
-:::note[To be confirmed before release]
-The cron, systemd and Task Scheduler recipes on this page haven't been run end to end yet.
-:::
-
 ## One run
 
 ```sh
@@ -118,6 +114,10 @@ systemctl --user enable --now openclank-summary.timer
 `job.env` holds the line `OPENROUTER_API_KEY=...` and should be readable only by you (`chmod 600`). `TimeoutStartSec` ends a run that hangs, and that run exits with 143. A user timer runs only while you're signed in unless you turn on lingering with `loginctl enable-linger`.
 
 ## Windows
+
+:::note[To be confirmed before release]
+The Task Scheduler recipe hasn't been run end to end yet.
+:::
 
 Task Scheduler runs `openclank.exe exec ...` the same way. Set "Start in" to the project folder, and keep the key in the variable your configuration names or in the key file. Exit codes are the same, except that there is no 143.
 

@@ -146,7 +146,7 @@ More in [Ollama, LM Studio and local servers](../local-models/).
 OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. A maker's own gateway matters for price, for a subscription, or for keeping traffic with one vendor. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
 
 :::note[To be confirmed before release]
-These addresses are as each provider documented them in November 2026, and haven't each been tried with OpenClank. Check the provider's own page before relying on one.
+None of these gateways has been tried with OpenClank yet. The addresses are as each provider documented them in November 2026, and in December 2026 each of the five written out here answered a request without a key by asking for one. Check the provider's own page before relying on one.
 :::
 
 | Gateway | Address | Protocol | Notes |

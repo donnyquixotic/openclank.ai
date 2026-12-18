@@ -13,7 +13,7 @@ Turn on remote in a running session and your phone's browser shows the same sess
 The computer has to be on and the session running; the phone is a window into it.
 
 :::note[To be confirmed before release]
-The remote is built, and its commands and messages here are the program's own. OpenClank isn't released yet. A Cloudflare Tunnel has been run end to end with a phone; its steps here, quick tunnel and named tunnel alike, are written from Cloudflare's current documentation and haven't been followed as written. The own-server and Tailscale steps are written from the program and each tool's documentation, and haven't been run end to end yet.
+The remote's commands and messages here are the program's own, and a Cloudflare named tunnel has been run end to end with an Android phone and an iPhone. Not yet followed as written: the Cloudflare steps here, quick tunnel and named tunnel alike, which come from Cloudflare's current documentation. Not yet run end to end: the own-server and Tailscale routes, written from the program and each tool's documentation.
 :::
 
 ## Try it in five minutes
