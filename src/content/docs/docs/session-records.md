@@ -88,7 +88,7 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read-
 | Type | Written when | Fields |
 | --- | --- | --- |
 | `tool_call` | The model's call enters the engine; opens the operation | `op`, `call_id`, `tool`, `args_display` |
-| `approval_requested` | A question is shown | `op`; `display`; `reason`, the sentence saying why the call asks, absent when nothing says why; `for_session`; `always`; `outside_sandbox`. An older build left out `reason` and put that sentence on a second line of a command's `display`, which is now `$ command` alone |
+| `approval_requested` | A question is shown | `op`; `display`; `reason`, the sentence saying why the call asks, absent when nothing says why; `for_session`; `always`; `outside_sandbox` |
 | `approval_answered` | You answer it | `op`; `answer`: `yes`, `no` or `always`; `always` |
 | `tool_intent` | The call is about to run | `op`, `tool`, `args`, `sandbox` |
 | `tool_outcome` | The call ends | `op`, `status`, `reason`, `error`, `exit`, `duration_ms`, `result`, `edit` |
