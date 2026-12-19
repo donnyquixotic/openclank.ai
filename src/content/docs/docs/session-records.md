@@ -51,7 +51,7 @@ A command's or an edit's intent is written and synced to disk before it runs. A 
 | `error` | The engine reports an error you saw | `class`, `message` |
 | `shutdown` | The session ends cleanly | `reason`: `quit` or `exec_done` |
 
-A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read-only`, `ask`, `auto-edit` or `full-auto`.
+A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read`, `ask`, `allow` or `auto`.
 
 ### Input
 

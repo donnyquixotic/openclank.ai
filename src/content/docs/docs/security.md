@@ -16,12 +16,12 @@ Four actors matter:
 | The model | Its output is untrusted, and may ask for destructive or escalating actions |
 | Repository content and fetched pages | May carry instructions written to mislead the model |
 | The commands the model asks to run | May destroy data or send secrets elsewhere |
-| You | May run in full-auto on a repository you don't trust |
+| You | May run in auto mode on a repository you don't trust |
 
 ## Controls
 
 - **One policy for every call.** The [permission modes](../permissions/) and your rules decide what the model may do. Every tool call passes through the same policy, and nothing in a repository, a skill or an instruction file can widen it.
-- **A sandbox in full-auto.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and its temporary files, `.git` and the project's configuration are read-only, and there is no network unless you turn it on in your own configuration. Without a working sandbox, full-auto refuses to start unless you pass `--no-sandbox`, which the session then shows.
+- **A sandbox in auto mode.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and its temporary files, `.git` and the project's configuration are read-only, and there is no network unless you turn it on in your own configuration. Without a working sandbox, auto refuses to start unless you turn the sandbox off, with `--no-sandbox` or `/permissions auto --no-sandbox`, which the session then shows.
 - **What leaves the sandbox runs as you.** That's what you approve on a prompt, and what your own rules allow outside it, such as the Git commands of an [autonomy switch](../permissions/#autonomy-switches).
 - **Secret files stay out.** The file tools leave out files named by the secret patterns. OpenClank's own keys are kept out of the commands' environment, bound to their endpoints, and replaced by a marker in session records, on screen, in `exec` output and in requests.
 - **Extensions from your own configuration only.** [MCP servers](../mcp/) and [hooks](../hooks/) come from your configuration, never a repository's. Each MCP tool call asks unless an allow rule names it, and a hook can refuse a call but never allow one. Both run as you, outside the sandbox.
@@ -30,7 +30,7 @@ Four actors matter:
 
 ## What is not covered
 
-- **Running without the sandbox.** With `--no-sandbox`, full-auto runs commands as you: use it only where you trust the repository.
+- **Running without the sandbox.** With `--no-sandbox`, or after `/permissions auto --no-sandbox` for the rest of a session, auto runs commands as you: use it only where you trust the repository.
 - **Detecting misleading instructions.** Instruction files are guidance and never authority, and tool results are labelled as data, but OpenClank does not detect text written to mislead the model.
 - **A secret the model was allowed to read.** If the model writes one into a file you then commit, reviewing the diff is the control.
 - **What your MCP servers and hooks do.** They're programs you chose, running as you; check what one sends before you add it.

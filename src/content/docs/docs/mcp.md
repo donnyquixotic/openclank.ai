@@ -171,11 +171,11 @@ Each tool is offered to the model as `mcp__<server>__<tool>`, such as `mcp__gith
 
 ## Calls ask
 
-A server acts as you, outside the sandbox, so each call asks, in every mode, full-auto included:
+A server acts as you, outside the sandbox, so each call asks, in every mode, auto included:
 
-- an allow rule naming the tool (`mcp__github__search_issues`) or its whole server (`mcp__github`) lets it run without asking, except in read-only mode;
+- an allow rule naming the tool (`mcp__github__search_issues`) or its whole server (`mcp__github`) lets it run without asking, except in read mode;
 - a deny rule refuses it in every mode, and an ask rule always asks;
-- in read-only mode every call asks, and offers no "don't ask again";
+- in read mode every call asks, and offers no "don't ask again";
 - while a rules file can't be read, every call asks.
 
 "Yes, and don't ask again for this server's tools" saves one rule for the whole server, such as `mcp__github`.

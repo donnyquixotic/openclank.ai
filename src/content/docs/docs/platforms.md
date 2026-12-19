@@ -3,14 +3,14 @@ title: "Platform support"
 description: "Where OpenClank runs, what each platform's sandbox is, and where it keeps its files."
 ---
 
-OpenClank is one program for Linux, macOS and Windows, with the same commands, the same modes and sandboxed full-auto on all three.
+OpenClank is one program for Linux, macOS and Windows, with the same commands, the same modes and sandboxed auto on all three.
 
 | | Linux | macOS | Windows |
 | --- | --- | --- | --- |
 | Architectures | x86_64 and arm64 | Apple silicon and Intel | x64 and arm64 |
 | Install | [`install.sh`](../install/#macos-and-linux) | [`install.sh`](../install/#macos-and-linux) | [`install.ps1`](../install/#windows) |
 | Commands run in | bash | bash | PowerShell 7, or Windows PowerShell 5.1 |
-| Full-auto's sandbox | bubblewrap with a seccomp filter | Seatbelt | Microsoft Execution Containers |
+| Auto mode's sandbox | bubblewrap with a seccomp filter | Seatbelt | Microsoft Execution Containers |
 | Keys | The Secret Service keychain, or a file only you can read | Keychain, or a file only you can read | Credential Manager, or a file beside the configuration |
 | Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
@@ -19,17 +19,17 @@ OpenClank is pre-release: these are the platforms of the first release, v1.0.0, 
 
 ## Linux
 
-Full-auto needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution. Some systems stop bubblewrap creating a user namespace, as Ubuntu's AppArmor restriction and some containers do; `openclank doctor` shows whether the [sandbox](../sandbox/) works on your machine and says why when it doesn't.
+Auto mode needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution. Some systems stop bubblewrap creating a user namespace, as Ubuntu's AppArmor restriction and some containers do; `openclank doctor` shows whether the [sandbox](../sandbox/) works on your machine and says why when it doesn't.
 
 ## macOS
 
-Seatbelt is part of the system, so full-auto needs nothing more.
+Seatbelt is part of the system, so auto needs nothing more.
 
 ## Windows
 
 Commands run in PowerShell 7 when `pwsh.exe` is on your `PATH`, and in Windows PowerShell 5.1 otherwise. Each call starts a fresh PowerShell without your profile.
 
-Full-auto runs each command in a process container of Microsoft Execution Containers (MXC). It needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later. On an earlier Windows the other three modes work as usual, and `openclank doctor` says what the sandbox is missing.
+Auto mode runs each command in a process container of Microsoft Execution Containers (MXC). It needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later. On an earlier Windows the other three modes work as usual, and `openclank doctor` says what the sandbox is missing.
 
 A sandboxed command reads your local drives and the registry, writes only the workspace and the session's temp folder, keeps its own windows, and reaches no network unless you turn it on. It can't read a drive without NTFS-style permissions, such as a disc or a FAT or exFAT stick; approve a command that needs one to run outside the sandbox.
 

@@ -57,10 +57,10 @@ The `clipboard` line says what is installed, not what a copy would reach:
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Full-auto won't start: `sandbox unavailable: bubblewrap isn't installed` | OpenClank found no `bwrap`, full-auto's sandbox on Linux, on your `PATH` | Install your distribution's `bubblewrap` package, then switch to full-auto again. [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution, and the fix when bubblewrap can't create a user namespace |
-| Full-auto won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
-| Full-auto won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
-| `npm install` or `cargo build` fails in full-auto | The sandbox keeps your home read-only, where their caches live | Let the model run it outside the sandbox, which asks |
+| Auto mode won't start: `sandbox unavailable: bubblewrap isn't installed` | OpenClank found no `bwrap`, auto's sandbox on Linux, on your `PATH` | Install your distribution's `bubblewrap` package, then switch to auto again. [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution, and the fix when bubblewrap can't create a user namespace |
+| Auto mode won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
+| Auto mode won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
+| `npm install` or `cargo build` fails in auto mode | The sandbox keeps your home read-only, where their caches live | Let the model run it outside the sandbox, which asks |
 | Every command asks, even allowed ones | A rules file can't be read | The session names the file and the problem; fix it |
 
 ## The screen

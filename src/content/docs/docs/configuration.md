@@ -37,7 +37,7 @@ args = ["stdio"]
 | Key | Default | What it sets | More |
 | --- | --- | --- | --- |
 | `model` | none; setup picks one | The default model, as `endpoint/model` | [Models](../models/) |
-| `mode` | `ask` | The mode a session starts in: `read-only`, `ask`, `auto-edit` or `full-auto` | [Permissions](../permissions/) |
+| `mode` | `ask` | The mode a session starts in: `read`, `ask`, `allow` or `auto` | [Permissions](../permissions/) |
 | `effort` | the model's own | `low`, `medium`, `high` or `max`, for a model that reasons | [Models](../models/#effort) |
 | `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose`. `view`, its older name, is still read | [Sessions](../sessions/#output) |
 | `tui` | `fullscreen` | Where the session draws: `fullscreen` or `scrollback` | [Sessions](../sessions/#the-scrollback-screen) |
@@ -66,7 +66,7 @@ working = "#5fafff"
 needs_you = "#ffaf00"
 ```
 
-The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `added` and `removed`: a finished step's mark, the working mark, what waits on you, failures and errors, secondary text, headings and inline code in a reply, and a diff's added and removed lines. A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. `NO_COLOR` turns color off whatever this says.
+The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `added` and `removed`: a finished step's mark, the working mark, what waits on you, failures and errors, secondary text, headings and inline code in a reply, and a diff's added and removed lines, with the `+N` and `-M` counts beside a change. A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. `NO_COLOR` turns color off whatever this says.
 
 ## Remote
 

@@ -34,11 +34,11 @@ The file tools resolve every path against the folder the session started in, wit
 
 ## Permissions
 
-The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read-only list. Your rules live outside the repository, and a repository's `.openclank/config.toml` can only add ask and deny rules. Instructions, skills and agents are text for the model and grant nothing.
+The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read mode list. Your rules live outside the repository, and a repository's `.openclank/config.toml` can only add ask and deny rules. Instructions, skills and agents are text for the model and grant nothing.
 
 ## The sandbox
 
-In full-auto, a command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.openclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, as you, and asks unless your allow rules cover it.
+In auto mode, a command runs in the operating system's sandbox: bubblewrap with a seccomp filter on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows. The sandbox allows writes to the workspace and the session's temp directory only, keeps `.git`, `.openclank` and OpenClank's files read-only, and gives no network unless you turn it on. A command that needs more runs outside, as you, and asks unless your allow rules cover it.
 
 ## MCP
 

@@ -42,7 +42,7 @@ Sharing one folder has consequences:
 - **Two saves of one file at the same moment can lose one,** with no message. Edits one after the other go by the file tools' usual rules: an edit whose text has gone is refused, and the agent reads the file again. Splitting the work by file is the defense; the tests or `/diff` show a change that went missing.
 - **`/undo` takes back only part of an agent's work.** It puts back the files the turn itself changed, an agent's later changes to them included, and names the agents whose changes to other files stay, as in "It also delegated to worker-1. Changes they made to other files may remain; see /diff." Git restores those, so commit before a large delegation.
 
-In [full-auto](../full-auto/), an agent's commands run in the session's [sandbox](../sandbox/), as the model's do.
+In [auto](../auto/), an agent's commands run in the session's [sandbox](../sandbox/), as the model's do.
 
 ## Following the work: /tasks
 

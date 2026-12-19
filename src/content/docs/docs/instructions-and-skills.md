@@ -12,7 +12,7 @@ OpenClank reads `AGENTS.md` files as standing instructions, the convention many 
 
 An `AGENTS.md` deeper in the repository is added the first time the model reads a file beneath it, so a folder's own conventions arrive when the work reaches it. A file the secret patterns name is never read.
 
-`/init` has the model look over the project and draft an `AGENTS.md` for you to review: its build and test commands, layout and conventions.
+`/init` has the model look over the project and draft an `AGENTS.md` for you to review: its build and test commands, layout and conventions. In the first session after you trust a folder that has no `AGENTS.md`, the start says so once: `No AGENTS.md here · /init drafts one`.
 
 Instructions are guidance for the model. They can't change what the tools may do: that's decided by your [permissions](../permissions/) alone, whatever a file says.
 

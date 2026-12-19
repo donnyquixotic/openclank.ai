@@ -34,12 +34,12 @@ Anything that would ask is refused, and the run goes on with the model told so. 
 
 | Mode | What runs without asking |
 | --- | --- |
-| `read-only` | Reading and searching only |
+| `read` | Reading and searching only |
 | `ask`, the default | What your [rules](../permissions/#rules) allow; everything else is refused |
-| `auto-edit` | Edits in the project too |
-| `full-auto` | Commands too, in the [sandbox](../sandbox/) |
+| `allow` | Edits in the project too |
+| `auto` | Commands too, in the [sandbox](../sandbox/) |
 
-Start with `read-only`, or with `ask` and an allow rule for the commands the job needs, such as `cargo test`. Give a job `full-auto` only in a checkout you can throw away.
+Start with `read`, or with `ask` and an allow rule for the commands the job needs, such as `cargo test`. Give a job `auto` only in a checkout you can throw away.
 
 ## Exit codes
 
@@ -67,7 +67,7 @@ The variable is left out of the environment of every command the model runs, as 
 
 ```text
 # Every weekday at 7:00, in the project, with the summary saved to a file.
-0 7 * * 1-5  cd "$HOME/src/myproject" && "$HOME/.local/bin/openclank" exec --mode read-only "Summarize yesterday's commits." > "$HOME/summaries/$(date +\%F).md" 2>> "$HOME/summaries/errors.log"
+0 7 * * 1-5  cd "$HOME/src/myproject" && "$HOME/.local/bin/openclank" exec --mode read "Summarize yesterday's commits." > "$HOME/summaries/$(date +\%F).md" 2>> "$HOME/summaries/errors.log"
 ```
 
 - cron runs with a short `PATH`, so name `openclank` by its full path; `command -v openclank` prints it.
@@ -86,7 +86,7 @@ Description=OpenClank's morning summary
 Type=oneshot
 WorkingDirectory=%h/src/myproject
 EnvironmentFile=%h/.config/openclank/job.env
-ExecStart=%h/.local/bin/openclank exec --mode read-only "Summarize yesterday's commits."
+ExecStart=%h/.local/bin/openclank exec --mode read "Summarize yesterday's commits."
 StandardOutput=append:%h/summaries/summary.md
 TimeoutStartSec=15min
 ```

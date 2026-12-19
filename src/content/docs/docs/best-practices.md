@@ -11,7 +11,7 @@ Name the outcome and how to check it: "Round prices to the nearest cent in the c
 
 ## Plan before a large change
 
-[`/plan <task>`](../commands/#session) explores read-only and proposes the steps, the files each one changes, and how the result will be checked. Reading a plan costs far less than undoing a wrong change.
+[`/plan <task>`](../commands/#session) explores in read mode and proposes the steps, the files each one changes, and how the result will be checked. Reading a plan costs far less than undoing a wrong change.
 
 ## Give the project an AGENTS.md
 
@@ -19,7 +19,7 @@ Build and test commands, layout and conventions belong in [`AGENTS.md`](../instr
 
 ## Start in ask, then loosen
 
-`ask`, the default, shows every edit as a diff, and every command before it runs except built-in read-only ones and those your rules allow. When a command keeps coming up, "don't ask again" saves an allow [rule](../permissions/#rules) for that project. Move to `auto-edit` or [full-auto](../full-auto/) once the rules fit how you work.
+`ask`, the default, shows every edit as a diff, and every command before it runs except built-in read-only ones and those your rules allow. When a command keeps coming up, "don't ask again" saves an allow [rule](../permissions/#rules) for that project. Move to `allow` or [auto](../auto/) once the rules fit how you work.
 
 ## Keep tasks small
 
@@ -37,11 +37,11 @@ One change per session keeps the context short, the cost down and the diff revie
 
 The status line shows what the session has spent and how full the context is. [`/compact`](../commands/#session) frees context when a session has run long, and [roles](../models/#roles) send side work to cheaper models. [Costs](../costs/) has the detail.
 
-## Treat full-auto as unattended
+## Treat auto mode as unattended
 
 - Run it in a project's folder, on a branch.
 - Leave the sandbox's network off unless the task needs it.
-- Don't pass `--no-sandbox` on a repository you don't trust.
+- Don't turn the sandbox off, with `--no-sandbox` or `/permissions auto --no-sandbox`, on a repository you don't trust.
 
 ## Check what was interrupted
 

@@ -21,7 +21,7 @@ OpenClank is free and open source, under the Apache 2.0 licence, and so is this 
 
 ## Where does it run?
 
-Linux, macOS and Windows, with sandboxed full-auto on all three. See [Platform support](../platforms/).
+Linux, macOS and Windows, with sandboxed auto on all three. See [Platform support](../platforms/).
 
 ## Does it collect telemetry?
 
@@ -33,7 +33,7 @@ Yes. The model can hand tasks to [agents](../agents/) in the background, six at 
 
 ## Is it safe to let it run unattended?
 
-[Full-auto](../full-auto/) runs commands inside the operating system's sandbox, and a short list of actions asks in every mode. What you approve, and what your own rules let leave the sandbox, such as the Git commands an [autonomy switch](../permissions/#autonomy-switches) allows, runs outside it, as you. Read the [security model](../security/) for what that covers and where it stops.
+[Auto mode](../auto/) runs commands inside the operating system's sandbox, and a short list of actions asks in every mode. What you approve, and what your own rules let leave the sandbox, such as the Git commands an [autonomy switch](../permissions/#autonomy-switches) allows, runs outside it, as you. Read the [security model](../security/) for what that covers and where it stops.
 
 ## Can a repository change what the model is allowed to do?
 

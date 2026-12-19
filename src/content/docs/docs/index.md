@@ -7,7 +7,7 @@ OpenClank is a coding harness for your terminal. You start `openclank` in a proj
 
 It works with the model you choose: any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Groq, Ollama or a local server; OpenAI's Responses API, as OpenAI and xAI offer it; and Anthropic's Messages API.
 
-OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 and runs on Linux, macOS and Windows, with sandboxed full-auto on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
+OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 and runs on Linux, macOS and Windows, with sandboxed auto on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
 
 <figure class="recording" data-pending>
   <figcaption>A first session: a question, an edit with its approval, and the result.</figcaption>
@@ -17,7 +17,7 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 
 - **Reads and searches** the project without asking.
 - **Edits files and runs commands** as the session's [mode](./permissions/) and your rules allow, and asks for the rest.
-- **Runs commands in a sandbox** in full-auto, so that the [operating system](./sandbox/), not a prompt, keeps a command in bounds.
+- **Runs commands in a sandbox** in auto mode, so that the [operating system](./sandbox/), not a prompt, keeps a command in bounds.
 - **Delegates to agents in parallel,** six at once by default, which [work in your folder](./agents/) in the background while you go on.
 - **Plans, reviews, tests, commits and opens pull requests** with [commands](./commands/) such as `/plan`, `/review` and `/pr`.
 - **Keeps a record** of everything it did, which you can [continue](./sessions/#continuing-a-session) later.
@@ -26,7 +26,7 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 
 1. Follow the [Quickstart](./quickstart/): install, set up a model, and run a first session.
 2. Used another tool? [Coming from another tool](./coming-from/) maps what you know to its name here.
-3. Follow [a task from plan to pull request](./plan-to-pull-request/), or hand over a whole task in [full-auto](./full-auto/).
+3. Follow [a task from plan to pull request](./plan-to-pull-request/), or hand over a whole task in [auto](./auto/).
 4. Read [Permissions](./permissions/) and the [security model](./security/) before you let it work unattended.
 
 ## Find your way
