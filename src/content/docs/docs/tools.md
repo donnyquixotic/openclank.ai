@@ -25,7 +25,7 @@ A path is at most 4,096 characters and a pattern 1,024. A `glob` or `grep` call 
 | `edit` | Replaces one exact string in a file the model has read. The string must occur exactly once | `path`, `old_string`, `new_string` | Each string at most 64 KiB |
 | `write` | Creates a file, or replaces a whole file the model has read that hasn't changed since | `path`, `content` | Content at most 256 KiB |
 
-In read-only mode these two aren't offered at all. An edit whose string isn't found fails, and the model reads the file again; one whose string is found more than once fails, and the model retries with more of the text around it. If the file changed since it was read, the edit still applies when the string matches exactly once. `/undo` puts back what a turn's edits and writes changed.
+In read mode these two aren't offered at all. An edit whose string isn't found fails, and the model reads the file again; one whose string is found more than once fails, and the model retries with more of the text around it. If the file changed since it was read, the edit still applies when the string matches exactly once. `/undo` puts back what a turn's edits and writes changed.
 
 ## Running commands
 
@@ -37,7 +37,7 @@ In read-only mode these two aren't offered at all. An edit whose string isn't fo
 
 Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl-C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the conversation, with a note, and up to 8 MiB of it is kept for `read_output`.
 
-In full-auto, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover every part of it.
+In auto mode, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover every part of it.
 
 ## Fetching pages
 
@@ -66,7 +66,7 @@ These documentation hosts are fetched without asking:
 | `docs.aws.amazon.com` | `cloud.google.com` | `docs.npmjs.com` |
 | `docs.anthropic.com` | `platform.openai.com` |  |
 
-The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any other host asks, unless a `fetch` [rule](../permissions/#rules) of yours names it, or in full-auto the [switch](../permissions/#autonomy-switches) that fetches any site is on.
+The list is matched whole: a host that merely ends in `docs.rs` isn't on it. Any other host asks, unless a `fetch` [rule](../permissions/#rules) of yours names it, or in auto mode the [switch](../permissions/#autonomy-switches) that fetches any site is on.
 
 ## Planning and delegating
 
@@ -79,4 +79,4 @@ An agent can be given every tool but `delegate`, so an agent delegates to none.
 
 ## MCP tools
 
-Each tool of a configured server is offered as `mcp__<server>__<tool>`. A server runs as you, outside the sandbox, so its calls ask in every mode unless an allow rule names the tool or its server; in read-only mode they always ask. See [MCP servers](../mcp/#calls-ask).
+Each tool of a configured server is offered as `mcp__<server>__<tool>`. A server runs as you, outside the sandbox, so its calls ask in every mode unless an allow rule names the tool or its server; in read mode they always ask. See [MCP servers](../mcp/#calls-ask).

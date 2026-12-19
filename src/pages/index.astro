@@ -1,5 +1,5 @@
 ---
-// The landing page. Full-auto leads: what it is, how to install, and a
+// The landing page. Auto mode leads: what it is, how to install, and a
 // recording of it at work. Then what makes it safe to run that way, the
 // step-by-step loop for when you would rather drive, where it runs, and where
 // to go next.
@@ -19,7 +19,7 @@ const installs = [
   { system: 'windows', prompt: '>', line: 'irm https://openclank.ai/install.ps1 | iex' },
 ];
 const loop = [
-  ['/plan', 'Explore read-only and propose a plan to accept.'],
+  ['/plan', 'Explore in read mode and propose a plan to accept.'],
   ['/test', 'Run the tests and explain any failure.'],
   ['/review', 'Have the reviewer agent review the current changes.'],
   ['/fix', "Fix what you name, or the last review's findings."],
@@ -56,7 +56,7 @@ const next = [
       <WordmarkHeading size="clamp(2.75rem, 14vw, 5.25rem)" />
       <p class="headline">{headline.map((line) => <span>{line} </span>)}</p>
       <p class="tagline">
-        OpenClank is a model-agnostic coding harness, written in Rust. In full-auto mode it splits a task
+        OpenClank is a model-agnostic coding harness, written in Rust. In auto mode it splits a task
         among agents that run in parallel, edits files, and runs commands in your operating system's sandbox without
         stopping to ask. The few that need to leave the sandbox ask first, unless your own rules allow them.
       </p>
@@ -90,16 +90,16 @@ const next = [
     </section>
 
     <figure class="recording" data-pending>
-      <figcaption>Full-auto on a real task, with parallel agents followed in /tasks. About 30 seconds.</figcaption>
+      <figcaption>Auto mode on a real task, with parallel agents followed in /tasks. About 30 seconds.</figcaption>
     </figure>
 
     <section class="pillars">
       <div>
-        <h2>Full-auto, inside a sandbox</h2>
+        <h2>Auto mode, inside a sandbox</h2>
         <p>
           Commands run in the operating system's own sandbox, so the system, not a prompt, keeps them in bounds.
           Writes stay in the project, and there is no network unless you turn it on.
-          <a href="/docs/full-auto/">Full-auto</a>
+          <a href="/docs/auto/">Auto mode</a>
         </p>
       </div>
       <div>

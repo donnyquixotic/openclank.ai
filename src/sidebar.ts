@@ -33,7 +33,7 @@ export const sections: Section[] = [
         label: 'Use OpenClank',
         items: pages(
           'docs/sessions',
-          'docs/full-auto',
+          'docs/auto',
           'docs/plan-to-pull-request',
           'docs/headless',
           'docs/scheduled-runs',

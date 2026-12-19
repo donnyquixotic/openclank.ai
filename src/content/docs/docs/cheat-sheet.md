@@ -26,7 +26,7 @@ More in the [CLI reference](../cli/).
 | Command | Does |
 | --- | --- |
 | `/help` | Lists the commands and keys |
-| `/plan <task>` | Explores read-only and proposes a plan |
+| `/plan <task>` | Explores in read mode and proposes a plan |
 | `/goal <condition>` | Keeps working until the condition is met |
 | `/test` | Runs the tests and explains any failure |
 | `/review` | Has the reviewer agent review the current changes |
@@ -38,7 +38,7 @@ More in the [CLI reference](../cli/).
 | `/tasks` | What needs you, the background agents and commands, the todo list |
 | `/model [name]` | Switches the model |
 | `/effort` | Picks how hard the model reasons |
-| `/permissions [mode]` | Shows or switches the mode |
+| `/permissions [mode]` | Picks a mode and shows the rules, or switches to the mode named |
 | `/config` | Opens your settings and the session's status |
 | `/mcp` | Lists your MCP servers and whether they started |
 | `/theme` | Picks the colors |
@@ -65,7 +65,7 @@ More in [Commands](../commands/).
 | Ctrl+T | Opens `/tasks` |
 | Ctrl+F | Searches the screen |
 | Ctrl+R | Searches what you sent earlier |
-| Shift+Tab | Switches the mode: ask, auto-edit, read-only |
+| Shift+Tab | Switches the mode: ask, allow, read, auto; never auto without the sandbox |
 | `y`, `a` and `n` | Answer an approval: yes, yes and don't ask again, no |
 | Drag, right-click | Copy a selection, paste |
 
@@ -84,10 +84,10 @@ More in [Agents](../agents/).
 
 | Mode | Edits | Commands |
 | --- | --- | --- |
-| `read-only` | None | Read-only ones run; the rest ask |
+| `read` | None | Read-only ones run; the rest ask |
 | `ask`, the default | Ask | Read-only ones and your allow rules run; the rest ask |
-| `auto-edit` | Without asking, inside the workspace | As in ask, plus simple file commands inside the workspace |
-| `full-auto` | Without asking, inside the workspace | In the sandbox, without asking |
+| `allow` | Without asking, inside the workspace | As in ask, plus simple file commands inside the workspace |
+| `auto` | Without asking, inside the workspace | In the sandbox, without asking |
 
 More in [Permissions](../permissions/).
 

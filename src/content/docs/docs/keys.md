@@ -23,7 +23,7 @@ description: "Every key in a session, on the screen, on an approval, in /tasks, 
 | Ctrl+F | Searches the conversation, or the thread open in its place, in the full-screen view; `/find <words>` does too |
 | Ctrl+T | Opens [`/tasks`](#in-tasks) |
 | Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
-| Shift+Tab | Switches to ask, auto-edit or read-only in turn |
+| Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
 | `?` | Lists the commands and keys, when the input is empty |
 
@@ -49,7 +49,7 @@ An open approval, menu or search takes Esc before the screen does. With [`tui = 
 | Key | What it does |
 | --- | --- |
 | `y` | Yes |
-| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `auto-edit` |
+| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `allow` |
 | `n` | No |
 | `o` | On a question from an agent, opens that agent's thread |
 | Up and Down, then Enter | Pick a choice |

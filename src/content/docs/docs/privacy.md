@@ -32,7 +32,7 @@ A request to a model endpoint, a web page, `openrouter.ai` or a remote MCP serve
 
 Three things OpenClank starts make connections of their own:
 
-- **Commands.** A command the model runs, such as `git push` or `npm install`, reaches what that command reaches, as your [mode and rules](../permissions/) allow. In full-auto, sandboxed commands reach no network unless you turn it on.
+- **Commands.** A command the model runs, such as `git push` or `npm install`, reaches what that command reaches, as your [mode and rules](../permissions/) allow. In auto mode, sandboxed commands reach no network unless you turn it on.
 - **Local MCP servers.** A local [MCP server](../mcp/) is a program you configured, which OpenClank starts on your machine and speaks to over its standard input and output. What a server sends elsewhere is that server's business, and a call to one of its tools asks unless an allow rule names it.
 - **Hooks.** A [hook](../hooks/) is a command you put in your own configuration, and it reaches what that command reaches.
 
@@ -66,7 +66,7 @@ A [session's record](../session-records/) holds everything the session did, and 
 
 ## Windows and MXC
 
-On Windows, full-auto's sandbox is Microsoft Execution Containers (MXC), a part of Windows that writes diagnostic events of its own. OpenClank is built so that those events stay on your machine as local Windows events, which nothing uploads. The build fails rather than produce a binary that routes them to Windows's diagnostic data, and each release is checked for it.
+On Windows, auto's sandbox is Microsoft Execution Containers (MXC), a part of Windows that writes diagnostic events of its own. OpenClank is built so that those events stay on your machine as local Windows events, which nothing uploads. The build fails rather than produce a binary that routes them to Windows's diagnostic data, and each release is checked for it.
 
 ## Keeping secrets out
 

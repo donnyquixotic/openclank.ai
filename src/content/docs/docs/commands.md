@@ -9,7 +9,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 
 | Command | What it does |
 | --- | --- |
-| `/plan <task>` | Explores read-only and proposes a plan; accepting it returns to your mode and starts the work |
+| `/plan <task>` | Explores in read mode and proposes a plan; accepting it returns to your mode and starts the work |
 | `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. See [Goals](../sessions/#goals) |
 | `/remote [line]` | Turns the [phone remote](../remote/) on and shows the QR code that pairs a phone; with the relay's line after it the first time. While remote is on, it shows a new code and a panel to forget a phone or turn remote off |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
@@ -32,7 +32,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/effort` | Picks how hard this session's model reasons, for a model that takes an effort level |
 | `/theme` | Picks the colors: `auto`, `dark`, `light` or `terminal`, saved for later sessions |
 | `/models` | Lists the models you can switch to, with their prices and context |
-| `/permissions [mode]` | Opens a [panel](../permissions/#the-permissions-panel) of the mode, every rule in force and the autonomy switches, which it offers to turn on or off; or switches the mode |
+| `/permissions [mode]` | Opens a [panel](../permissions/#the-permissions-panel) in two tabs: Modes, to pick a mode, and Rules, with every rule in force and the autonomy switches to turn on or off; or switches to the mode named, `auto --no-sandbox` included |
 | `/config` | Opens a panel with two tabs: Config, your settings, which save as you pick them; and Status, the version, the model, the sandbox, your endpoints, and the files your settings, rules and instructions come from |
 | `/mcp` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers, and offers [Context7](../mcp/#context7) while it isn't configured |
 | `/help` | Lists the commands and keys |

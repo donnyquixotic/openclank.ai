@@ -32,7 +32,7 @@ openclank --version
 openclank doctor
 ```
 
-On Linux, full-auto needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution.
+On Linux, auto needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution.
 
 ## Windows
 
@@ -46,7 +46,7 @@ The script does the same five things, and puts `openclank.exe` in `~\.local\bin`
 
 Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. No release is out yet, and Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
 
-Full-auto's sandbox needs a recent Windows 11; [Platform support](../platforms/#windows) has the builds.
+Auto mode's sandbox needs a recent Windows 11; [Platform support](../platforms/#windows) has the builds.
 
 ## Choices
 

@@ -1,6 +1,6 @@
 ---
 title: "A task from plan to pull request"
-description: "One task end to end: plan it read-only, let OpenClank implement it, review and fix the result, then commit and open a pull request."
+description: "One task end to end: plan it in read mode, let OpenClank implement it, review and fix the result, then commit and open a pull request."
 ---
 
 This walkthrough takes one task through the whole loop. Each step is a command you can also use by itself; see [Commands](../commands/) for all of them.
@@ -19,7 +19,7 @@ Start a session in the project, and describe the task after `/plan`:
 /plan Round prices to the nearest cent in the cart total, with a test
 ```
 
-The session switches to read-only: the model reads, searches and runs commands that only look, and asks you about anything it can't settle from the code. If you set a `planner` [role](../models/#roles), that model does the planning.
+The session switches to read: the model reads, searches and runs commands that only look, and asks you about anything it can't settle from the code. If you set a `planner` [role](../models/#roles), that model does the planning.
 
 It then replies with the plan alone: the steps in order, the files each one changes, and how the result will be checked. You choose:
 

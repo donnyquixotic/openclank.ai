@@ -23,7 +23,7 @@ cat task.md | openclank exec
 A prompt that starts with `/goal ` runs a [goal](../sessions/#goals): turn after turn until the judge says its condition is met.
 
 ```sh
-openclank exec --mode full-auto "/goal all tests pass"
+openclank exec --mode auto "/goal all tests pass"
 ```
 
 It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next", or, at a [spending limit](#a-spending-limit), with the line that stops it there. Nobody can approve a call here, so a goal judged not met after a turn in which a call needed an approval ends at once, with "a call needed an approval, which exec can't ask for; fix it, then run /goal again"; choose a mode that lets the work run.
@@ -37,10 +37,10 @@ It exits 0 when the goal is met. Otherwise it exits 1, and standard error says w
 | `--mode <mode>` | The [mode](../permissions/), over the configured `mode` |
 | `--json` | Prints every record as a JSON line, exactly as the session file holds it |
 | `--stream` | With `--json`, also prints text, reasoning and spending as they stream |
-| `--no-sandbox` | Runs full-auto's commands as you, without the [sandbox](../sandbox/) |
+| `--no-sandbox` | Runs auto's commands as you, without the [sandbox](../sandbox/) |
 | `--max-budget-usd <USD>` | Sends no further request once the run has spent this many dollars; see [A spending limit](#a-spending-limit) |
 
-Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, that means edits and commands other than read-only ones are refused; use `auto-edit` to allow edits, and `full-auto` to run commands in the sandbox.
+Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, that means edits and commands other than read-only ones are refused; use `allow` to allow edits, and `auto` to run commands in the sandbox.
 
 [Agents](../agents/) the model starts work as they do in the terminal: in the background, in this folder, beside each other. The run waits for them before it ends, so their work is in the folder when it does.
 
@@ -53,7 +53,7 @@ With `--json`, each line is one record of the session, beginning with its header
 ## A spending limit
 
 ```sh
-openclank exec --mode full-auto --max-budget-usd 5.00 "/goal all tests pass"
+openclank exec --mode auto --max-budget-usd 5.00 "/goal all tests pass"
 ```
 
 The limit counts everything the run spends: its agents, the goal's judge, compaction and retries included. Each run starts from zero, `--continue` too. Once it's reached, no further request is sent, agents still running are stopped, and files already changed stay. Standard error then says:
@@ -80,7 +80,7 @@ Give the job a key through the variable your endpoint reads, and choose the mode
 ```yaml
 - name: Update the changelog
   run: |
-    openclank exec --mode auto-edit --json "Update the changelog for this release." > run.jsonl
+    openclank exec --mode allow --json "Update the changelog for this release." > run.jsonl
     if jq -se 'any(.[]; .type == "tool_outcome" and .status == "denied")' run.jsonl > /dev/null; then
       echo "A call was refused." >&2
       exit 1

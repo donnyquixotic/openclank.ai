@@ -49,17 +49,17 @@ It pushes the branch and opens the pull request. On the default branch it first 
 ## Hand over a whole task
 
 ```sh
-openclank exec --mode full-auto "Run the tests and fix the first failure."
+openclank exec --mode auto "Run the tests and fix the first failure."
 ```
 
-Commands run inside the [sandbox](../sandbox/). See [Full-auto](../full-auto/) for what still asks, which a headless run refuses instead.
+Commands run inside the [sandbox](../sandbox/). See [Auto mode](../auto/) for what still asks, which a headless run refuses instead.
 
 ## Split a task among agents
 
 Commit first, since each agent starts from the last commit. Then say how to split the work:
 
 ```text
-/permissions full-auto
+/permissions auto
 Add rate limiting to the three API services. Give each service to a worker agent, then review what they did.
 ```
 
@@ -79,11 +79,11 @@ git worktree add ../try-b
 A folder made this way has none of your ignored files, such as `.env` or installed dependencies; copy in what the build needs. Then run the task in each, word for word, with a different `--model`:
 
 ```sh
-(cd ../try-a && openclank exec --mode auto-edit --model anthropic/claude-sonnet-5-5 "Add input validation to the signup form.")
-(cd ../try-b && openclank exec --mode auto-edit --model openai/gpt-6.1-sol "Add input validation to the signup form.")
+(cd ../try-a && openclank exec --mode allow --model anthropic/claude-sonnet-5-5 "Add input validation to the signup form.")
+(cd ../try-b && openclank exec --mode allow --model openai/gpt-6.1-sol "Add input validation to the signup form.")
 ```
 
-`auto-edit` lets each run edit files, while commands other than read-only ones are refused; use `full-auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
+`allow` lets each run edit files, while commands other than read-only ones are refused; use `auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
 
 ```sh
 git -C ../try-a add -A && git -C ../try-a commit -m "try-a"
@@ -96,11 +96,11 @@ Merge the one you prefer with `git merge try-a`, then remove the folders with `g
 ## Keep going until the tests pass
 
 ```text
-/permissions auto-edit
+/permissions allow
 /goal cargo test passes with no failures
 ```
 
-After each turn a judge checks the condition, and the session carries on until it's met. Commands still ask in `auto-edit`; add an allow rule for the test command, or use full-auto, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
+After each turn a judge checks the condition, and the session carries on until it's met. Commands still ask in `allow`; add an allow rule for the test command, or use auto, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
 
 ## Format after every edit
 

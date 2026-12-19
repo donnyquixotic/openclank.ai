@@ -7,7 +7,7 @@ description: "The interactive session: the screen, search, keys, approvals, revi
 
 ## The screen
 
-The session fills the terminal's screen. The conversation scrolls above the input, and below the input the status line shows the model, its effort level when it takes one, the mode, and what the session has cost so far. The first line names OpenClank, its version and the folder.
+The session fills the terminal's screen. The conversation scrolls above the input, and below the input the status line shows the model, its effort level when it takes one, the mode, and what the session has cost so far. The first two lines name OpenClank with its version, and the folder. In the first session after you trust a folder with no `AGENTS.md`, a third says `No AGENTS.md here · /init drafts one`.
 
 While a turn runs, a small `•` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `•`. A waiting `○` stays still. If a request fails and is about to be tried again, the status line says how long until the retry, and to check your network.
 
@@ -66,7 +66,7 @@ The current match is shown reversed and the others underlined. While search is o
 | Ctrl+F | Searches the screen; see [Search](#search) |
 | Ctrl+T | Opens `/tasks` |
 | Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
-| Shift+Tab | Switches to ask, auto-edit or read-only in turn |
+| Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
 
 Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts](../keys/) has every key on one page.
 
@@ -84,7 +84,7 @@ When something starts to need you, or a turn ends, while the terminal isn't in f
 
 When the model asks to do something that needs your answer, the question opens above the input with what would happen: the command, or the change as a diff. Answer `y` for yes or `n` for no, or move to a choice and press Enter.
 
-Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again for …", naming the rule it saves, which `/permissions` then lists. For an MCP tool it reads "Yes, and don't ask again for this server's tools", and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `auto-edit`, as the status line then shows; that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
+Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again for …", naming the rule it saves, which `/permissions` then lists. For an MCP tool it reads "Yes, and don't ask again for this server's tools", and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `allow`, as the status line then shows; that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
 
 ## Output
 
@@ -93,10 +93,10 @@ How much a session shows is set by Output, `output` in your configuration or in 
 | Output | Shows |
 | --- | --- |
 | `minimal` | Replies, approvals, errors and the todo list, with one line per edit, write, command and delegation |
-| `normal`, the default | Minimal's, with each edit's and write's diff and each command's output in place of their lines |
+| `normal`, the default | Minimal's, with each edit's and write's diff and each command's output in place of their lines; an edit's own result, such as "Wrote …", only when it says the file had other changes since it was read |
 | `verbose` | Normal's, plus a line for each file lookup, what a delegation returned, the model's reasoning summaries, and each request's tokens and cost |
 
-In `minimal` and `normal`, a long result shows its first three lines and a count of the rest; Ctrl+O shows it whole. Replies render Markdown, tables included.
+A call's result hangs under the call, its first line led by a dim `└`; on a screen under 50 columns wide, as on a phone, it isn't indented. In `minimal` and `normal`, a long result shows its first three lines and a count of the rest, and a diff its first 20 rows; Ctrl+O shows them whole. Replies render Markdown, tables included.
 
 Output changes only what you see: the model gets the same prompt and results in every setting. A change in `/config` applies at once. `view`, the setting's older name, is still read.
 
@@ -111,7 +111,7 @@ Output changes only what you see: the model gets the same prompt and results in 
 | `light` | OpenClank's colors for a light background |
 | `terminal` | Your terminal's own palette |
 
-The themes never set the background. `NO_COLOR` turns color off whatever the theme. [Configuration](../configuration/#colors) shows how to recolor parts on top of a theme.
+In `dark` and `light`, each message you send, `!commands` included, sits on a band a shade lighter than a dark background, or a shade darker than a light one, across the whole row, so you can find your turns at a glance. These two themes and `auto` ask the terminal for its background as the session starts; Windows consoles aren't asked. Nothing else sets the background, and `terminal`, `auto` without an answer and `NO_COLOR` paint no band. `NO_COLOR` turns color off whatever the theme. [Configuration](../configuration/#colors) shows how to recolor parts on top of a theme.
 
 ## Effort
 
@@ -139,7 +139,7 @@ Up and Down move, Enter opens the file, and Esc closes the list. An open file sh
 
 ## A new conversation
 
-`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with.
+`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with. One that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next opens in the mode you launched with.
 
 ## The scrollback screen
 
@@ -165,7 +165,7 @@ A continued session shows the conversation so far. Anything that was interrupted
 
 `/fork` continues in a copy of the conversation and leaves the original as it is. It lists "From here", for the whole conversation, then the messages of yours that began a turn, newest first. Picking a message copies the conversation up to just before it, and puts that message in the new session's input, unsent, to send as it is or change.
 
-The fork opens as a resumed session does, in the mode the original ended in, with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. Reads you allowed for the session outside the folder stay allowed in the fork; resuming the fork later asks again, as resuming any session does.
+The fork opens as a resumed session does, in the mode the original ended in (unless it ended in auto with the sandbox turned off during the session, as with `/clear`), with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. Reads you allowed for the session outside the folder stay allowed in the fork; resuming the fork later asks again, as resuming any session does.
 
 While a turn, an agent or a background command runs, or a message waits to be sent, `/fork` says "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /fork again."
 

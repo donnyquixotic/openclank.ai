@@ -16,11 +16,11 @@ If you've used another terminal coding tool, most of what you know carries over.
 | MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session |
 | Hooks: `PreToolUse`, `PostToolUse`, `Stop` | The same events and fields, as [hooks](../hooks/) in your own `config.toml` |
 | `/goal` | [`/goal <condition>`](../sessions/#goals), checked by a judge after each turn |
-| Permission or approval modes | [Four modes](../permissions/#modes): `read-only`, `ask`, `auto-edit` and `full-auto`, with your own [rules](../permissions/#rules) |
-| A sandbox for commands | [The sandbox](../sandbox/), which full-auto always uses: bubblewrap on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows |
+| Permission or approval modes | [Four modes](../permissions/#modes): `read`, `ask`, `allow` and `auto`, with your own [rules](../permissions/#rules) |
+| A sandbox for commands | [The sandbox](../sandbox/), which auto uses unless you turn it off: bubblewrap on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows |
 | Headless or non-interactive runs: `claude -p`, `codex exec`, `opencode run` | [`openclank exec`](../headless/) |
 | Resuming a conversation | `openclank --continue`, `openclank --resume <id>` or `/resume` ([Sessions](../sessions/#continuing-a-session)) |
-| Plan mode | [`/plan <task>`](../commands/#session), which explores read-only and proposes a plan to accept |
+| Plan mode | [`/plan <task>`](../commands/#session), which explores in read mode and proposes a plan to accept |
 | `/model`, `/effort`, `/clear`, `/compact`, `/cost`, `/diff`, `/review`, `/theme`, `/mcp` | The same names ([Commands](../commands/)) |
 | Checkpoints or rewind | `/undo`, which puts back the files the last turn changed |
 | A settings file | [`config.toml` and `rules.toml`](../configuration/) in `~/.config/openclank/`, also editable in the session with `/config` |
@@ -29,7 +29,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 - **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, OpenAI's Responses API, as OpenAI and xAI offer it, or Anthropic's Messages API, and a model is named `endpoint/model`.
 - **A repository can't widen what the model may do.** Its `.openclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
-- **Full-auto means sandboxed.** [Full-auto](../full-auto/) doesn't start without a working sandbox unless you pass `--no-sandbox`, and the session then says so.
+- **Auto mode means sandboxed.** [Auto mode](../auto/) doesn't start without a working sandbox unless you turn it off, with `--no-sandbox` at launch or `/permissions auto --no-sandbox` during a session, and the session then says so.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
 - **Skills in `.agents/skills/` work as they are; `.claude/skills/` isn't read.** Codex's `~/.agents/skills/` and a repository's `.agents/skills/` are read as is. Claude Code's skills have to be copied or moved to one of the [skills folders](../instructions-and-skills/#skills).
 - **No telemetry.** OpenClank sends nothing to its authors: no analytics, no crash reports, no update check. [Privacy and data](../privacy/) lists every connection it makes.

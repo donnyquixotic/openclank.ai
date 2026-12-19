@@ -59,7 +59,7 @@ cd ~/projects/shop
 openclank
 ```
 
-The first time in a folder, OpenClank asks whether you trust it, since it reads the folder's instructions and runs the commands you allow there. Choose "Trust and continue" and press Enter to start; the answer is remembered.
+The first time in a folder, OpenClank asks whether you trust it, since it reads the folder's instructions and runs the commands you allow there. If the [sandbox](../sandbox/) can't be used there, the screen says why and how to fix it. Choose "Trust and continue" and press Enter to start; the answer is remembered.
 
 Type a request and press Enter. The reply streams as it arrives, and the status line shows the model, the mode and what the session has cost so far.
 
@@ -78,7 +78,7 @@ Press Esc to stop a turn, and Ctrl+C twice or Ctrl+D on an empty input to quit. 
 
 ## Where to next
 
-- [Full-auto](../full-auto/): hand over a whole task and let it run inside the sandbox.
+- [Auto mode](../auto/): hand over a whole task and let it run inside the sandbox.
 - [Coming from another tool](../coming-from/): what you already know, under its name here.
 - [Sessions](../sessions/): the screen, keys, goals, queued messages and resuming.
 - [Permissions](../permissions/): the four modes and the rules.
