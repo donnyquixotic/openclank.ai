@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `1bbae8da` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `f7945e7` of the source.
 
 ## openclank
 
@@ -27,9 +27,9 @@ Commands:
 Options:
       --resume <SESSION_ID>     Continues a session of this directory, by its id
       --continue                Continues the session of this directory used last
-      --mode <MODE>             The permission mode to start in, over the configured `mode`; ask by default [possible values: read-only, ask, auto-edit, full-auto]
+      --mode <MODE>             The permission mode to start in, over the configured `mode`; ask by default [possible values: read, ask, allow, auto]
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
-      --no-sandbox              Runs full-auto's commands as you, without the sandbox or asking
+      --no-sandbox              Runs auto's commands as you, without the sandbox or asking
       --remote                  Turns remote on as the session starts, for your phone
   -h, --help                    Print help
   -V, --version                 Print version
@@ -50,8 +50,8 @@ Options:
       --json                    Print every record as a JSON line, exactly as the session file holds it
       --stream                  With --json, also print text, reasoning and spending as they stream
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
-      --mode <MODE>             How calls are decided, over the configured `mode`: in `ask`, the default, anything that would ask is refused, since nobody can answer here; `auto-edit` also allows edits [possible values: read-only, ask, auto-edit, full-auto]
-      --no-sandbox              Runs full-auto's commands as you, without the sandbox
+      --mode <MODE>             How calls are decided, over the configured `mode`: in `ask`, the default, anything that would ask is refused, since nobody can answer here; `allow` also allows edits [possible values: read, ask, allow, auto]
+      --no-sandbox              Runs auto's commands as you, without the sandbox
       --max-budget-usd <USD>    Sends no further request once the run's spending, its agents' included, reaches this many dollars; replies already on their way can take it past
   -h, --help                    Print help
 ```
