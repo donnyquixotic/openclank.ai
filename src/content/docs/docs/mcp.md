@@ -158,6 +158,12 @@ The session then opens again, with its messages as they were and every server st
 Added MCP server `context7`, and allowed its tools: started, 2 tools. The other MCP servers started again.
 ```
 
+That is Context7's line with `CONTEXT7_API_KEY` set. Without it, the same line goes on to say how to add a key:
+
+```text
+For higher limits, get a key from context7.com, set CONTEXT7_API_KEY, and add `bearer_token_env_var = "CONTEXT7_API_KEY"` to its table.
+```
+
 A server that was added but didn't start says why, and that `/mcp remove <name>` takes it out.
 
 Words are split at spaces, and single or double quotes keep a word with a space together, as in a shell. A backslash is kept as typed, so a Windows path needs no doubling, and a `${VAR}` in an `--env` value is still read from your environment:
