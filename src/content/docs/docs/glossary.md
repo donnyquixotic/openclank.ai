@@ -47,5 +47,5 @@ description: "The words these pages use, each in a sentence."
 | Thread | An agent's text and calls as they happen, opened from `/tasks` |
 | Tool | Something the model can call, such as reading a file or running a command. See [Tools](../tools/) |
 | Trusted folder | A folder you chose "Trust and continue" for, the first time you started `openclank` there. See [Trusting a folder](../permissions/#trusting-a-folder) |
-| Turn | One message, usually yours, and everything the model does in reply, until it answers without calling a tool. A goal's next step, a `Stop` hook's reason, an agent's report or a background command that ends starts one too |
+| Turn | One message, usually yours, and everything the model does in reply, until it answers without calling a tool. A goal's next step, a `Stop` hook's reason, an agent's report or a background command that exits starts one too |
 | Workspace | The folder a session was started in, and what's beneath it |

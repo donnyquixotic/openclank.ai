@@ -114,7 +114,7 @@ A `tool_outcome`'s `status` is one of:
 
 `for_session` says what the question's "for the rest of this session" answer allows: `"edits"`, or `{"reads": {"directory": "<path>"}}` for reads beneath a folder outside the workspace. It is absent when the question offers no such answer.
 
-`edit`, set for an `edit` or a `write` call, is `applied`, `no_match` when the old text wasn't found, `ambiguous` when it was found more than once, `stale` when the file wasn't read in this session or changed since it was read, or `malformed` when `old_string` is empty or the same as `new_string`. `exit`, here and on `command_ran` and `background_command_ended`, is an object: `{"code": 0}` for an exit code, or `{"signal": 9}` for the signal that ended the process, and null when there is neither.
+`edit`, set for an `edit` or a `write` call, is `applied`, `no_match` when the old text wasn't found, `ambiguous` when it was found more than once, `stale` when the file wasn't read in this session, or when it changed since it was read and the call is a `write` or an `edit` whose text no longer matches exactly once, or `malformed` when `old_string` is empty or the same as `new_string`. `exit`, here and on `command_ran` and `background_command_ended`, is an object: `{"code": 0}` for an exit code, or `{"signal": 9}` for the signal that ended the process, and null when there is neither.
 
 `error`, on a `tool_outcome` and on a `request_outcome`, is an object with `class` and `message`. `class` is one of:
 
