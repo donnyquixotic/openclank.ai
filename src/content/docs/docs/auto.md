@@ -19,7 +19,7 @@ Use auto mode to hand over a whole task. The model edits files and runs commands
 
 Shift+Tab reaches `auto` too, after `read`.
 
-Switching to auto mode first checks that the sandbox works here. If it doesn't, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox; the [Sandbox](../sandbox/#without-a-sandbox) page says what you see either way.
+Switching to auto mode first checks that the sandbox works here. If it doesn't, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox; the [Sandbox](../sandbox/#when-auto-checks-the-sandbox) page says what you see either way.
 
 Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
 
@@ -32,7 +32,7 @@ The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Co
 
 ## What still asks
 
-Auto mode is not "anything goes". Everything under [What always asks](../permissions/#what-always-asks) on the Permissions page asks in auto mode too. Among them: a file outside the workspace, a write to `.git` or to OpenClank's own folders, a command that names a secret file, `git push` unless the push switch or a rule of yours allows it, and a call to an MCP server's tool that no allow rule names.
+Auto mode is not "anything goes". Everything under [What always asks](../permissions/#what-always-asks) on the Permissions page asks in auto mode too. Among them: an edit, a read or a write outside the workspace, a write to `.git` or to OpenClank's own folders, a command that names a secret file, `git push` unless the push switch or a rule of yours allows it (`git push --mirror` asks whatever your rules allow), and a call to an MCP server's tool that no allow rule names.
 
 In auto, one more thing asks: a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`, unless your allow rules cover it.
 
@@ -41,7 +41,7 @@ A short [built-in deny list](../permissions/#what-never-runs) never runs at all,
 To leave auto running with nobody to answer, the [autonomy switches](../permissions/#autonomy-switches) in `/permissions` let Git's everyday commands, a push to `origin` and fetching any site run without asking. They're off by default, and the Permissions page says what each risks.
 
 :::caution
-Auto can also run commands as you, with no sandbox and without asking, but only when you ask for it. [Auto without the sandbox](../permissions/#auto-without-the-sandbox) on the Permissions page says how to turn the sandbox off, how long that lasts and what the session shows. Use it only where you would let the model run anything.
+Auto can also run commands as you, with no sandbox and without asking, but only when you turn the sandbox off yourself. [Auto without the sandbox](../permissions/#auto-without-the-sandbox) on the Permissions page says how to turn the sandbox off, how long that lasts and what the session shows. Use it only where you would let the model run anything.
 :::
 
 ## Agents at work
