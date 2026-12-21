@@ -83,8 +83,8 @@ If the model doesn't answer, setup asks before it saves the model anyway. It the
 | 11. [LM Studio](../local-models/) | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional |
 | 12. [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |
 | 13. [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
-| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required |
-| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required |
+| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You provide it | Required |
+| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You provide it | Required |
 
 Each choice uses the API its provider recommends: the Responses API for OpenAI and xAI, and the Messages API for Anthropic. The providers that host open-weight models and the servers on your computer use chat completions, their main API, as Google Gemini and DeepSeek do at their OpenAI-compatible addresses; so does an endpoint whose address you enter.
 

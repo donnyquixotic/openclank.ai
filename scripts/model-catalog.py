@@ -87,7 +87,7 @@ lines = [
     "| --- | --- | --- | --- | --- |",
 ]
 for preset in presets:
-    address = f"`{cell(preset['base_url'])}`" if "base_url" in preset else "You give it"
+    address = f"`{cell(preset['base_url'])}`" if "base_url" in preset else "You provide it"
     variable = f"`{cell(preset['key_env'])}`" if "key_env" in preset else "–"
     lines.append(
         f"| {cell(preset['name'])} | {cell(PROTOCOLS.get(preset['protocol'], preset['protocol']))} "
