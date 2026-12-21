@@ -9,7 +9,7 @@ Type a command at the start of the input. `/` opens a menu of the commands, and 
 
 | Command | What it does |
 | --- | --- |
-| `/plan <task>` | Explores in read mode and proposes a plan; accepting it returns to your mode and starts the work |
+| `/plan <task>` | Explores in read mode and proposes a plan; accepting it returns to your mode and starts the work. See [Plan](../plan-to-pull-request/#1-plan) in the walkthrough |
 | `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. A condition holds at most 4,000 characters. See [Goals](../sessions/#goals) |
 | `/remote [line]` | Turns the [phone remote](../remote/) on and shows the QR code that pairs a phone. The first time, put the relay's line after the command. While remote is on, it shows a new code and a panel where you forget a phone or turn remote off |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
@@ -50,7 +50,7 @@ Anything else that starts with `/` and isn't a command or a skill isn't sent. Th
 | `/pr [text]` | Pushes the branch and opens a pull request; on the default branch it first creates a branch named `openclank/<slug>` |
 | `/<skill> [text]` | Runs one of your [skills](../instructions-and-skills/) with your text |
 
-A skill of yours or the project's with the same name as a built-in skill replaces it.
+[A task from plan to pull request](../plan-to-pull-request/) shows each built-in skill at work. A skill of yours or the project's with the same name as a built-in skill replaces it.
 
 ## In a message
 

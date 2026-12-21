@@ -165,7 +165,7 @@ After you change the window's width in scrollback, OpenClank writes the conversa
 
 ## Continuing a session
 
-Each session is kept in a file of its own. To continue one:
+Each session is kept in a file of its own. To continue one, use one of these; `--continue` and `--resume` can't be given together:
 
 | Command | Continues |
 | --- | --- |

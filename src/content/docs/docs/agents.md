@@ -48,15 +48,16 @@ In [auto mode](../auto/), an agent's commands run in the session's [sandbox](../
 
 While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list. It shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
 
-| Key | In `/tasks` |
+| Key | What it does |
 | --- | --- |
-| Up and Down | Moves the selection |
+| Up and Down | Move the selection |
+| Home and End | Jump to the first and the last task |
 | Enter | Opens the selected agent's thread, or the selected command's output |
 | `x` | Stops the selected task |
 | `X` | Stops every agent |
 | Esc | Closes the list |
 
-An agent's thread shows its text and its calls as they happen. In the full-screen view it takes the session's place and scrolls as the session does. Esc returns to the session, and Ctrl+C stops the agent.
+An agent's thread shows its text and its calls as they happen. In the full-screen view it takes the session's place and scrolls as the session does. Esc returns to the session, and Ctrl+C stops the agent. In a thread or a command's output, Ctrl+O shows long output whole, or collapses it again.
 
 ## Your own agents
 

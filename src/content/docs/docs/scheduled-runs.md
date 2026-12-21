@@ -117,7 +117,7 @@ systemctl --user enable --now openclank-summary.timer
 The Task Scheduler recipe hasn't been run end to end yet.
 :::
 
-Task Scheduler runs `openclank.exe exec ...` the same way. Set "Start in" to the project folder, and keep the key in the variable your configuration names or in the key file. Exit codes are the same, except that there is no 143.
+Task Scheduler runs `openclank.exe exec "<prompt>"` the same way. Set "Start in" to the project folder, and keep the key in the variable your configuration names or in the key file. Exit codes are the same, except that there is no 143.
 
 ## What it costs
 
