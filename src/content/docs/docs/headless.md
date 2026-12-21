@@ -9,7 +9,7 @@ description: "Run one task with openclank exec, for scripts and CI: input, optio
 openclank exec "Run the tests and fix the first failure."
 ```
 
-It starts a new session in the current folder or, with `--continue`, continues this folder's most recently used session. It ends when the turn does, or, for a [goal](#input), when the goal ends. If that session is [open in a terminal](../sessions/#a-session-open-in-another-terminal), the run never takes it over: it works in a copy, and standard error says so.
+It starts a new session in the current folder or, with `--continue`, continues this folder's most recently used session, on the model and at the effort that session [last ran at](../sessions/#continuing-a-session) unless `--model` names another. It ends when the turn does, or, for a [goal](#input), when the goal ends. If that session is [open in a terminal](../sessions/#a-session-open-in-another-terminal), the run never takes it over: it works in a copy, and standard error says so.
 
 ## Input
 

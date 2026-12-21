@@ -126,9 +126,11 @@ Ctrl+F or `/find <words>` opens [search](../sessions/#search) in the full-screen
 
 In the full-screen view an open file scrolls with the keys [on the screen](#on-the-screen); in scrollback, PgUp and PgDn scroll it too.
 
+Typing on the list of files closes it, and what you typed goes into the input. An open file takes no typing.
+
 ## In /resume and /fork
 
-In `/resume`, typing narrows the list and Backspace widens it again. In both lists, Up and Down move, Enter picks, and Esc closes. In `/fork`, Home and End jump to the first and the last row.
+In `/resume`, typing narrows the list and Backspace widens it again. In both lists, Up and Down move, Enter picks, and Esc closes. In `/fork`, Home and End jump to the first and the last row, and typing closes the list, as [in a list](#in-a-list).
 
 ## In a list
 
@@ -140,16 +142,19 @@ In `/resume`, typing narrows the list and Backspace widens it again. In both lis
 | Home and End | Jump to the first and the last row |
 | Enter | Picks the selected row |
 | Esc | Closes the list and picks nothing; on pairing a phone, it answers no |
+| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open, and what you type goes nowhere |
 
-`/mcp`'s list only shows the servers, and Esc closes it.
+A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. So you can type the next command over an open list: `/theme` typed over `/model`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
+
+`/mcp`'s list only shows the servers, and Esc or typing closes it; its last row reads `Esc or type to close`.
 
 ## In /permissions
 
-Tab, Shift+Tab, or Left and Right, switches between the Modes and Rules tabs of the [`/permissions` panel](../permissions/#the-permissions-panel). Up and Down move, Home and End jump to the first and the last row, Enter picks, and Esc closes.
+Tab, Shift+Tab, or Left and Right, switches between the Modes and Rules tabs of the [`/permissions` panel](../permissions/#the-permissions-panel). Up and Down move, Home and End jump to the first and the last row, Enter picks, and Esc closes. Typing closes the panel too, as [in a list](#in-a-list).
 
 ## In /config
 
-Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes. Shift+Tab switches tabs too, Home and End jump to the first and the last row, and Esc on a setting's values goes back to the settings.
+Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes. Shift+Tab switches tabs too, Home and End jump to the first and the last row, and Esc on a setting's values goes back to the settings. Typing closes the panel from either tab, as [in a list](#in-a-list).
 
 ## In /setup
 

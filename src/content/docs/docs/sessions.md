@@ -33,7 +33,7 @@ When you quit, the terminal shows what your shell printed before `openclank` sta
 
 ### Copy and paste
 
-Copying runs your system's clipboard program: `pbcopy` on macOS, `wl-copy` on Wayland, `xclip` or `xsel` on X11, whichever is installed, or PowerShell on Windows. The line after the copy names it, as in `Copied with wl-copy`.
+Copying runs your system's clipboard program: `pbcopy` on macOS, `wl-copy` on Wayland, `xclip` or `xsel` on X11, whichever is installed, or PowerShell on Windows. A line in the status line's place names it, as in `Copied with wl-copy`, for two seconds or until your next key; a line that asks for an install, or says a copy or a paste failed, stays six seconds.
 
 Over SSH, or where no clipboard program is installed, the copy is sent to the terminal as OSC 52 instead. Some terminals apply it (kitty, for example) and some don't (GNOME Terminal and Ptyxis, for example). Nothing confirms it either way, so the line says `Sent to the terminal (OSC 52), not confirmed`. Where no program is installed on a Linux desktop, it says what to install: `Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift` on Wayland, and `xclip or xsel` in its place on X11. A program that's installed but fails gives its error after `not confirmed`.
 
@@ -71,7 +71,7 @@ Where a lasting answer fits, a third choice, `a`, offers it:
 
 | The question is about | The choice reads | What it does |
 | --- | --- | --- |
-| A command or a page | "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown | Saves the rule; `/permissions` then lists it |
+| A command or a page | "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; on a question to [leave the sandbox](../sandbox/#the-question-to-leave) it ends "outside the sandbox too" | Saves the rule; `/permissions` then lists it |
 | An MCP tool | "Yes, and don't ask again for this server's tools", with the rule in parentheses | Saves one rule for the whole server |
 | An edit | "Yes, and allow edits for the rest of this session" | Switches the session to `allow`, as the status line then shows; on Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking |
 | A read outside the workspace | "Yes, and allow reads in this directory for the rest of this session" | Lets the model read in the file's folder, and in the folders below it, without asking again; it saves no rule, and a session you continue later asks again, though a fork keeps it |
@@ -139,7 +139,7 @@ A condition holds at most 4,000 characters; a longer one is refused with "A goal
 
 `/diff` opens a list of the files changed since the last commit, untracked files included, under a heading such as "Changes since the last commit · 5 files · +214 -37". Each file shows its lines added and removed, or that it's `new`, `deleted`, `binary`, a `link`, a `submodule` or a `repository` inside yours.
 
-Up and Down move, Enter opens the file, and Esc closes the list. An open file shows its diff, or a new file's lines, up to 8 MB; Left and Right go to the file before or after it, and Esc goes back to the list. In the full-screen view the file takes the conversation's place and scrolls as the conversation does; in scrollback, Up, Down, PgUp and PgDn scroll it.
+Up and Down move, Enter opens the file, and Esc closes the list; typing closes it too, and what you typed goes into the input. An open file shows its diff, or a new file's lines, up to 8 MB; Left and Right go to the file before or after it, and Esc goes back to the list. In the full-screen view the file takes the conversation's place and scrolls as the conversation does; in scrollback, Up, Down, PgUp and PgDn scroll it.
 
 `/diff` opens during a turn too, with "Reading changes…" while the changes are read; Esc stops the reading. An approval that arrives meanwhile comes first. Nothing `/diff` shows goes into the session, and the model never sees it. With nothing changed it says "No changes since the last commit.", and outside a Git repository "This folder isn't in a Git repository, so /diff has nothing to compare with."
 
@@ -155,7 +155,7 @@ The model is told of the undo with your next message. In a [fork](#forking-a-ses
 
 ## Starting a new session: /clear
 
-`/clear` starts a new session in the same folder. The session you leave is kept, and `/resume` opens it again. After `/clear` or `/resume`, the next session opens in the mode this one is in, not the mode you started with. A session that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next session opens in the mode you started with. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep auto mode and the sandbox stays off.
+`/clear` starts a new session in the same folder, on the model and at the effort this session is running at, whatever the command that started `openclank` named. The session you leave is kept, and `/resume` opens it again. After `/clear` or `/resume`, the next session opens in the mode this one is in, not the mode you started with. A session that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next session opens in the mode you started with. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep auto mode and the sandbox stays off. They keep the model and the effort in force too; after `/setup` saves, the session runs on the model you set up, at the same effort.
 
 ## The scrollback screen
 
@@ -178,6 +178,11 @@ Each session is kept in a file of its own. To continue one, use one of these:
 `/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
 A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it.
+
+A continued session runs on the model it last ran on, at the effort it last ran at, whatever `OPENCLANK_MODEL` and your configuration name now. That holds for `--continue`, `--resume`, `/resume` and [`/fork`](#forking-a-session-fork), and for [`openclank exec --continue`](../headless/). There are two exceptions:
+
+- **`--model` on the command line wins.** The session then runs on the model it names, at the effort your configuration sets, and that goes for every session `/resume` or `/fork` opens later in the same run of `openclank`.
+- **A model whose endpoint is no longer in your configuration** gives way to the configured model, at the configured effort. If the endpoint is still there but its key can't be read, opening the session fails, and the message names the key.
 
 ### A session open in another terminal
 

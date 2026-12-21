@@ -19,7 +19,45 @@ An [agent](../agents/#in-your-folder)'s commands run in the same sandbox, with t
 
 ## Commands that need more
 
-When a command needs more than the sandbox gives, the model marks it to run outside the sandbox. Every Git command that writes `.git`, such as `git add`, `git commit`, `git switch` or `git fetch`, is such a command. A command marked to run outside asks, as in ask mode, unless your allow rules cover every part of it. A built-in read-only command doesn't run outside without asking either, since a sandboxed command could have replaced the program it starts. With the sandbox on, any command you approve runs outside it, so every approval prompt for a command in auto mode reads `Run outside the sandbox?`, and an agent's names it, as in `explorer wants to run this outside the sandbox`.
+When a command needs more than the sandbox gives, the model marks it to run outside the sandbox. Every Git command that writes `.git`, such as `git add`, `git commit`, `git switch` or `git fetch`, is such a command. A command marked to run outside is decided as in ask mode, with one difference: only your allow rules let it out without asking. With the sandbox on, any command you approve runs outside it, so every approval prompt for a command in auto mode reads `Run outside the sandbox?`, and an agent's names it, as in `explorer wants to run this outside the sandbox`.
+
+### What leaves without asking
+
+A command leaves the sandbox without asking when your [allow rules](../permissions/#rules) cover it:
+
+- **A built-in read-only command rides along** beside a part your rule covers. With rules for `git push origin` and `gh pr`, this line runs without asking, `tail` included:
+
+  ```sh
+  git push -q -u origin topic 2>&1 | tail -1; gh pr create --fill 2>&1 | tail -1
+  ```
+
+- **No read-only command leaves alone.** With no part your rules cover, `ls | tail -1` asks, since a sandboxed command could have replaced the program it starts.
+- **`git` never rides along.** `git status` beside a covered part still asks, and so does every other `git` command no rule of yours covers, since Git runs the programs a repository's configuration names, such as hooks, a pager and filters.
+- **A change of directory never rides along:** `cd`, `pushd` and `popd`, and PowerShell's `Set-Location`, `Push-Location` and `Pop-Location`. Your rule's command would then run in a folder where a sandboxed command could have put a repository's hooks.
+
+Deny rules, ask rules and everything under [What always asks](../permissions/#what-always-asks) decide as they do in ask mode, with their own reasons.
+
+### The question to leave
+
+When a part would have run in ask mode but no rule of yours covers it, the question names each such part:
+
+```text
+The model asked to leave the sandbox. `ls` and `tail -1` have no allow rule of yours; only those leave it without asking. /permissions lists them.
+Run outside the sandbox?
+❯ Yes (y)
+  Yes, and don't ask again for `ls`, `tail -1`, outside the sandbox too (a)
+  No (n)
+```
+
+The `a` choice saves an allow rule for each part named, for this project, as [`Yes, and don't ask again`](../permissions/#rules) does on any command. It ends `outside the sandbox too` because the rule it saves then lets that command leave the sandbox without asking. It is left out where ask mode offers none, as for a command that names a secret file, and in these cases:
+
+- **A change of directory.** No rule is ever saved for one outside the sandbox, so `cd src && gh pr list` has no `a` choice, and `pushd src && curl -s x` offers only `curl -s`.
+- **A part inside a substitution,** such as `$(…)`.
+- **More than five rules to save.**
+
+A line that runs nothing, such as a comment, asks with "The model asked to leave the sandbox with a command that runs nothing; only commands your allow rules cover leave it without asking."
+
+To add or remove a rule without waiting for a question, use [`/permissions add` and `/permissions remove`](../permissions/#adding-and-removing-a-rule-in-a-session).
 
 ## The network
 

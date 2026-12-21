@@ -29,7 +29,7 @@ Switching in a session turns the sandbox off for the rest of that session; you c
 
 ## The /permissions panel
 
-`/permissions` alone opens a panel with two tabs, Modes and Rules. Tab, Shift+Tab or the left and right arrows switch between them, Enter picks, and Esc closes the panel, leaving nothing in the session. Each tab starts with a link to this page.
+`/permissions` alone opens a panel with two tabs, Modes and Rules. Tab, Shift+Tab or the left and right arrows switch between them, Enter picks, and Esc closes the panel, leaving nothing in the session. Typing closes it too, and what you typed goes into the input. Each tab starts with a link to this page.
 
 The **Modes** tab says what no mode changes, then lists the modes:
 
@@ -47,7 +47,7 @@ The cursor starts on the mode in force, marked `●`, so pressing Enter right aw
 
 The **Rules** tab shows:
 
-- **Rules.** Every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A problem reading a rules file follows, marked `!`.
+- **Rules.** Its heading adds `in auto, allow rules let commands leave the sandbox`. Under it is every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A line then says how to change them, `/permissions add <words> adds an allow rule; remove <words> takes one out`, and a problem reading a rules file follows, marked `!`.
 - **Autonomy.** Its heading adds `off by default; turning one off removes its rules, yours too`. Under it is each of the three [switches](#autonomy-switches), `on` or `off`, with the rules it adds and a line of what it risks.
 
 Under them is a list: `Keep as it is`, which is selected first, so pressing Enter right away changes nothing, then `Turn on:` or `Turn off:` and each switch's name. Turning a switch on or off leaves one line, such as `Turned on: Git without asking` or `Turned off: Git without asking`. If OpenClank has no configuration folder to keep the switches in, the tab has no Autonomy and no list.
@@ -96,9 +96,25 @@ fetch = ["docs.example.com"]
 
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
 - `fetch` lists the hosts `web_fetch` reaches without asking. `"*"` lets auto mode fetch from any host without asking; the other modes still ask.
-- `Yes, and don't ask again` on a prompt saves an allow rule for that project only, in OpenClank's data folder, never in the repository. The choice names the rule it saves, unless the rule is the command shown. The Rules tab of `/permissions` lists it with the file it's in; edit that file to change or remove it.
+- `Yes, and don't ask again` on a prompt saves an allow rule for that project only, in OpenClank's data folder, never in the repository. The choice names the rule it saves, unless the rule is the command shown. The Rules tab of `/permissions` lists it with the file it's in; `/permissions remove` takes it out again, or edit that file. On a question to [leave the sandbox](../sandbox/#the-question-to-leave), the choice ends `outside the sandbox too`.
 - The two other lasting answers, for edits and for reads outside the workspace, last for the session and save no rule; [Approvals](../sessions/#approvals) describes them.
 - While a rules file can't be read, every command asks, and the session says which file and why.
+- In auto mode, your allow rules also decide what [leaves the sandbox without asking](../sandbox/#what-leaves-without-asking).
+
+### Adding and removing a rule in a session
+
+`/permissions add <words>` adds an allow rule, and `/permissions remove <words>` takes one out:
+
+```text
+/permissions add cargo build
+/permissions remove cargo build
+```
+
+- **Add** saves the rule for this project only, in the file `Yes, and don't ask again` saves to, and it decides from the next command on. The words are a command prefix, as in `rules.toml`, so `cargo` covers `cargo build`. A `*` or a quote is refused with ``Not a rule: a rule is a command prefix and needs no wildcard or quotes; `cargo` covers `cargo build`.``, and an operator or an assignment with `Not a rule: a rule is a command prefix: plain words, no operators or assignments`.
+- **Remove** takes the rule out of that file and out of your own `rules.toml`, whichever holds it. So it takes back a rule that `Yes, and don't ask again` saved, one you wrote, or one an [autonomy switch](#autonomy-switches) added; a switch that loses a rule reads `off`. Give the rule as the Rules tab shows it. Deny rules, ask rules, `fetch` hosts and a repository's configuration stay as they are. When no allow rule of yours matches, it says ``No allow rule of yours reads `npm test`.``
+- **Either one** then opens the Rules tab, with the rules as they now are, and leaves no line in the session.
+
+`/permissions allow` alone still switches to allow mode and adds no rule. Words after a mode's name, as in `/permissions allow cargo build`, change nothing: the session says that it isn't a mode and how `/permissions` is used.
 
 ## What a repository can set
 

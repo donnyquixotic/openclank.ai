@@ -101,6 +101,8 @@ The variable in the Key column is the one setup suggests if you don't want to pa
 | `--model`, on `openclank` or `openclank exec` | A model that overrides both, for one session or one run |
 | `/model` in a session | The session's model, from the next turn on |
 
+A session you continue runs on the model it last ran on, unless `--model` names another; [Continuing a session](../sessions/#continuing-a-session) has the rule.
+
 `/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; and `recommended` for the model the catalog recommends for its endpoint. A model without a known price shows no price, and a narrow terminal drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
 
 ### Setup in a session
@@ -156,7 +158,7 @@ A request asks for at most 128,000 tokens of output: less where the model's `max
 
 ## Effort
 
-For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model.
+For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model. A session you [continue](../sessions/#continuing-a-session) or fork comes back at the effort it last ran at, not the configured one.
 
 ## Roles
 
