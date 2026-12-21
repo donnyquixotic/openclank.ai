@@ -78,19 +78,19 @@ skill release-notes added
 skill release-notes changed
 skill release-notes dropped
 agent migrations added (model: local/qwen3-coder)
-agent migrations changed
+agent migrations changed (model: local/qwen3-coder)
 agent migrations dropped
 ```
 
 - A turn that finds nothing new notes nothing.
-- An agent's line names its model when its file sets one.
+- An agent's added or changed line names the model its file names. With `model: inherit` or no `model`, it names none.
 - A skill counts as changed when its description or the folder it comes from changes. An edit to the instructions below the frontmatter isn't noted, and needs no note: the file is read whole each time the skill is used.
 - An agent counts as changed when its description, tools, model, prompt or folder changes.
 - A file that can't be used is left out, with the same line a session's start gives, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. It's noted once, not again at each turn.
 - A session you resume finds what is there as it starts, and notes nothing for what changed while it was closed.
 - An agent that is already running keeps the skills and the file it started with.
 
-[`openclank exec`](../headless/#what-it-prints) prints each note on standard error, after `openclank: `.
+Without `--json`, [`openclank exec`](../headless/#what-it-prints) prints each note on standard error, after `openclank: `. With `--json --stream`, the notes come as a `found` line.
 
 ### Built-in skills
 
@@ -109,7 +109,7 @@ agent migrations dropped
 - `/create` alone, or with text that starts with neither word, has the model ask which of the two you want and what it should do.
 - The model picks a short name and uses what the conversation shows. It's told to ask before overwriting a file that exists, to give an agent the fewest tools its job needs, and to set an agent's `model` only if you asked.
 - The model writes the file in a turn of its own, so it costs what a turn costs, and the write is an edit like any other: it asks first in `ask` mode, and in `read` mode, which `/plan` switches to, the model has no tool to write it with.
-- It always writes into the project. For a skill or an agent in every project, move it to your own `~/.config/openclank/skills/` or `~/.config/openclank/agents/`.
+- It's told to write into the project. For a skill or an agent in every project, move it to your own `~/.config/openclank/skills/` or `~/.config/openclank/agents/`.
 - The skill works at once as `/<name>`, and the agent from your next message. Read the file over first: it's the model's draft.
 
-Like instructions, skills are guidance and grant no permissions.
+Like instructions, skills and agents are guidance and grant no permissions.
