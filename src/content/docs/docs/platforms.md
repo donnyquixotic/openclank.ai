@@ -35,7 +35,7 @@ A sandboxed command reads your local drives and the registry, writes only to the
 
 OpenClank's Windows build keeps MXC's diagnostic events on your computer, as local Windows events that nothing uploads. [Privacy and data](../privacy/#windows-and-mxc) has the detail.
 
-Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. No release is out yet, and Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS`.
+Release binaries are signed on macOS and Windows; [Signed releases](../install/#signed-releases) says how, and how the install line checks the download.
 
 ## From your phone
 
