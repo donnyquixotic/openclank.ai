@@ -90,7 +90,7 @@ The Output setting, `output` in your configuration or Output in `/config`, sets 
 
 A command the model runs is shown as a line that starts with a bold `$`, such as `$ cargo test`. A call's result appears under the call, its first line starting with a dim `└`; on a screen under 50 columns wide, as on a phone, it isn't indented. In `minimal` and `normal`, a long result shows its first three lines and a count of the rest, and a diff its first 20 rows; Ctrl+O shows them whole. Replies render Markdown, tables included.
 
-Output changes only what you see: the model gets the same prompt and results in every setting. A change in `/config` applies at once. `view`, the setting's older name, is still read.
+Output changes only what you see: the model gets the same prompt and results in every setting. A change in `/config` applies at once.
 
 ## Themes
 
@@ -151,7 +151,7 @@ Up and Down move, Enter opens the file, and Esc closes the list. An open file sh
 - **When it asks.** If a file has changed since the turn ended, `/undo` first names each such file under "These files changed after it; those changes will be lost:" and asks "Undo it?", with "Yes, undo" and "No, cancel". Otherwise it acts at once and says what it did, as in `Undid turn 3 ("rename the flag"): restored 2 files, deleted 1.`
 - **When it can't.** While a turn runs it says "Stop the turn first (Ctrl+C), then /undo.", and with no turn left to undo, "Nothing to undo." A file that is now a link, or no longer a file, is left as it is and listed.
 
-The model is told of the undo with your next message. In a [fork](#forking-a-conversation), `/undo` reaches only the fork's own turns.
+The model is told of the undo with your next message. In a [fork](#forking-a-session-fork), `/undo` reaches only the fork's own turns.
 
 ## Starting a new session: /clear
 
@@ -175,7 +175,7 @@ Each session is kept in a file of its own. To continue one:
 
 `/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
-A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it. A session from an older build in which you applied or discarded an agent's work still opens, and shows those lines, such as "Applied worker-1's changes to your folder: 2 files"; `/undo` doesn't take such an apply back.
+A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it.
 
 ### A session open in another terminal
 
@@ -185,7 +185,7 @@ Only one OpenClank process writes a session at a time. Continuing a session that
 This session moved to another terminal.
 ```
 
-If the other one doesn't let go within three seconds, because it's suspended, busy or an older build, it's left alone, and this terminal opens a copy instead, as [`/fork`](#forking-a-conversation) makes one, and says so:
+If the other one doesn't let go within three seconds, because it's suspended or busy, it's left alone, and this terminal opens a copy instead, as [`/fork`](#forking-a-session-fork) makes one, and says so:
 
 ```text
 That session is open in another OpenClank process (pid 48213) that didn't let go, so this is a copy of it. The original keeps its cost, /undo, agents and background commands; if you suspended it, `fg` in its terminal brings it back.
@@ -197,7 +197,7 @@ That session is open in another OpenClank process (pid 48213) that didn't let go
 
 Closing the terminal's window, a dropped SSH connection, or a signal sent from outside (SIGINT, SIGTERM or SIGHUP) ends the session as if you had quit: the running turn, its commands, the agents and the background commands are stopped and recorded, and nothing is left running behind it. `openclank --continue` continues the session. On Windows, Ctrl+Break ends the session the same way. So does a closed window, in the few seconds Windows allows a program before it ends it, and a logoff where Windows tells the program of it.
 
-## Forking a conversation
+## Forking a session: /fork
 
 `/fork` continues in a copy of the session and leaves the original as it is. It lists "From here", for the whole session, then each of your messages that began a turn, newest first. Picking a message copies the session up to just before it, and puts that message in the new session's input, unsent, for you to send as it is or change.
 

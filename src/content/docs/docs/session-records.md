@@ -42,7 +42,7 @@ A command's or an edit's intent is written and synced to disk before it runs. A 
 
 | Type | Written when | Fields |
 | --- | --- | --- |
-| `header` | The session starts | `schema`, `workspace`, `model`, `openclank`; in a [fork](../sessions/#forking-a-conversation), `forked`, with `from`, the id of the session it was copied from, and `at`, the `seq` of the last record copied |
+| `header` | The session starts | `schema`, `workspace`, `model`, `openclank`; in a [fork](../sessions/#forking-a-session-fork), `forked`, with `from`, the id of the session it was copied from, and `at`, the `seq` of the last record copied |
 | `child_of` | The session is a delegated agent's; follows the header | `parent`, `op` |
 | `resumed` | The session is opened again | |
 | `repair` | A torn last line was cut off on opening | `dropped_bytes` |
@@ -95,7 +95,7 @@ A `compacted` record's summary stands in for every turn before `kept_from`. `/co
 | `approval_answered` | You answer it | `op`; `answer`: `yes`, `no` or `always`; `always` |
 | `tool_intent` | The call is about to run | `op`, `tool`, `args`, `sandbox` |
 | `tool_outcome` | The call ends | `op`, `status`, `reason`, `error`, `exit`, `duration_ms`, `result`, `edit` |
-| `delegated` | A `delegate` call started an agent in its own session | `op`, `child`, `agent`, `label`, such as `explorer-2`. An older build left out `label` for an agent its call waited for, and wrote `checkout`, with `path`, `branch` and `base`, for an agent in a checkout of its own |
+| `delegated` | A `delegate` call started an agent in its own session | `op`, `child`, `agent`, `label`, such as `explorer-2` |
 | `hook_ran` | One of your [hooks](../hooks/) ran | `op`, absent at a turn's end; `event`; `command`; `result`; `duration_ms` |
 
 A `tool_outcome`'s `status` is one of:
@@ -138,17 +138,8 @@ A `hook_ran` record's `result` is an object whose `result` field says what the h
 
 | Type | Written when | Fields |
 | --- | --- | --- |
-| `agent_report` | A background agent ended | `child`, `label`; `ending`: `finished`, `failed`, `stopped` or `interrupted`; `text`, its final message; from an older build, `files` it changed in its checkout |
+| `agent_report` | A background agent ended | `child`, `label`; `ending`: `finished`, `failed`, `stopped` or `interrupted`; `text`, its final message |
 | `background_command_ended` | A background command ended | `op`; `ending`: `exited`, `stopped` or `interrupted`; `exit`; `text` |
-
-An older build gave each agent that changed files a checkout of its own, and wrote four more records, which a session it recorded still holds:
-
-| Type | Written when | Fields |
-| --- | --- | --- |
-| `apply_started` | Applying an agent's work began | `child`, `label`, `files`, each with `op` and `path` |
-| `applied` | The work landed in full | `child`, `label`, `files` |
-| `apply_failed` | The apply failed and what it wrote was put back | `child`; `unrestored`, any files that couldn't be |
-| `discarded` | You discarded an agent's checkout | `child` |
 
 ### Goals
 
