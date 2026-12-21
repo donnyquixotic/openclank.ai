@@ -24,8 +24,8 @@ The endpoints `openclank setup` offers:
 | LM Studio | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional | – |
 | Ollama | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional | – |
 | A local server | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional | – |
-| Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required | – |
-| Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required | – |
+| Another OpenAI-compatible endpoint | OpenAI-compatible | You provide it | Required | – |
+| Another Anthropic-compatible endpoint | Anthropic Messages | You provide it | Required | – |
 
 ## Models
 

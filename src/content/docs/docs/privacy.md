@@ -44,7 +44,7 @@ The [phone remote](../remote/) is off until you turn it on. Besides the relay an
 
 - **`openclank relay`** is the relay itself, which you run on a server of your own or which a session starts on your computer for a tunnel. It makes no connection of its own, with one exception: `openclank relay --domain` contacts Let's Encrypt, the certificate authority, for its certificate, and Let's Encrypt connects back to the server to check the name.
 - **Your phone's browser** loads the page from that relay and connects only to it. The page loads nothing from anywhere else.
-- **Your phone browser's push service** gets nothing: this build sends no notifications to the phone.
+- **Your phone browser's push service** gets nothing: OpenClank sends no push notifications to the phone.
 - **A tunnel** in front of a relay on your computer, such as Tailscale or Cloudflare, is a program you run, and carries what the relay does.
 
 ## What your provider sees
