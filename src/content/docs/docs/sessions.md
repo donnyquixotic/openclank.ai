@@ -9,7 +9,11 @@ description: "The interactive session: the screen, search, keys, approvals, revi
 
 The session fills the terminal's screen. The conversation scrolls above the input, and below the input the status line shows the model, its effort level when it takes one, the mode, and what the session has cost so far. The first two lines name OpenClank with its version, and the folder. In the first session after you trust a folder with no `AGENTS.md`, a third says `No AGENTS.md here · /init drafts one`.
 
+The status line starts with what the session is doing: a still `○` while nothing runs, how long the turn has run and `esc to stop` while one does, or `needs you` while a question waits for you. It also shows a [goal's](#goals) time, as in `goal 2m 05s`, or `goal paused`; the [phone remote's](../remote/) state; how full the context is, as in `12% of context`; the Git branch; and `? for help` while nothing runs. The mode and what the session has used are always there; in a window too narrow for the rest, each other part shows only if it fits, the most important tried first.
+
 While a turn runs, a small `•` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `•`. A waiting `○` stays still. If a request fails and is about to be tried again, the status line says how long until the retry, and to check your network.
+
+Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LANG` that's set, the marks and separators are drawn in plain ASCII: `o` and `*` for the marks, ` | ` for ` · `, `...` for `…` and `>` for `❯`. A terminal on Windows is always taken as UTF-8.
 
 | Key or action | What it does |
 | --- | --- |
@@ -57,9 +61,11 @@ The current match is shown reversed and the others underlined. While search is o
 | Enter | Sends the input |
 | Alt+Enter, Ctrl+J, or a `\` at the end of a line | Starts a new line in the input |
 | Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project, earlier sessions included |
+| Up, while a message is queued | Takes the queued message back into the input |
 | Ctrl+R | Searches what you sent earlier in this project |
 | Tab | On a `/model` line, completes the model's name as far as the models agree, or lists the ones that match |
 | Esc | Stops the turn that's running, when the view is at the bottom |
+| Esc Esc | Clears the input, which stays in the history |
 | Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
@@ -67,6 +73,8 @@ The current match is shown reversed and the others underlined. While search is o
 | Ctrl+T | Opens `/tasks`, where Enter opens an agent's thread |
 | Ctrl+Z | Suspends to the shell on Linux and macOS, which then shows "OpenClank is suspended; `fg` brings it back."; `fg` brings the session back |
 | Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
+| `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
+| `?` | Lists the commands and keys, when the input is empty |
 
 Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts](../keys/) has every key on one page.
 
@@ -82,9 +90,9 @@ When something starts to need you, or a turn ends, while the terminal isn't in f
 
 ## Approvals
 
-When the model asks to do something that needs your answer, the question opens above the input with what would happen: the command, or the change as a diff. Answer `y` for yes or `n` for no, or move to a choice and press Enter.
+When the model asks to do something that needs your answer, the question opens above the input with what would happen: the command, or the change as a diff. Answer `y` for yes or `n` for no, or move to a choice and press Enter. Esc answers no too.
 
-Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; `/permissions` then lists the rule. For an MCP tool it reads "Yes, and don't ask again for this server's tools", with the rule in parentheses, and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `allow`, as the status line then shows; on Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
+Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; `/permissions` then lists the rule. For an MCP tool it reads "Yes, and don't ask again for this server's tools", with the rule in parentheses, and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `allow`, as the status line then shows; on Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. For a read outside the workspace it reads "Yes, and allow reads in this directory for the rest of this session", which lets the model read in the file's folder, and in the folders below it, without asking again; it saves no rule, and a session you continue later asks again, though a fork keeps it. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
 
 ## Output
 
@@ -125,9 +133,11 @@ For a model that reasons, `/effort` picks how hard it thinks in this session: th
 /goal all tests pass and cargo clippy is clean
 ```
 
-The condition starts the first turn. After each turn a judge, the session's model or the [`judge` role](../models/#roles), answers whether the conversation has met it; if not, its reason starts the next turn. The goal ends when the judge says it's met or impossible. It pauses, until your next message, when you stop a turn, when a request fails, when eight turns in a row call no tool, or when the session is opened again. Approvals and the mode stay as they are, so a goal in `ask` still stops at each question.
+The condition starts the first turn. After each turn a judge, the session's model or the [`judge` role](../models/#roles), answers whether the conversation has met it; if not, its reason starts the next turn. The goal ends when the judge says it's met or impossible. It pauses, until your next message, when you stop a turn, when a request fails, when eight turns in a row call no tool, or when the session is opened again. It pauses too when the judge's answer is unclear, when a `Stop` [hook](../hooks/) ends the turn, and when the conversation is too big for the `judge` role's model. Approvals and the mode stay as they are, so a goal in `ask` still stops at each question.
 
-`/goal` alone shows the goal and how many turns it has taken; `/goal clear` ends it.
+`/goal` alone shows the goal and how many turns it has taken; `/goal clear` ends it. Beside those, `/goal` alone says whether the goal is `running` or `paused` and for how long, and gives the judge's last reason as `last verdict: …`; with no goal it says `No goal is set: /goal <condition> sets one.`
+
+A condition holds at most 4,000 characters; a longer one is refused with "A goal is a condition of at most 4000 characters."
 
 ## Reviewing changes: /diff
 
@@ -136,6 +146,16 @@ The condition starts the first turn. After each turn a judge, the session's mode
 Up and Down move, Enter opens the file, and Esc closes the list. An open file shows its diff, or a new file's lines, up to 8 MB; Left and Right go to the file before or after it, and Esc goes back to the list. In the full-screen view the file takes the conversation's place and scrolls as the conversation does; in scrollback, Up, Down, PgUp and PgDn scroll it.
 
 `/diff` opens during a turn too, with "Reading changes…" while the changes are read; Esc stops the reading. An approval that arrives meanwhile comes first. Nothing `/diff` shows goes into the conversation, and the model never sees it. With nothing changed it says "No changes since the last commit.", and outside a Git repository "This folder isn't in a Git repository, so /diff has nothing to compare with."
+
+## Undoing a turn: /undo
+
+`/undo` puts back the files the last turn changed with its own edits and writes, as they were before the turn, and deletes the files the turn created. `/undo` again does the same for the turn before. It reads what the session kept, so it works in a session you continue and after a compaction too.
+
+- **What stays.** A command's or an agent's changes stay, except to a file the turn's own edits changed. When the turn ran commands or delegated, the line after the undo says so, as in "It also ran 2 commands. Changes they made to other files may remain; see /diff." Git restores those; [Agents](../agents/#in-your-folder) says what that means for an agent's work.
+- **When it asks.** If a file has changed since the turn ended, `/undo` first names each such file under "These files changed after it; those changes will be lost:" and asks "Undo it?", with "Yes, undo" and "No, cancel". Otherwise it acts at once and says what it did, as in `Undid turn 3 ("rename the flag"): restored 2 files, deleted 1.`
+- **When it can't.** While a turn runs it says "Stop the turn first (Ctrl+C), then /undo.", and with no turn left to undo, "Nothing to undo." A file that is now a link, or no longer a file, is left as it is and listed.
+
+The model is told of the undo with your next message. In a [fork](#forking-a-conversation), `/undo` reaches only the fork's own turns.
 
 ## A new conversation
 
@@ -193,7 +213,7 @@ In `/resume`, a fork is listed as `fork · ` and your first message since the fo
 
 ## Cost and context
 
-The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent. As the context fills, the conversation is compacted automatically into a summary sized to the model's window; `/compact` does it now. Text after it says what that summary keeps, as in `/compact keep the API decisions`; it applies to that one summary, and automatic compaction doesn't use it.
+The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent, by model when it used several, with its tokens and requests. As the context fills, the conversation is compacted automatically into a summary sized to the model's window; `/compact` does it now. Text after it says what that summary keeps, as in `/compact keep the API decisions`; it applies to that one summary, and automatic compaction doesn't use it.
 
 [Costs](../costs/) says how the figure is counted and how to keep it down.
 

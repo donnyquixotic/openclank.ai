@@ -10,7 +10,7 @@ OpenClank itself is free. What a session costs is what your endpoint charges for
 | Where | Shows |
 | --- | --- |
 | The status line | What the session has spent so far, and how full the model's context is. The Usage setting, `usage` in [`config.toml`](../configuration/) or Usage in `/config`, picks what it shows of the session's use: `cost`, the default, `tokens`, or `both` |
-| `/cost` | What the session has spent |
+| `/cost` | What the session has spent; under the total, a row for each model with its amount and its requests, when the session used more than one; then the tokens, in, out, read from the cache and written to it, and the number of requests |
 | `/model` | Each model you can switch to, with its prices per million tokens, in and out, and its context |
 | [Output](../sessions/#output) set to `verbose` | Each request's tokens and cost |
 

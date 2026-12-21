@@ -97,6 +97,7 @@ fetch = ["docs.example.com"]
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
 - `fetch` lists hosts `web_fetch` reaches without asking. `"*"` lets auto fetch any site without asking; other modes still ask.
 - "Yes, and don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. The choice names the rule it saves, unless the rule is the command shown. `/permissions`' Rules tab lists it with the file it's in; edit that file to change or remove it.
+- The two other lasting answers, for edits and for reads outside the workspace, last for the session and save no rule; [Approvals](../sessions/#approvals) describes them.
 - While a rules file can't be read, every command asks, and the session says which file and why.
 
 ## What a repository can set
@@ -114,7 +115,11 @@ exclude = ["fixtures/keys/"]
 
 ## Trusting a folder
 
-The first time you start `openclank` in a folder, it asks on a screen of its own whether you trust it: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. When the [sandbox](../sandbox/) can't be used there, one row under the question says why, how to fix it, and the two ways to run auto without it; with `--no-sandbox` it reads `Sandbox off, as --no-sandbox asked`. Choose "Trust and continue", or "No, exit". The answer is remembered, and nothing of the question is left on the screen.
+The first time you start `openclank` in a folder, it asks on a screen of its own whether you trust it: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. When the [sandbox](../sandbox/) can't be used there, one row under the question says why, how to fix it, and the two ways to run auto without it; with `--no-sandbox` it reads `Sandbox off, as --no-sandbox asked`. Choose "Trust and continue", or "No, exit". The answer is remembered, and nothing of the question is left on the screen. [Keyboard shortcuts](../keys/#on-the-trust-question) lists the question's keys.
+
+The question is about the project: inside a Git repository it asks about, and remembers, the repository's top folder, whichever of its folders you start in; outside one, the folder you start in.
+
+No command takes the answer back. To take it back by hand, delete the folder's path from the list in `trusted-folders.json`, in the [data folder](../configuration/#environment-variables), and leave the rest valid JSON; `openclank` then asks again there.
 
 ## Autonomy switches
 

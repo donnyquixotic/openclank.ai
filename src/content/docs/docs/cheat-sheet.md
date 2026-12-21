@@ -27,12 +27,13 @@ More in the [CLI reference](../cli/).
 | --- | --- |
 | `/help` | Lists the commands and keys |
 | `/plan <task>` | Explores in read mode and proposes a plan |
-| `/goal <condition>` | Keeps working until the condition is met |
-| `/test` | Runs the tests and explains any failure |
-| `/review` | Has the reviewer agent review the current changes |
+| `/goal [condition]` | Keeps working until the condition is met |
+| `/init [text]` | Has the model draft an `AGENTS.md` for the project |
+| `/test [text]` | Runs the tests and explains any failure |
+| `/review [text]` | Has the reviewer agent review the current changes |
 | `/fix [text]` | Fixes what you name, or the last review's findings |
-| `/commit` | Commits in the repository's own style |
-| `/pr` | Pushes the branch and opens a pull request |
+| `/commit [text]` | Commits in the repository's own style |
+| `/pr [text]` | Pushes the branch and opens a pull request |
 | `/diff` | Lists the changed files; Enter reads one |
 | `/undo` | Puts back the files the last turn changed |
 | `/tasks` | What needs you, the background agents and commands, the todo list |
@@ -41,15 +42,16 @@ More in the [CLI reference](../cli/).
 | `/effort` | Picks how hard the model reasons |
 | `/permissions [mode]` | Picks a mode and shows the rules, or switches to the mode named |
 | `/config` | Opens your settings and the session's status |
-| `/mcp [add\|remove]` | Lists your MCP servers and whether they started; adds or removes one |
+| `/mcp [add\|remove\|context7]` | Lists your MCP servers and whether they started; adds or removes one |
 | `/theme` | Picks the colors |
 | `/cost` | What this session has spent |
-| `/compact` | Frees context |
+| `/compact [focus]` | Frees context |
 | `/clear` | Starts a new conversation |
-| `/resume` | Opens another of this folder's sessions; typing narrows the list |
+| `/resume [number]` | Opens another of this folder's sessions; typing narrows the list |
 | `/fork` | Continues in a copy of the conversation |
 | `/find <words>` | Searches the screen |
-| `/remote` | Uses this session from your phone |
+| `/remote [line]` | Uses this session from your phone |
+| `/<skill> [text]` | Runs one of your skills with your text |
 | `/exit`, `/quit` | Quits |
 
 More in [Commands](../commands/).
@@ -68,6 +70,7 @@ More in [Commands](../commands/).
 | Ctrl+R | Searches what you sent earlier |
 | Shift+Tab | Switches the mode: ask, allow, read, auto; never auto without the sandbox |
 | `y`, `a` and `n` | Answer an approval: yes, yes and don't ask again, no |
+| Esc, on an approval | Answers no |
 | Drag, right-click | Copy a selection, paste |
 
 More in [Keyboard shortcuts](../keys/).
