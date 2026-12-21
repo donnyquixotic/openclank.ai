@@ -49,7 +49,7 @@ note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 | --- | --- | --- |
 | Linux | bubblewrap, with a seccomp filter | bubblewrap from your distribution, for example `sudo apt install bubblewrap`, and a system that lets it [create a user namespace](#the-system-stops-bubblewrap-creating-a-user-namespace) |
 | macOS | Seatbelt | Nothing: it's part of the system |
-| Windows | Microsoft Execution Containers, a process container for each command | Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later |
+| Windows | Microsoft Execution Containers, a process container for each command | A recent Windows 11; [Platform support](../platforms/#windows) has the builds |
 
 ## If the sandbox is unavailable
 
