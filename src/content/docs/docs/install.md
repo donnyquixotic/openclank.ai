@@ -42,11 +42,13 @@ In PowerShell:
 irm https://openclank.ai/install.ps1 | iex
 ```
 
-The script does the same five things, and puts `openclank.exe` in `~\.local\bin`. If that folder isn't on your `PATH`, it prints the line that adds it for your user; open a new terminal afterwards.
-
-Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. No release is out yet, and Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
+The script does the same five things, and puts `openclank.exe` in `%USERPROFILE%\.local\bin`. If that folder isn't on your `PATH`, it prints the line that adds it for your user; open a new terminal afterwards.
 
 Auto mode's sandbox needs a recent Windows 11; [Platform support](../platforms/#windows) has the builds.
+
+## Signed releases
+
+Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. No release is out yet, and Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
 
 ## Install options
 
