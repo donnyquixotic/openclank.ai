@@ -36,7 +36,18 @@ Setup shows the address in its question, as in `Base URL [http://127.0.0.1:11434
 
 ## Give a model its limits and a price
 
-Setup writes a catalog entry for the model you name. A local model you add by hand isn't in the catalog, so it [starts with assumed limits](../models/#the-catalog), a context of 32,768 tokens among them, which may not be what your server gives it. Its turns cost nothing, so the status line shows its tokens. To give it its real limits, add a `[[models]]` entry to `config.toml` with the `context` and `max_output` your server gives it. [The catalog](../models/#the-catalog) in Models has an example entry for a local model, with prices of zero, and says what each key does.
+Setup writes a catalog entry for the model you name. A local model you add by hand isn't in the catalog, so it [starts with assumed limits](../models/#the-catalog), a context of 32,768 tokens among them, which may not be what your server gives it. Its turns cost nothing, so the status line shows its tokens. To give it its real limits, add an entry to `config.toml` that names the endpoint and the model:
+
+```toml
+[[models]]
+endpoint = "local"
+model = "qwen3-coder"
+context = 131072
+max_output = 32768
+prices = { input = "0", output = "0" }
+```
+
+[The catalog](../models/#the-catalog) in Models says what each key does and lists the other keys.
 
 ## Use a local model for agents
 
