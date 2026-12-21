@@ -22,6 +22,7 @@ Four actors matter:
 
 - **One policy for every call.** The [permission modes](../permissions/) and your rules decide what the model may do. Every tool call passes through the same policy, and nothing in a repository, a skill or an instruction file can widen it.
 - **A sandbox in auto mode.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and the session's temporary folder, `.git` and the project's configuration are read-only, and there's no network unless you turn it on in your own configuration. Without a working sandbox, auto mode refuses to start unless you turn the sandbox off, with `--no-sandbox` or `/permissions auto --no-sandbox`; the session then shows that it's off.
+- **No new repository at the top of your folder.** A repository's configuration and hooks run programs when Git is next used there, outside the sandbox. Where the folder you start in has no repository of its own, auto keeps an empty, read-only `.git` folder in it, so a sandboxed command can't make a repository there. [Auto mode where the folder has no repository](#auto-mode-where-the-folder-has-no-repository) says how, and where it stops.
 - **What leaves the sandbox runs as you.** That's what you approve on a prompt, and what your own rules allow outside it, such as the Git commands of an [autonomy switch](../permissions/#autonomy-switches).
 - **Secret files stay out.** The file tools leave out files named by the secret patterns. The keys OpenClank holds are kept out of every command's environment, sent only to their own endpoints, and replaced by a marker in session records, the prompt history, on screen, in `exec` output and in requests.
 - **Extensions from your own configuration only.** [MCP servers](../mcp/) and [hooks](../hooks/) come from your configuration, never a repository's. Each MCP tool call asks unless an allow rule names it, and a hook can refuse a call but never allow one. Both run as you, outside the sandbox.
@@ -35,6 +36,27 @@ Four actors matter:
 - **A secret the model was allowed to read.** If the model writes one into a file you then commit, reviewing the diff is the control.
 - **What your MCP servers and hooks do.** They're programs you chose, running as you; check what one sends before you add it.
 - **What your credentials can reach.** A command you allow runs with your credentials, so it can change whatever they reach on a remote service: a repository, a cloud account, a deployed system. OpenClank protects your folder and your computer, not those. Limit what the credentials themselves can do.
+
+## Auto mode where the folder has no repository
+
+This applies where the folder you start in holds no repository itself: a plain folder, or a subfolder of a repository. A folder holds a repository when it has a `.git` file, as a worktree has, or a `.git` folder with a `HEAD` in it. In a repository's top folder or a worktree, nothing here changes.
+
+**An empty `.git` folder.** When auto starts with the sandbox, as a session starts in auto or when you switch to it, OpenClank makes an empty `.git` folder in the folder you start in. The sandbox keeps it read-only, as it keeps any `.git` there, so a sandboxed command can't fill it, remove it, rename it or put anything in its place. This is the same on Linux, macOS and Windows. Git takes an empty `.git` for no repository: in a repository's subfolder, Git still finds the repository above. The folder stays until the session ends, even after you leave auto mode, and is then removed if it's still empty. When several sessions on the same folder have started auto, the last one to end removes it. An empty `.git` folder that was there before is treated the same, and removed too. With `--no-sandbox`, none is made.
+
+**One Git setting.** A sandboxed command can still write a repository's own files, such as `HEAD` and `config`, straight into the folder, and Git would open that as a bare repository. So in these folders, in every mode, what OpenClank starts gets the Git setting `safe.bareRepository=explicit`: the model's commands inside and outside the sandbox, your `!` commands, hooks, and MCP servers that run as programs. With it, Git opens a bare repository only where `--git-dir` or `GIT_DIR` names it. The setting is passed in the environment, as `GIT_CONFIG_COUNT` with a `GIT_CONFIG_KEY_` and a `GIT_CONFIG_VALUE_` variable, after any settings you pass that way yourself. It wins over those and over your Git configuration files; a `-c safe.bareRepository=all` on a `git` command line wins over it. Whether the folder has a repository of its own is decided once, when the session starts. The Git that OpenClank runs itself for `/diff` has the setting in every folder.
+
+What this doesn't cover:
+
+- **Any other `.git` below the top.** Only the `.git` at the top of the folder you start in is protected, in a repository too. A sandboxed command can still make or change a nested repository, a submodule's `.git` file, or a `.git` file in a subfolder that points back at repository files it wrote elsewhere in the folder. Git run in such a subfolder outside the sandbox uses that configuration.
+- **Git you run yourself.** Git, or a tool that uses it, run outside OpenClank in a folder a sandboxed command wrote to gets no setting from OpenClank, and after the session there is no empty `.git` either. Setting `safe.bareRepository` to `explicit` in your own Git configuration covers the bare layout there.
+- **Git older than 2.38.** `safe.bareRepository` came with Git 2.38. An older Git ignores the setting without a message, so there the empty `.git` folder is the only protection.
+
+What you may notice:
+
+- **In a bare repository**, a Git command OpenClank starts in these folders needs `--git-dir` or `GIT_DIR`. Without one it fails with `fatal: cannot use bare repository`.
+- **`rg` in a repository's subfolder** doesn't apply the `.gitignore` files above the subfolder while the empty `.git` is there; `rg --no-require-git` does. Git itself and OpenClank's own search tools still apply them.
+- **An empty `.git` left behind.** A session that is killed can't remove it, and neither can one that couldn't write OpenClank's data folder. It's harmless, and you can delete it. The next session there that starts auto with the sandbox removes it as it ends.
+- **Auto refuses when it can't make the folder.** If the empty `.git` can't be made for a reason a command could undo, such as a folder you can't write to, auto doesn't start and no sandboxed command runs: ``The sandbox can't make an empty `<folder>/.git`, which keeps commands from making a repository there (<reason>). Make the folder writable for you, or use another mode.`` On a read-only filesystem, where a command couldn't make one either, commands run without it.
 
 ## The phone remote
 
