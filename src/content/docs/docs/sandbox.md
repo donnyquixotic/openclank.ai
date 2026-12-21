@@ -33,7 +33,7 @@ network = true
 
 With the network on, sandboxed commands share your network and can reach servers. With it off, a server one command starts can't be reached from the next command or from your browser; the model starts such a server outside the sandbox, which asks. Your home folder stays read-only, so a package manager that writes a cache there, as `cargo` and `npm` do, still fails inside the sandbox; fetch dependencies with a command run outside it, which asks. A repository's configuration can't turn the network on. You can also turn it on or off for the running session in `/config`; the change applies from the next sandboxed command. The status line shows `auto (network)` while it's on.
 
-## Without a sandbox
+## When auto checks the sandbox
 
 A session started in another mode doesn't look for the sandbox: Sandbox in the Status tab of `/config` says `checked when you switch to auto`. Switching to auto, with `/permissions auto`, in the `/permissions` panel, with Shift+Tab or in `/config`, first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready` (Shift+Tab's switch leaves nothing), and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why; from then on the panel shows auto as unavailable and Shift+Tab passes over it. Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
 
@@ -42,6 +42,8 @@ A session started in another mode doesn't look for the sandbox: Sandbox in the S
 ```text
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ```
+
+## What each platform needs
 
 | Platform | The sandbox | What it needs |
 | --- | --- | --- |
