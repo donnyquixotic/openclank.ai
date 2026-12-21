@@ -74,8 +74,8 @@ With `--stream`, lines that aren't records come between them. Each has a `type` 
 | `reasoning_delta` | `op`, `attempt`, `text` | A piece of the reasoning summary as it arrives |
 | `meter` | `cost_usd`: `usd` and `unpriced`, as in a [`turn_finished` record](../session-records/#turns-and-requests) | The session's spending so far |
 | `context` | `tokens`, `window` | How full the model's context window is: the tokens the last completed request held, and the window's size |
-| `change` | `op`, `display` | What an edit or a command that runs without asking is about to do |
-| `command_output` | `op`, `text` | What a background command has printed since the last such line |
+| `change` | `op`, `display` | What an edit or a command that runs without asking is about to do; `op` is the call's |
+| `command_output` | `op`, `text` | What a background command has printed since the last such line; `op` is the call's |
 | `retrying` | `delay_ms` | A failed request is tried again after this many milliseconds |
 
 For example:
