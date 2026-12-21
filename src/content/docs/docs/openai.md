@@ -3,11 +3,11 @@ title: "OpenAI"
 description: "Use OpenAI's API with OpenClank: the endpoint, the key and how models are named."
 ---
 
-OpenClank talks to OpenAI over its Responses API, which OpenAI's current models need in order to call tools.
+This page shows how to set up OpenAI's API as an endpoint and how to name its models. OpenClank talks to OpenAI over its Responses API, which OpenAI's current models need to call tools.
 
 ## Set it up
 
-Run `openclank setup`, choose OpenAI, and paste your key or give `$OPENAI_API_KEY`. Or add the endpoint yourself:
+Run `openclank setup`, choose OpenAI, and paste your key, or type `$OPENAI_API_KEY` to use that environment variable. Or add the endpoint yourself:
 
 ```toml
 # ~/.config/openclank/config.toml
@@ -23,12 +23,12 @@ key = { env = "OPENAI_API_KEY" }
 | Address | `https://api.openai.com/v1` |
 | Key | Required; `OPENAI_API_KEY` is the usual variable |
 
-Reasoning summaries are asked for by default, and shown with Output set to `verbose`. If OpenAI hasn't verified your organization for them, add `reasoning_summaries = false` to the endpoint to stop asking.
+OpenClank asks for reasoning summaries by default, and shows them when [Output](../sessions/#output) is set to `verbose`. If OpenAI hasn't verified your organization for them, add `reasoning_summaries = false` to the endpoint to stop asking.
 
-An `openai` endpoint written earlier with `protocol = "openai_compatible"` keeps using chat completions, where OpenAI's current models don't call tools, until you change that line or run setup again and choose OpenAI.
+An `openai` endpoint with `protocol = "openai_compatible"` uses chat completions, where OpenAI's current models don't call tools. To use the Responses API, change that line to `protocol = "openai_responses"`, or run setup again and choose OpenAI.
 
-## Naming a model
+## Name a model
 
-Your endpoint's name, then the model's name at OpenAI: `openai/<model>`. `/models` in a session lists the ones you can switch to, and the [model catalog](../model-catalog/#openai) lists the ones OpenClank ships prices and limits for.
+Name a model with your endpoint's name, then the model's name at OpenAI: `openai/<model>`. In a session, `/model` lists the models you can switch to, each with its prices and context, and the [model catalog](../model-catalog/#openai) lists the models OpenClank ships prices and limits for.
 
 See [Models](../models/) for choosing a model per run, effort and roles.

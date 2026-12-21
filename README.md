@@ -30,7 +30,7 @@ npm run preview  # serves dist/
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
 
-`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
+`node scripts/check-pages.ts` checks every page's front matter, every link between pages, the sidebar, and that the table of setup's choices in Models agrees with the generated one in the model catalog, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
 
 ## Recordings
 
@@ -38,7 +38,7 @@ A recording of the terminal is a `figure` with the class `recording`, in a page'
 
 ```html
 <figure class="recording">
-  <video controls preload="none" width="1600" height="900" poster="/recordings/name.png">
+  <video controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
     <source src="/recordings/name.webm" type="video/webm">
     <source src="/recordings/name.mp4" type="video/mp4">
   </video>
@@ -46,7 +46,7 @@ A recording of the terminal is a `figure` with the class `recording`, in a page'
 </figure>
 ```
 
-The files go in `public/recordings/`: the poster, a WebM and an MP4 for browsers that don't play WebM. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with an `img`, which has its own `alt`, in the video's place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
+The files go in `public/recordings/`: the poster, a WebM and an MP4 for browsers that don't play WebM. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with an `img`, which has its own `alt`, in the video's place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file. [`recordings/`](recordings/README.md) makes them.
 
 ## What is still to come
 
@@ -67,6 +67,8 @@ Five files come from the source repository and are never edited by hand:
 | `public/install.ps1` | The source's `install.ps1` |
 
 To write them again, run the Reference workflow with a branch, tag or commit of the source repository, from the Actions tab or with `gh workflow run reference.yml -f ref=v1.0.0`. The workflow builds `openclank` at that ref, writes the files, pushes the result to the `docs/reference` branch, opens the pull request that brings it to `main` if none is open, and starts Checks on the branch. A page that differs only in the revision it names is left as it is, so a run that finds nothing new pushes nothing.
+
+The workflow does not check the pages itself; Checks does, on the pull request. When the source has added or changed an endpoint, the pull request fails `pages` with a message that names the row and the column of the table of setup's choices in `src/content/docs/docs/models.md` that no longer agree with the new model catalog. Edit that table on the `docs/reference` branch. Running the workflow again replaces the branch, so make the edit after the last run.
 
 The source's release workflow can start it with that same command as its last step, given a token that may run this repository's workflows.
 
@@ -103,13 +105,14 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 | `src/routeData.ts` | Gives each page the sidebar of its own section |
 | `src/lib/pages.ts` | The pages as Markdown, for `llms.txt` and each page's Markdown copy |
 | `src/content.config.ts` | The content collection the pages are read from |
-| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone, the header's icons, and a page's title with its "Copy page" button |
+| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet (on the landing page and the 404 page, which have no sidebar beside them, that is their menu on a phone), the header's icons, and a page's title with its "Copy page" button |
 | `src/site.ts` | The site's address and description, and the picture a shared link shows |
-| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, and how a recording looks |
+| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, how a recording looks, how tables and code blocks fit a narrow screen, and the full width of the landing page and the 404 page |
 | `src/styles/code-themes.ts` | The colours of code blocks in each theme |
 | `astro.config.ts` | The site's settings and the locales |
 | `public/` | Files served as they are, and `_headers`, the headers Cloudflare sends with them |
 | `scripts/` | The programs that write the generated pages, the page checker, the announcer, and `social-card.ts`, which draws `public/og.png` |
+| `recordings/` | The kit that films the recordings in `public/recordings/`: the tapes, a stand-in model and the sample project; its README says how to retake them |
 | `announcements/` | The text of a release's announcement, for a release that has one |
 | `.github/workflows/checks.yml` | The checks every pull request has to pass |
 | `.github/workflows/reference.yml` | The workflow that writes the generated pages |
@@ -131,6 +134,8 @@ Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx w
 - `public/robots.txt`: replace the two lines that keep the site out of search, as the file says.
 - `src/components/SocialIcons.astro`: set `repositoryIsPublic` to `true`, so the GitHub icon links to the repository.
 - Delete the `SOURCE_REPO_TOKEN` secret.
+- Change the statements that say OpenClank isn't released or that its repository isn't public. `grep -rn "pre-release\|isn't released\|coming in December\|No release is out\|becomes public\|Once the repository is public\|until v1.0.0 ships" src/content/docs src/pages` finds them all: in `faq.md`, `index.md`, `install.md`, `platforms.md`, `quickstart.md`, `security.md` and `troubleshooting.md` under `src/content/docs/docs/`, and in `src/pages/index.astro`. `src/content/docs/changelog.md` says so too, and the Reference workflow writes it again from the release.
+- `src/content/docs/docs/troubleshooting.md`, under "Reporting a problem", and `src/content/docs/docs/faq.md`, under "Where do I report a bug?", name the repository's issues without a link while it is private. In both, link "its issues on GitHub" to `https://github.com/donnyquixotic/openclank/issues`, and reword the sentences that start "Once the repository is public" and "Until then" for a repository that is public.
 - `public/_headers`: once the browser's console reports no breach of the content security policy, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`.
 
 ## License

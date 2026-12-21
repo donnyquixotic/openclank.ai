@@ -14,6 +14,10 @@ export default defineConfig({
   // Pages link to each other as `../page/`, which resolves only when every
   // page's address ends in a slash.
   trailingSlash: 'always',
+  // The Auto mode page's former address.
+  redirects: {
+    '/docs/full-auto/': '/docs/auto/',
+  },
   integrations: [
     starlight({
       title: 'OpenClank',

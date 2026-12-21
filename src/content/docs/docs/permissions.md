@@ -3,46 +3,72 @@ title: "Permissions"
 description: "The four permission modes, what always asks, what never runs, and your own rules."
 ---
 
-What the model may do without asking is decided by the session's mode, your rules and a few built-in lists. The rules live outside the repository, and a repository can only make them stricter.
+The session's mode, your rules and a few built-in lists decide what the model may do without asking. Your rules live outside the repository, and a repository can only make them stricter.
 
 ## Modes
 
 | Mode | Edits | Commands |
 | --- | --- | --- |
-| `read-only` | None: the edit tools aren't offered | Built-in read-only commands run; anything else asks, with no "don't ask again" |
+| `read` | None: the edit tools aren't offered | Built-in read-only commands run; anything else asks, with no `Yes, and don't ask again` choice |
 | `ask`, the default | Ask | Built-in read-only commands and your allow rules run; anything else asks |
-| `auto-edit` | Made without asking, inside the workspace | As in `ask`, plus `mkdir`, `touch`, `cp` and `mv` on plain paths inside the workspace, and `rm` of files this session created; on Linux and macOS |
-| `full-auto` | Made without asking, inside the workspace | Run inside the [sandbox](../sandbox/) without asking |
+| `allow` | Made without asking, inside the workspace | As in `ask`. On Linux and macOS, also `mkdir`, `touch`, `cp` and `mv` on plain paths inside the workspace, and `rm` of files this session created |
+| `auto` | Made without asking, inside the workspace | Run inside the [sandbox](../sandbox/) without asking |
 
-Choose the mode with `--mode`, with `mode` in your configuration, or during a session with `/permissions <mode>` or in `/config`. A change leaves one line in the conversation, such as `Mode: auto-edit`. A switch to full-auto leaves `Mode: full-auto · sandbox ready`, since it checks the [sandbox](../sandbox/#without-a-sandbox) first; one refused shows only why. `/plan` switches to read-only until you accept its plan.
+Choose the mode with `--mode`, with `mode` in your configuration, or during a session: in the [`/permissions` panel](#the-permissions-panel), with `/permissions <mode>`, or in `/config`. A change leaves one line in the session, such as `Mode: allow`. A switch to auto mode [first checks the sandbox](../sandbox/#when-auto-checks-the-sandbox). When the sandbox works, the switch leaves `Mode: auto`, then `● sandbox  ready`. When the switch is refused, the session shows only why, and the mode stays. `/plan` switches to read mode until you accept its plan.
+
+Shift+Tab switches to the next mode in turn: ask, allow, read, then auto, then ask again. It changes the status line and leaves no line in the session. It never turns the sandbox off: in a session running without the sandbox, or once a switch to auto mode was refused, read mode goes to ask mode. If a press finds the sandbox unavailable, the session shows why once and the mode stays as it is.
+
+### Auto without the sandbox
+
+Auto mode normally runs commands in the [sandbox](../sandbox/). Without it, commands run as you, without asking. That happens only when you ask for it:
+
+- When you start `openclank`, with `--no-sandbox`, for the whole session.
+- During a session, by typing `/permissions auto --no-sandbox`, or picking `auto (no sandbox)` in the panel, from the terminal or a [paired phone](../remote/).
+
+Switching in a session turns the sandbox off for the rest of that session; you can't turn it back on. The choice is never saved: a session you resume or fork starts as the command that started it says, and `/clear`, `/resume` and `/fork` don't carry auto without the sandbox into the next session unless you started with `--no-sandbox`. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, so auto mode stays there, with the sandbox still off. Shift+Tab, a hook, a skill and the model can't turn the sandbox off, and [`openclank exec`](../headless/) turns it off only with the `--no-sandbox` flag. Everything under [What always asks](#what-always-asks) and [What never runs](#what-never-runs) still applies. The status line shows `auto (no sandbox)` while it's off, and the switch leaves `The sandbox is off: commands run as you, without asking.`
 
 ## The /permissions panel
 
-`/permissions` alone opens a panel headed `Permissions  in full at https://openclank.ai/docs/permissions`, this page. It shows:
+`/permissions` alone opens a panel with two tabs, Modes and Rules. Tab, Shift+Tab or the left and right arrows switch between them, Enter picks, and Esc closes the panel, leaving nothing in the session. Each tab starts with a link to this page.
 
-- **Mode,** the mode in force, then `switch with /permissions read-only, ask, auto-edit or full-auto`.
-- **Rules,** every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A problem reading a rules file follows, marked `!`.
-- **Autonomy,** `off by default; turning one off removes its rules, yours too`: each of the three [switches](#autonomy-switches), `on` or `off`, with the rules it adds and a line of what it risks.
+The **Modes** tab says what no mode changes, then lists the modes:
 
-Under the panel is a list: `Keep as it is`, which is selected first, so Enter at once changes nothing, then `Turn on:` or `Turn off:` and each switch's name. The panel shows only while that list is open, and closing it with Esc leaves nothing in the conversation. Turning a switch leaves one line, such as `Turned on: Git without asking` or `Turned off: Git without asking`. Where OpenClank has no configuration directory to keep the switches in, the panel has no Autonomy and no list, and Esc closes it.
+```text
+Every mode asks before a push, an unlisted site, an MCP tool without a rule and
+a file outside the workspace. Deny rules always refuse.
+    read   Refuses edits; read-only commands run, others ask
+❯ ● ask    Asks before each edit and each command that isn't read-only
+    allow  Edits the workspace without asking; most commands still ask
+    auto   Edits and runs commands in the sandbox unasked; asks to leave it
+    auto (no sandbox)  Edits the workspace and runs commands as you, unasked
+```
+
+The cursor starts on the mode in force, marked `●`, so pressing Enter right away changes nothing. Picking a mode does what `/permissions <mode>` does. Once a switch to auto has been refused, its row shows why, dimmed, and the cursor passes over it; `auto (no sandbox)` can still be picked, and the Status tab of `/config` gives the whole reason. A later switch to auto that works makes the row available again. In a session running without the sandbox, the list has four rows, and auto's reads `Edits the workspace and runs commands as you, unasked`.
+
+The **Rules** tab shows:
+
+- **Rules.** Every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A problem reading a rules file follows, marked `!`.
+- **Autonomy.** Its heading adds `off by default; turning one off removes its rules, yours too`. Under it is each of the three [switches](#autonomy-switches), `on` or `off`, with the rules it adds and a line of what it risks.
+
+Under them is a list: `Keep as it is`, which is selected first, so pressing Enter right away changes nothing, then `Turn on:` or `Turn off:` and each switch's name. Turning a switch on or off leaves one line, such as `Turned on: Git without asking` or `Turned off: Git without asking`. If OpenClank has no configuration folder to keep the switches in, the tab has no Autonomy and no list.
 
 ## What always asks
 
 In every mode:
 
-- an edit, a read or a write outside the workspace;
-- a write to a protected path: `.git`, any `.openclank/config.toml`, or OpenClank's own directories;
-- a command that names a secret file, such as `.env` or a private key;
-- `git push`, unless a rule of yours allows it, force pushes included;
-- `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't;
-- a `git` command with an option that names a program for Git to run, whatever your rules allow: a global option other than `-C` and a few harmless ones, a `<transport>::` address, `--upload-pack` or `-u`, `--receive-pack` or `--exec`, or `-s` or `--strategy`;
-- a command OpenClank can't read into its parts, such as one using shell syntax it doesn't follow;
-- a call to an [MCP server's](../mcp/) tool, unless an allow rule names it;
+- An edit, a read or a write outside the workspace.
+- A write to a protected path: `.git`, any `.openclank/config.toml`, or OpenClank's own folders.
+- A command that names a secret file, such as `.env` or a private key.
+- `git push`, unless a rule of yours allows it, force pushes included.
+- `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't.
+- A `git` command with an option that names a program for Git to run, whatever your rules allow: a global option other than `-C` and a few harmless ones, a `<transport>::` address, `--upload-pack` or `-u`, `--receive-pack` or `--exec`, or `-s` or `--strategy`.
+- A command OpenClank can't parse, such as one that uses shell syntax it doesn't support.
+- A call to an [MCP server's](../mcp/) tool, unless an allow rule names it; in read mode it asks even then.
 - `web_fetch` of a host outside the documentation sites it reads freely, unless you've allowed the host.
 
 ## What never runs
 
-A built-in deny list that no rule lifts: `rm -rf` of `/` or `~`, `mkfs` and `dd` onto a device.
+A built-in deny list refuses these commands, and no rule lifts it: `rm -rf` of `/` or `~`, `mkfs`, and `dd` onto a device.
 
 A force push isn't on it. It's a push like any other: it asks unless the [push switch](#autonomy-switches) or a rule of yours allows it, and then it runs. To keep a branch's history from being rewritten, protect the branch in your Git host's settings.
 
@@ -69,8 +95,9 @@ fetch = ["docs.example.com"]
 ```
 
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
-- `fetch` lists hosts `web_fetch` reaches without asking. `"*"` lets full-auto fetch any site without asking; other modes still ask.
-- "Yes, and don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. The choice names the rule it saves. `/permissions` lists it with the file it's in; edit that file to change or remove it.
+- `fetch` lists the hosts `web_fetch` reaches without asking. `"*"` lets auto mode fetch from any host without asking; the other modes still ask.
+- `Yes, and don't ask again` on a prompt saves an allow rule for that project only, in OpenClank's data folder, never in the repository. The choice names the rule it saves, unless the rule is the command shown. The Rules tab of `/permissions` lists it with the file it's in; edit that file to change or remove it.
+- The two other lasting answers, for edits and for reads outside the workspace, last for the session and save no rule; [Approvals](../sessions/#approvals) describes them.
 - While a rules file can't be read, every command asks, and the session says which file and why.
 
 ## What a repository can set
@@ -84,20 +111,24 @@ deny = ["terraform apply"]
 exclude = ["fixtures/keys/"]
 ```
 
-`exclude` patterns read as `.gitignore` lines, relative to the folder holding that `.openclank`, and add to the built-in secret names; the file tools then treat those files as secret. Any other key in this file is refused, with the reason shown.
+`exclude` patterns use `.gitignore` syntax, relative to the folder that holds that `.openclank`, and add to the built-in secret names; the file tools then treat those files as secret. Any other key in this file is refused, with the reason shown.
 
 ## Trusting a folder
 
-The first time you start `openclank` in a folder, it asks on a screen of its own whether you trust it: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. Choose "Trust and continue", or "No, exit". The answer is remembered, and nothing of the question is left on the screen.
+The first time you start `openclank` in a folder, a screen of its own asks whether you trust the folder: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. When the [sandbox](../sandbox/) can't be used there, one row under the question says why, how to fix it, and the two ways to run auto without it; with `--no-sandbox` it reads `Sandbox off, as --no-sandbox asked`. Choose `Trust and continue` or `No, exit`. The answer is remembered, and nothing of the question is left on the screen. [Keyboard shortcuts](../keys/#on-the-trust-question) lists the question's keys.
+
+The question is about the project: inside a Git repository it asks about, and remembers, the repository's top folder, whichever of its folders you start in; outside one, the folder you start in.
+
+No command takes the answer back. To take it back by hand, delete the folder's path from the list in `trusted-folders.json`, in the [data folder](../configuration/#environment-variables), and leave the rest valid JSON; `openclank` then asks again there.
 
 ## Autonomy switches
 
-For full-auto left to run on its own, `/permissions` lists three switches under "Autonomy", all off by default, and offers to turn each on or off. A switch is nothing but ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those, even one you'd written yourself before. The [panel](#the-permissions-panel) shows each switch with the rules it adds and a line of what it risks; the table says it in full. A repository can't turn one on.
+For auto mode left to run on its own, the Rules tab of `/permissions` lists three switches under `Autonomy`, all off by default, and offers to turn each on or off. A switch is only a set of ordinary rules: turning it on adds them to your own `~/.config/openclank/rules.toml`, for every project, and turning it off takes out exactly those, even one you'd written yourself before. The [Rules tab](#the-permissions-panel) shows each switch with the rules it adds and a line of what it risks; the table below gives the risk in full. A repository can't turn one on.
 
 | Switch | Adds | What it risks |
 | --- | --- | --- |
 | Git without asking | `allow` for `git add`, `git commit`, `git merge`, `git switch`, `git checkout`, `git branch`, `git stash`, `git fetch` and `git pull` | A convenience, not a boundary. These run outside the sandbox as your own user account, with the repository's Git hooks: a sandboxed command can plant a hook in the project, or a nested repository whose hooks a later fetch or pull runs. Fetch and pull reach any address, not only `origin`. `git remote` and `git config` still ask, so `origin` can't be repointed unasked |
 | Push to origin without asking | `allow` for `git push origin` | Your commits leave this computer for `origin` unasked, and a push can delete a branch or tag there. It includes force pushes, which can rewrite a branch's history; protect branches you never want rewritten in your Git host's settings. A push to any other address still asks, and so does `--mirror` |
-| Fetch any site without asking in full-auto | `fetch` for `"*"` | A page can steer the model, and a fetch's address can carry data out |
+| Fetch any site without asking in auto mode | `fetch` for `"*"` | A page can steer the model, and a fetch's address can carry data out |
 
-A `git` command with an option that names a program for Git to run still asks with the switches on, as [above](#what-always-asks).
+A `git` command with an option that names a program for Git to run still asks with the switches on, as [What always asks](#what-always-asks) says.

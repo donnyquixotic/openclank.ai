@@ -3,6 +3,8 @@ title: "FAQ"
 description: "Short answers to the questions people ask first."
 ---
 
+This page gives short answers to the questions people ask first. Most answers link to the page that has the detail.
+
 ## What is OpenClank?
 
 A coding harness for your terminal. You start `openclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
@@ -13,15 +15,15 @@ Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRout
 
 ## Does it need an account or a subscription?
 
-Not with OpenClank. You bring a key for the endpoint you choose, or run a local model with none. The built-in `echo/echo` model needs neither.
+Not for OpenClank itself. You bring an API key for the endpoint you choose, or run a local model with none. The built-in `echo/echo` model needs neither.
 
 ## What does it cost?
 
-OpenClank is free and open source, under the Apache 2.0 licence, and so is this documentation. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
+OpenClank is free and open source, under the Apache 2.0 license, and so is this documentation. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
 
 ## Where does it run?
 
-Linux, macOS and Windows, with sandboxed full-auto on all three. See [Platform support](../platforms/).
+Linux, macOS and Windows, with sandboxed auto on all three. See [Platform support](../platforms/).
 
 ## Does it collect telemetry?
 
@@ -33,11 +35,11 @@ Yes. The model can hand tasks to [agents](../agents/) in the background, six at 
 
 ## Is it safe to let it run unattended?
 
-[Full-auto](../full-auto/) runs commands inside the operating system's sandbox, and a short list of actions asks in every mode. What you approve, and what your own rules let leave the sandbox, such as the Git commands an [autonomy switch](../permissions/#autonomy-switches) allows, runs outside it, as you. Read the [security model](../security/) for what that covers and where it stops.
+[Auto mode](../auto/) runs commands inside the operating system's sandbox, and a short list of actions asks in every mode. What you approve, and what your own rules let leave the sandbox, such as the Git commands an [autonomy switch](../permissions/#autonomy-switches) allows, runs outside it, as you. Read the [security model](../security/) for what that covers and where it stops.
 
-## Can a repository change what the model is allowed to do?
+## Can a project change what the model is allowed to do?
 
-Only to make it stricter. Your modes, rules and endpoints live outside the repository, and nothing in a repository, a skill or an instructions file can widen them. See [Permissions](../permissions/#what-a-repository-can-set).
+Only to make it stricter. Your modes, rules and endpoints live outside the project, and nothing in a project, a skill or an instructions file can widen them. See [Permissions](../permissions/#what-a-repository-can-set).
 
 ## Can I use it from my phone?
 
@@ -45,7 +47,7 @@ Yes. `/remote` shows a running session in your phone's browser, paired once with
 
 ## Where are my sessions kept?
 
-On your machine, one file each. See [Privacy and data](../privacy/).
+On your computer, one file each. [Where they live](../session-records/#where-they-live) has the path on each system, and [Privacy and data](../privacy/) says what they hold.
 
 ## How do I undo what it did?
 
@@ -54,6 +56,10 @@ On your machine, one file each. See [Privacy and data](../privacy/).
 ## Something doesn't work. Where do I start?
 
 Run `openclank doctor`, then see [Troubleshooting](../troubleshooting/). If that doesn't settle it, write to [support@openclank.ai](mailto:support@openclank.ai).
+
+## Where do I report a bug?
+
+Once the repository is public, at the first release, report a bug in its issues on GitHub, which have a form for a bug report, and include the output of `openclank --version` and of `openclank doctor`. Until then, or if you have no GitHub account, send the same to [support@openclank.ai](mailto:support@openclank.ai). [Reporting a problem](../troubleshooting/#reporting-a-problem) says what else helps, and what a session's file holds. A security problem never goes in a public issue: report it [privately](../security/#reporting-a-vulnerability).
 
 ## When is the first release?
 
