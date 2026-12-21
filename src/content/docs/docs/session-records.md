@@ -125,10 +125,11 @@ A `tool_outcome`'s `status` is one of:
 | `io` | Reading, writing or reaching something failed, such as a file that doesn't exist, a command that couldn't start or a fetch whose connection failed |
 | `timeout` | It ran out of time |
 | `cancelled` | It was stopped |
-| `retryable` | A request failed, and another attempt may follow |
+| `retryable` | A request failed, and another attempt follows; or the connection failed at the last attempt |
 | `final` | A request failed, or its reply was cut at the output limit; no attempt follows |
 | `unsupported` | The request needs something the model or its protocol lacks |
-| `refused` | The endpoint refused the key, or doesn't serve the model |
+| `refused` | The endpoint refused the key or the account's credit, or doesn't serve the model: it answered 401, 402, 403 or 404 |
+| `limited` | The endpoint was still limiting or failing at the last attempt, or asked for a longer wait than is honored |
 
 The `error` record's own `class` is a different thing: a word for what the error is about, such as `input` or `model`. Class `fallback` isn't a failure: its `message` says the rest of the turn runs on your [fallback model](../models/#a-fallback-model), and the `request_started` records after it name that model.
 

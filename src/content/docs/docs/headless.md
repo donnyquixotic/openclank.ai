@@ -66,6 +66,8 @@ Nobody can answer a question here, so anything that would ask is refused instead
 
 Without `--json`, the answer streams to standard output as text. Standard error shows errors and, depending on your [output](../sessions/#output) setting, the rest, such as each command and edit. On a terminal, control characters in the output are shown as placeholders.
 
+A request the endpoint refused, or was still limiting at the last try, prints its error alone: the `/model switches to another model.` line a session shows under it isn't printed here. [Troubleshooting](../troubleshooting/#keys-and-endpoints) has the tries and the waits.
+
 With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
 
 When a turn moves to your [fallback model](../models/#a-fallback-model), standard error says so under the error, and the answer on standard output is the fallback's:

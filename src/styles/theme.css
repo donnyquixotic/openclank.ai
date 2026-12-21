@@ -233,6 +233,28 @@
     linear-gradient(to left, var(--openclank-edge), transparent) right / 0.75rem 100% no-repeat scroll;
 }
 
+/* A note under a table, for a row marked with an asterisk:
+
+     <div class="table-note">
+
+     \* What the row's asterisk means.
+
+     </div>
+
+   It is the least prominent text on a page, so it is small, italic and the
+   grey of the footer's links, which reads at more than 4.5 to 1 on the page
+   in both themes. Its links and code take that grey too; a link stays
+   underlined. */
+.sl-markdown-content .table-note:not(:where(.not-content *)) {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-xs);
+  font-style: italic;
+  color: var(--sl-color-gray-3);
+}
+.sl-markdown-content .table-note :is(a, code):not(:where(.not-content *)) {
+  color: inherit;
+}
+
 /* Code blocks on a touch screen, where the copy button always shows and would
    lie on the code. A terminal block has a title bar, and the button goes in
    it. Any other block gets a smaller button and room after its first line,

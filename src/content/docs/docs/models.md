@@ -101,9 +101,11 @@ The variable in the Key column is the one setup suggests if you don't want to pa
 | `--model`, on `openclank` or `openclank exec` | A model that overrides both, for one session or one run |
 | `/model` in a session | The session's model, from the next turn on |
 
-A session you continue runs on the model it last ran on, unless `--model` names another; [Continuing a session](../sessions/#continuing-a-session) has the rule.
+A session you continue runs on the model it last ran on, unless `--model` on the same command line names another. A session that `/resume` or `/fork` opens later runs on the model it last ran on, whatever `--model` named. [Continuing a session](../sessions/#continuing-a-session) has the rule.
 
 `/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; and `recommended` for the model the catalog recommends for its endpoint. A model without a known price shows no price, and a narrow terminal drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
+
+When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error. [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
 
 ### Setup in a session
 
@@ -158,7 +160,7 @@ A request asks for at most 128,000 tokens of output: less where the model's `max
 
 ## Effort
 
-For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model. A session you [continue](../sessions/#continuing-a-session) or fork comes back at the effort it last ran at, not the configured one, unless `--model` names a model.
+For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model. A session you [continue](../sessions/#continuing-a-session) or fork comes back at the effort it last ran at, not the configured one, unless the command line that opens it names a model with `--model`.
 
 ## Roles
 
@@ -253,15 +255,21 @@ Setup offers, by name, four providers that host many open-weight models: Firewor
 
 ## Subscription coding plans
 
-Some makers sell a monthly plan for coding tools instead of charging per token. Whether such a plan may be used with OpenClank is the maker's decision, not OpenClank's. As each plan's own page put it in November 2026:
+Some makers sell a monthly plan for coding tools instead of charging per token. Whether such a plan may be used with OpenClank is the maker's decision, not OpenClank's. Apart from the ChatGPT row, which is OpenClank's own answer, this table reflects what each maker's own page said in December 2026, not a plan's full terms of service; read those before you pay.
 
 | Plan | May other tools use it? | Source |
 | --- | --- | --- |
+| Claude Pro, Max, Ultra and Team, from Anthropic | No: Anthropic doesn't allow signing in with a Claude plan in other tools; an API key is the way | [Anthropic's rules on credential use](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use) |
+| ChatGPT plans, from OpenAI | Not yet: signing in with a ChatGPT plan is planned for OpenClank; today it takes an API key | [OpenAI](../openai/#set-it-up) |
 | MiniMax M Plan | Yes: it gives an API key for the tools you already use | [MiniMax M Plan introduction](https://platform.minimax.io/docs/m-plan/intro) |
 | Kimi Code, a Kimi membership benefit | Yes: subscribers can get an API key for third-party tools | [Kimi Code overview](https://www.kimi.com/code/docs/en/) |
-| Alibaba Coding Plan | Yes, for interactive use only: not for scripts, backends or anything unattended | [Alibaba Coding Plan page](https://www.alibabacloud.com/help/en/model-studio/coding-plan) |
+| Alibaba Coding Plan\* | Yes, for interactive use only: not for scripts, backends or anything unattended | [Alibaba Coding Plan page](https://www.alibabacloud.com/help/en/model-studio/coding-plan) |
 | Z.ai GLM Coding Plan | No: only within the tools Z.ai supports officially | [Z.ai usage policy](https://docs.z.ai/devpack/usage-policy) |
 
-Two cautions. First, Alibaba's wording would cover an interactive OpenClank session and exclude [`openclank exec` on a schedule](../scheduled-runs/). Second, this table reflects each plan's overview page, not its full terms of service; read those before you pay.
+<div class="table-note">
 
-Anthropic's plans work differently: see [The monthly API credit in Max, Ultra and Team plans](../anthropic/#the-monthly-api-credit-in-max-ultra-and-team-plans).
+\* Alibaba's wording would cover an interactive OpenClank session and exclude [`openclank exec` on a schedule](../scheduled-runs/).
+
+</div>
+
+Some Claude plans include a monthly credit for Anthropic's API, which an API key can spend: see [The monthly API credit in Max, Ultra and Team plans](../anthropic/#the-monthly-api-credit-in-max-ultra-and-team-plans).

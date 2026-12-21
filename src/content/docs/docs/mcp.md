@@ -212,6 +212,8 @@ The server then starts only in `~/work/shop` and the folders inside it, compared
 
 Each tool is offered to the model as `mcp__<server>__<tool>`, such as `mcp__github__search_issues`, with the server's own description. Characters outside letters, digits, `-` and `_` in a tool's name become `_`. If two of a server's tools end up with the same name, both are left out, with a line saying so.
 
+An [agent file's `tools`](../agents/#your-own-agents) names a server's tool the same way, or the whole server as `mcp__<server>`.
+
 ## Calls ask
 
 A server acts as you, outside the sandbox, so each call asks, in every mode, auto mode included:
