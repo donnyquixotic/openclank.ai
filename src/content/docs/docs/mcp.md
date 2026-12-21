@@ -233,6 +233,16 @@ A server acts as you, outside the sandbox, so each call asks, in every mode, aut
 
 A call stops after 60 seconds or when you press Ctrl+C. The server is told the call was cancelled, and the result tells the model that the call may still take effect and to check before calling it again.
 
+## Long results
+
+A tool's result over 30,000 bytes is cut as a [command's output](../tools/#running-commands) is. The model gets about the first 15,000 bytes and the last 15,000, with a note between them, as in `[24000 bytes of output omitted]`. Up to 8 MiB of the result is kept in the [session's folder](../configuration/#files), and the result starts with a line that says so:
+
+```text
+The whole output is saved; read_output with id 23 reads any part of it.
+```
+
+The model reads any part of it with [`read_output`](../tools/#running-commands), which doesn't ask. For a result over 8 MiB the line starts "The first 8 MB of the output is saved". An [agent whose file lists `tools`](../agents/#your-own-agents) needs `read_output` in the list to do the same.
+
 ## Check a server
 
 `openclank doctor`, run from a shell, starts or reaches each server and lists its tools, or says why it couldn't, or that its `folders` leave it out here:

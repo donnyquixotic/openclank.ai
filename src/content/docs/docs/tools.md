@@ -12,11 +12,19 @@ Paths are relative to the workspace, the folder the session started in. `list`, 
 | Tool | What it does | Arguments | Limits |
 | --- | --- | --- | --- |
 | `read` | Reads a text file, or a range of its lines, numbered from 1 | `path`; `offset`, the first line; `limit`, the most lines | 2,000 lines and 100 KiB a call; a line is cut at 2,000 characters; a file over 16 MiB is refused |
-| `list` | Lists one folder; folders end with `/` | `path`, the workspace when absent | 1,000 entries |
-| `glob` | Finds files by a name pattern such as `**/*.rs`, newest first | `pattern`; `path`, where to search | 1,000 paths |
-| `grep` | Searches file contents with a regular expression, and returns `path:line: text` for each match | `pattern`; `path`; `glob`, to narrow the files; `ignore_case` | 200 matching lines, each cut at 500 characters; skips binary files and files over 16 MiB |
+| `list` | Lists one folder; folders end with `/` | `path`, the workspace when absent | 1,000 entries, and 30,000 bytes |
+| `glob` | Finds files by a name pattern such as `**/*.rs`, newest first | `pattern`; `path`, where to search | 1,000 paths, and 30,000 bytes |
+| `grep` | Searches file contents with a regular expression, and returns `path:line: text` for each match | `pattern`; `path`; `glob`, to narrow the files; `ignore_case` | 200 matching lines, each cut at 500 characters, and 30,000 bytes; skips binary files and files over 16 MiB |
 
 A path is at most 4,096 characters and a pattern 1,024. A `glob` or `grep` call stops after 60 seconds, and a `read` or `list` call after 30.
+
+A `list`, `glob` or `grep` result stops at its count or at 30,000 bytes, whichever comes first, and always after a whole line. A result that stopped ends with a note saying how many it shows and how to find the rest:
+
+```text
+[Showing the first 70 matches of more; narrow the path, glob or pattern to see the rest.]
+```
+
+For `glob` the note reads "paths" and ends "narrow the pattern to see the rest", and for `list` it reads "entries" and ends "use glob with a pattern here to find the others". Nothing of such a result is kept for `read_output`: the model narrows the call instead.
 
 ## Changing files
 
@@ -33,9 +41,17 @@ In read mode, `edit` and `write` aren't offered. An edit whose string isn't foun
 | --- | --- | --- | --- |
 | `shell` | Runs a command in the workspace, with bash on Linux and macOS, or `sh` where there's no bash, and PowerShell 7 on Windows, or Windows PowerShell 5.1 where there's no PowerShell 7; returns its exit status and output | `command`; `timeout_s`; `background`; `outside_sandbox` | Stops after 120 seconds by default, 3,600 at most; a background command has no timeout |
 | `stop_command` | Stops a command started with `background`, and what it started | `id`, the one its `shell` result gave | |
-| `read_output` | Reads any part of a command's whole output, when the result was cut, or a background command's output so far | `id`, the number shown in the cut result or returned when the background command started; `offset` and `limit`, in lines | 2,000 lines a call |
+| `read_output` | Reads any part of the whole output of a command or an [MCP tool](../mcp/#long-results), when the result was cut, or a background command's output so far | `id`, the number shown in the cut result or returned when the background command started; `offset` and `limit`, in lines | 2,000 lines a call |
 
-Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl+C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the session, with a note, and up to 8 MiB of it is kept for `read_output`.
+Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl+C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends.
+
+Output over 30,000 bytes is cut in the session: the model gets about the first 15,000 bytes and the last 15,000, with a note between them, as in `[78894 bytes of output omitted]`. Up to 8 MiB of the output is kept for `read_output`, and the result says so with the id to read it by:
+
+```text
+The whole output is saved; read_output with id 83 reads any part of it.
+```
+
+For output over 8 MiB the line starts "The first 8 MB of the output is saved". A long result from an MCP tool is [cut and kept the same way](../mcp/#long-results).
 
 In auto mode, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover it; [What leaves without asking](../sandbox/#what-leaves-without-asking) says what counts.
 

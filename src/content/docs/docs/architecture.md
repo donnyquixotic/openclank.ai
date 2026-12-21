@@ -32,7 +32,7 @@ An adapter turns the engine's request into an endpoint's protocol and its stream
 
 ## Tools and the workspace
 
-The file tools resolve every path against the folder the session started in, with links followed, and check each one the same way: inside the workspace or not, named by a secret pattern or not, protected from writes or not. The shell tool runs each command in a fresh shell in its own process group, so Ctrl+C and a timeout stop everything it started. Long output is cut to a bound and kept whole for `read_output`.
+The file tools resolve every path against the folder the session started in, with links followed, and check each one the same way: inside the workspace or not, named by a secret pattern or not, protected from writes or not. The shell tool runs each command in a fresh shell in its own process group, so Ctrl+C and a timeout stop everything it started. Long output is cut to a bound and kept whole for `read_output`, and so is a long result from an MCP tool.
 
 ## Permissions
 
