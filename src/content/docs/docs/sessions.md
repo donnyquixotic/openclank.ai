@@ -49,7 +49,7 @@ The current match is shown reversed and the others underlined. While search is o
 
 ## Keys
 
-Enter sends the input, and Alt+Enter or Ctrl+J starts a new line in it. Esc, when the view is at the bottom, or Ctrl+C stops the turn that's running. On an empty input, Ctrl+D quits, and so does Ctrl+C pressed twice. Shift+Tab switches the mode, Ctrl+O shows long output whole or collapses it again, Ctrl+T opens `/tasks`, and `?` on an empty input lists the commands and keys. Pasted text goes into the input as it is, newlines included.
+Enter sends the input, and Alt+Enter or Ctrl+J starts a new line in it. Esc, when the view is at the bottom, or Ctrl+C stops the turn that's running. On an empty input, Ctrl+D quits, and so does Ctrl+C pressed twice while nothing runs. Shift+Tab switches the mode, Ctrl+O shows long output whole or collapses it again, Ctrl+T opens `/tasks`, and `?` on an empty input lists the commands and keys. Pasted text goes into the input as it is, newlines included.
 
 [Keyboard shortcuts](../keys/) lists every key: the rest of the session's keys, the keys for editing the input, and the keys in each list, panel and question.
 
