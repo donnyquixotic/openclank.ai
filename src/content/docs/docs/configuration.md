@@ -147,6 +147,7 @@ In the data folder:
 | `history.jsonl` | What you sent, each line with its project folder, for Up and Ctrl+R in later sessions |
 | `trusted-folders.json` | The folders you [trusted](../permissions/#trusting-a-folder), as a JSON list of paths |
 | `projects/<name>-<hash>/rules.toml` | The rules "Yes, and don't ask again" saved for one project. The folder's name is the end of the project's path, with a hash of the whole path |
+| `locks/<hash>.lock` | An empty file for each folder auto mode has started in with the sandbox, named by a hash of the folder's path. A session keeps it locked while its sandbox lasts, so that only the last session there removes the [empty `.git` folder](../security/#auto-mode-where-the-folder-has-no-repository). The file itself is never removed |
 | `catalog/openrouter.json` | OpenRouter's list of models, as `openclank models refresh` saved it |
 | `remote/owner` | The mark of the session on this computer that has remote on |
 | `relay/` | What `openclank relay` keeps: `token-hash`, the hash of its secret, and its certificate when it runs with `--domain` |

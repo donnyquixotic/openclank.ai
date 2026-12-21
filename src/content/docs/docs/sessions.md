@@ -131,6 +131,8 @@ The goal pauses, until your next message, when:
 - a `Stop` [hook](../hooks/) ends the turn;
 - the session is too big for the `judge` role's model.
 
+A failure only you can fix doesn't pause the goal: it ends it. That is a request the endpoint refuses with status 401, 402, 403 or 404, as most do for a wrong key, a model they don't serve or an account out of credit, or a conversation that compaction can't fit in the model's window. The line then reads `goal ended: <the failure>; fix it, then run /goal again`.
+
 Approvals and the mode stay as they are, so a goal in `ask` still stops at each approval.
 
 `/goal` alone shows the goal and how many turns it has taken; `/goal clear` ends it. Beside those, `/goal` alone says whether the goal is `running` or `paused` and for how long, and gives the judge's last reason as `last verdict: …`; with no goal it says `No goal is set: /goal <condition> sets one.`

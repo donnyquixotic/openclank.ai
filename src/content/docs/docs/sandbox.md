@@ -53,7 +53,7 @@ When a part would have asked in ask mode too, the question gives ask mode's reas
 
 The `a` choice saves an allow rule for each part named, for this project, as [`Yes, and don't ask again`](../permissions/#rules) does on any command. It ends `outside the sandbox too` because the rule it saves then lets that command leave the sandbox without asking. It is left out where ask mode offers none, as for a command that names a secret file, and in these cases:
 
-- **A change of directory.** No rule is ever saved for one outside the sandbox, so `cd src && gh pr list` has no `a` choice, and `pushd src && curl -s x` offers only `curl -s`.
+- **A change of directory.** No rule is ever saved for one outside the sandbox. So where an allow rule of yours covers `gh pr`, `cd src && gh pr list` has no `a` choice; without one, its `a` saves `gh pr` alone. `pushd src && curl -s x` offers only `curl -s`.
 - **A part inside a substitution,** such as `$(…)`.
 - **More than five rules to save.**
 
