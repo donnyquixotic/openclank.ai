@@ -157,7 +157,7 @@ A stopped goal's `why` is an object whose own `why` field says why, as in `"why"
 | `failed` | A request failed after its retries |
 | `resumed` | The session was opened again |
 | `unclear` | The judge's answer was none of `met`, `not_met` and `impossible` |
-| `judge_window` | The session is too big for the `judge` role's model; written only when a `judge` role is set |
+| `judge_window` | The session is too big for the judge's model: the `judge` role's when one is set |
 | `hook` | A `Stop` hook ended the turn |
 | `limit` | `exec` reached its spending limit; `usd` holds the limit |
 | `met` | The judge said the condition is met |
