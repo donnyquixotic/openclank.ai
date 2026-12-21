@@ -1,28 +1,34 @@
 ---
 title: "Auto mode"
-description: "Hand over a whole task: what auto does without asking, what still asks, and how the sandbox keeps commands in bounds."
+description: "Hand over a whole task: what auto mode does without asking, what still asks, and how the sandbox keeps commands in bounds."
 ---
 
-Auto mode is the mode for handing over a whole task. The model edits files and runs commands in the operating system's [sandbox](../sandbox/) without stopping to ask, and can split the work among [agents](../agents/) that run in parallel. The few commands that [need more than the sandbox gives](../sandbox/#commands-that-need-more) ask first, unless your own rules allow them.
+Use auto mode to hand over a whole task. The model edits files and runs commands in the operating system's [sandbox](../sandbox/) without stopping to ask, and can split the work among [agents](../agents/) that run in parallel. The few commands that [need more than the sandbox gives](../sandbox/#commands-that-need-more) ask first, unless your own rules allow them.
 
 <figure class="recording" data-pending>
   <figcaption>Auto mode on a real task, with parallel agents followed in <code>/tasks</code>.</figcaption>
 </figure>
 
-## Start it
+## Turn on auto mode
 
 | Where | How |
 | --- | --- |
 | In a session | `/permissions auto`, or pick it in the [`/permissions` panel](../permissions/#the-permissions-panel) |
-| For one headless run | `openclank exec --mode auto "..."` |
+| For one headless run | `openclank exec --mode auto "<prompt>"` |
 | As your default | `mode = "auto"` in [`config.toml`](../configuration/) |
 
-Shift+Tab reaches auto too, after read. Switching to auto first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready`. If it fails, the session stays in its mode and shows why, and how to fix it or run auto without the sandbox. Auto also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing. The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows; [Platform support](../platforms/) says what each needs.
+Shift+Tab reaches `auto` too, after `read`.
 
-## What it does without asking
+Switching to auto mode first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready`, in the conversation. If it fails, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox.
 
-- **Edits and writes** inside the workspace.
-- **Commands,** inside the sandbox: they can write only the workspace and the session's temporary directory, and reach no network unless [you turn it on](../sandbox/#the-network).
+Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
+
+The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows; [Platform support](../platforms/) says what each needs.
+
+## What runs without asking
+
+- **Edits and writes** inside the workspace: the folder you started in, and what's beneath it.
+- **Commands,** inside the sandbox: they can write only to the workspace and the session's temporary folder, and reach no network unless you turn on [the sandbox's network](../sandbox/#the-network).
 
 ## What still asks
 

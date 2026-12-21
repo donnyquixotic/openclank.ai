@@ -1,6 +1,6 @@
 ---
 title: "Scheduled runs"
-description: "Run OpenClank unattended with cron, a systemd timer or Task Scheduler: modes, keys, exit codes and cost."
+description: "Run OpenClank unattended with cron, a systemd timer or Task Scheduler: modes, API keys, exit codes and cost."
 ---
 
 [`openclank exec`](../headless/) runs one prompt without the interface, so cron, a systemd timer or Task Scheduler can run OpenClank unattended: a nightly dependency check, a morning summary of what changed, a weekly sweep of TODO comments.
@@ -24,15 +24,15 @@ The answer goes to standard output, and errors go to standard error. Four option
 | Option | What it does |
 | --- | --- |
 | `--json` | Prints every record as a JSON line, for when another program reads the output |
-| `--continue` | Carries on the session of this folder used last, so a daily job can keep one conversation going |
-| `--model <endpoint/model>` | Picks the model for this run, over the configured one |
+| `--continue` | Continues this folder's most recently used session, so a daily job can keep one session going |
+| `--model <endpoint/model>` | Picks the model for this run, overriding the configured one |
 | `--max-budget-usd <USD>` | Stops the run once it has spent this many dollars; see [A spending limit](../headless/#a-spending-limit) |
 
 [Headless mode](../headless/) has the rest.
 
 ## Nobody is there to answer
 
-Anything that would ask is refused, and the run goes on with the model told so. Choose how much the job may do with `--mode`:
+Anything that would ask is refused; the model is told, and the run goes on. Choose how much the job may do with `--mode`:
 
 | Mode | What runs without asking |
 | --- | --- |
@@ -41,7 +41,7 @@ Anything that would ask is refused, and the run goes on with the model told so. 
 | `allow` | Edits in the project too |
 | `auto` | Commands too, in the [sandbox](../sandbox/) |
 
-Start with `read`, or with `ask` and an allow rule for the commands the job needs, such as `cargo test`. Give a job `auto` only in a checkout you can throw away.
+Start with `read`, or with `ask` and an allow rule for the commands the job needs, such as `cargo test`. Give a job `auto` only in a copy of the repository that you can delete.
 
 ## Exit codes
 
@@ -53,11 +53,11 @@ Start with `read`, or with `ask` and an allow rule for the commands the job need
 | 130 | The run was cancelled, as by Ctrl+C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
-To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does. To limit a run's time on Linux, run it as `timeout 30m openclank exec "..."`; `timeout` then exits 124, or `exec`'s own 143 with `--preserve-status`.
+To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does. To limit a run's time on Linux, run it as `timeout 30m openclank exec "<prompt>"`; `timeout` then exits 124, or `exec`'s own 143 with `--preserve-status`.
 
-## Keys in a job
+## API keys in a job
 
-A job runs outside your desktop session, so on Linux the keychain may not be reachable. Name a variable for the key on the endpoint's `key` line in your configuration, and set it in the job. Change only that line:
+A job runs outside your desktop session, so on Linux the keychain may not be reachable. Instead, name an environment variable for the API key on the endpoint's `key` line in your configuration, and set that variable in the job. Change only that line:
 
 ```toml
 [endpoints.openrouter]
@@ -65,7 +65,7 @@ A job runs outside your desktop session, so on Linux the keychain may not be rea
 key = { env = "OPENROUTER_API_KEY" }
 ```
 
-The variable is left out of the environment of every command the model runs, as keys always are. `key = "file"` works too, with no variable: the key is read from a file only you can read, beside your configuration. [Endpoints](../models/#endpoints) describes all three.
+OpenClank leaves the variable out of the environment of every command the model runs, as it always does with keys. `key = "file"` works too, with no variable: OpenClank reads the key from a file only you can read, beside your configuration. [Endpoints](../models/#endpoints) describes all three: the keychain, a variable and the file.
 
 ## cron
 
@@ -115,7 +115,7 @@ Then turn it on:
 systemctl --user enable --now openclank-summary.timer
 ```
 
-`job.env` holds the line `OPENROUTER_API_KEY=...` and should be readable only by you (`chmod 600`). `TimeoutStartSec` ends a run that hangs, and that run exits with 143. A user timer runs only while you're signed in unless you turn on lingering with `loginctl enable-linger`.
+`job.env` holds the line `OPENROUTER_API_KEY=<your key>`; make it readable only by you (`chmod 600`). `TimeoutStartSec` ends a run that hangs, and that run exits with 143. A user timer runs only while you're signed in unless you turn on lingering with `loginctl enable-linger`.
 
 ## Windows
 
@@ -127,4 +127,4 @@ Task Scheduler runs `openclank.exe exec ...` the same way. Set "Start in" to the
 
 ## What it costs
 
-Every run spends tokens. With `--json`, each turn's [`turn_finished` record](../session-records/#turns-and-requests) carries its tokens and its cost in dollars, where the model's price is known. The session is kept, so `/resume` in the project shows what the job did and `/cost` what it spent. [Costs](../costs/) has ways to keep it down, and [subscription coding plans](../models/#subscription-coding-plans) says which plans allow unattended runs.
+Every run spends tokens. With `--json`, each turn's [`turn_finished` record](../session-records/#turns-and-requests) carries its tokens and its cost in dollars, where the model's price is known. OpenClank keeps the session, so `/resume` in the project shows what the job did and `/cost` what it spent. [Costs](../costs/) has ways to keep it down, and [subscription coding plans](../models/#subscription-coding-plans) says which plans allow unattended runs.

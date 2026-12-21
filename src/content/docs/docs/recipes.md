@@ -7,13 +7,13 @@ Each recipe is a request or a command you can copy. Replace the task with your o
 
 ## Understand a project
 
-Ask in plain words. Reading and searching never ask:
+Ask in plain language. The model reads and searches without asking:
 
 ```text
 What does this project do, and where does a request enter it?
 ```
 
-To give every later session the same footing, have the model draft the project's instructions for you to review:
+To give every later session the same starting knowledge, have the model draft the project's instructions for you to review:
 
 ```text
 /init
@@ -36,7 +36,7 @@ To give every later session the same footing, have the model draft the project's
 /commit
 ```
 
-The reviewer [agent](../agents/) sees none of your conversation, only the changes. `/fix` with nothing after it fixes the last review's findings.
+The `reviewer` [agent](../agents/) sees none of your session, only the changes. `/fix` with nothing after it fixes the last review's findings.
 
 ## Open a pull request
 
@@ -52,7 +52,7 @@ It pushes the branch and opens the pull request. On the default branch it first 
 openclank exec --mode auto "Run the tests and fix the first failure."
 ```
 
-Commands run inside the [sandbox](../sandbox/). See [Auto mode](../auto/) for what still asks, which a headless run refuses instead.
+Commands run inside the [sandbox](../sandbox/). [Auto mode](../auto/) lists what still asks; a headless run refuses those calls instead.
 
 ## Split a task among agents
 
@@ -100,7 +100,7 @@ Merge the one you prefer with `git merge try-a`, then remove the folders with `g
 /goal cargo test passes with no failures
 ```
 
-After each turn a judge checks the condition, and the session carries on until it's met. Most commands still ask in `allow`; add an allow rule for the test command, or use auto, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
+After each turn a judge checks the condition, and the session carries on until it's met. Most commands still ask in `allow`; add an allow rule for the test command, or use `auto`, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
 
 ## Format after every edit
 
@@ -131,13 +131,15 @@ git diff origin/main | openclank exec "Review this change."
 /undo
 ```
 
-`/diff` shows the working tree's changes. `/undo` puts back the files the last turn changed; again for the turn before.
+`/diff` shows the working tree's changes. `/undo` puts back the files the last turn changed; run it again for the turn before.
 
-## Pick up where you left off
+## Continue where you left off
 
 ```sh
 openclank --continue
 ```
+
+This continues the session you used last in the folder. [Continuing a session](../sessions/#continuing-a-session) has the other ways.
 
 ## Use a cheaper model for the side work
 
