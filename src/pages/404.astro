@@ -1,11 +1,13 @@
 ---
 // The page for an address that leads nowhere: the wordmark, what happened,
-// and two ways on.
+// and two ways on. `hasSidebar` gives it the menu button on a phone; see
+// src/styles/theme.css for why no sidebar shows on a wider screen.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import WordmarkHeading from '../components/WordmarkHeading.astro';
 ---
 
 <StarlightPage
+  hasSidebar
   frontmatter={{
     title: 'Page not found',
     description: 'There is no page at this address.',

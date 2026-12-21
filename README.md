@@ -103,9 +103,9 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 | `src/routeData.ts` | Gives each page the sidebar of its own section |
 | `src/lib/pages.ts` | The pages as Markdown, for `llms.txt` and each page's Markdown copy |
 | `src/content.config.ts` | The content collection the pages are read from |
-| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet, the header's icons, and a page's title with its "Copy page" button |
+| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet (on the landing page and the 404 page, which have no sidebar beside them, that is their menu on a phone), the header's icons, and a page's title with its "Copy page" button |
 | `src/site.ts` | The site's address and description, and the picture a shared link shows |
-| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, how a recording looks, and how tables and code blocks fit a narrow screen |
+| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, how a recording looks, how tables and code blocks fit a narrow screen, and the full width of the landing page and the 404 page |
 | `src/styles/code-themes.ts` | The colours of code blocks in each theme |
 | `astro.config.ts` | The site's settings and the locales |
 | `public/` | Files served as they are, and `_headers`, the headers Cloudflare sends with them |

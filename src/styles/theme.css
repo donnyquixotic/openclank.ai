@@ -61,6 +61,23 @@
   }
 }
 
+/* The landing page and the 404 page have a sidebar only so that a phone gets
+   the menu button, and the menu it opens. On a wider screen they are as
+   Starlight lays out a page with no sidebar: the full width, nothing beside
+   it. src/components/SiteTitle.astro marks such a page. */
+:root:has(.section-links.alone) {
+  --sl-content-width: 67.5rem;
+}
+@media (min-width: 50rem) {
+  :root:has(.section-links.alone) {
+    --sl-content-inline-start: initial;
+    --__sidebar-pad: initial;
+  }
+  :root:has(.section-links.alone) nav.sidebar {
+    display: none;
+  }
+}
+
 /* Each theme sets Starlight's colours and a few of the site's own:
    --openclank-accent   the blue
    --openclank-surface  behind code blocks, the install line and recordings

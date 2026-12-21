@@ -4,20 +4,23 @@
 //
 // The header has room for all of them from 64rem. Below that the sections are
 // above the sidebar instead; see src/components/Sidebar.astro. A page with no
-// sidebar, the landing page and the 404 page, keeps the sections in the header
-// down to 50rem and makes room for them there.
+// sidebar beside it, the landing page and the 404 page, keeps the sections in
+// the header down to 50rem and makes room for them there; narrower than that
+// it has them in its menu, as every page does.
 import Wordmark from './Wordmark.astro';
 import { addressOf, placeOf, sections } from '../sidebar.ts';
 
 const here = Astro.url.pathname;
 const current = placeOf(here)?.section;
 const onChangelog = here === '/changelog/';
+// The `splash` template is the one with no sidebar beside the page.
+const alone = Astro.locals.starlightRoute.entry.data.template === 'splash';
 ---
 
 <a href="/" class="site-title" aria-label="OpenClank, home">
   <Wordmark />
 </a>
-<nav class="section-links" aria-label="Sections">
+<nav class:list={['section-links', { alone }]} aria-label="Sections">
   {
     sections.map((section) => (
       <a
@@ -57,17 +60,18 @@ const onChangelog = here === '/changelog/';
       display: flex;
     }
   }
-  /* A page with no sidebar has nowhere else to put them. Between the phone's
-     width and 64rem it shows the sections without the changelog, as the list
-     above a sidebar does, and search as its icon alone, as on a phone. */
+  /* A page with no sidebar beside it has nowhere else to put them. Between
+     the phone's width and 64rem it shows the sections without the changelog,
+     as the list above a sidebar does, and search as its icon alone, as on a
+     phone. */
   @media (min-width: 50rem) and (max-width: 63.999rem) {
-    :global(:root:not([data-has-sidebar])) .section-links {
+    .section-links.alone {
       display: flex;
     }
-    :global(:root:not([data-has-sidebar])) .section-links a[href='/changelog/'] {
+    .section-links.alone a[href='/changelog/'] {
       display: none;
     }
-    :global(:root:not([data-has-sidebar]) site-search button[data-open-modal]) {
+    :global(:root:has(.section-links.alone) site-search button[data-open-modal]) {
       justify-content: center;
       width: 2.5rem;
       margin-inline-start: auto;
@@ -76,7 +80,7 @@ const onChangelog = here === '/changelog/';
       background: none;
       font-size: var(--sl-text-xl);
     }
-    :global(:root:not([data-has-sidebar]) site-search button[data-open-modal] > :is(span, kbd)) {
+    :global(:root:has(.section-links.alone) site-search button[data-open-modal] > :is(span, kbd)) {
       display: none;
     }
   }

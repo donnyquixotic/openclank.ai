@@ -7,6 +7,9 @@
 // The recordings are `figure.recording` elements, marked `data-pending` until
 // the files exist; src/styles/theme.css says how to fill one in. Nothing
 // else on the page moves.
+//
+// `hasSidebar` gives the page the menu button on a phone; see
+// src/styles/theme.css for why no sidebar shows on a wider screen.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import WordmarkHeading from '../components/WordmarkHeading.astro';
 import { description } from '../site.ts';
@@ -41,6 +44,7 @@ const next = [
 ---
 
 <StarlightPage
+  hasSidebar
   frontmatter={{
     title: 'OpenClank',
     description,
