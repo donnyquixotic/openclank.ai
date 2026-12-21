@@ -81,7 +81,7 @@ Each route below is set up once; [Every time](#every-time) says what you do afte
 
 The server's hosting company controls the server, and the server serves the page your phone loads, so keep the server updated and use one you trust.
 
-[The relay and the server](#the-relay-and-the-server) lists what the relay says when it can't start or can't get its certificate.
+[The relay and the server](#the-relay-and-the-server) lists what the relay says when it can't start or can't get its certificate, and what the desk says when the relay refuses this computer.
 
 ## Tailscale
 
