@@ -6,7 +6,7 @@ description: "Add Model Context Protocol servers, on your computer or at an addr
 OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you add. A server is either a program OpenClank starts with the session and talks to over its standard input and output, or an address it reaches over HTTPS.
 
 :::note[To be confirmed before release]
-Each address on this page matches its service's documentation and answered as an MCP server in December 2026, Context7's without a key. OpenClank itself hasn't been run against these servers yet, with a token or through the browser sign-in recipe.
+Each address on this page matches its service's documentation and answered as an MCP server, Context7's without a key. OpenClank itself hasn't been run against these servers yet, with a token or through the browser sign-in recipe.
 :::
 
 ## Add a local server
@@ -111,21 +111,23 @@ Either command adds Context7 at `https://mcp.context7.com/mcp` and allows its to
 
 ## Which way a service works
 
-As each service documented it in November 2026:
+As each service documents it:
 
 | How it signs you in | Services |
 | --- | --- |
 | A token or API key | GitHub, GitLab, Linear, Stripe, Cloudflare, Supabase, Airtable, Context7 |
 | A token, once an administrator allows it | Atlassian |
 | A browser sign-in, through `mcp-remote` | Notion (or a token, on its Business and Enterprise plans), Sentry, Vercel |
-| An app you register with the service first, then `mcp-remote` with `--static-oauth-client-info` | Asana, HubSpot |
-| Only clients the company has registered | Slack, Google Workspace, Figma's remote server |
+| An app you register with the service first, then `mcp-remote` with `--static-oauth-client-info` | Asana, HubSpot, Google Workspace (the app is a client in your own Google Cloud project) |
+| Only clients the company has registered | Slack, Figma's remote server |
 
 Figma's desktop app offers a local address instead:
 
 ```sh
 openclank mcp add figma-desktop --url http://127.0.0.1:3845/mcp
 ```
+
+The addresses and sign-in methods on this page were last checked against each service's documentation in December 2026.
 
 ## List and remove
 
