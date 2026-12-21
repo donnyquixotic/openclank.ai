@@ -1,6 +1,6 @@
 ---
 title: "Models"
-description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort and roles."
+description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort, roles and a fallback model."
 ---
 
 OpenClank works with three protocols:
@@ -105,7 +105,7 @@ A session you continue runs on the model it last ran on, unless `--model` on the
 
 `/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; and `recommended` for the model the catalog recommends for its endpoint. A model without a known price shows no price, and a narrow terminal drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
 
-When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error. [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
+When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error, unless the turn moves to a [fallback model](#a-fallback-model). [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
 
 ### Setup in a session
 
@@ -181,7 +181,54 @@ judge = "openrouter/anthropic/claude-haiku-5.5"
 | `agents` | Every other agent without a model of its own |
 | `judge` | Checking a [goal](../sessions/#goals)'s condition after each turn |
 
-A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. `/config` shows what the planner, reviewer and agents fall back to.
+A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. After a turn that moved to the [fallback](#a-fallback-model), the judge runs there. `/config` shows what the planner, reviewer and agents fall back to.
+
+## A fallback model
+
+A fallback model takes over a turn whose request your model's endpoint refused or kept limiting. Name it in your own `config.toml`, as `endpoint/model`, or pick it on the Fallback model line of `/config`:
+
+```toml
+fallback_model = "openrouter/anthropic/claude-haiku-5.5"
+```
+
+None is set by default. The key goes at the top of the file, beside `model`, above the first table. A choice in `/config` applies from the next session, and `none` there removes the key. A project's `.openclank/config.toml` can't set it; [What a repository can set](../permissions/#what-a-repository-can-set) lists what it takes.
+
+A turn moves to the fallback when no part of a reply has arrived and the endpoint:
+
+- refused the request, with a 401, 402, 403 or 404; or
+- was still limiting or failing after the retries, with a 408, 429, 500, 502, 503, 504 or 529, or asked for a longer wait than OpenClank gives it.
+
+A dim line under the error says so, and the turn carries on:
+
+```text
+Retrying on <endpoint>/<model>, your fallback model, for this turn.
+```
+
+The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line still names it, and the next turn starts on it again. A turn moves once. If the fallback fails too, the turn ends with both errors on screen and the line between them. The `/model` hint comes under the second when the fallback was refused or kept limited too.
+
+**When a turn moves, the whole conversation is sent to the fallback's endpoint, and the rest of the turn is charged at the fallback's prices.** Name a model whose provider you would send the same work to. If the conversation doesn't fit the fallback's context, it's [compacted](../sessions/#cost-and-context) first, on the fallback.
+
+A turn never moves:
+
+- on a request the endpoint calls bad or too large, such as a 400, 413 or 422, which is what a context that is too long gets;
+- once any part of a reply has arrived;
+- when the endpoint can't be reached, or the connection drops;
+- when you press Esc;
+- when the run's [spending limit](../headless/#a-spending-limit) is reached;
+- when the model that failed is the fallback itself;
+- while a plan is being made on the `planner` role's model.
+
+One limit: OpenClank can't tell one 403 from another. A gateway that reports a content-policy block as a 403 moves the turn to the fallback, as a refused key does.
+
+An agent follows the same rule in its own turns, with the same fallback; its line names the agent, as in `explorer-1: Retrying on <endpoint>/<model>, your fallback model, for this turn.` In a [goal](../sessions/#goals), the judge of a turn that moved runs on the fallback too, unless `roles.judge` names a model.
+
+A fallback whose endpoint isn't in your configuration doesn't stop the session. Its first lines say so, and no turn moves:
+
+```text
+fallback_model names backup/model, which can't be used (`backup` is not configured); there is no fallback.
+```
+
+A value that isn't `endpoint/model` is a problem in the file, as it is for `model`: OpenClank doesn't start, and names it.
 
 ## Local models
 

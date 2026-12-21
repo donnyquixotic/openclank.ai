@@ -119,6 +119,8 @@ For a model that reasons, `/effort` picks how hard it thinks in this session: th
 
 The condition starts the first turn. After each turn a judge, which is the session's model or the model of the [`judge` role](../models/#roles), decides whether the session has met the condition; if not, the judge's reason starts the next turn. The goal ends when the judge says it's met or impossible.
 
+After a turn that moved to your [fallback model](../models/#a-fallback-model), the judge runs on the fallback too, unless the `judge` role names a model.
+
 The goal pauses, until your next message, when:
 
 - you stop a turn;
