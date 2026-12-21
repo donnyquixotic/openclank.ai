@@ -129,6 +129,8 @@ Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx w
 - `public/robots.txt`: replace the two lines that keep the site out of search, as the file says.
 - `src/components/SocialIcons.astro`: set `repositoryIsPublic` to `true`, so the GitHub icon links to the repository.
 - Delete the `SOURCE_REPO_TOKEN` secret.
+- Change the statements that say OpenClank isn't released or that its repository isn't public. `grep -rn "pre-release\|isn't released\|coming in December\|No release is out\|becomes public\|Once the repository is public\|until v1.0.0 ships" src/content/docs src/pages` finds them all: in `faq.md`, `index.md`, `install.md`, `platforms.md`, `quickstart.md`, `security.md` and `troubleshooting.md` under `src/content/docs/docs/`, and in `src/pages/index.astro`. `src/content/docs/changelog.md` says so too, and the Reference workflow writes it again from the release.
+- `src/content/docs/docs/troubleshooting.md`, under "Reporting a problem", and `src/content/docs/docs/faq.md`, under "Where do I report a bug?", name the repository's issues without a link while it is private. In both, link "its issues on GitHub" to `https://github.com/donnyquixotic/openclank/issues`, and reword the sentences that start "Once the repository is public" and "Until then" for a repository that is public.
 - `public/_headers`: once the browser's console reports no breach of the content security policy, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`.
 
 ## License

@@ -55,6 +55,10 @@ On your machine, one file each. [Where they live](../session-records/#where-they
 
 Run `openclank doctor`, then see [Troubleshooting](../troubleshooting/). If that doesn't settle it, write to [support@openclank.ai](mailto:support@openclank.ai).
 
+## Where do I report a bug?
+
+Once the repository is public, at the first release, report a bug in its issues on GitHub, which have a form for a bug report, and include the output of `openclank --version` and of `openclank doctor`. Until then, or if you have no GitHub account, send the same to [support@openclank.ai](mailto:support@openclank.ai). [Reporting a problem](../troubleshooting/#reporting-a-problem) says what else helps, and what a session's file holds. A security problem never goes in a public issue: report it [privately](../security/#reporting-a-vulnerability).
+
 ## When is the first release?
 
 v1.0.0 is coming in December 2026. The source repository becomes public then, and [@OpenClank on X](https://x.com/OpenClank) will announce it.
