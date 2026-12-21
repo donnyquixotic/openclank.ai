@@ -165,13 +165,15 @@ After you change the window's width in scrollback, OpenClank writes the conversa
 
 ## Continuing a session
 
-Each session is kept in a file of its own. To continue one, use one of these; `--continue` and `--resume` can't be given together:
+Each session is kept in a file of its own. To continue one, use one of these:
 
 | Command | Continues |
 | --- | --- |
 | `openclank --continue` | This folder's most recently used session, skipping sessions you sent nothing in |
 | `openclank --resume <id>` | The session with that id in this folder |
 | `/resume` | Lists the folder's other sessions and opens the one you pick |
+
+`--continue` and `--resume` can't be given together.
 
 `/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
