@@ -10,7 +10,7 @@ Sent here by a message that the sandbox is unavailable? [If the sandbox is unava
 ## What a sandboxed command can do
 
 - **It can write** only the workspace and the session's temporary folder, which is the command's `$TMPDIR`, or `$env:TEMP` on Windows. Everything else is read-only.
-- **It can't write** the workspace's `.git` and `.openclank`, or OpenClank's own files, even inside the workspace. If the path to one of these goes through a link the command could change, the command doesn't run.
+- **It can't write** the workspace's `.git` and `.openclank`, or OpenClank's own files, even inside the workspace. If the path to one of these goes through a link the command could change, the command doesn't run. Where the workspace has no repository of its own, auto keeps an empty `.git` folder there while the session lasts, so a command can't make one: see [Auto mode where the folder has no repository](../security/#auto-mode-where-the-folder-has-no-repository).
 - **It can't reach the network** unless you turn it on, and it can't reach another program's local socket whether the network is on or off. On Windows, a sandboxed command keeps its own windows and reaches no other program's.
 
 The file tools are separate from the sandbox: they follow the mode and the rules, and can write `.openclank`.

@@ -49,9 +49,10 @@ Anything else that starts with `/` and isn't a command or a skill isn't sent. Th
 | `/test [text]` | Runs the tests and explains any failure |
 | `/commit [text]` | Commits the changes in the repository's own style |
 | `/pr [text]` | Pushes the branch and opens a pull request; on the default branch it first creates a branch named `openclank/<slug>` |
+| `/create [skill\|agent] [text]` | Has the model write a new skill or agent file into the project's `.openclank` folder, from what you say it should do; alone, the model asks which. See [Writing one with /create](../instructions-and-skills/#writing-one-with-create) |
 | `/<skill> [text]` | Runs one of your [skills](../instructions-and-skills/) with your text |
 
-[A task from plan to pull request](../plan-to-pull-request/) shows each built-in skill at work. A skill of yours or the project's with the same name as a built-in skill replaces it.
+[A task from plan to pull request](../plan-to-pull-request/) shows the first five at work. A skill of yours or the project's with the same name as a built-in skill replaces it.
 
 ## In a message
 

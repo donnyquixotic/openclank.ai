@@ -16,9 +16,11 @@ Agents run in the background, six at once by default, so the model can start sev
 
 | Agent | Does | Tools |
 | --- | --- | --- |
-| `explorer` | Finds what a task asks for: searches and reads the project, and runs commands that only look | No edit or write tool, and no MCP tools |
-| `reviewer` | Reviews the changes a task names, or the working tree's changes: reads the diff and what it touches, runs the checks, and reports findings most severe first | No edit or write tool, and no MCP tools |
+| `explorer` | Finds what a task asks for: searches and reads the project, and runs commands that only look | Every tool but `edit`, `write` and `delegate`, the session's [MCP](../mcp/) tools included |
+| `reviewer` | Reviews the changes a task names, or the working tree's changes: reads the diff and what it touches, runs the checks, and reports findings most severe first | Every tool but `edit`, `write` and `delegate`, the session's [MCP](../mcp/) tools included |
 | `worker` | Implements a task: changes the files, builds and tests, and reports what it changed | Every tool but `delegate` |
+
+The `explorer` and the `reviewer` get every MCP tool the session has, whatever the tool does. A call to one [asks](../mcp/#calls-ask) unless an allow rule covers it, as the model's does.
 
 `/review` asks the reviewer to review the current changes.
 
@@ -76,13 +78,17 @@ You write database migrations for this project. Each one is reversible...
 ```
 
 - The frontmatter gives the agent's name, description, tools and model; the text below it is the agent's system prompt. Any other field is ignored, so a file can't set a mode.
-- Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` names built-in tools only: an agent that lists `tools` gets no MCP tools, and a name that isn't a built-in tool is dropped, with a line that says so when the session starts. An agent left with no tool can't be used.
+- Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` names built-in tools only: an agent that lists `tools` gets no MCP tools, and a name that isn't a built-in tool, an MCP tool's included, is dropped, with a line that says so when the session starts, or at the start of the turn that finds the file, as in ``the agent checker in <path> names no tool mcp__docs__find this build has, so it goes without it``. An agent left with no tool can't be used.
 - An agent whose `tools` leave out both `edit` and `write` can't change files.
 - `tools` is a list, or one string with commas between the names, and a name matches whatever its case.
-- An agent's `name` is 1 to 64 lowercase letters, digits and hyphens, and its file holds at most 100 KiB. A file that breaks either rule, or has no `name` or no `description`, is left out, with a line saying so when the session starts. The model is shown the first 1,024 characters of a description.
+- An agent's `name` is 1 to 64 lowercase letters, digits and hyphens, and its file holds at most 100 KiB. A file that breaks either rule, or has no `name` or no `description`, is left out, with a line saying so when the session starts, or at the start of the turn that finds the file. The model is shown the first 1,024 characters of a description.
 - Without `model`, the `reviewer` agent uses the `reviewer` [role](../models/#roles); without that role, and for every other agent, it's the `agents` role, then the session's model. `model: inherit` uses the session's model whatever the roles say.
 - A name in both folders is the project's: its `.openclank/agents/` wins over yours. An agent whose `name` is `explorer`, `reviewer` or `worker`, in either folder, replaces the built-in one.
 - Skills collide the other way round: a [skill](../instructions-and-skills/#which-skill-wins) of yours wins over the project's.
+
+[`/create agent`](../instructions-and-skills/#writing-one-with-create) and what the agent should do has the model write the file for you, into the project's `.openclank/agents/`.
+
+An agent file you add, change or delete during a session is found at the start of the next turn, with no restart. The session notes what it found, as in `agent migrations added (model: local/qwen3-coder)`; [Changes during a session](../instructions-and-skills/#changes-during-a-session) has the rest. An agent that is already running keeps the file it started with, and the skills the session had then.
 
 ## What an agent may do
 

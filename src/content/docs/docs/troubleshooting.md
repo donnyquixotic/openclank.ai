@@ -120,6 +120,10 @@ The sandbox needs a recent build of Windows 11; [Platform support](../platforms/
 
 The sandbox would protect nothing there. Start in a project folder.
 
+**An empty `.git` folder appeared**
+
+Auto mode keeps one where the folder you start in has no repository of its own, so that a sandboxed command can't make a `.git` there. It goes when the last such session on the folder ends, and one a killed session left is harmless: delete it once no session is running there. [Auto mode where the folder has no repository](../security/#auto-mode-where-the-folder-has-no-repository) has the rest.
+
 **`npm install` or `cargo build` fails in auto mode**
 
 The sandbox keeps your home read-only, where their caches live. Let the model run it outside the sandbox, which asks.
