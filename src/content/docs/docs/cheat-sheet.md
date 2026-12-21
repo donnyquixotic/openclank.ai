@@ -68,7 +68,7 @@ More in [Commands](../commands/).
 | Esc or Ctrl+C | Stops the turn |
 | Ctrl+C twice, or Ctrl+D | Quits, on an empty input |
 | Ctrl+O | Shows long output whole |
-| Ctrl+T | Opens `/tasks` |
+| Ctrl+T | Opens `/tasks`; does nothing while a question is open |
 | Ctrl+F | Searches the screen |
 | Ctrl+R | Searches what you sent earlier |
 | Shift+Tab | Switches the mode: `ask`, `allow`, `read`, `auto`; never auto without the sandbox |

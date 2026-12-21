@@ -21,7 +21,7 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
 | Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
-| Ctrl+T | Opens [`/tasks`](#in-tasks) |
+| Ctrl+T | Opens [`/tasks`](#in-tasks); does nothing while an approval or another question is open |
 | Ctrl+Z | Suspends the session to the shell on Linux and macOS, and prints ``OpenClank is suspended; `fg` brings it back.``; `fg` brings the session back |
 | Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn; never to auto without the sandbox |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
@@ -87,6 +87,8 @@ While an approval, a menu or search is open, Esc goes to that, not to the screen
 | Up and Down, then Enter | Pick a choice |
 
 Keys typed just before the question appeared don't answer it.
+
+While an approval or another question is open, Ctrl+T does nothing: the question takes the place of the `/tasks` list. Answer it, then press Ctrl+T.
 
 ## In /tasks
 

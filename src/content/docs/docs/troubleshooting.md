@@ -106,6 +106,15 @@ The model lacks tool support, or its context is small. Pick a model with tool su
 
 A request that fails before any of its reply arrived is sent again without your asking, up to three tries in all, when the endpoint couldn't be reached, the connection broke, or it answered 408, 429, 500, 502, 503, 504 or 529. It waits about a second before the second try and about two before the third, or as long as the endpoint asks, up to 30 seconds; an endpoint that asks for longer isn't tried again.
 
+In a session, a dim line under the error points to another model when the endpoint refused the request, or was still limiting or failing at the last try:
+
+```text
+error: the endpoint answered 402: <the endpoint's own words>
+/model switches to another model.
+```
+
+A refusal is an answer of 401, 402, 403 or 404: the key isn't accepted, the account is out of credit, the request is forbidden, or the endpoint doesn't serve the model. A refused request isn't tried again. The line also follows a 408, 429, 500, 502, 503, 504 or 529 at the third try, and a wait the endpoint asked for that is longer than 30 seconds. It doesn't follow a connection that failed, and `openclank exec` doesn't print it.
+
 ## Commands and the sandbox
 
 **Auto mode won't start: `sandbox unavailable: bubblewrap isn't installed`**

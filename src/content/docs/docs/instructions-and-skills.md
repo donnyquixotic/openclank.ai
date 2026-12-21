@@ -87,6 +87,7 @@ agent migrations dropped
 - A skill counts as changed when its description or the folder it comes from changes. An edit to the instructions below the frontmatter isn't noted, and needs no note: the file is read whole each time the skill is used.
 - An agent counts as changed when its description, tools, model, prompt or folder changes.
 - A file that can't be used is left out, with the same line a session's start gives, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. It's noted once, not again at each turn.
+- A skill that takes a [built-in skill's](#built-in-skills) name gets a second line after its `added` line, as in ``<path>/SKILL.md replaces the built-in skill test``. It's noted once, not again at each turn.
 - A session you resume finds what is there as it starts, and notes nothing for what changed while it was closed.
 - An agent that is already running keeps the skills and the file it started with.
 
@@ -94,7 +95,13 @@ Without `--json`, [`openclank exec`](../headless/#what-it-prints) prints each no
 
 ### Built-in skills
 
-`/commit`, `/pr`, `/review`, `/test`, `/fix` and `/create` are built in, and you run them yourself; [Built-in skills](../commands/#built-in-skills) says what each does. A skill of yours or the project's with the same name replaces one.
+`/commit`, `/pr`, `/review`, `/test`, `/fix` and `/create` are built in, and you run them yourself; [Built-in skills](../commands/#built-in-skills) says what each does. A skill of yours or the project's with the same name replaces one, and a line names the file that does:
+
+```text
+<path>/SKILL.md replaces the built-in skill commit
+```
+
+When the session starts, the line is printed before the interface opens, after `openclank: `. For a skill added [during a session](#changes-during-a-session), the session notes it at the start of the turn that finds the skill.
 
 ### Writing one with /create
 
