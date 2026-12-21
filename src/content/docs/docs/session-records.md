@@ -42,7 +42,7 @@ A command's or an edit's intent is written and synced to disk before it runs. A 
 
 | Type | Written when | Fields |
 | --- | --- | --- |
-| `header` | The session starts | `schema`, `workspace`, `model`, `openclank`; in a [fork](../sessions/#forking-a-conversation), `forked`, with `from`, the id of the session it was copied from, and `at`, the `seq` of the last record copied |
+| `header` | The session starts | `schema`, `workspace`, `model`, `openclank`; in a [fork](../sessions/#forking-a-session-fork), `forked`, with `from`, the id of the session it was copied from, and `at`, the `seq` of the last record copied |
 | `child_of` | The session is a delegated agent's; follows the header | `parent`, `op` |
 | `resumed` | The session is opened again | |
 | `repair` | A torn last line was cut off on opening | `dropped_bytes` |

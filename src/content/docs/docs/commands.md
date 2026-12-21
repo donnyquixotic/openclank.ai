@@ -19,7 +19,7 @@ Type a command at the start of the input. `/` opens a menu of the commands, and 
 | `/undo` | Puts back the files the last turn changed; run it again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, `/undo` asks first. See [Undoing a turn](../sessions/#undoing-a-turn-undo) |
 | `/diff` | Opens a list of the files changed since the last commit, untracked files included; Enter reads one. It opens during a turn too. See [Reviewing changes](../sessions/#reviewing-changes-diff) |
 | `/find <words>` | Searches the session, or the thread open in its place, in the full-screen view; Ctrl+F does too. See [Search](../sessions/#search) |
-| `/fork` | Continues in a copy of the session, whole or from one of your messages; the original stays as it is. See [Forking a conversation](../sessions/#forking-a-conversation) |
+| `/fork` | Continues in a copy of the session, whole or from one of your messages; the original stays as it is. See [Forking a session: /fork](../sessions/#forking-a-session-fork) |
 | `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |
 | `/cost` | Shows what this session has spent, by model when it used several, with its tokens and its requests. See [Costs](../costs/#where-you-see-it) |
 | `/exit`, `/quit` | Quits |
