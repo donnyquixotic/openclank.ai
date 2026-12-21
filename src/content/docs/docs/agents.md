@@ -70,7 +70,7 @@ An agent is a Markdown file in `~/.config/openclank/agents/` or the project's `.
 ---
 name: migrations
 description: Writes and checks database migrations.
-tools: [read, list, grep, edit, write, shell]
+tools: [read, list, grep, edit, write, shell, read_output]
 model: local/qwen3-coder
 ---
 
@@ -85,6 +85,7 @@ You write database migrations for this project. Each one is reversible...
 - A name that is neither a built-in tool nor written as an MCP entry is dropped, with a line that says so when the session starts, or at the start of the turn that finds the file, as in ``the agent checker in <path> names no tool bogus this build has, so it goes without it``.
 - An agent whose list names no built-in tool, and no MCP tool the session has, can't be used. The model's call to it fails and names the MCP entries: ``The agent finder can't be used: none of the tools its file names exist in this session: mcp__github, mcp__docs__find.`` A list with no MCP entry in it ends the line at "session." The agent works again once the session has a tool the list names.
 - An agent whose `tools` leave out both `edit` and `write` can't change files.
+- An agent with `shell` or MCP tools needs `read_output` in its list too. Without it, the agent gets only the start and the end of a [long result that was cut](../tools/#running-commands), and can't read the rest.
 - `tools` is a list, or one string with commas between the names. A built-in tool's name matches whatever its case; an MCP entry matches as written.
 - An agent's `name` is 1 to 64 lowercase letters, digits and hyphens, and its file holds at most 100 KiB. A file that breaks either rule, or has no `name` or no `description`, is left out, with a line saying so when the session starts, or at the start of the turn that finds the file. The model is shown the first 1,024 characters of a description.
 - Without `model`, the `reviewer` agent uses the `reviewer` [role](../models/#roles); without that role, and for every other agent, it's the `agents` role, then the session's model. `model: inherit` uses the session's model whatever the roles say.

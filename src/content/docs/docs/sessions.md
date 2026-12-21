@@ -224,4 +224,4 @@ The status line shows what the session has cost, at the catalog's prices, and ho
 
 [Costs](../costs/) says how the figure is counted and how to keep it down.
 
-Long output from a command or a tool is cut to a size limit in the conversation, with a note, and kept whole for the model to read further with `read_output`.
+Long output from a command or an MCP tool is cut to a [size limit](../tools/#running-commands) in the conversation, with a note, and kept, up to 8 MiB, for the model to read further with `read_output`.
