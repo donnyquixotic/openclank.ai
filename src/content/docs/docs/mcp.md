@@ -1,6 +1,6 @@
 ---
 title: "MCP servers"
-description: "Add Model Context Protocol servers, on your machine or at an address, and decide what their tools may do."
+description: "Add Model Context Protocol servers, on your computer or at an address, and decide what their tools may do."
 ---
 
 OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you add. A server is either a program OpenClank starts with the session and talks to over its standard input and output, or an address it reaches over HTTPS.
@@ -17,7 +17,7 @@ A local server is a program OpenClank starts with your session. Put its command 
 openclank mcp add playwright -- npx -y @playwright/mcp@latest
 ```
 
-That one gives the model a browser, for pages `web_fetch` can't read. The command writes this to `~/.config/openclank/config.toml`, which you can also edit yourself:
+This server gives the model a browser, for pages `web_fetch` can't read. The command writes this table to `~/.config/openclank/config.toml`, which you can also edit yourself:
 
 ```toml
 [mcp_servers.playwright]
@@ -32,7 +32,7 @@ openclank mcp add github --env 'GITHUB_PERSONAL_ACCESS_TOKEN=${GITHUB_TOKEN}' --
   docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server
 ```
 
-Check what a server sends before you add it. Chrome DevTools' server, for example, reports usage statistics to Google unless you pass the flag shown:
+Check what a server sends before you add it. Chrome DevTools' server, for example, reports usage statistics to Google unless you pass `--no-usage-statistics`:
 
 ```toml
 [mcp_servers.chrome]
@@ -40,16 +40,18 @@ command = "npx"
 args = ["-y", "chrome-devtools-mcp@latest", "--no-usage-statistics"]
 ```
 
-A local server runs as you, outside the sandbox. Add only ones you trust.
+A local server runs as you, outside the sandbox. Add only servers you trust.
 
 ## Add a remote server with a token
 
-A remote server lives at an address. Create a token or API key in the service's own settings, export it in your shell, and name the variable:
+A remote server is reached at an address. Create a token or API key in the service's own settings, export it in your shell, and name the variable:
 
 ```sh
 export LINEAR_API_KEY=...
 openclank mcp add linear --url https://mcp.linear.app/mcp --bearer-token-env-var LINEAR_API_KEY
 ```
+
+The command writes:
 
 ```toml
 [mcp_servers.linear]
@@ -57,9 +59,9 @@ url = "https://mcp.linear.app/mcp"
 bearer_token_env_var = "LINEAR_API_KEY"
 ```
 
-OpenClank reads the variable when the session starts and sends its value as `Authorization: Bearer`. The token is never written to your configuration. The address must use `https`; plain `http` is accepted only for a server on your own machine.
+OpenClank reads the variable when the session starts and sends its value as `Authorization: Bearer`. The token is never written to your configuration. The address must use `https`; plain `http` is accepted only for a server on your own computer.
 
-The same shape works for any service that takes a token, GitHub's hosted server at `https://api.githubcopilot.com/mcp/` among them.
+Any service that takes a token works the same way, such as GitHub's hosted server at `https://api.githubcopilot.com/mcp/`.
 
 Some services want a different header. Name the header and the variable that holds its value. `openclank mcp add` has no option for a header, so write the table into `~/.config/openclank/config.toml` yourself:
 
@@ -75,17 +77,17 @@ env_http_headers = { Authorization = "ATLASSIAN_AUTH" }
 
 Atlassian's personal API token works only if your organization's administrator has turned API tokens on for its MCP server.
 
-If the server refuses the token, OpenClank says so before the session starts, names the server, and carries on without its tools: "the server refused the token (HTTP 401)", with a pointer to `mcp-remote` for a server that only takes a browser sign-in.
+If the server refuses the token, OpenClank says so before the session starts, names the server, and carries on without its tools. The line says "the server refused the token (HTTP 401)" and points to `mcp-remote`, for a server that only takes a browser sign-in.
 
 ## Add a server that only takes a browser sign-in
 
-Some hosted servers, Notion's, Vercel's and Sentry's among them, sign you in through a browser. OpenClank doesn't do that itself. [`mcp-remote`](https://github.com/geelen/mcp-remote), a small community program that needs Node, does it and passes the server through as a local one:
+Some hosted servers, such as Notion's, Vercel's and Sentry's, sign you in through a browser. OpenClank doesn't do that itself. [`mcp-remote`](https://github.com/geelen/mcp-remote), a small community program that needs Node, does it and passes the server through as a local one:
 
 ```sh
 openclank mcp add notion -- npx -y mcp-remote https://mcp.notion.com/mcp
 ```
 
-Sign in once from a shell before your first session, so the browser step doesn't run into the ten seconds a server has to start:
+Sign in once from a shell before your first session, so the browser sign-in doesn't have to finish within the ten seconds a server has to start:
 
 ```sh
 npx -p mcp-remote@latest mcp-remote-client https://mcp.notion.com/mcp
@@ -93,11 +95,11 @@ npx -p mcp-remote@latest mcp-remote-client https://mcp.notion.com/mcp
 
 `mcp-remote` is fetched from npm, runs as you, outside the sandbox, and keeps its sign-in under `~/.mcp-auth`. It isn't part of OpenClank.
 
-On Notion's Business and Enterprise plans, a workspace owner can create an MCP token instead, which works as [a token](#add-a-remote-server-with-a-token) does at the same address, with no browser sign-in.
+On Notion's Business and Enterprise plans, a workspace owner can create an MCP token instead. Add the server [with that token](#add-a-remote-server-with-a-token) at the same address, with no browser sign-in.
 
 ## Context7
 
-[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. The first `openclank setup`, run with no configuration yet, offers it as its last question; setup run again doesn't ask. `/mcp` offers it while it isn't configured. To add it yourself:
+[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. The first time you run `openclank setup`, with no configuration yet, its last question offers Context7; when you run setup again, it doesn't ask. `/mcp` offers it while it isn't configured. To add it yourself:
 
 ```sh
 openclank mcp context7
@@ -105,7 +107,7 @@ openclank mcp context7
 
 In a session, `/mcp context7` does the same and [opens the session again](#in-a-session) with it.
 
-That adds it at `https://mcp.context7.com/mcp` and allows its tools in your own `rules.toml`, so its calls don't ask; added from a shell, it starts with your next session. If `CONTEXT7_API_KEY` is set, it's sent as the token, for higher limits; without one, Context7 works with lower limits, and the line it prints says how to add a key later. Your library questions are sent to Context7, run by Upstash, under [its privacy policy](https://upstash.com/privacy). Nothing reaches Context7 unless you add it.
+Either command adds Context7 at `https://mcp.context7.com/mcp` and allows its tools in your own `rules.toml`, so its calls don't ask. Added from a shell, it starts with your next session. If `CONTEXT7_API_KEY` is set, it's sent as the token, for higher limits. Without a key, Context7 works with lower limits, and the line the command prints says how to add a key later. Your library questions are sent to Context7, run by Upstash, under [Upstash's privacy policy](https://upstash.com/privacy). Nothing reaches Context7 unless you add it.
 
 ## Which way a service works
 
@@ -132,7 +134,7 @@ openclank mcp list
 openclank mcp remove linear
 ```
 
-Removing a server also takes the rule that allowed its tools, `mcp__<name>`, out of your `rules.toml` and each project's saved rules. A server you add or remove from a shell takes effect with your next session.
+Removing a server also takes the rule that allowed its tools, `mcp__<server>`, out of your `rules.toml` and each project's saved rules. A server you add or remove from a shell takes effect with your next session.
 
 ## In a session
 
@@ -147,7 +149,7 @@ Removing a server also takes the rule that allowed its tools, `mcp__<name>`, out
 /mcp context7
 ```
 
-The session then opens again, with the conversation as it was and every server started afresh, and one line says what changed and what the start found:
+The session then opens again, with its messages as they were and every server started afresh. One line says what changed and what the start found:
 
 ```text
 Added MCP server `context7`, and allowed its tools: started, 2 tools. The other MCP servers started again.
@@ -162,9 +164,9 @@ Words are split at spaces, and single or double quotes keep a word with a space 
 /mcp add github --env 'GITHUB_PERSONAL_ACCESS_TOKEN=${GITHUB_TOKEN}' -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server
 ```
 
-A line `/mcp` can't read, one with an unclosed quote included, changes nothing and gets the usage: "Use /mcp add <name> -- <command> [args...], /mcp add <name> --url <url>, /mcp remove <name> or /mcp context7." No refusal repeats a value you typed, only a server's name.
+A line `/mcp` can't read, such as one with an unclosed quote, changes nothing and shows the usage: `Use /mcp add <name> -- <command> [args...], /mcp add <name> --url <url>, /mcp remove <name> or /mcp context7.` No refusal repeats a value you typed, only a server's name.
 
-- **History.** A `/mcp` line with `--env`, or with a `--url` that holds a `?` or an `@`, may carry a secret, so it's kept out of the input's history: Up and Ctrl+R don't bring it back. Keep the value in a variable all the same.
+- **History.** A `/mcp` line with `--env`, or with a `--url` that holds a `?` or an `@`, may carry a secret, so it's kept out of the input's history: Up and Ctrl+R don't bring it back. Even so, keep the value in a variable.
 - **While work runs.** With a turn, an agent or a background command running, or a message waiting to be sent, a change is refused: "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again."
 - **From a phone.** A [paired phone](../remote/) can send these commands too.
 
@@ -176,9 +178,9 @@ Each server is a `[mcp_servers.<name>]` table in your own `config.toml`.
 | --- | --- |
 | `command` | For a local server: the program to start |
 | `args` | Its arguments |
-| `env` | Variables set for it; `${NAME}` is read from your environment. Beside these, the program gets the environment a command gets: without your configured keys, the `env_exclude` names and the `OPENCLANK_*` variables |
+| `env` | Variables set for it; `${NAME}` is read from your environment. The program also gets the environment a command gets, which leaves out your configured keys, the variables `env_exclude` names and the `OPENCLANK_*` variables |
 | `cwd` | Where it starts; the workspace when absent |
-| `url` | For a remote server: its address, over `https`, or `http` to this machine |
+| `url` | For a remote server: its address, over `https`, or `http` to this computer |
 | `bearer_token_env_var` | The variable holding the token sent as `Authorization: Bearer` |
 | `env_http_headers` | Other headers, each with the variable its value is read from |
 | `http_headers` | Other headers with fixed values; keep secrets out of these |
@@ -191,7 +193,9 @@ A server's name, the part after `mcp_servers.`, uses only letters, digits, `-` a
 
 A repository's `.openclank/config.toml` can't add or change a server: a server acts as you, outside the sandbox, from the moment the session starts.
 
-## Limiting a server to some projects
+## Limit a server to some projects
+
+`folders` limits where a server starts:
 
 ```toml
 [mcp_servers.shop-db]
@@ -207,7 +211,7 @@ Each tool is offered to the model as `mcp__<server>__<tool>`, such as `mcp__gith
 
 ## Calls ask
 
-A server acts as you, outside the sandbox, so each call asks, in every mode, auto included:
+A server acts as you, outside the sandbox, so each call asks, in every mode, auto mode included:
 
 - an allow rule naming the tool (`mcp__github__search_issues`) or its whole server (`mcp__github`) lets it run without asking, except in read mode;
 - a deny rule refuses it in every mode, and an ask rule always asks;
@@ -216,9 +220,9 @@ A server acts as you, outside the sandbox, so each call asks, in every mode, aut
 
 ``Yes, and don't ask again for this server's tools (`mcp__github`)`` saves one rule for the whole server, here `mcp__github`.
 
-A call stops after 60 seconds or when you press Ctrl+C. The server is told the call was cancelled, and the result says it may still take effect, so check before asking again.
+A call stops after 60 seconds or when you press Ctrl+C. The server is told the call was cancelled, and the result tells the model that the call may still take effect and to check before calling it again.
 
-## Checking a server
+## Check a server
 
 `openclank doctor` starts or reaches each server and lists its tools, or says why it couldn't, or that its `folders` leave it out here:
 
@@ -226,7 +230,7 @@ A call stops after 60 seconds or when you press Ctrl+C. The server is told the c
 ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_text_file, ...
 ```
 
-A server has ten seconds to start and list its tools. One that fails in a session gets a line before the session starts, and the session goes on without its tools. When the session ends, each local server is stopped, along with anything it started.
+A server has ten seconds to start and list its tools. When you start a session, a server that fails gets a line before the session opens, and the session goes on without its tools. When the session ends, each local server is stopped, along with anything it started.
 
 OpenClank asks a server for version 2026-07-28 of the protocol first. With a server that doesn't speak it, OpenClank falls back to the `initialize` handshake of 2025-11-25, 2025-06-18, 2025-03-26 or 2024-11-05, and a server that speaks none of these fails with the version it named.
 
@@ -236,5 +240,5 @@ A remote server gets the calls the model makes to its tools, with their argument
 
 ## Not supported
 
-Signing in through a browser from OpenClank itself, and a server's resources and prompts. Only tools are used.
+OpenClank doesn't sign in through a browser itself, and doesn't use a server's resources or prompts. Only tools are used.
 
