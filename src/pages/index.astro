@@ -13,8 +13,9 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import WordmarkHeading from '../components/WordmarkHeading.astro';
 import { description } from '../site.ts';
 
-// The headline, in the lines it breaks into where there is room for them.
-const headline = ['Automated agentic coding', 'in your terminal.'];
+// The headline, in the two parts it breaks between where one line can't hold
+// it.
+const headline = ['model-agnostic', 'terminal coding harness'];
 // The install line for each system, with the prompt its shell shows.
 const installs = [
   { system: 'unix', prompt: '$', line: 'curl -fsSL https://openclank.ai/install.sh | sh' },
@@ -57,7 +58,7 @@ const next = [
     <section class="hero">
       {/* The nine letters fit a phone at this size. */}
       <WordmarkHeading size="clamp(2.75rem, 14vw, 5.25rem)" />
-      <p class="headline">{headline.map((line) => <span>{line} </span>)}</p>
+      <p class="headline">{headline.map((part) => <><span>{part}</span>{' '}</>)}</p>
       <p class="tagline">
         OpenClank is a model-agnostic coding harness, written in Rust. In auto mode it splits a task
         among agents that run in parallel, edits files, and runs commands in your operating system's sandbox without
@@ -237,16 +238,18 @@ const next = [
     text-align: center;
   }
   .headline {
-    font-size: clamp(1.75rem, 4.5vw, 2.625rem);
+    /* On a phone it is smaller, so that its longer part fits one line. */
+    font-size: min(7vw, clamp(1.75rem, 4.5vw, 2.625rem));
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--sl-color-white);
   }
-  /* Each part starts a line, and a part that has to wrap splits evenly, so
-     no line ends up with a single word. */
+  /* The parts share a line where it holds them both. Where it doesn't, the
+     second starts a line of its own, and a part that still has to wrap splits
+     evenly. */
   .headline span {
-    display: block;
+    display: inline-block;
     text-wrap: balance;
   }
   .tagline {
