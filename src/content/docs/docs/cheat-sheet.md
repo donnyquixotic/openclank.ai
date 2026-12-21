@@ -3,14 +3,14 @@ title: "Cheat sheet"
 description: "The commands, keys, modes and options you use most, on one page."
 ---
 
-One page to keep open. Each section links to the full reference.
+This page lists the commands, keys, modes and options you use most. Each section links to its full reference.
 
 ## Start and continue
 
 | Command | Does |
 | --- | --- |
 | `openclank` | Opens a session in this folder |
-| `openclank --continue` | Continues the session of this folder used last |
+| `openclank --continue` | Continues the session you used last in this folder |
 | `openclank --resume <id>` | Continues the session with that id |
 | `openclank setup` | Adds an endpoint and picks a model |
 | `openclank doctor` | Checks what a session needs, without calling a model |
@@ -27,29 +27,31 @@ More in the [CLI reference](../cli/).
 | --- | --- |
 | `/help` | Lists the commands and keys |
 | `/plan <task>` | Explores in read mode and proposes a plan |
-| `/goal <condition>` | Keeps working until the condition is met |
-| `/test` | Runs the tests and explains any failure |
-| `/review` | Has the reviewer agent review the current changes |
+| `/goal [condition]` | Keeps working until the condition is met |
+| `/init [text]` | Has the model draft an `AGENTS.md` for the project |
+| `/test [text]` | Runs the tests and explains any failure |
+| `/review [text]` | Has the reviewer agent review the current changes |
 | `/fix [text]` | Fixes what you name, or the last review's findings |
-| `/commit` | Commits in the repository's own style |
-| `/pr` | Pushes the branch and opens a pull request |
+| `/commit [text]` | Commits in the repository's own style |
+| `/pr [text]` | Pushes the branch and opens a pull request |
 | `/diff` | Lists the changed files; Enter reads one |
 | `/undo` | Puts back the files the last turn changed |
-| `/tasks` | What needs you, the background agents and commands, the todo list |
+| `/tasks` | Lists what needs you, the background agents and commands, and the todo list |
 | `/model [name]` | Lists the models with their prices and context, or switches to the one named |
-| `/setup` | Adds an endpoint and a model, or changes a key |
+| `/setup` | Adds an endpoint and a model, or changes an API key |
 | `/effort` | Picks how hard the model reasons |
 | `/permissions [mode]` | Picks a mode and shows the rules, or switches to the mode named |
 | `/config` | Opens your settings and the session's status |
-| `/mcp [add\|remove]` | Lists your MCP servers and whether they started; adds or removes one |
+| `/mcp [add\|remove\|context7]` | Lists your MCP servers and whether they started; adds or removes one |
 | `/theme` | Picks the colors |
-| `/cost` | What this session has spent |
-| `/compact` | Frees context |
-| `/clear` | Starts a new conversation |
-| `/resume` | Opens another of this folder's sessions; typing narrows the list |
-| `/fork` | Continues in a copy of the conversation |
+| `/cost` | Shows what this session has spent |
+| `/compact [focus]` | Frees context |
+| `/clear` | Starts a new session |
+| `/resume [number]` | Opens another of this folder's sessions; typing narrows the list |
+| `/fork` | Continues in a copy of the session |
 | `/find <words>` | Searches the screen |
-| `/remote` | Uses this session from your phone |
+| `/remote [line]` | Turns the phone remote on, to use this session from your phone |
+| `/<skill> [text]` | Runs one of your skills with your text |
 | `/exit`, `/quit` | Quits |
 
 More in [Commands](../commands/).
@@ -66,8 +68,9 @@ More in [Commands](../commands/).
 | Ctrl+T | Opens `/tasks` |
 | Ctrl+F | Searches the screen |
 | Ctrl+R | Searches what you sent earlier |
-| Shift+Tab | Switches the mode: ask, allow, read, auto; never auto without the sandbox |
-| `y`, `a` and `n` | Answer an approval: yes, yes and don't ask again, no |
+| Shift+Tab | Switches the mode: `ask`, `allow`, `read`, `auto`; never auto without the sandbox |
+| `y`, `a` and `n` | Answer an approval: `y` yes, `a` yes and don't ask again, `n` no |
+| Esc, on an approval | Answers no |
 | Drag, right-click | Copy a selection, paste |
 
 More in [Keyboard shortcuts](../keys/).
@@ -87,7 +90,7 @@ More in [Agents](../agents/).
 | --- | --- | --- |
 | `read` | None | Read-only ones run; the rest ask |
 | `ask`, the default | Ask | Read-only ones and your allow rules run; the rest ask |
-| `allow` | Without asking, inside the workspace | As in ask, plus simple file commands inside the workspace |
+| `allow` | Without asking, inside the workspace | As in `ask`, plus simple file commands inside the workspace, on Linux and macOS |
 | `auto` | Without asking, inside the workspace | In the sandbox, without asking |
 
 More in [Permissions](../permissions/).
@@ -96,7 +99,7 @@ More in [Permissions](../permissions/).
 
 | Syntax | Does |
 | --- | --- |
-| `!command` | Runs the command yourself |
+| `!command` | Runs the command directly |
 | `@path` | Attaches the file |
 
 ## Headless
@@ -105,7 +108,7 @@ More in [Permissions](../permissions/).
 | --- | --- |
 | `--model <endpoint/model>` | The model for this run |
 | `--mode <mode>` | The mode for this run |
-| `--continue` | Continues the session of this folder used last |
+| `--continue` | Continues the session you used last in this folder |
 | `--json` | Prints every record as a JSON line |
 
 More in [Headless mode](../headless/).

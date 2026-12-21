@@ -1,9 +1,9 @@
 ---
 title: "Keyboard shortcuts"
-description: "Every key in a session, on the screen, on an approval, in /tasks, in search and in /diff."
+description: "Every key in a session and in its lists, panels and questions."
 ---
 
-`/help` in the session lists the commands and the keys used most, and `?` on an empty input does too. This page has every key.
+This page lists every key. In a session, `/help` lists the commands and the most-used keys, and so does `?` on an empty input.
 
 ## In a session
 
@@ -11,47 +11,79 @@ description: "Every key in a session, on the screen, on an approval, in /tasks, 
 | --- | --- |
 | Enter | Sends the input |
 | Alt+Enter, Ctrl+J, or a `\` at the end of a line | Starts a new line in the input |
-| Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project |
+| Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project, earlier sessions included |
 | Up, while a message is queued | Takes the queued message back into the input |
 | Ctrl+R | Searches what you sent earlier in this project |
-| Tab | On a `/model` line, completes the model's name as far as the models agree, or lists the ones that match |
+| Tab | On a `/model` line, completes the model's name as far as the matching names agree, or lists the matches |
 | Esc | Stops the turn that's running, when the view is at the bottom |
-| Esc Esc | Clears the input, which stays in the history |
+| Esc Esc | Clears the input; the text stays in the history |
 | Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
-| Ctrl+F | Searches the conversation, or the thread open in its place, in the full-screen view; `/find <words>` does too |
+| Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
 | Ctrl+T | Opens [`/tasks`](#in-tasks) |
-| Ctrl+Z | Suspends to the shell on Linux and macOS, which then shows "OpenClank is suspended; `fg` brings it back."; `fg` brings the session back |
-| Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
+| Ctrl+Z | Suspends the session to the shell on Linux and macOS, and prints ``OpenClank is suspended; `fg` brings it back.``; `fg` brings the session back |
+| Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn; never to auto without the sandbox |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
+| Up and Down, while the menu is open | Move through it |
+| Enter, on a command that needs text after it, such as `/plan` | Completes it, as Tab does |
+| Esc, while the menu is open | Closes it |
 | `?` | Lists the commands and keys, when the input is empty |
+
+## Editing the input
+
+| Key | What it does |
+| --- | --- |
+| Left and Right | Move one character |
+| Home, or Ctrl+A | Moves to the start of the line |
+| End, or Ctrl+E | Moves to the end of the line |
+| Backspace | Deletes the character before the cursor |
+| Delete | Deletes the character after the cursor |
+| Ctrl+U | Deletes from the start of the line to the cursor |
+| Ctrl+K | Deletes from the cursor to the end of the line |
+| Ctrl+W | Deletes the word before the cursor |
+
+Pasted text goes into the input as it is, newlines included.
+
+## In the search of what you sent
+
+Ctrl+R searches what you sent earlier in this project, newest first.
+
+| Key | What it does |
+| --- | --- |
+| Typing | Narrows the search to the newest message that holds what you typed |
+| Backspace | Takes back the last letter typed |
+| Ctrl+R | Goes to an older match |
+| Enter | Puts the match in the input, unsent |
+| Esc or Ctrl+C | Closes the search and leaves the input as it was |
 
 ## On the screen
 
 | Key or action | What it does |
 | --- | --- |
 | PgUp and PgDn | Move half a screen |
-| The mouse wheel | Moves three rows a notch |
-| Ctrl+Home and Ctrl+End | Jump to the start and to the latest |
-| Esc or End, while scrolled up | Jumps to the latest |
-| Dragging across text | Selects it, and copies it when you let go |
+| The mouse wheel | Moves three rows per notch |
+| Ctrl+Home and Ctrl+End | Jump to the start and to the latest output |
+| Esc or End, while scrolled up | Jumps to the latest output |
+| A click on the "Jump to bottom" row | Jumps to the latest output |
+| Dragging across text | Selects it, and copies it to the clipboard when you let go |
 | Ctrl+C, while text is selected | Copies it |
 | Shift while dragging | Selects with the terminal's own selection instead |
 | Right-click | Pastes the clipboard into the input, through the same clipboard program as a copy; with none, it says what to install, and your terminal's own paste, such as Ctrl+Shift+V, still works |
 
 [Copy and paste](../sessions/#copy-and-paste) says which program each uses and what the line after a copy means.
 
-An open approval, menu or search takes Esc before the screen does. With [`tui = "scrollback"`](../sessions/#the-scrollback-screen), scrolling, selecting and pasting are the terminal's own.
+While an approval, a menu or search is open, Esc goes to that, not to the screen. With [`tui = "scrollback"`](../sessions/#the-scrollback-screen), scrolling, selecting and pasting are the terminal's own.
 
 ## On an approval
 
 | Key | What it does |
 | --- | --- |
 | `y` | Yes |
-| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `allow` |
+| `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `allow`, or for a read outside the workspace "Yes, and allow reads in this directory for the rest of this session" |
 | `n` | No |
-| `o` | On a question from an agent, opens that agent's thread |
+| Esc | No; with `/tasks` open, closes the list first |
+| `o` | On an approval from an agent, opens that agent's thread |
 | Up and Down, then Enter | Pick a choice |
 
 Keys typed just before the question appeared don't answer it.
@@ -63,12 +95,13 @@ Keys typed just before the question appeared don't answer it.
 | Key | What it does |
 | --- | --- |
 | Up and Down | Move the selection |
+| Home and End | Jump to the first and the last task |
 | Enter | Opens the selected agent's thread, or the selected command's output |
 | `x` | Stops the selected task |
 | `X` | Stops every agent |
 | Esc | Closes the list |
 
-In an agent's thread, Esc returns to the session and Ctrl+C stops the agent. In the full-screen view a thread scrolls with the keys [on the screen](#on-the-screen).
+In an agent's thread, Esc returns to the session and Ctrl+C stops the agent. In the full-screen view a thread scrolls with the keys [on the screen](#on-the-screen). In a thread or a command's output, Ctrl+O shows long output whole, or collapses it again.
 
 ## In search
 
@@ -78,6 +111,7 @@ Ctrl+F or `/find <words>` opens [search](../sessions/#search) in the full-screen
 | --- | --- |
 | Up | Goes to an older match |
 | Down | Goes to a newer one |
+| Backspace | Takes back the last letter typed, and searches again |
 | Enter | Closes search and keeps the view at the match |
 | Esc | Closes search and puts the view back where it was |
 
@@ -88,22 +122,54 @@ Ctrl+F or `/find <words>` opens [search](../sessions/#search) in the full-screen
 | Up and Down | Move through the list of files; in scrollback, scroll an open file |
 | Enter | Opens the selected file |
 | Left and Right | Go to the file before or after the one open |
-| Esc | Goes back from a file to the list, closes the list, or stops the reading |
+| Esc | Goes back from a file to the list, closes the list, or stops `/diff` while it reads the changes |
 
 In the full-screen view an open file scrolls with the keys [on the screen](#on-the-screen); in scrollback, PgUp and PgDn scroll it too.
 
 ## In /resume and /fork
 
-In `/resume`, typing narrows the list and Backspace widens it again. In both lists, Up and Down move, Enter picks, and Esc closes.
+In `/resume`, typing narrows the list and Backspace widens it again. In both lists, Up and Down move, Enter picks, and Esc closes. In `/fork`, Home and End jump to the first and the last row.
+
+## In a list
+
+`/model`, `/effort`, `/theme` and the `/remote` panel open a list, and so does a question with choices of its own: a plan's, `/undo`'s "Undo it?", taking over a session open in another terminal, and pairing a phone.
+
+| Key | What it does |
+| --- | --- |
+| Up and Down | Move the selection |
+| Home and End | Jump to the first and the last row |
+| Enter | Picks the selected row |
+| Esc | Closes the list and picks nothing; on pairing a phone, it answers no |
+
+`/mcp`'s list only shows the servers, and Esc closes it.
+
+## In /permissions
+
+Tab, Shift+Tab, or Left and Right, switches between the Modes and Rules tabs of the [`/permissions` panel](../permissions/#the-permissions-panel). Up and Down move, Home and End jump to the first and the last row, Enter picks, and Esc closes.
 
 ## In /config
 
-Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes.
+Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes. Shift+Tab switches tabs too, Home and End jump to the first and the last row, and Esc on a setting's values goes back to the settings.
+
+## In /setup
+
+Enter answers a question and Backspace deletes the last character. Esc, Ctrl+C or Ctrl+D ends [setup](../models/#setup-in-a-session) with nothing saved.
+
+## On the trust question
+
+The question that asks whether you [trust a folder](../permissions/#trusting-a-folder) has a screen of its own.
+
+| Key or action | What it does |
+| --- | --- |
+| Up and Down, then Enter | Pick a choice |
+| `1` | Trusts the folder and continues |
+| `2`, Esc or Ctrl+C | Exits |
+| PgUp, PgDn and the mouse wheel | Scroll the question, when the window is too short to show it whole |
 
 ## In a message
 
 | Syntax | What it does |
 | --- | --- |
 | `/command` | Runs a [command](../commands/) |
-| `!command` | Runs the command yourself, between turns, without asking |
+| `!command` | Runs the command directly, between turns, without asking |
 | `@path` | Attaches the file to your message |
