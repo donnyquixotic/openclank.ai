@@ -93,10 +93,10 @@ A request that fails before any of its reply arrived is sent again without your 
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| `MCP server <name> didn't start` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
+| ``MCP server `<name>` didn't start: <why>`` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
 | `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.` | `/mcp add`, `/mcp remove`, `/mcp context7` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
 | `not started here: its folders leave this one out` in `/mcp`, or `not started here: outside its folders` in `openclank doctor` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
-| `MCP tools left out: more than one is named <tool>` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
+| `` MCP tools left out: more than one is named `<tool>` `` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
 | `couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor` | The server's address can't be reached | Check the server's `url` and your network |
 | `the server refused the token (HTTP 401)` | The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in | Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in) |
 
@@ -107,7 +107,7 @@ A request that fails before any of its reply arrived is sent again without your 
 | You see | Why | What to do |
 | --- | --- | --- |
 | A call refused with "One of the user's hooks refused this call." | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows the message. If the hook shouldn't have refused the call, change the hook or its `matcher` |
-| `hook <hook> isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
+| `hook <event> isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
 | A hook seems never to run | Its `matcher` doesn't match the tool's hook name | Match `Bash`, `PowerShell`, `Edit`, `Write` or an `mcp__` name |
 
 ## Reporting a problem
