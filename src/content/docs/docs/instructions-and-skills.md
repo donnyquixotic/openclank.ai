@@ -115,7 +115,7 @@ When the session starts, the line is printed before the interface opens, after `
 
 - `/create skill` and what it should do writes `.openclank/skills/<name>/SKILL.md` in the project. `/create agent` writes `.openclank/agents/<name>.md`, an [agent](../agents/#your-own-agents).
 - `/create` alone, or with text that starts with neither word, has the model ask which of the two you want and what it should do.
-- The model picks a short name and uses what the conversation shows. It's told to ask before overwriting a file that exists, to give an agent the fewest tools its job needs, and to set an agent's `model` only if you asked.
+- The model picks a short name and uses what the conversation shows. It's told to ask before overwriting a file that exists, to give an agent the fewest tools its job needs, to list `read_output` beside `shell` or MCP tools, and to set an agent's `model` only if you asked.
 - The model writes the file in a turn of its own, so it costs what a turn costs, and the write is an edit like any other: it asks first in `ask` mode, and in `read` mode, which `/plan` switches to, the model has no tool to write it with.
 - It's told to write into the project. For a skill or an agent in every project, move it to your own `~/.config/openclank/skills/` or `~/.config/openclank/agents/`.
 - The skill works at once as `/<name>`, and the agent from your next message. Read the file over first: it's the model's draft.
