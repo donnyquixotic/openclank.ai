@@ -118,8 +118,9 @@ As each service documents it:
 | A token or API key | GitHub, GitLab, Linear, Stripe, Cloudflare, Supabase, Airtable, Context7 |
 | A token, once an administrator allows it | Atlassian |
 | A browser sign-in, through `mcp-remote` | Notion (or a token, on its Business and Enterprise plans), Sentry, Vercel |
-| An app you register with the service first, then `mcp-remote` with `--static-oauth-client-info` | Asana, HubSpot, Google Workspace (the app is a client in your own Google Cloud project) |
-| Only clients the company has registered | Slack, Figma's remote server |
+| An app you register with the service first, then `mcp-remote` with `--static-oauth-client-info` | Asana, HubSpot |
+| An OAuth client you create yourself, with no dynamic registration | Google Workspace (a client ID and secret from your own Google Cloud project, with "Use this client for an AI-powered agent" selected) |
+| Only apps registered with the service | Slack (a Marketplace app, or an internal app created in your own workspace), Figma's remote server (a client in Figma's catalog) |
 
 Figma's desktop app offers a local address instead:
 
