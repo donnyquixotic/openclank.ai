@@ -11,7 +11,7 @@ OpenClank is one program for Linux, macOS and Windows, with the same commands, t
 | Install | [`install.sh`](../install/#macos-and-linux) | [`install.sh`](../install/#macos-and-linux) | [`install.ps1`](../install/#windows) |
 | Commands run in | bash | bash | PowerShell 7, or Windows PowerShell 5.1 |
 | Auto mode's sandbox | bubblewrap with a seccomp filter | Seatbelt | Microsoft Execution Containers |
-| API keys | The Secret Service keychain, or a file only you can read | Keychain, or a file only you can read | Credential Manager, or a file beside the configuration |
+| Keys | The Secret Service keychain, or a file only you can read | Keychain, or a file only you can read | Credential Manager, or a file beside the configuration |
 | Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions and other data | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
 

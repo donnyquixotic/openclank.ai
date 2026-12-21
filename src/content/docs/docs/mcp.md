@@ -203,7 +203,7 @@ command = "postgres-mcp"
 folders = ["~/work/shop"]
 ```
 
-The server then starts only in `~/work/shop` and the folders inside it, compared by whole folder names after symbolic links are followed; it doesn't start in `~/work/shop2`.
+The server then starts only in `~/work/shop` and the folders inside it, compared by whole folder names after links are followed; it doesn't start in `~/work/shop2`.
 
 ## The tools
 

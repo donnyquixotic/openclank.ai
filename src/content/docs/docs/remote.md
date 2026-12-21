@@ -35,7 +35,7 @@ To stop, choose **Turn off** from `/remote` and stop `cloudflared` with Ctrl+C.
 
 ## What you need
 
-One of these routes, the most recommended first:
+One of these routes, best first:
 
 | Route | You need | The relay runs | Best for |
 | --- | --- | --- | --- |

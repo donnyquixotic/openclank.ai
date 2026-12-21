@@ -52,7 +52,7 @@ $ARGUMENTS
 - Each skill's name and description go in the model's prompt, and the model reads the whole file when it decides to use one.
 - You run a skill yourself with `/` and its name, such as `/release-notes`, and the text after it replaces `$ARGUMENTS`.
 - A skill can't take the name of a built-in command such as `/model`; a skill that does is skipped, with a line saying so.
-- A project's skills folder that leads outside the project, through a symbolic link, is left out, with a line saying so.
+- A project's skills folder that leads outside the project, through a link, is left out, with a line saying so.
 - A skill's name is 1 to 64 lowercase letters, digits and hyphens; without `name`, it's the name of the skill's folder. A `SKILL.md` holds at most 100 KiB. A skill that breaks either rule, or has no `description`, is left out, with a line saying so.
 - The prompt lists the first 1,024 characters of a description.
 
