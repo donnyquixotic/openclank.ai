@@ -22,6 +22,7 @@ This is by design, and it's a claim about OpenClank itself: the program on your 
 | Goes to | What is sent | When |
 | --- | --- | --- |
 | The model endpoint you configured | The session's contents: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when `openclank setup` tries a model |
+| Each model endpoint you configured | One request for its list of models, with none of the endpoint's key, user name or password and nothing from a session, to see that something answers there | Only when you run `openclank doctor`, or `/doctor` in a session |
 | A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
 | `openrouter.ai` | A request for its public list of models, with no key | Only when you run `openclank models refresh` |
 | The relay you configured for the [phone remote](../remote/) | The session's screen and what the phone sends back, encrypted end to end between your computer and a phone you paired; the relay sees encrypted bytes, their sizes and timing, and the addresses connecting. The relay's secret goes with the connection, to prove this computer to it | Only while the phone remote is on, with `/remote` or `--remote` |
