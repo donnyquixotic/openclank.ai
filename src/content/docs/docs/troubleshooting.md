@@ -83,7 +83,7 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | You see | Why | What to do |
 | --- | --- | --- |
 | `MCP server <name> didn't start` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
-| `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.` | `/mcp add`, `/mcp remove` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
+| `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.` | `/mcp add`, `/mcp remove`, `/mcp context7` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
 | `not started here: its folders leave this one out` in `/mcp`, or `not started here: outside its folders` in `openclank doctor` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
 | `MCP tools left out: more than one is named ...` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
 | `couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor` | The server's address can't be reached | Check the server's `url` and your network |

@@ -83,7 +83,7 @@ A folder made this way has none of your ignored files, such as `.env` or install
 (cd ../try-b && openclank exec --mode allow --model openai/gpt-6.1-sol "Add input validation to the signup form.")
 ```
 
-`allow` lets each run edit files, while commands other than read-only ones and the ones your rules allow are refused; use `auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
+`allow` lets each run edit files and, on Linux and macOS, run simple file commands such as `mkdir` and `cp`. Other commands are refused unless they're read-only or your rules allow them; use `auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
 
 ```sh
 git -C ../try-a add -A && git -C ../try-a commit -m "try-a"

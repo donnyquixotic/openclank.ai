@@ -77,7 +77,7 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read`
 | `model_output` | An attempt produced output | `op`, `attempt`, `content`, `partial`, `truncated_output` |
 | `request_outcome` | An attempt ended | `op`; `attempt`; `status`: `completed`, `cancelled` or `error`; `error`; `usage`; `cost_usd`; `stop_reason` |
 | `compacted` | Earlier turns were replaced by a summary | `op`, `kept_from`, `summary` |
-| `compacted_in_turn` | During a turn, everything before the model's last reply was replaced by a summary | `op`; `kept_reply`, the `op` of the reply kept; `summary` |
+| `compacted_in_turn` | During a turn, what came before the model's last reply was replaced by a summary; the messages that started the turn stay | `op`; `kept_reply`, the `op` of the reply kept; `summary` |
 | `turn_finished` | A turn ends | `turn`; `reason`: `completed`, `cancelled`, `error` or `interrupted`; `steps`; `usage`; `cost_usd` |
 
 `usage` counts tokens as the endpoint reported them: `input`, `output`, `cache_read` and `cache_write`. Money is a decimal string of US dollars. A request's `cost_usd` is null when the model has no known price. A turn's `cost_usd` is an object: `usd`, the cost of the usage whose price is known, and `unpriced`, whether some usage had none.

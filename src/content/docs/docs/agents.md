@@ -74,7 +74,7 @@ You write database migrations for this project. Each one is reversible...
 ```
 
 - The frontmatter gives the agent's name, description, tools and model; the text is its system prompt. Any other field is ignored, so a file can't set a mode.
-- Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` names built-in tools only: an agent that lists `tools` gets no MCP tools, and a name that isn't a built-in tool is dropped, with a line that says so when the session starts.
+- Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` names built-in tools only: an agent that lists `tools` gets no MCP tools, and a name that isn't a built-in tool is dropped, with a line that says so when the session starts. An agent left with no tool can't be used.
 - An agent whose `tools` leave out both `edit` and `write` can't change files.
 - Without `model`, the `reviewer` agent uses the `reviewer` [role](../models/#roles); without that role, and for every other agent, it's the `agents` role, then the session's model. `model: inherit` uses the session's model whatever the roles say.
 - A name in both folders is the project's: its `.openclank/agents/` wins over yours. A file named `explorer`, `reviewer` or `worker` in either replaces the built-in one.

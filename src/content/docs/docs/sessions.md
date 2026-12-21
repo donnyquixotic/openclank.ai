@@ -179,7 +179,7 @@ That session is open in another OpenClank process (pid 48213) that didn't let go
 
 ### When the terminal closes
 
-Closing the terminal's window, a dropped SSH connection, or a signal sent from outside (SIGINT, SIGTERM or SIGHUP) ends the session as quitting does: the running turn, its commands, the agents and the background commands are stopped and recorded, nothing is left running behind it, and `openclank --continue` picks the conversation up. On Windows, Ctrl+Break and a closed window end the session the same way, in the few seconds Windows allows a program before it ends it, and so does a logoff where Windows tells the program of it.
+Closing the terminal's window, a dropped SSH connection, or a signal sent from outside (SIGINT, SIGTERM or SIGHUP) ends the session as quitting does: the running turn, its commands, the agents and the background commands are stopped and recorded, nothing is left running behind it, and `openclank --continue` picks the conversation up. On Windows, Ctrl+Break ends the session the same way. So does a closed window, in the few seconds Windows allows a program before it ends it, and a logoff where Windows tells the program of it.
 
 ## Forking a conversation
 

@@ -54,12 +54,11 @@ To fail a job when a call was refused, look for one in its `--json` output, as [
 
 ## Keys in a job
 
-A job runs outside your desktop session, so on Linux the keychain may not be reachable. Name a variable for the key on the endpoint's `key` line in your configuration, and set it in the job:
+A job runs outside your desktop session, so on Linux the keychain may not be reachable. Name a variable for the key on the endpoint's `key` line in your configuration, and set it in the job. Change only that line:
 
 ```toml
 [endpoints.openrouter]
-protocol = "openai_compatible"
-base_url = "https://openrouter.ai/api/v1"
+# The section's other lines stay as setup wrote them.
 key = { env = "OPENROUTER_API_KEY" }
 ```
 
