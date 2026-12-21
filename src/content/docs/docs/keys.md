@@ -1,6 +1,6 @@
 ---
 title: "Keyboard shortcuts"
-description: "Every key in a session, on the screen, on an approval, in /tasks, in search, in /diff, in /resume and /fork, in /config and in a message."
+description: "Every key in a session and in its lists, panels and questions."
 ---
 
 `/help` in the session lists the commands and the keys used most, and `?` on an empty input does too. This page has every key.
@@ -80,7 +80,7 @@ An open approval, menu or search takes Esc before the screen does. With [`tui = 
 | `y` | Yes |
 | `a` | The lasting choice, where there is one: "Yes, and don't ask again", or for an edit "Yes, and allow edits for the rest of this session", which switches to `allow`, or for a read outside the workspace "Yes, and allow reads in this directory for the rest of this session" |
 | `n` | No |
-| Esc | No |
+| Esc | No; with `/tasks` open, closes the list first |
 | `o` | On a question from an agent, opens that agent's thread |
 | Up and Down, then Enter | Pick a choice |
 
