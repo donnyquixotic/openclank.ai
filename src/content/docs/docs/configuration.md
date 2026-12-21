@@ -142,7 +142,7 @@ In the data folder:
 | --- | --- |
 | `sessions/<session id>/session.jsonl` | A session's [records](../session-records/) |
 | `sessions/<session id>/lock` | A file a running `openclank` keeps locked while it has the session open; it holds that process's id |
-| `sessions/<session id>/output/<op>.txt` | The whole output of a command or an [MCP tool](../mcp/#long-results) whose result was cut, up to 8 MiB, which `read_output` reads; `<op>` is the call's [operation](../session-records/#operations) |
+| `sessions/<session id>/output/<op>.txt` | The whole output of a command or an [MCP tool](../mcp/#long-results) whose result was cut, up to 8 MiB, and of a background command that has ended, which `read_output` reads; `<op>` is the call's [operation](../session-records/#operations) |
 | `sessions/<session id>/undo/<op>` | What a file held before an edit or a write, which `/undo` puts back |
 | `history.jsonl` | What you sent, each line with its project folder, for Up and Ctrl+R in later sessions |
 | `trusted-folders.json` | The folders you [trusted](../permissions/#trusting-a-folder), as a JSON list of paths |

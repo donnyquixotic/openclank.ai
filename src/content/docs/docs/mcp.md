@@ -235,13 +235,13 @@ A call stops after 60 seconds or when you press Ctrl+C. The server is told the c
 
 ## Long results
 
-A tool's result over 30,000 bytes is cut as a [command's output](../tools/#running-commands) is. The model gets about the first 15,000 bytes and the last 15,000, with a note between them, as in `[24000 bytes of output omitted]`. Up to 8 MiB of the result is kept in the [session's folder](../configuration/#files), and the result starts with a line that says so:
+The text of a tool's result, when over 30,000 bytes, is cut as a [command's output](../tools/#running-commands) is. The model gets about the first 15,000 bytes and the last 15,000, with a note between them, as in `[24000 bytes of output omitted]`. Up to 8 MiB of the result is kept in the [session's folder](../configuration/#files), and the result starts with a line that says so:
 
 ```text
 The whole output is saved; read_output with id 23 reads any part of it.
 ```
 
-The model reads any part of it with [`read_output`](../tools/#running-commands), which doesn't ask. For a result over 8 MiB the line starts "The first 8 MB of the output is saved". An [agent whose file lists `tools`](../agents/#your-own-agents) needs `read_output` in the list to do the same.
+The model reads it by line with [`read_output`](../tools/#running-commands), which doesn't ask. A line is cut at 2,000 characters, so a result that is one long line, as JSON often is, can't be read past that. An image or other block that isn't text is left out of the result, named by its kind. For a result over 8 MiB the line starts "The first 8 MB of the output is saved". An [agent whose file lists `tools`](../agents/#your-own-agents) needs `read_output` in the list to do the same.
 
 ## Check a server
 

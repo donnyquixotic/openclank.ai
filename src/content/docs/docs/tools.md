@@ -41,7 +41,7 @@ In read mode, `edit` and `write` aren't offered. An edit whose string isn't foun
 | --- | --- | --- | --- |
 | `shell` | Runs a command in the workspace, with bash on Linux and macOS, or `sh` where there's no bash, and PowerShell 7 on Windows, or Windows PowerShell 5.1 where there's no PowerShell 7; returns its exit status and output | `command`; `timeout_s`; `background`; `outside_sandbox` | Stops after 120 seconds by default, 3,600 at most; a background command has no timeout |
 | `stop_command` | Stops a command started with `background`, and what it started | `id`, the one its `shell` result gave | |
-| `read_output` | Reads any part of the whole output of a command or an [MCP tool](../mcp/#long-results), when the result was cut, or a background command's output so far | `id`, the number shown in the cut result or returned when the background command started; `offset` and `limit`, in lines | 2,000 lines a call |
+| `read_output` | Reads, by line, the saved output of a command or an [MCP tool](../mcp/#long-results), when the result was cut, or a background command's output so far | `id`, the number shown in the cut result or returned when the background command started; `offset` and `limit`, in lines | 2,000 lines a call; a line is cut at 2,000 characters |
 
 Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl+C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends.
 
@@ -51,7 +51,7 @@ Output over 30,000 bytes is cut in the session: the model gets about the first 1
 The whole output is saved; read_output with id 83 reads any part of it.
 ```
 
-For output over 8 MiB the line starts "The first 8 MB of the output is saved". A long result from an MCP tool is [cut and kept the same way](../mcp/#long-results).
+For output over 8 MiB it says "The first 8 MB of the output is saved" instead. A long result from an MCP tool is [cut and kept the same way](../mcp/#long-results).
 
 In auto mode, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover it; [What leaves without asking](../sandbox/#what-leaves-without-asking) says what counts.
 
