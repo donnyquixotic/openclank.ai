@@ -51,6 +51,7 @@ More in the [CLI reference](../cli/).
 | `/fork` | Continues in a copy of the session |
 | `/find <words>` | Searches the screen |
 | `/remote [line]` | Turns the phone remote on, to use this session from your phone |
+| `/create [skill\|agent] [text]` | Has the model write a new skill or agent for the project |
 | `/<skill> [text]` | Runs one of your skills with your text |
 | `/exit`, `/quit` | Quits |
 

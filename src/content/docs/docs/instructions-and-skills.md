@@ -12,7 +12,7 @@ OpenClank reads `AGENTS.md` files as standing instructions, a convention many co
 1. your personal file, `~/.config/openclank/AGENTS.md`, for how you like to work everywhere;
 2. each `AGENTS.md` from the repository's top down to the folder you started in.
 
-An `AGENTS.md` deeper in the project is added the first time the model reads a file beneath it, so the model gets a folder's own conventions when the work reaches that folder. An `AGENTS.md` that a secret pattern names is never read.
+An `AGENTS.md` deeper in the project is added the first time the model reads a file beneath it, so the model gets a folder's own conventions when the work reaches that folder. An `AGENTS.md` that a secret pattern names is never read. A change to an `AGENTS.md` the session has read isn't picked up during the session, unlike a change to a [skill or an agent](#changes-during-a-session): it's read when a session starts.
 
 A session starts with at most 32 KiB of instructions. A file that would take the total past that is left out, with every file after it, and the model is told that more was omitted. A deeper `AGENTS.md` adds at most 32 KiB: the rest of it is cut, and the model is told so.
 
@@ -67,8 +67,49 @@ When two skills have the same name, the first of these folders wins:
 
 So a skill of yours wins over the project's, and within yours or the project's, OpenClank's own folder wins over `.agents/skills/`. [Agents](../agents/#your-own-agents) collide the other way round: the project's agent wins over yours.
 
+### Changes during a session
+
+At the start of each turn, the session looks again in every folder it reads skills and [agents](../agents/#your-own-agents) from, yours and the project's. A skill or an agent file that you or the model added, changed or deleted takes effect from that turn, with no restart: the `/` menu lists a new skill as soon as you type `/`, and `/name` runs it in the message that follows.
+
+The session notes what it found, a line each, before the turn's reply:
+
+```text
+skill release-notes added
+skill release-notes changed
+skill release-notes dropped
+agent migrations added (model: local/qwen3-coder)
+agent migrations changed
+agent migrations dropped
+```
+
+- A turn that finds nothing new notes nothing.
+- An agent's line names its model when its file sets one.
+- A skill counts as changed when its description or the folder it comes from changes. An edit to the instructions below the frontmatter isn't noted, and needs no note: the file is read whole each time the skill is used.
+- An agent counts as changed when its description, tools, model, prompt or folder changes.
+- A file that can't be used is left out, with the same line a session's start gives, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. It's noted once, not again at each turn.
+- A session you resume finds what is there as it starts, and notes nothing for what changed while it was closed.
+- An agent that is already running keeps the skills and the file it started with.
+
+[`openclank exec`](../headless/#what-it-prints) prints each note on standard error, after `openclank: `.
+
 ### Built-in skills
 
-`/commit`, `/pr`, `/review`, `/test` and `/fix` are built in, and you run them yourself; [Built-in skills](../commands/#built-in-skills) says what each does. A skill of yours or the project's with the same name replaces one.
+`/commit`, `/pr`, `/review`, `/test`, `/fix` and `/create` are built in, and you run them yourself; [Built-in skills](../commands/#built-in-skills) says what each does. A skill of yours or the project's with the same name replaces one.
+
+### Writing one with /create
+
+`/create` has the model write a new skill or agent file for the project:
+
+```text
+/create skill drafts release notes from the commits since the last tag
+/create agent checks a migration for data loss and a way back
+```
+
+- `/create skill` and what it should do writes `.openclank/skills/<name>/SKILL.md` in the project. `/create agent` writes `.openclank/agents/<name>.md`, an [agent](../agents/#your-own-agents).
+- `/create` alone, or with text that starts with neither word, has the model ask which of the two you want and what it should do.
+- The model picks a short name and uses what the conversation shows. It's told to ask before overwriting a file that exists, to give an agent the fewest tools its job needs, and to set an agent's `model` only if you asked.
+- The model writes the file in a turn of its own, so it costs what a turn costs, and the write is an edit like any other: it asks first in `ask` mode, and in `read` mode, which `/plan` switches to, the model has no tool to write it with.
+- It always writes into the project. For a skill or an agent in every project, move it to your own `~/.config/openclank/skills/` or `~/.config/openclank/agents/`.
+- The skill works at once as `/<name>`, and the agent from your next message. Read the file over first: it's the model's draft.
 
 Like instructions, skills are guidance and grant no permissions.

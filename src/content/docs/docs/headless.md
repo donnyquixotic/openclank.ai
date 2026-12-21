@@ -79,6 +79,7 @@ With `--stream`, lines that aren't records come between them. Each has a `type` 
 | `change` | `op`, `display` | What an edit or a command that runs without asking is about to do; `op` is the call's |
 | `command_output` | `op`, `text` | What a background command has printed since the last such line; `op` is the call's |
 | `retrying` | `delay_ms` | A failed request is tried again after this many milliseconds |
+| `found` | `notes`, a list of lines | What the start of a turn found of the [skills and agents](../instructions-and-skills/#changes-during-a-session): each one added, changed or dropped, and each file newly left out |
 
 For example:
 
