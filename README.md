@@ -30,7 +30,7 @@ npm run preview  # serves dist/
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
 
-`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
+`node scripts/check-pages.ts` checks every page's front matter, every link between pages, the sidebar, and that the table of setup's choices in Models agrees with the generated one in the model catalog, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
 
 ## Recordings
 
@@ -65,6 +65,8 @@ Five files come from the source repository and are never edited by hand:
 | `public/install.ps1` | The source's `install.ps1` |
 
 To write them again, run the Reference workflow with a branch, tag or commit of the source repository, from the Actions tab or with `gh workflow run reference.yml -f ref=v1.0.0`. The workflow builds `openclank` at that ref, writes the files, pushes the result to the `docs/reference` branch, opens the pull request that brings it to `main` if none is open, and starts Checks on the branch. A page that differs only in the revision it names is left as it is, so a run that finds nothing new pushes nothing.
+
+The workflow does not check the pages itself; Checks does, on the pull request. When the source has added or changed an endpoint, the pull request fails `pages` with a message that names the row and the column of the table of setup's choices in `src/content/docs/docs/models.md` that no longer agree with the new model catalog. Edit that table on the `docs/reference` branch. Running the workflow again replaces the branch, so make the edit after the last run.
 
 The source's release workflow can start it with that same command as its last step, given a token that may run this repository's workflows.
 
