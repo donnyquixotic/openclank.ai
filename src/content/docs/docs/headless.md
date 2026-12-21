@@ -114,7 +114,7 @@ With `--json`, the stop is an `error` record of class `budget`, while the no-pri
 | 1 | A failure, a turn that ended in an error or was interrupted, a run stopped at its spending limit, or a goal that ended any other way than met |
 | 2 | The command line couldn't be read, such as an unknown option, `--stream` without `--json`, or a limit that isn't above zero; standard error says which, and nothing runs |
 | 130 | The turn was cancelled, as by Ctrl+C |
-| 143 | SIGTERM stopped the run, as when a timer's timeout ends it (Linux and macOS) |
+| 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
 A stop also reaches MCP servers that are still starting. SIGHUP is left alone, so a run started under `nohup` goes on after its terminal closes.
 

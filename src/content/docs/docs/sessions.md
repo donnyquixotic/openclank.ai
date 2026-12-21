@@ -149,7 +149,7 @@ The goal pauses, until your next message, when:
 - you stop a turn;
 - a request fails;
 - eight turns in a row call no tool;
-- the session is continued later;
+- the session is opened again;
 - the judge's answer is unclear;
 - a `Stop` [hook](../hooks/) ends the turn;
 - the session is too big for the `judge` role's model.
