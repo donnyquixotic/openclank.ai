@@ -1,0 +1,45 @@
+---
+// A page's footer: Starlight's own, which holds the links to the pages before
+// and after this one, and under it a line of two small links to the notices
+// page, /notices/. Every page has it, the landing page and the 404 page too.
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+// The landing page and the 404 page, whose text is narrower than the page
+// and centred in it; the line starts where that text does.
+const alone = Astro.locals.starlightRoute.entry.data.template === 'splash';
+---
+
+<Default />
+
+{/* Left out of the search, which would otherwise find these words on every page. */}
+<p class:list={['notices', { alone }]} data-pagefind-ignore>
+  <a href="/notices/#not-affiliated">Not affiliated</a>
+  <a href="/notices/#font-credits">Font credits</a>
+</p>
+
+<style>
+  .notices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-xs);
+  }
+  .alone {
+    max-width: 65rem;
+    margin-inline: auto;
+  }
+  /* Small to read, and tall enough to tap. */
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

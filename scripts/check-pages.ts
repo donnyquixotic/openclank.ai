@@ -1,8 +1,9 @@
 // Checks the pages without building the site: every page has a title and a
 // description and no heading above `##`; every link to a page or a heading
 // lands on one, from a page and from the site's own pages and components;
-// the sidebar lists exactly the pages that exist, under groups whose names
-// differ, in sections that each open on a page of their own; and the table
+// the sidebar lists exactly the pages that exist, but for the few it names as
+// left out on purpose, under groups whose names differ, in sections that each
+// open on a page of their own; and the table
 // of setup's choices in Models agrees with the generated one in the catalog.
 //
 //   node scripts/check-pages.ts
@@ -10,7 +11,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sections, sidebar } from '../src/sidebar.ts';
+import { sections, sidebar, unlisted } from '../src/sidebar.ts';
 
 /** What the checks need to know about one page. */
 interface Page {
@@ -127,8 +128,17 @@ for (const address of listed) {
   if (!page) problems.push(`sidebar: ${address} is no page`);
   else if (page.draft) problems.push(`sidebar: ${address} is a draft`);
 }
+// A page left out of the sidebar on purpose is named in the sidebar's
+// `unlisted`, so a page in neither place is one that was forgotten.
+const apart = new Set(unlisted.map((slug) => `/${slug}/`));
+for (const address of apart) {
+  const page = pages.get(address);
+  if (!page) problems.push(`sidebar: ${address} is unlisted and is no page`);
+  else if (page.draft) problems.push(`sidebar: ${address} is unlisted and is a draft`);
+  if (listed.has(address)) problems.push(`sidebar: ${address} is both listed and unlisted`);
+}
 for (const [address, page] of pages) {
-  if (address !== '/' && !page.draft && !listed.has(address)) {
+  if (address !== '/' && !page.draft && !listed.has(address) && !apart.has(address)) {
     problems.push(`sidebar: ${address} is not listed`);
   }
 }
@@ -255,5 +265,7 @@ if (hand && generated) {
 }
 
 for (const problem of problems) console.error(problem);
-console.log(`${pages.size} pages, ${listed.size} in the sidebar, ${problems.length} problems`);
+console.log(
+  `${pages.size} pages, ${listed.size} in the sidebar, ${apart.size} left out of it on purpose, ${problems.length} problems`,
+);
 process.exit(problems.length === 0 ? 0 : 1);
