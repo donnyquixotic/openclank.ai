@@ -19,7 +19,7 @@ Use auto mode to hand over a whole task. The model edits files and runs commands
 
 Shift+Tab reaches `auto` too, after `read`.
 
-Switching to auto mode first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready`, in the conversation. If it fails, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox.
+Switching to auto mode first checks that the sandbox works here. If it doesn't, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox; the [Sandbox](../sandbox/#when-auto-checks-the-sandbox) page says what you see either way.
 
 Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
 
@@ -32,14 +32,7 @@ The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Co
 
 ## What still asks
 
-Auto mode is not "anything goes". These are among the things that ask in every mode, auto included; [What always asks](../permissions/#what-always-asks) has the whole list:
-
-- an edit, a read or a write outside the workspace;
-- a write to `.git`, a `.openclank/config.toml` or OpenClank's own directories;
-- a command that names a secret file;
-- `git push`, force pushes included, unless the push switch or a rule of yours allows it;
-- `git push --mirror`, whatever your rules allow;
-- a call to an MCP server's tool, unless an allow rule names it.
+Auto mode is not "anything goes". Everything under [What always asks](../permissions/#what-always-asks) on the Permissions page asks in auto mode too. Among them: an edit, a read or a write outside the workspace, a write to `.git` or to OpenClank's own folders, a command that names a secret file, `git push` unless the push switch or a rule of yours allows it (`git push --mirror` asks whatever your rules allow), and a call to an MCP server's tool that no allow rule names.
 
 In auto, one more thing asks: a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`, unless your allow rules cover it.
 
@@ -48,18 +41,14 @@ A short [built-in deny list](../permissions/#what-never-runs) never runs at all,
 To leave auto running with nobody to answer, the [autonomy switches](../permissions/#autonomy-switches) in `/permissions` let Git's everyday commands, a push to `origin` and fetching any site run without asking. They're off by default, and the Permissions page says what each risks.
 
 :::caution
-Auto can run commands as you, without the sandbox and without asking: start with `--no-sandbox`, or, during a session, type `/permissions auto --no-sandbox` or pick `auto (no sandbox)` in `/permissions`. A switch in a session lasts for the rest of that session and is never saved; Shift+Tab never makes it. The session then says "The sandbox is off: commands run as you, without asking.", and the status line shows `auto (no sandbox)`. [Permissions](../permissions/#auto-without-the-sandbox) has the details. Use it only where you would let the model run anything.
+Auto can also run commands as you, with no sandbox and without asking, but only when you turn the sandbox off yourself. [Auto without the sandbox](../permissions/#auto-without-the-sandbox) on the Permissions page says how to turn the sandbox off, how long that lasts and what the session shows. Use it only where you would let the model run anything.
 :::
 
 ## Agents at work
 
 Auto mode is the mode to delegate in. The model can split a task and hand the parts to [agents](../agents/), which run in the background, six at once by default, while it goes on with its own part.
 
-- **They work in your folder,** beside each other, so the model gives each one its own files. Work that can't be split by file goes better with one agent at a time.
-- **Their commands run in the sandbox,** as the model's do.
-- **Their changes land in your folder as they make them.** There's nothing to apply; `/diff` shows the changes, and `/undo` takes back only those to files the turn itself changed. [Agents](../agents/#in-your-folder) says what sharing the folder means.
-
-`/tasks`, or Ctrl+T, lists what needs you, what is running and what has ended. From there, Enter opens an agent's thread and `x` stops it. [Agents](../agents/#following-the-work-tasks) has every key.
+They work in your folder, beside each other, and their commands run in the sandbox, as the model's do. [In your folder](../agents/#in-your-folder) on the Agents page says what sharing the folder means, and [`/tasks`](../agents/#following-the-work-tasks), or Ctrl+T, lists them and lets you open or stop each one.
 
 An agent starts with the mode in force when it was delegated to, so start auto first, then hand over the task.
 
