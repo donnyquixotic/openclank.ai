@@ -3,15 +3,15 @@ title: "The sandbox"
 description: "How auto runs commands in the operating system's sandbox, and what a sandboxed command can do."
 ---
 
-In [auto](../auto/), commands run inside the operating system's sandbox without asking: bubblewrap on Linux, Seatbelt on macOS, and Microsoft Execution Containers (MXC) on Windows. The sandbox, not a prompt, is what keeps a command in bounds.
+In [auto mode](../auto/), commands run inside the operating system's sandbox without asking: bubblewrap on Linux, Seatbelt on macOS, and Microsoft Execution Containers (MXC) on Windows. The sandbox, not a prompt, is what keeps a command in bounds.
 
 Sent here by a message that the sandbox is unavailable? [If the sandbox is unavailable](#if-the-sandbox-is-unavailable) says what to do for each cause.
 
 ## What a sandboxed command can do
 
-- **Write** only the workspace and the session's temp directory, which is the command's `$TMPDIR`, or `$env:TEMP` on Windows. Everything else is read-only.
-- **Not write** the workspace's `.git` and `.openclank`, or OpenClank's own files, even inside the workspace. A command doesn't run when the path to one of these goes through a link it could change.
-- **Reach no network,** unless you turn it on, and no other program's local socket either way. On Windows a sandboxed command keeps its own windows and reaches no other program's.
+- **It can write** only the workspace and the session's temporary folder, which is the command's `$TMPDIR`, or `$env:TEMP` on Windows. Everything else is read-only.
+- **It can't write** the workspace's `.git` and `.openclank`, or OpenClank's own files, even inside the workspace. If the path to one of these goes through a link the command could change, the command doesn't run.
+- **It can't reach the network** unless you turn it on, and it can't reach another program's local socket whether the network is on or off. On Windows, a sandboxed command keeps its own windows and reaches no other program's.
 
 The file tools are separate from the sandbox: they follow the mode and the rules, and can write `.openclank`.
 
@@ -19,9 +19,11 @@ An [agent](../agents/#in-your-folder)'s commands run in the same sandbox, with t
 
 ## Commands that need more
 
-The model marks a command that needs more than the sandbox gives as one to run outside it. Every Git command that writes `.git`, such as `git add`, `git commit`, `git switch` or `git fetch`, is one. A command to run outside asks, as in ask mode, unless your allow rules cover every part of it. A built-in read-only command doesn't run outside without asking either, since a sandboxed command could have replaced the program it starts. With the sandbox on, any command you approve runs outside it, so every command prompt in auto mode reads "Run outside the sandbox?", and an agent's names it, as in "explorer wants to run this outside the sandbox".
+When a command needs more than the sandbox gives, the model marks it to run outside the sandbox. Every Git command that writes `.git`, such as `git add`, `git commit`, `git switch` or `git fetch`, is such a command. A command marked to run outside asks, as in ask mode, unless your allow rules cover every part of it. A built-in read-only command doesn't run outside without asking either, since a sandboxed command could have replaced the program it starts. With the sandbox on, any command you approve runs outside it, so every approval prompt for a command in auto mode reads `Run outside the sandbox?`, and an agent's names it, as in `explorer wants to run this outside the sandbox`.
 
 ## The network
+
+A sandboxed command has no network unless you turn it on in your own configuration:
 
 ```toml
 # ~/.config/openclank/config.toml
@@ -29,13 +31,13 @@ The model marks a command that needs more than the sandbox gives as one to run o
 network = true
 ```
 
-With the network on, sandboxed commands share your network and can reach servers. With it off, a server one command starts can't be reached from the next command or from your browser; the model starts such a server outside the sandbox, which asks. Your home stays read-only, so a package manager that writes a cache there, as `cargo` and `npm` do, still fails inside the sandbox; fetch dependencies with a command run outside it, which asks. A repository's configuration can't turn it on. You can also turn it on or off for the running session in `/config`; it applies from the next sandboxed command. The status line shows `auto (network)` while it's on.
+With the network on, sandboxed commands share your network and can reach servers. With it off, a server one command starts can't be reached from the next command or from your browser; the model starts such a server outside the sandbox, which asks. Your home folder stays read-only, so a package manager that writes a cache there, as `cargo` and `npm` do, still fails inside the sandbox; fetch dependencies with a command run outside it, which asks. A repository's configuration can't turn the network on. You can also turn it on or off for the running session in `/config`; the change applies from the next sandboxed command. The status line shows `auto (network)` while it's on.
 
 ## Without a sandbox
 
-A session started in another mode doesn't look for the sandbox: Sandbox in `/config`'s Status tab says `checked when you switch to auto`. Switching to auto, with `/permissions auto`, in the `/permissions` panel, with Shift+Tab or in `/config`, first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready` (Shift+Tab's switch leaves nothing), and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why; from then on the panel shows auto as unavailable and Shift+Tab passes over it. Auto mode also doesn't start in your home directory or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
+A session started in another mode doesn't look for the sandbox: Sandbox in the Status tab of `/config` says `checked when you switch to auto`. Switching to auto, with `/permissions auto`, in the `/permissions` panel, with Shift+Tab or in `/config`, first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready` (Shift+Tab's switch leaves nothing), and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why; from then on the panel shows auto as unavailable and Shift+Tab passes over it. Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
 
-`openclank doctor` shows whether the sandbox works on your machine without a session:
+`openclank doctor` shows whether the sandbox works on your computer without a session:
 
 ```text
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
@@ -44,7 +46,7 @@ note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 | Platform | The sandbox | What it needs |
 | --- | --- | --- |
 | Linux | bubblewrap, with a seccomp filter | bubblewrap from your distribution, for example `sudo apt install bubblewrap`, and a system that lets it [create a user namespace](#the-system-stops-bubblewrap-creating-a-user-namespace) |
-| macOS | Seatbelt | Nothing: it is part of the system |
+| macOS | Seatbelt | Nothing: it's part of the system |
 | Windows | Microsoft Execution Containers, a process container for each command | Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later |
 
 ## If the sandbox is unavailable
@@ -55,7 +57,7 @@ note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 note  sandbox              unavailable: bubblewrap isn't installed. Install your distribution's bubblewrap package (with apt: sudo apt install bubblewrap), then switch to auto again; or run auto without the sandbox, as you: start with --no-sandbox, or pick auto (no sandbox) in /permissions
 ```
 
-Switching to auto is refused with the same sentence, as `sandbox unavailable: …`, and the session stays in its mode; `openclank exec --mode auto` stops with it. Auto mode never falls back to running commands without the sandbox; only you can turn it off, with `--no-sandbox` at launch or [`/permissions auto --no-sandbox`](../permissions/#auto-without-the-sandbox) during a session. The other three modes work as usual. Once you've fixed the cause, switch to auto again: it looks for the sandbox anew, so there's no need to restart the session.
+Switching to auto is refused with the same sentence, as `sandbox unavailable: …`, and the session stays in its mode; `openclank exec --mode auto` stops with it. Auto mode never falls back to running commands without the sandbox; only you can turn it off, with `--no-sandbox` when you start `openclank` or [`/permissions auto --no-sandbox`](../permissions/#auto-without-the-sandbox) during a session. The other three modes work as usual. Once you've fixed the cause, switch to auto again: it looks for the sandbox anew, so there's no need to restart the session.
 
 ### bubblewrap isn't installed
 
@@ -85,25 +87,25 @@ OpenClank runs the first `bwrap` on your `PATH`.
   It stays on after a reboot. Then switch to auto again.
 - **Ubuntu 25.10 and later,** 26.04 LTS among them, ship the profile switched on in the `apparmor` package, so Ubuntu's bubblewrap works as installed. If `doctor` still says this, the first `bwrap` on your `PATH` isn't `/usr/bin/bwrap`, as with one you built yourself; `command -v bwrap` shows which it is.
 
-Ubuntu also documents a switch that lifts the restriction for the whole system:
+Ubuntu also documents a setting that lifts the restriction for the whole system:
 
 ```sh
 echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
 ```
 
-That lasts until you restart; Ubuntu's release notes also give the file that keeps it. It loosens far more than bubblewrap: every program you run can create user namespaces again, and with them reach kernel interfaces otherwise kept for root, which kernel exploits have repeatedly used. Ubuntu notes that the switch gives no protection against those exploits. Prefer the profile.
+That lasts until you restart; Ubuntu's release notes also give the file that keeps it. It loosens far more than bubblewrap: every program you run can create user namespaces again, and with them reach kernel interfaces otherwise kept for root, which kernel exploits have repeatedly used. Ubuntu notes that the setting gives no protection against those exploits. Prefer the profile.
 
 **In a container,** the container has to allow user namespaces. That is the container's setting, made where you start it, not OpenClank's.
 
 ### Windows without MXC
 
-`this Windows has no MXC sandbox` means Windows is older than the sandbox needs. Update Windows to a build [Platform support](../platforms/#windows) lists, then switch to auto again.
+`this Windows has no MXC sandbox` means your Windows build is older than the sandbox needs. Update Windows to a build [Platform support](../platforms/#windows) lists, then switch to auto again.
 
 ### When there's nothing to fix
 
 When the line says the sandbox has no socket filter for this processor, that bubblewrap, MXC or Seatbelt failed, or that Windows refused to sandbox commands that can read a Dev Drive, there's no fix to make, and auto runs here only without the sandbox.
 
-Without the sandbox, by `--no-sandbox` at launch or by `/permissions auto --no-sandbox` or the panel's `auto (no sandbox)` for the rest of a session, commands run as you, with no sandbox and without asking, and the session says so: "The sandbox is off: commands run as you, without asking." When you switch to auto, that line follows `Mode: auto`. Use it only where you'd run those commands yourself.
+You turn the sandbox off with `--no-sandbox` when you start `openclank`, or, for the rest of a session, with `/permissions auto --no-sandbox` or the panel's `auto (no sandbox)`. Commands then run as you, with no sandbox and without asking, and the session says so: `The sandbox is off: commands run as you, without asking.` When you switch to auto, that line follows `Mode: auto`. Turn the sandbox off only where you'd run those commands yourself.
 
 :::note[What has been tried]
 The messages here are the program's own. On Ubuntu 24.04 with the restriction on, with `bwrap-userns-restrict` in `/etc/apparmor.d`, `openclank doctor` says the sandbox works, the commands bubblewrap runs are confined by the profile, and the profile is still in force after a restart. On Ubuntu 26.04.1, with bubblewrap 0.11.1, the restriction on and `bwrap-userns-restrict` switched on as it ships, `openclank doctor` says the sandbox works and auto runs with no setup: a write inside the project and reading commands run without asking, a write to the home folder fails and asks, and the network is blocked. The commands that put the profile there, Ubuntu 25.10, containers, and the install commands on Debian, Fedora, Arch and openSUSE haven't been run: the package names are checked against each distribution's package lists, and the 25.10 profile against its `apparmor` package.
