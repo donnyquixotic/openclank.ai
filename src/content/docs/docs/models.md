@@ -158,7 +158,7 @@ A request asks for at most 128,000 tokens of output: less where the model's `max
 
 ## Effort
 
-For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model. A session you [continue](../sessions/#continuing-a-session) or fork comes back at the effort it last ran at, not the configured one.
+For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model. A session you [continue](../sessions/#continuing-a-session) or fork comes back at the effort it last ran at, not the configured one, unless `--model` names a model.
 
 ## Roles
 

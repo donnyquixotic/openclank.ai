@@ -37,7 +37,7 @@ In read mode, `edit` and `write` aren't offered. An edit whose string isn't foun
 
 Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl+C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the session, with a note, and up to 8 MiB of it is kept for `read_output`.
 
-In auto mode, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover every part of it.
+In auto mode, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover it; [What leaves without asking](../sandbox/#what-leaves-without-asking) says what counts.
 
 ## Fetching pages
 

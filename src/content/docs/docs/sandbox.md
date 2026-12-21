@@ -39,7 +39,7 @@ Deny rules, ask rules and everything under [What always asks](../permissions/#wh
 
 ### The question to leave
 
-When a part would have run in ask mode but no rule of yours covers it, the question names each such part:
+When ask mode would have run the whole command, but no rule of yours covers some part of it, the question names each such part:
 
 ```text
 The model asked to leave the sandbox. `ls` and `tail -1` have no allow rule of yours; only those leave it without asking. /permissions lists them.
@@ -48,6 +48,8 @@ Run outside the sandbox?
   Yes, and don't ask again for `ls`, `tail -1`, outside the sandbox too (a)
   No (n)
 ```
+
+When a part would have asked in ask mode too, the question gives ask mode's reason instead.
 
 The `a` choice saves an allow rule for each part named, for this project, as [`Yes, and don't ask again`](../permissions/#rules) does on any command. It ends `outside the sandbox too` because the rule it saves then lets that command leave the sandbox without asking. It is left out where ask mode offers none, as for a command that names a secret file, and in these cases:
 

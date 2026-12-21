@@ -27,7 +27,7 @@ Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Ru
 
 In a session, `/doctor` runs the same checks and shows the report in the conversation, under `Checking…`, while the session goes on. It starts no MCP server a second time: each server's line says what the session's start found, such as `started, 4 tools`.
 
-Each `endpoint` line shows the endpoint's address without any user name, password or query in it, since those can hold a key, and says where its key is. Doctor then asks the endpoint for its list of models, to see that something answers there. The request carries no key and nothing from a session, and asks no model for a reply, so it costs nothing. The endpoint has three seconds to answer. Any answer counts, a refusal for want of a key included, so `reachable` says nothing about whether the key is right. An endpoint whose key can't be read isn't asked.
+Each `endpoint` line shows the endpoint's address without any user name, password or query in it, since those can hold a key, and says where its key is. Doctor then asks the endpoint for its list of models, to see that something answers there. The request carries none of the endpoint's key, user name or password, and nothing from a session; a query you wrote into `base_url` goes with it, and asks no model for a reply, so it costs nothing. The endpoint has three seconds to answer. Any answer counts, a refusal for want of a key included, so `reachable` says nothing about whether the key is right. An endpoint whose key can't be read isn't asked.
 
 | The `endpoint` line says | Means |
 | --- | --- |

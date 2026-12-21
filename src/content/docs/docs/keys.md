@@ -142,7 +142,7 @@ In `/resume`, typing narrows the list and Backspace widens it again. In both lis
 | Home and End | Jump to the first and the last row |
 | Enter | Picks the selected row |
 | Esc | Closes the list and picks nothing; on pairing a phone, it answers no |
-| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open, and what you type goes nowhere |
+| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open: what you type goes nowhere, and a paste goes into the input |
 
 A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. So you can type the next command over an open list: `/theme` typed over `/model`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
 
