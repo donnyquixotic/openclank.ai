@@ -12,6 +12,8 @@ OpenClank reads `AGENTS.md` files as standing instructions, the convention many 
 
 An `AGENTS.md` deeper in the repository is added the first time the model reads a file beneath it, so a folder's own conventions arrive when the work reaches it. A file the secret patterns name is never read.
 
+A session starts with at most 32 KiB of instructions. A file that would take the total past that is left out, with every file after it, and the model is told that more was omitted. A deeper `AGENTS.md` adds at most 32 KiB: the rest of it is cut, and the model is told so.
+
 `/init` has the model look over the project and draft an `AGENTS.md` for you to review: its build and test commands, layout and conventions. In the first session after you trust a folder that has no `AGENTS.md`, the start says so once: `No AGENTS.md here · /init drafts one`.
 
 Instructions are guidance for the model. They can't change what the tools may do: that's decided by your [permissions](../permissions/) alone, whatever a file says.
@@ -49,6 +51,8 @@ $ARGUMENTS
 - You invoke one yourself with `/release-notes`, and the text after it replaces `$ARGUMENTS`.
 - A skill can't take the name of a built-in command such as `/model`; one that tries is skipped, with a line saying so.
 - A skills folder of the repository's that leads outside it, through a link, is left out, with a line saying so.
+- A skill's name is 1 to 64 lowercase letters, digits and hyphens; without `name`, it's the name of the skill's folder. A `SKILL.md` holds at most 100 KiB. A skill that breaks either rule, or has no `description`, is left out, with a line saying so.
+- The prompt lists the first 1,024 characters of a description.
 
 ### Which skill wins
 

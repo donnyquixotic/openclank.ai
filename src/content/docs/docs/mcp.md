@@ -61,7 +61,7 @@ OpenClank reads the variable when the session starts and sends its value as `Aut
 
 The same shape works for any service that takes a token, GitHub's hosted server at `https://api.githubcopilot.com/mcp/` among them.
 
-Some services want a different header. Name the header and the variable that holds its value:
+Some services want a different header. Name the header and the variable that holds its value. `openclank mcp add` has no option for a header, so write the table into `~/.config/openclank/config.toml` yourself:
 
 ```sh
 export ATLASSIAN_AUTH="Basic $(printf '%s' 'you@example.com:YOUR_API_TOKEN' | base64 | tr -d '\n')"
@@ -227,6 +227,8 @@ ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_tex
 ```
 
 A server has ten seconds to start and list its tools. One that fails in a session gets a line before the session starts, and the session goes on without its tools. When the session ends, each local server is stopped, along with anything it started.
+
+OpenClank asks a server for version 2026-07-28 of the protocol first. With a server that doesn't speak it, OpenClank falls back to the `initialize` handshake of 2025-11-25, 2025-06-18, 2025-03-26 or 2024-11-05, and a server that speaks none of these fails with the version it named.
 
 ## What a remote server receives
 

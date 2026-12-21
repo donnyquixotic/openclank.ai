@@ -26,6 +26,8 @@ base_url = "http://127.0.0.1:8080/v1"
 | LM Studio | `http://127.0.0.1:1234/v1` |
 | A local server, such as llama.cpp or vLLM | `http://127.0.0.1:8080/v1` |
 
+Setup shows the address in its question, as in `Base URL [http://127.0.0.1:11434/v1]:`. Press Enter to use it, or type the address your server listens at.
+
 ## Choosing a model that works
 
 - **Context.** Ollama's default context is small. Set `OLLAMA_CONTEXT_LENGTH` for its server.

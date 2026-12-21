@@ -21,7 +21,7 @@ ok    mcp github           4 tools: mcp__github__search_issues, ...
 ok    hook PostToolUse     `cargo fmt` for Edit|Write
 ```
 
-Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work.
+Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
 
 The `clipboard` line says what is installed, not what a copy would reach:
 
@@ -55,6 +55,8 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.` | The model, or its server, doesn't support tool calls. A model that does can also miss the call once | Pick a model that supports tool calls. If yours should, run `openclank setup` again |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
+A request that fails before any of its reply arrived is sent again without your asking, up to three tries in all, when the endpoint couldn't be reached, the connection broke, or it answered 408, 429, 500, 502, 503, 504 or 529. It waits about a second before the second try and about two before the third, or as long as the endpoint asks, up to 30 seconds; an endpoint that asks for longer isn't tried again.
+
 ## Commands and the sandbox
 
 | You see | Why | What to do |
@@ -77,6 +79,13 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | Your shell's earlier output is gone after a resize, in scrollback | The conversation is written again at the new width, which clears the screen | Expected; the default full screen keeps it |
 | Colors run together | The terminal's palette maps several colors alike | Pick `dark` or `light` with `/theme`, or set [`[colors]`](../configuration/#colors) |
 | Stray characters when the mouse moves, after `openclank` was killed | Nothing restored the terminal | Run `reset` |
+
+## The context
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| `The context is still full after two compactions: the latest results are too large for this model's window. Ask for less at once, or switch to a model with a larger window.` | Two compactions in a row left the next request too large for the model's context, so the turn stopped | Ask for less at once, or switch to a model with a larger context with `/model` |
+| `Nothing was compacted: the latest step alone is too large for this model's window. Send your next message to compact the conversation before it, or switch to a model with a larger window.` | What a compaction has to keep doesn't fit the model's context by itself, so the turn stopped | Send your next message, or switch to a model with a larger context with `/model` |
 
 ## MCP servers
 
@@ -102,3 +111,9 @@ The `clipboard` line says what is installed, not what a copy would reach:
 ## Reporting a problem
 
 Each session is kept in the data directory, as `sessions/<session id>/session.jsonl`. Attaching that file, and `openclank doctor`'s output, to an issue shows what happened; keys are never written to it.
+
+The file holds what the session did: your messages, the contents of files the model read, and the output of commands. Read it before you attach it.
+
+Once the repository is public, at the first release, report a bug in its issues on GitHub, which have a form for a bug report, and include the output of `openclank --version` and of `openclank doctor`. Until then, or if you have no GitHub account, send the same to [support@openclank.ai](mailto:support@openclank.ai).
+
+A security problem never goes in a public issue. Report it privately, as the [security model](../security/#reporting-a-vulnerability) says.

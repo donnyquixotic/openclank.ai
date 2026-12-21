@@ -14,7 +14,7 @@ Paths are relative to the workspace, the folder the session started in. `list`, 
 | `read` | Reads a text file, or a range of its lines, numbered from 1 | `path`; `offset`, the first line; `limit`, the most lines | 2,000 lines and 100 KiB a call; a line is cut at 2,000 characters; a file over 16 MiB is refused |
 | `list` | Lists one directory; directories end with `/` | `path`, the workspace when absent | 1,000 entries |
 | `glob` | Finds files by a name pattern such as `**/*.rs`, newest first | `pattern`; `path`, where to search | 1,000 paths |
-| `grep` | Searches file contents with a regular expression, and returns `path:line: text` for each match | `pattern`; `path`; `glob`, to narrow the files; `ignore_case` | 200 matching lines; skips binary files and files over 16 MiB |
+| `grep` | Searches file contents with a regular expression, and returns `path:line: text` for each match | `pattern`; `path`; `glob`, to narrow the files; `ignore_case` | 200 matching lines, each cut at 500 characters; skips binary files and files over 16 MiB |
 
 A path is at most 4,096 characters and a pattern 1,024. A `glob` or `grep` call stops after 60 seconds, and a `read` or `list` call after 30.
 
@@ -22,8 +22,8 @@ A path is at most 4,096 characters and a pattern 1,024. A `glob` or `grep` call 
 
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
-| `edit` | Replaces one exact string in a file the model has read. The string must occur exactly once | `path`, `old_string`, `new_string` | Each string at most 64 KiB |
-| `write` | Creates a file, or replaces a whole file the model has read that hasn't changed since | `path`, `content` | Content at most 256 KiB |
+| `edit` | Replaces one exact string in a file the model has read. The string must occur exactly once | `path`, `old_string`, `new_string` | Each string at most 64 KiB; a file over 16 MiB is refused |
+| `write` | Creates a file, or replaces a whole file the model has read that hasn't changed since | `path`, `content` | Content at most 256 KiB; a file over 16 MiB isn't replaced |
 
 In read mode these two aren't offered at all. An edit whose string isn't found fails, and the model reads the file again; one whose string is found more than once fails, and the model retries with more of the text around it. If the file changed since it was read, the edit still applies when the string matches exactly once. `/undo` puts back what a turn's edits and writes changed.
 
@@ -43,7 +43,7 @@ In auto mode, `outside_sandbox` marks a command that needs more than the [sandbo
 
 | Tool | Does | Arguments | Limits |
 | --- | --- | --- | --- |
-| `web_fetch` | Fetches a web page and returns its text | `url` | Downloads at most 5 MiB, and returns at most 100 KiB of text; stops after 60 seconds |
+| `web_fetch` | Fetches a web page and returns its text | `url` | A URL of at most 2,048 characters; downloads at most 5 MiB, and returns at most 100 KiB of text; stops after 60 seconds |
 
 `http` is upgraded to `https`. A redirect to another host isn't followed: the result names the target, for the model to fetch next if it's wanted.
 

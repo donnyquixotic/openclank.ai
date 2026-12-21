@@ -5,6 +5,8 @@ description: "Every key in config.toml and rules.toml, and the environment varia
 
 Your settings live in `~/.config/openclank/config.toml`, which `openclank setup` and `openclank mcp` write and `/config` edits, keeping your comments. A repository can't set any of them: its `.openclank/config.toml` takes only the rules described in [Permissions](../permissions/).
 
+On Windows the configuration folder is `%APPDATA%\openclank`. [Files](#files) lists everything OpenClank keeps there and in its data folder, and where both folders are on each system.
+
 ## config.toml
 
 ```toml
@@ -46,7 +48,7 @@ args = ["stdio"]
 | `[colors]` | none | Colors of your own for parts of the screen, on top of the theme | [Below](#colors) |
 | `max_agents` | `6` | How many background agents run at once, from 1 to 20 | [Agents](../agents/#in-the-background) |
 | `env_exclude` | none | Variables left out of every command's environment, beside the ones holding keys | |
-| `[endpoints.<name>]` | none | An endpoint: its `protocol`, `openai_compatible`, `openai_responses` or `anthropic_messages`; its address; and where its key is kept. `reasoning_summaries = false` stops an `openai_responses` endpoint asking for reasoning summaries | [Models](../models/#endpoints) |
+| `[endpoints.<name>]` | none | An endpoint: its `protocol`, `openai_compatible`, `openai_responses` or `anthropic_messages`; its address; and where its key is kept. `reasoning_summaries = false` stops an `openai_responses` endpoint asking for reasoning summaries. `dialect` is written by setup for some providers; leave it as setup wrote it | [Models](../models/#endpoints) |
 | `[[models]]` | none | Catalog entries for models the catalog lacks, or overrides | [Models](../models/#the-catalog) |
 | `[roles]` | none | `planner`, `reviewer`, `agents` and `judge` models | [Models](../models/#roles) |
 | `[sandbox] network` | `false` | Whether sandboxed commands share your network | [The sandbox](../sandbox/#the-network) |
@@ -54,7 +56,7 @@ args = ["stdio"]
 | `[[hooks.<event>]]` | none | Commands that run before and after tool calls and when a turn ends | [Hooks](../hooks/) |
 | `[remote]` | none | The phone remote's relay, which `/remote` writes | [Below](#remote) |
 
-An unknown key, a value of the wrong kind or a model that names a missing endpoint stops OpenClank at start, with the file and the problem named. `openclank doctor` checks the file too.
+An unknown key, a value of the wrong kind or a model that names a missing endpoint stops OpenClank at start, with the file and the problem named. `openclank doctor` checks the file too. A `config.toml` over 256 KiB is refused the same way.
 
 ## Colors
 
@@ -66,7 +68,7 @@ working = "#5fafff"
 needs_you = "#ffaf00"
 ```
 
-The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `added` and `removed`: a finished step's mark, the working mark, what waits on you, failures and errors, secondary text, headings and inline code in a reply, and a diff's added and removed lines, with the `+N` and `-M` counts beside a change. A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. `NO_COLOR` turns color off whatever this says.
+The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `added` and `removed`: a finished step's mark, the working mark, what waits on you, failures and errors, secondary text, headings and inline code in a reply, and a diff's added and removed lines, with the `+N` and `-M` counts beside a change. A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. A terminal says so by setting `COLORTERM` to `truecolor` or `24bit`. `NO_COLOR` turns color off whatever this says.
 
 ## Remote
 
@@ -98,6 +100,43 @@ relay = "wss://phone.example.com"
 
 `~/.config/openclank/rules.toml` holds your permission rules: `allow`, `ask` and `deny` command prefixes, and the `fetch` hosts `web_fetch` reaches without asking. See [Permissions](../permissions/#rules).
 
+## Files
+
+OpenClank keeps its files in two folders. `OPENCLANK_CONFIG_DIR` and `OPENCLANK_DATA_DIR` [move them](#environment-variables).
+
+| Folder | Linux | macOS | Windows |
+| --- | --- | --- | --- |
+| Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
+| Data | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
+
+In the configuration folder:
+
+| File or folder | Holds |
+| --- | --- |
+| `config.toml` | Your settings, [above](#configtoml) |
+| `config.lock` | A lock that keeps two `openclank` processes from changing the configuration, or the keys beside it, at once |
+| `rules.toml` | Your permission rules, [above](#rulestoml) |
+| `AGENTS.md` | Your personal [instructions](../instructions-and-skills/) |
+| `skills/` | Your [skills](../instructions-and-skills/#skills), each in a folder of its own |
+| `agents/` | Your [agents](../agents/#your-own-agents), one Markdown file each |
+| `phones.toml` | The phones you paired for the [phone remote](../remote/): each one's name, its public key and when it was paired |
+| `keys/<endpoint>` | An endpoint's key, when it's kept in a file and not in the keychain. The phone remote's secrets, when they're kept in files, are here too, in files whose names start with `remote.` |
+
+In the data folder:
+
+| File or folder | Holds |
+| --- | --- |
+| `sessions/<session id>/session.jsonl` | A session's [records](../session-records/) |
+| `sessions/<session id>/lock` | A file a running `openclank` keeps locked while it has the session open; it holds that process's id |
+| `sessions/<session id>/output/<op>.txt` | The whole output of a command whose result was cut, which `read_output` reads; `<op>` is the call's [operation](../session-records/#operations) |
+| `sessions/<session id>/undo/<op>` | What a file held before an edit or a write, which `/undo` puts back |
+| `history.jsonl` | What you sent, each line with its project folder, for Up and Ctrl+R in later sessions |
+| `trusted-folders.json` | The folders you [trusted](../permissions/#trusting-a-folder), as a JSON list of paths |
+| `projects/<name>-<hash>/rules.toml` | The rules "Yes, and don't ask again" saved for one project. The folder's name is the end of the project's path, with a hash of the whole path |
+| `catalog/openrouter.json` | OpenRouter's list of models, as `openclank models refresh` saved it |
+| `remote/owner` | The mark of the session on this computer that has remote on |
+| `relay/` | What `openclank relay` keeps: `token-hash`, the hash of its secret, and its certificate when it runs with `--domain` |
+
 ## Environment variables
 
 | Variable | What it does |
@@ -108,7 +147,11 @@ relay = "wss://phone.example.com"
 | `OPENCLANK_NO_KEYCHAIN` | Set to use no system keychain, as in CI or a container |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | The proxy for requests to model endpoints, remote MCP servers and `web_fetch`, in either case |
 | `NO_COLOR` | Set to draw without color |
+| `COLORTERM` | `truecolor` or `24bit` says the terminal takes 24-bit color, for [`[colors]`](#colors) |
+| `LC_ALL`, `LC_CTYPE`, `LANG` | The locale, on Linux and macOS: where the first of them that is set doesn't name UTF-8, or none is set, the screen's marks are drawn in plain characters |
+| `SSH_CONNECTION`, `SSH_TTY`, `WAYLAND_DISPLAY`, `DISPLAY` | Read to choose how a copy and a paste reach the [clipboard](../sessions/#copy-and-paste) |
+| `CONTEXT7_API_KEY` | A key for [Context7](../mcp/#context7), for higher limits: when it's set as you add that server, the server is set to send it |
 | `XDG_CONFIG_HOME` | Honored on Linux and macOS when `OPENCLANK_CONFIG_DIR` isn't set |
 | `XDG_DATA_HOME` | Honored on Linux when `OPENCLANK_DATA_DIR` isn't set |
 
-`OPENCLANK_INSTALL_DIR` and `OPENCLANK_VERSION` are read only by the [install script](../install/).
+`OPENCLANK_INSTALL_DIR` and `OPENCLANK_VERSION` are read only by the [install script](../install/), and so is `OPENCLANK_DOWNLOAD_URL`, which has it fetch the release from another address, such as a mirror or a local folder.

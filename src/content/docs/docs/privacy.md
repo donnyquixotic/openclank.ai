@@ -62,6 +62,8 @@ A [local model](../local-models/) keeps all of it on your machine.
 | What you sent, for Up and Ctrl+R in later sessions: `history.jsonl`, each line with its project folder | The same data folder | The same | The same |
 | Keys, and the phone remote's secrets | The system keychain, or a file only you can read beside the configuration | The same | Credential Manager, or a file beside the configuration |
 
+[Files](../configuration/#files) names every file and folder in the two folders, and what each holds.
+
 A [session's record](../session-records/) holds everything the session did, and it is never uploaded. A key is never written into `config.toml`, never shown on screen, and never sent to a command. In session records, the prompt history, on screen, in `exec` output and in requests it is replaced by a marker.
 
 ## Windows and MXC

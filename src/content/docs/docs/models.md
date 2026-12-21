@@ -122,6 +122,8 @@ reasoning = "none"
 
 A key left out of an entry gets the assumed value above.
 
+A request asks for at most 128,000 tokens of output: less where the model's `max_output` is lower, and never more than a quarter of its context.
+
 ## Effort
 
 For a model that reasons, `effort` sets how hard: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either applies from the next turn, and the status line shows the level beside the model.

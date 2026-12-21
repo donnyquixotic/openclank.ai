@@ -12,7 +12,7 @@ OpenClank is written in Rust, as one program built from six crates. Dependencies
 | `openclank-tui` | The terminal interface |
 | `openclank-noise` | The phone remote's encryption: the Noise handshakes that pair and reconnect a phone, and the encrypted channel after them, built for the program and for the phone's page |
 | `openclank-page` | The phone remote's page, compiled to WebAssembly: it pairs the phone, paints the session's screen and sends its keys |
-| `openclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, the runner for hooks, and the MCP client |
+| `openclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, the runner for hooks, the MCP client, and the phone remote with its relay |
 
 ## The engine and its front-ends
 
