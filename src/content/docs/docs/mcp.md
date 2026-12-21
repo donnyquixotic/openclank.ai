@@ -227,13 +227,15 @@ A call stops after 60 seconds or when you press Ctrl+C. The server is told the c
 
 ## Check a server
 
-`openclank doctor` starts or reaches each server and lists its tools, or says why it couldn't, or that its `folders` leave it out here:
+`openclank doctor`, run from a shell, starts or reaches each server and lists its tools, or says why it couldn't, or that its `folders` leave it out here:
 
 ```text
 ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_text_file, ...
 ```
 
-A server has ten seconds to start and list its tools. When you start a session, a server that fails gets a line before the session opens, and the session goes on without its tools. When the session ends, each local server is stopped, along with anything it started.
+In a session, [`/doctor`](../troubleshooting/#openclank-doctor) starts no server again: each server's line says what the session's start found, as in `started, 14 tools`.
+
+A server has ten seconds to start and list its tools. When you start a session, a server that fails gets a line before the session opens, and the session goes on without its tools. Quitting while the servers are still starting, with Ctrl+C, ends the session at once and stops them. When the session ends, each local server is stopped, along with anything it started.
 
 OpenClank asks a server for version 2026-07-28 of the protocol first. With a server that doesn't speak it, OpenClank falls back to the `initialize` handshake of 2025-11-25, 2025-06-18, 2025-03-26 or 2024-11-05, and a server that speaks none of these fails with the version it named.
 

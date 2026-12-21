@@ -12,7 +12,7 @@ Start with `openclank doctor`, then find what you see on this page. Under the he
 ```text
 ok    configuration        /home/you/.config/openclank/config.toml
 ok    model                openrouter/anthropic/claude-sonnet-5.5, $2 in and $10 out per million tokens
-ok    endpoint openrouter  https://openrouter.ai/api/v1, key in $OPENROUTER_API_KEY
+ok    endpoint openrouter  https://openrouter.ai/api/v1, key in $OPENROUTER_API_KEY, reachable
 note  keychain             available
 ok    data                 /home/you/.local/share/openclank
 note  commands             available; Ctrl+C and a timeout stop the command's process group
@@ -24,6 +24,20 @@ ok    hook PostToolUse     `cargo fmt` for Edit|Write
 ```
 
 Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
+
+In a session, `/doctor` runs the same checks and shows the report in the conversation, under `Checking…`, while the session goes on. It starts no MCP server a second time: each server's line says what the session's start found, such as `started, 4 tools`.
+
+Each `endpoint` line shows the endpoint's address without any user name, password or query in it, since those can hold a key, and says where its key is. Doctor then asks the endpoint for its list of models, to see that something answers there. The request carries none of the endpoint's key, user name or password, and nothing from a session; a query you wrote into `base_url` goes with it, and asks no model for a reply, so it costs nothing. The endpoint has three seconds to answer. Any answer counts, a refusal for want of a key included, so `reachable` says nothing about whether the key is right. An endpoint whose key can't be read isn't asked.
+
+| The `endpoint` line says | Means |
+| --- | --- |
+| `ok`, ending `reachable` | Something answered at the address |
+| `fail`, `nothing is listening at 127.0.0.1:11434; start the server there` | The address is on this computer and no server runs at that port |
+| `fail`, `no answer from <host:port> in 3 s` | Nothing answered in time |
+| `fail`, `couldn't connect to <host:port>: <cause>` | Another computer refused the connection, or the name doesn't resolve |
+| `fail`, `no answer from <host:port>: <cause>` | The connection opened, then broke off before an answer |
+
+When the endpoint that can't be reached is your model's, the `model` line is a `note` that reads `<model>: its endpoint can't be reached`.
 
 The `clipboard` line reports what is installed. It doesn't test where a copy arrives:
 
@@ -74,9 +88,9 @@ A wrong or expired API key. Run `openclank setup` again for that endpoint.
 
 Requests don't reach the endpoint. Set `HTTPS_PROXY`, and `NO_PROXY` for local servers.
 
-**`couldn't connect to 127.0.0.1:11434: connection refused`**
+**`couldn't connect to 127.0.0.1:11434: nothing is listening there; start the server, or pick another model`**
 
-Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve. Start the server, or correct the endpoint's `base_url`.
+Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. For an address on another computer the cause reads "connection refused"; it may also read "it timed out", or say the name doesn't resolve. Start the server, or correct the endpoint's `base_url`. [`openclank doctor`](#openclank-doctor), or `/doctor` in the session, checks each endpoint's address.
 
 **`the connection failed after sending: no response in time`, or `the connection failed after sending: the response went silent`**
 
@@ -105,6 +119,10 @@ The sandbox needs a recent build of Windows 11; [Platform support](../platforms/
 **Auto mode won't start in your home or `/`**
 
 The sandbox would protect nothing there. Start in a project folder.
+
+**An empty `.git` folder appeared**
+
+Auto mode keeps one where the folder you start in has no repository of its own, so that a sandboxed command can't make a `.git` there. It goes when the last such session on the folder ends, and one a killed session left is harmless: delete it once no session is running there. [Auto mode where the folder has no repository](../security/#auto-mode-where-the-folder-has-no-repository) has the rest.
 
 **`npm install` or `cargo build` fails in auto mode**
 

@@ -41,8 +41,10 @@ More in the [CLI reference](../cli/).
 | `/setup` | Adds an endpoint and a model, or changes an API key |
 | `/effort` | Picks how hard the model reasons |
 | `/permissions [mode]` | Picks a mode and shows the rules, or switches to the mode named |
+| `/permissions add <words>`, `/permissions remove <words>` | Adds or removes an allow rule of yours |
 | `/config` | Opens your settings and the session's status |
 | `/mcp [add\|remove\|context7]` | Lists your MCP servers and whether they started; adds or removes one |
+| `/doctor` | Checks the endpoints, keys and sandbox, as `openclank doctor` does |
 | `/theme` | Picks the colors |
 | `/cost` | Shows what this session has spent |
 | `/compact [focus]` | Frees context |
