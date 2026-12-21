@@ -13,13 +13,13 @@ Type a command at the start of the input. `/` opens a menu of the commands, and 
 | `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. A condition holds at most 4,000 characters. See [Goals](../sessions/#goals) |
 | `/remote [line]` | Turns the [phone remote](../remote/) on and shows the QR code that pairs a phone. The first time, put the relay's line after the command. While remote is on, it shows a new code and a panel where you forget a phone or turn remote off |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
-| `/resume [number]` | Lists this folder's other sessions, last used first, and opens the one you pick; typing narrows the list. A session that's open in another terminal is taken over once you confirm. See [Continuing a session](../sessions/#continuing-a-session) |
+| `/resume [number]` | Lists this folder's other sessions, last used first, and opens the one you pick; typing narrows the list. It runs on the model and at the effort it last ran at, whatever `--model` started `openclank` with. A session that's open in another terminal is taken over once you confirm. See [Continuing a session](../sessions/#continuing-a-session) |
 | `/clear` | Starts a new session, on the model and effort in force; this one stays for `/resume` |
 | `/compact [focus]` | Summarizes the earlier turns to free context; text after it says what the summary keeps |
 | `/undo` | Puts back the files the last turn changed; run it again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, `/undo` asks first. See [Undoing a turn](../sessions/#undoing-a-turn-undo) |
 | `/diff` | Opens a list of the files changed since the last commit, untracked files included; Enter reads one. It opens during a turn too. See [Reviewing changes](../sessions/#reviewing-changes-diff) |
 | `/find <words>` | Searches the session, or the thread open in its place, in the full-screen view; Ctrl+F does too. See [Search](../sessions/#search) |
-| `/fork` | Continues in a copy of the session, whole or from one of your messages; the original stays as it is. See [Forking a session](../sessions/#forking-a-session-fork) |
+| `/fork` | Continues in a copy of the session, whole or from one of your messages, on the model and at the effort the session last ran at; the original stays as it is. See [Forking a session](../sessions/#forking-a-session-fork) |
 | `/tasks` | Lists what needs you, the [agents](../agents/#following-the-work-tasks) and commands in the background, and the todo list; Ctrl+T opens it too |
 | `/cost` | Shows what this session has spent, by model when it used several, with its tokens and its requests. See [Costs](../costs/#where-you-see-it) |
 | `/exit`, `/quit` | Quits |

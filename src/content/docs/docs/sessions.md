@@ -181,7 +181,7 @@ A continued session shows the conversation so far. Anything that was interrupted
 
 A continued session runs on the model it last ran on, at the effort it last ran at, whatever `OPENCLANK_MODEL` and your configuration name now. That holds for `--continue`, `--resume`, `/resume` and [`/fork`](#forking-a-session-fork), and for [`openclank exec --continue`](../headless/). There are two exceptions:
 
-- **`--model` on the command line wins.** The session then runs on the model it names, at the effort your configuration sets, and that goes for every session `/resume` or `/fork` opens later in the same run of `openclank`.
+- **`--model` on the command line wins, for the session that command opens.** `openclank --continue --model <endpoint/model>` and `openclank --resume <id> --model <endpoint/model>` run the session on the model named, at the effort your configuration sets. A session that `/resume` or `/fork` opens later in the same run of `openclank` isn't touched by it: that one runs on the model and at the effort it last ran at.
 - **A model whose endpoint is no longer in your configuration** gives way to the configured model, at the configured effort. If the endpoint is still there but its key can't be read, opening the session fails, and the message names the key.
 
 ### A session open in another terminal
