@@ -3,11 +3,17 @@ title: "Models"
 description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort and roles."
 ---
 
-OpenClank works with any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Groq, Ollama or a local server; with OpenAI's Responses API, as OpenAI and xAI offer it; and with any endpoint that speaks Anthropic's Messages protocol, Anthropic's own included. A model is named `endpoint/model`: your name for the endpoint, then the model's name there.
+OpenClank works with three kinds of endpoint:
+
+- Any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Groq, Ollama or a local server.
+- OpenAI's Responses API, as OpenAI and xAI offer it.
+- Any endpoint that speaks Anthropic's Messages protocol, Anthropic's own included.
+
+You name a model as `endpoint/model`: your name for the endpoint, then the model's name there.
 
 ## Endpoints
 
-`openclank setup` adds one for you. In `config.toml` an endpoint looks like this:
+`openclank setup` adds an endpoint for you. In `config.toml`, an endpoint looks like this:
 
 ```toml
 model = "openrouter/anthropic/claude-sonnet-5.5"
@@ -26,17 +32,17 @@ base_url = "http://127.0.0.1:8080/v1"
 | --- | --- |
 | `protocol` | `openai_compatible` for chat completions, `openai_responses` for OpenAI's Responses API, or `anthropic_messages` |
 | `base_url` | Where requests go |
-| `key` | `"keychain"` for the system keychain, `"file"` for a file only you can read beside the configuration, or `{ env = "NAME" }` for an environment variable; leave it out for a server that takes no key |
-| `dialect` | Written by setup for some providers: how their protocol differs, such as how effort is asked for. Leave it as setup wrote it |
-| `reasoning_summaries` | For `openai_responses`: `false` stops asking for summaries of the model's reasoning, for an organization OpenAI hasn't verified. Asked for when absent |
+| `key` | `"keychain"` for the system keychain; `"file"` for a file only you can read, in the configuration's `keys` folder; or `{ env = "NAME" }` for an environment variable. Leave it out for a server that takes no key |
+| `dialect` | Setup writes it for some providers. It says how their protocol differs, such as how effort is requested. Leave it as setup wrote it |
+| `reasoning_summaries` | For `openai_responses`: `false` stops asking for summaries of the model's reasoning, for an organization OpenAI hasn't verified. When the key is absent, OpenClank asks for summaries |
 
-A key is never written into `config.toml`, never shown on screen, and never sent to a command: the variables that hold keys are left out of every command's environment.
+OpenClank never writes a key into `config.toml`, never shows it on screen, and never sends it to a command: it leaves the variables that hold keys out of every command's environment.
 
 `echo/echo` is built in: it repeats what you send, needs no endpoint, and costs nothing.
 
 ## What setup offers
 
-`openclank setup` lists these, numbered in this order, each with its address filled in. OpenRouter, the first, is the default:
+`openclank setup` lists these choices, numbered in this order, each with its address filled in. The first, OpenRouter, is the default:
 
 | Choice | Protocol | Address | Key |
 | --- | --- | --- | --- |
@@ -53,43 +59,43 @@ A key is never written into `config.toml`, never shown on screen, and never sent
 | 11. [LM Studio](../local-models/) | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional |
 | 12. [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |
 | 13. [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
-| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required |
-| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required |
+| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You enter it | Required |
+| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You enter it | Required |
 
-A choice uses the API its vendor recommends: the Responses API for OpenAI and xAI, and the Messages API for Anthropic. The hosts of open models and the servers on your machine use chat completions, their main API, as Google Gemini and DeepSeek do at their OpenAI-compatible addresses; so does an endpoint whose address you give.
+Each choice uses the API its provider recommends: the Responses API for OpenAI and xAI, and the Messages API for Anthropic. The providers that host open-weight models and the servers on your computer use chat completions, their main API, as Google Gemini and DeepSeek do at their OpenAI-compatible addresses; so does an endpoint whose address you enter.
 
-OpenClank has no list of models for xAI or for the four hosts of open models, so setup asks for the model's name, as each names it, and its price shows as unknown until you [give it one](#the-catalog).
+OpenClank's catalog lists no models for xAI or for the four providers that host open-weight models, so setup asks for the model's name, as its provider spells it. The model's price shows as unknown until you [give it one](#the-catalog).
 
-The variable in the last column is the one setup suggests when you'd rather not paste the key.
+The variable in the Key column is the one setup suggests if you don't want to paste the key.
 
-## Choosing a model
+## Choose a model
 
-| Where | Chooses |
+| Where | What it sets |
 | --- | --- |
-| `model` in `config.toml` | The default |
-| `OPENCLANK_MODEL` | Over the default, for a shell or a script |
-| `--model`, on `openclank` or `openclank exec` | Over both, for one session or one run |
-| `/model` in a session | From the next turn on |
+| `model` in `config.toml` | The default model |
+| `OPENCLANK_MODEL` | A model that overrides the default, for a shell or a script |
+| `--model`, on `openclank` or `openclank exec` | A model that overrides both, for one session or one run |
+| `/model` in a session | The session's model, from the next turn on |
 
-`/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, in then out, the context, such as `200k` or `1M`, and `recommended` for the one the catalog recommends for its endpoint. A model without a known price shows none, and a narrow window drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
+`/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; and `recommended` for the model the catalog recommends for its endpoint. A model without a known price shows no price, and a narrow terminal drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
 
 ### Setup in a session
 
-`/setup` adds an endpoint and a model, or changes a key, without leaving the session. The screen gives way to [setup's questions](../quickstart/#2-set-up-a-model), asked at the terminal as `openclank setup` asks them, without the Context7 question. Once setup has saved, the same session opens again on the model just set up, with the conversation as it was, and says so:
+`/setup` adds an endpoint and a model, or changes a key, without leaving the session. [Setup's questions](../quickstart/#2-set-up-a-model) replace the session's screen: the ones `openclank setup` asks at the terminal, without the Context7 question. Once setup has saved, the same session opens again on the model you just set up, with everything in it as it was, and says so:
 
 ```text
 Set up openrouter/<model>; this session now runs on it. /model switches back.
 ```
 
-Ctrl+C, Ctrl+D or Esc at a question ends setup with nothing saved, and the session comes back unchanged, under a line that says why, such as "setup: the input ended; nothing was saved".
+Ctrl+C, Ctrl+D or Esc at a question ends setup and saves nothing. The session comes back unchanged, under a line that says why, such as "setup: the input ended; nothing was saved".
 
 `/setup` asks for a key, so it runs only at the computer: from a [paired phone](../remote/) it says "/setup asks for a key at the computer's terminal; run it there." While a turn, an agent or a background command runs, or a message waits to be sent, it says "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /setup again."
 
 ## The catalog
 
-OpenClank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `openclank models refresh` updates OpenRouter's list from OpenRouter.
+OpenClank ships with a catalog of models: their prices, context, output limit, and whether they take images, tool calls and an effort level. OpenClank uses it to show cost and to size compaction. `openclank models refresh` updates the catalog's OpenRouter models from OpenRouter.
 
-A model that isn't in the catalog still works. It starts with what OpenClank assumes of a model it doesn't know: a context of 32,768 tokens, an output limit of 8,192, tool calls, no images, no effort level and no price, so its cost shows as "price unknown". One line says so in the session's first lines, in `openclank doctor`, and on `openclank exec`'s standard error, where it follows `openclank:` and the name is in backticks:
+A model that isn't in the catalog still works. It starts with what OpenClank assumes of a model it doesn't know: a context of 32,768 tokens, an output limit of 8,192 tokens, tool calls, no images, no effort level and no price, so its cost shows as "price unknown". One line says so in the session's first lines, in `openclank doctor`, and on `openclank exec`'s standard error, where it follows `openclank:` and the name is in backticks:
 
 ```text
 far/stub isn't in the catalog, so it runs with 32768 tokens of context and 8192 of output, no images or reasoning, and price unknown; a [[models]] entry in config.toml describes it
@@ -120,13 +126,13 @@ reasoning = "none"
 | `tools` | Whether it takes tool calls |
 | `reasoning` | How it's told how hard to reason: `"none"`, `"effort"` for an effort level, or `"budget"` for a token budget |
 
-A key left out of an entry gets the assumed value above.
+A key left out of an entry gets the assumed value listed earlier in this section.
 
 A request asks for at most 128,000 tokens of output: less where the model's `max_output` is lower, and never more than a quarter of its context.
 
 ## Effort
 
-For a model that reasons, `effort` sets how hard: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either applies from the next turn, and the status line shows the level beside the model.
+For a model that reasons, `effort` sets how hard it reasons: `low`, `medium`, `high` or `max`. Leave it out for the model's own default. Set the default in `config.toml` or in `/config`; `/effort` changes it for the running session. Either change applies from the next turn, and the status line shows the level beside the model.
 
 ## Roles
 
@@ -157,7 +163,7 @@ More in [Ollama, LM Studio and local servers](../local-models/).
 
 ## Open-weight models and their makers' gateways
 
-OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. A maker's own gateway matters for price, for a subscription, or for keeping traffic with one vendor. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
+OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. Use a maker's own gateway when its price is lower, when you have a subscription with that maker, or to keep your traffic with one provider. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
 
 :::note[To be confirmed before release]
 None of these gateways has been tried with OpenClank yet. The addresses are as each provider documented them in November 2026, and in December 2026 each of the five written out here answered a request without a key by asking for one. Check the provider's own page before relying on one.
@@ -165,14 +171,14 @@ None of these gateways has been tried with OpenClank yet. The addresses are as e
 
 | Gateway | Address | Protocol | Notes |
 | --- | --- | --- | --- |
-| Moonshot (Kimi) | `https://api.moonshot.ai/v1` | OpenAI-compatible; an Anthropic-compatible address too | [Documentation](https://platform.kimi.ai/docs/get-your-api-key) |
-| MiniMax | `https://api.minimax.io/anthropic` | Anthropic-compatible | [Documentation](https://platform.minimax.io/docs/api-reference/text-anthropic-api) |
+| Moonshot (Kimi) | `https://api.moonshot.ai/v1` | OpenAI-compatible; an Anthropic-compatible address too | [Kimi's API key documentation](https://platform.kimi.ai/docs/get-your-api-key) |
+| MiniMax | `https://api.minimax.io/anthropic` | Anthropic-compatible | [MiniMax's Anthropic-compatible API documentation](https://platform.minimax.io/docs/api-reference/text-anthropic-api) |
 | Z.ai (GLM) | `https://api.z.ai/api/paas/v4` | OpenAI-compatible | |
 | Mistral | `https://api.mistral.ai/v1` | OpenAI-compatible | |
-| Alibaba Model Studio (Qwen) | An address of your own workspace, ending `/compatible-mode/v1` | OpenAI-compatible | The address contains your workspace's ID, so setup can't offer it ([documentation](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope)) |
-| Ollama Cloud | `https://ollama.com/v1` | OpenAI-compatible | Needs an Ollama account ([documentation](https://docs.ollama.com/cloud)) |
+| Alibaba Model Studio (Qwen) | An address of your own workspace, ending `/compatible-mode/v1` | OpenAI-compatible | The address contains your workspace's ID, so setup can't offer it; see [Model Studio's OpenAI compatibility documentation](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope) |
+| Ollama Cloud | `https://ollama.com/v1` | OpenAI-compatible | Needs an Ollama account; see the [Ollama Cloud documentation](https://docs.ollama.com/cloud) |
 
-Setup offers four hosts of many open models by name: Fireworks AI, Groq, Hugging Face and Together AI. Others have an OpenAI-compatible address as well: [Novita](https://docs.novita.ai/guides/llm-api), [DeepInfra](https://docs.deepinfra.com/chat/overview), [Nebius](https://docs.tokenfactory.nebius.com/quickstart) and [Nvidia](https://docs.api.nvidia.com/nim/reference/llm-apis), and Cerebras, Chutes and Baseten.
+Setup offers, by name, four providers that host many open-weight models: Fireworks AI, Groq, Hugging Face and Together AI. Other providers have an OpenAI-compatible address as well: [Novita](https://docs.novita.ai/guides/llm-api), [DeepInfra](https://docs.deepinfra.com/chat/overview), [Nebius](https://docs.tokenfactory.nebius.com/quickstart), [Nvidia](https://docs.api.nvidia.com/nim/reference/llm-apis), Cerebras, Chutes and Baseten.
 
 ## Subscription coding plans
 
@@ -180,11 +186,11 @@ Some makers sell a monthly plan for coding tools instead of charging per token. 
 
 | Plan | May other tools use it? | Source |
 | --- | --- | --- |
-| MiniMax M Plan | Yes: it gives an API key for the tools you already use | [Introduction](https://platform.minimax.io/docs/m-plan/intro) |
-| Kimi Code, a Kimi membership benefit | Yes: subscribers can get an API key for third-party tools | [Overview](https://www.kimi.com/code/docs/en/) |
-| Alibaba Coding Plan | Yes, for interactive use only: not for scripts, backends or anything unattended | [Coding plan](https://www.alibabacloud.com/help/en/model-studio/coding-plan) |
-| Z.ai GLM Coding Plan | No: only within the tools Z.ai supports officially | [Usage policy](https://docs.z.ai/devpack/usage-policy) |
+| MiniMax M Plan | Yes: it gives an API key for the tools you already use | [MiniMax M Plan introduction](https://platform.minimax.io/docs/m-plan/intro) |
+| Kimi Code, a Kimi membership benefit | Yes: subscribers can get an API key for third-party tools | [Kimi Code overview](https://www.kimi.com/code/docs/en/) |
+| Alibaba Coding Plan | Yes, for interactive use only: not for scripts, backends or anything unattended | [Alibaba Coding Plan page](https://www.alibabacloud.com/help/en/model-studio/coding-plan) |
+| Z.ai GLM Coding Plan | No: only within the tools Z.ai supports officially | [Z.ai usage policy](https://docs.z.ai/devpack/usage-policy) |
 
-Two cautions. Alibaba's wording would cover an interactive OpenClank session and exclude [`openclank exec` on a schedule](../scheduled-runs/). And this table reflects each plan's overview page, not its full terms of service; read those before you pay.
+Two cautions. First, Alibaba's wording would cover an interactive OpenClank session and exclude [`openclank exec` on a schedule](../scheduled-runs/). Second, this table reflects each plan's overview page, not its full terms of service; read those before you pay.
 
-Anthropic's plans work differently: see [the monthly credit](../anthropic/#the-monthly-api-credit-in-max-ultra-and-team-plans).
+Anthropic's plans work differently: see [The monthly API credit in Max, Ultra and Team plans](../anthropic/#the-monthly-api-credit-in-max-ultra-and-team-plans).

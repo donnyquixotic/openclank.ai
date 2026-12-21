@@ -7,7 +7,7 @@ description: "Use OpenRouter with OpenClank: the endpoint, the key and how model
 
 ## Set it up
 
-Run `openclank setup`, choose OpenRouter, and paste your key or give `$OPENROUTER_API_KEY`. Or add the endpoint yourself:
+Run `openclank setup`, choose OpenRouter, and paste your key, or type `$OPENROUTER_API_KEY` to use that environment variable. Or add the endpoint yourself:
 
 ```toml
 # ~/.config/openclank/config.toml
@@ -25,9 +25,9 @@ key = "keychain"
 | Address | `https://openrouter.ai/api/v1` |
 | Key | Required; `OPENROUTER_API_KEY` is the usual variable |
 
-## Naming a model
+## Name a model
 
-A model is your endpoint's name, then OpenRouter's own name for the model, which already has a slash in it: `openrouter/anthropic/claude-sonnet-5.5`.
+Name a model with your endpoint's name, then OpenRouter's own name for the model, which already has a slash in it: `openrouter/anthropic/claude-sonnet-5.5`.
 
 ## Prices and limits
 
@@ -35,7 +35,7 @@ The [model catalog](../model-catalog/#openrouter) lists the OpenRouter models Op
 
 ## What OpenRouter receives
 
-OpenClank sends OpenRouter the model requests of your sessions, with your key and the header `User-Agent: openclank/<version>`, and nothing else: no app name or site header, and no identifier for you or your machine. `openclank models refresh` asks for the public model list without your key.
+OpenClank sends OpenRouter the model requests of your sessions, with your key and the header `User-Agent: openclank/<version>`, and nothing else: no app name or site header, and no identifier for you or your computer. `openclank models refresh` asks for the public model list without your key.
 
 OpenRouter passes each request on to the provider that runs the model. What each keeps is set by OpenRouter's terms and the privacy settings of your OpenRouter account, not by OpenClank. [Privacy and data](../privacy/) lists every connection OpenClank makes.
 
