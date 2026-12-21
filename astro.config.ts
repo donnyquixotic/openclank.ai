@@ -82,12 +82,13 @@ export default defineConfig({
       ],
       components: {
         // The wordmark, the sections and the icons in the header, the sections above
-        // the sidebar on a phone, and a page's title with its group and its
-        // "Copy page" button.
+        // the sidebar on a phone, a page's title with its group and its
+        // "Copy page" button, and the two links to the notices under every page.
         SiteTitle: './src/components/SiteTitle.astro',
         SocialIcons: './src/components/SocialIcons.astro',
         Sidebar: './src/components/Sidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
+        Footer: './src/components/Footer.astro',
       },
     }),
   ],
