@@ -87,7 +87,7 @@ More in [Agents](../agents/).
 | --- | --- | --- |
 | `read` | None | Read-only ones run; the rest ask |
 | `ask`, the default | Ask | Read-only ones and your allow rules run; the rest ask |
-| `allow` | Without asking, inside the workspace | As in ask, plus simple file commands inside the workspace |
+| `allow` | Without asking, inside the workspace | As in ask, plus simple file commands inside the workspace, on Linux and macOS |
 | `auto` | Without asking, inside the workspace | In the sandbox, without asking |
 
 More in [Permissions](../permissions/).

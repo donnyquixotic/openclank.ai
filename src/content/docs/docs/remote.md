@@ -24,9 +24,9 @@ A Cloudflare quick tunnel needs no account and no domain. Its address changes ev
    ```sh
    cloudflared tunnel --url http://localhost:7443
    ```
-2. In an OpenClank session, type `/remote local https://` followed by the address it printed:
+2. In an OpenClank session, type `/remote local` followed by the address it printed, which starts with `https://`:
    ```text
-   /remote local https://<the address it printed>
+   /remote local https://<name>.trycloudflare.com
    ```
    A QR code appears once the relay has answered the session's first attempt to join it.
 3. Scan the code with your phone's camera, check that the four-digit code on the phone is the one your desk shows, and choose **Pair it**. [Pair your phone](#pair-your-phone) has each step.
@@ -105,7 +105,7 @@ The relay runs on your own computer, only while remote is on, and Tailscale make
      tailscale funnel --bg 7443
      ```
    Either prints the address, such as `https://your-machine.your-tailnet.ts.net`.
-2. **In a session,** type `/remote local https://` followed by that address:
+2. **In a session,** type `/remote local` followed by that address:
    ```text
    /remote local https://your-machine.your-tailnet.ts.net
    ```

@@ -25,7 +25,7 @@ Auto normally runs commands in the [sandbox](../sandbox/). Without it, commands 
 - at launch, with `--no-sandbox`, for the whole session;
 - during a session, by typing `/permissions auto --no-sandbox`, or picking `auto (no sandbox)` in the panel, from the terminal or a [paired phone](../remote/).
 
-Switching in a session turns the sandbox off for the rest of that session; there's no switch to turn it back on. The choice is never saved: a session you resume or fork starts as its launch says, and `/clear`, `/resume` and `/fork` don't carry auto without the sandbox into the next session unless you started with `--no-sandbox`. `/setup` and `/mcp` open the same session again, so there auto stays, with the sandbox still off. Shift+Tab, a hook, a skill and the model can't turn the sandbox off, and [`openclank exec`](../headless/) has only the flag. Everything under [What always asks](#what-always-asks) and [What never runs](#what-never-runs) still applies. The status line shows `auto (no sandbox)` while it's off, and the switch leaves "The sandbox is off: commands run as you, without asking."
+Switching in a session turns the sandbox off for the rest of that session; there's no switch to turn it back on. The choice is never saved: a session you resume or fork starts as its launch says, and `/clear`, `/resume` and `/fork` don't carry auto without the sandbox into the next session unless you started with `--no-sandbox`. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, so there auto stays, with the sandbox still off. Shift+Tab, a hook, a skill and the model can't turn the sandbox off, and [`openclank exec`](../headless/) has only the flag. Everything under [What always asks](#what-always-asks) and [What never runs](#what-never-runs) still applies. The status line shows `auto (no sandbox)` while it's off, and the switch leaves "The sandbox is off: commands run as you, without asking."
 
 ## The /permissions panel
 
@@ -63,7 +63,7 @@ In every mode:
 - `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't;
 - a `git` command with an option that names a program for Git to run, whatever your rules allow: a global option other than `-C` and a few harmless ones, a `<transport>::` address, `--upload-pack` or `-u`, `--receive-pack` or `--exec`, or `-s` or `--strategy`;
 - a command OpenClank can't read into its parts, such as one using shell syntax it doesn't follow;
-- a call to an [MCP server's](../mcp/) tool, unless an allow rule names it;
+- a call to an [MCP server's](../mcp/) tool, unless an allow rule names it; in read mode it asks even then;
 - `web_fetch` of a host outside the documentation sites it reads freely, unless you've allowed the host.
 
 ## What never runs
@@ -96,7 +96,7 @@ fetch = ["docs.example.com"]
 
 - `allow`, `ask` and `deny` match a command that starts with the rule's words.
 - `fetch` lists hosts `web_fetch` reaches without asking. `"*"` lets auto fetch any site without asking; other modes still ask.
-- "Yes, and don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. The choice names the rule it saves. `/permissions`' Rules tab lists it with the file it's in; edit that file to change or remove it.
+- "Yes, and don't ask again" on a prompt saves an allow rule for that project only, in OpenClank's data directory, never in the repository. The choice names the rule it saves, unless the rule is the command shown. `/permissions`' Rules tab lists it with the file it's in; edit that file to change or remove it.
 - While a rules file can't be read, every command asks, and the session says which file and why.
 
 ## What a repository can set

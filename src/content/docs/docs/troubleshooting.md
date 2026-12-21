@@ -9,9 +9,11 @@ description: "What openclank doctor checks, and what to do about common failures
 
 ```text
 ok    configuration        /home/you/.config/openclank/config.toml
-ok    model                openrouter/anthropic/claude-sonnet-5.5
+ok    model                openrouter/anthropic/claude-sonnet-5.5, $2 in and $10 out per million tokens
+ok    endpoint openrouter  https://openrouter.ai/api/v1, key in $OPENROUTER_API_KEY
+note  keychain             available
 ok    data                 /home/you/.local/share/openclank
-note  commands             available; Ctrl-C and a timeout stop the command's process group
+note  commands             available; Ctrl+C and a timeout stop the command's process group
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ok    file tools           available
 note  clipboard            copies with wl-copy, pastes with wl-paste
@@ -35,7 +37,7 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | You see | Why | What to do |
 | --- | --- | --- |
 | `no configuration at ...` | Setup hasn't run | Run `openclank setup` |
-| `no model chosen: set model in ..., or pass --model` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
+| ``no model chosen: set `model` in ..., or pass --model`` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
 | A problem naming `config.toml` and a key | The file has an unknown key or a wrong value | Fix that key; the message names it |
 | `... is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and choose "Trust and continue" |
 | `no earlier session in ...` | `--continue` found no session in this folder that you sent something in | Start a new one with `openclank` |
@@ -81,8 +83,8 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | You see | Why | What to do |
 | --- | --- | --- |
 | `MCP server <name> didn't start` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
-| `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.` | `/mcp add`, `/mcp remove` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
-| `not started here: outside its folders` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
+| `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.` | `/mcp add`, `/mcp remove`, `/mcp context7` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
+| `not started here: its folders leave this one out` in `/mcp`, or `not started here: outside its folders` in `openclank doctor` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
 | `MCP tools left out: more than one is named ...` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
 | `couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor` | The server's address can't be reached | Check the server's `url` and your network |
 | `the server refused the token (HTTP 401)` | The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in | Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in) |
@@ -93,10 +95,10 @@ The `clipboard` line says what is installed, not what a copy would reach:
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| A call refused by "one of the user's hooks" | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows; change the hook or its `matcher` if it shouldn't have |
+| A call refused with "One of the user's hooks refused this call." | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows; change the hook or its `matcher` if it shouldn't have |
 | `hook ... isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
 | A hook seems never to run | Its `matcher` doesn't match the tool's hook name | Match `Bash`, `PowerShell`, `Edit`, `Write` or an `mcp__` name |
 
 ## Reporting a problem
 
-Each session is kept as a file in the data directory, under `sessions/`. Attaching that file, and `openclank doctor`'s output, to an issue shows what happened; keys are never written to it.
+Each session is kept in the data directory, as `sessions/<session id>/session.jsonl`. Attaching that file, and `openclank doctor`'s output, to an issue shows what happened; keys are never written to it.

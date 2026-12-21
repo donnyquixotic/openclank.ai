@@ -214,9 +214,9 @@ A server acts as you, outside the sandbox, so each call asks, in every mode, aut
 - in read mode every call asks, and offers no "don't ask again";
 - while a rules file can't be read, every call asks.
 
-"Yes, and don't ask again for this server's tools" saves one rule for the whole server, such as `mcp__github`.
+``Yes, and don't ask again for this server's tools (`mcp__github`)`` saves one rule for the whole server, here `mcp__github`.
 
-A call stops after 60 seconds or when you press Ctrl-C. The server is told the call was cancelled, and the result says it may still take effect, so check before asking again.
+A call stops after 60 seconds or when you press Ctrl+C. The server is told the call was cancelled, and the result says it may still take effect, so check before asking again.
 
 ## Checking a server
 

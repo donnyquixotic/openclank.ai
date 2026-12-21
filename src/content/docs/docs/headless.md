@@ -9,7 +9,7 @@ description: "Run one task with openclank exec, for scripts and CI: input, optio
 openclank exec "Run the tests and fix the first failure."
 ```
 
-It starts a new session in the current folder, or continues the one of this folder used last with `--continue`, and ends when the turn does. If that session is [open in a terminal](../sessions/#a-session-open-in-another-terminal), the run never takes it over: it works in a copy, and standard error says so.
+It starts a new session in the current folder, or continues the one of this folder used last with `--continue`, and ends when the turn does, or, for a [goal](#input), when the goal ends. If that session is [open in a terminal](../sessions/#a-session-open-in-another-terminal), the run never takes it over: it works in a copy, and standard error says so.
 
 ## Input
 
@@ -40,7 +40,7 @@ It exits 0 when the goal is met. Otherwise it exits 1, and standard error says w
 | `--no-sandbox` | Runs auto's commands as you, without the [sandbox](../sandbox/) |
 | `--max-budget-usd <USD>` | Sends no further request once the run has spent this many dollars; see [A spending limit](#a-spending-limit) |
 
-Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, that means edits and commands other than read-only ones are refused; use `allow` to allow edits, and `auto` to run commands in the sandbox.
+Nobody can answer a question here, so anything that would ask is refused instead, and the run goes on with the model told so. In `ask`, the default, read-only commands and the commands your allow rules cover run, and edits and every other command are refused; use `allow` to allow edits, and `auto` to run commands in the sandbox.
 
 [Agents](../agents/) the model starts work as they do in the terminal: in the background, in this folder, beside each other. The run waits for them before it ends, so their work is in the folder when it does.
 
@@ -70,7 +70,7 @@ Replies already on their way can take the run past the limit, by up to one reply
 | --- | --- |
 | 0 | The turn completed, or the goal was met, even if that last reply passed the [spending limit](#a-spending-limit) |
 | 1 | A failure, a turn that ended in an error or was interrupted, a run stopped at its spending limit, or a goal that ended any other way than met |
-| 130 | The turn was cancelled, as by Ctrl-C |
+| 130 | The turn was cancelled, as by Ctrl+C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
 A stop also reaches MCP servers that are still starting. SIGHUP is left alone, so a run started under `nohup` goes on after its terminal closes.

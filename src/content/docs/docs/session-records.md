@@ -42,7 +42,7 @@ A command's or an edit's intent is written and synced to disk before it runs. A 
 
 | Type | Written when | Fields |
 | --- | --- | --- |
-| `header` | The session starts | `schema`, `workspace`, `model`, `openclank` |
+| `header` | The session starts | `schema`, `workspace`, `model`, `openclank`; in a [fork](../sessions/#forking-a-conversation), `forked`, with `from`, the id of the session it was copied from, and `at`, the `seq` of the last record copied |
 | `child_of` | The session is a delegated agent's; follows the header | `parent`, `op` |
 | `resumed` | The session is opened again | |
 | `repair` | A torn last line was cut off on opening | `dropped_bytes` |
@@ -77,6 +77,7 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read`
 | `model_output` | An attempt produced output | `op`, `attempt`, `content`, `partial`, `truncated_output` |
 | `request_outcome` | An attempt ended | `op`; `attempt`; `status`: `completed`, `cancelled` or `error`; `error`; `usage`; `cost_usd`; `stop_reason` |
 | `compacted` | Earlier turns were replaced by a summary | `op`, `kept_from`, `summary` |
+| `compacted_in_turn` | During a turn, what came before the model's last reply was replaced by a summary; the messages that started the turn stay | `op`; `kept_reply`, the `op` of the reply kept; `summary` |
 | `turn_finished` | A turn ends | `turn`; `reason`: `completed`, `cancelled`, `error` or `interrupted`; `steps`; `usage`; `cost_usd` |
 
 `usage` counts tokens as the endpoint reported them: `input`, `output`, `cache_read` and `cache_write`. Money is a decimal string of US dollars. A request's `cost_usd` is null when the model has no known price. A turn's `cost_usd` is an object: `usd`, the cost of the usage whose price is known, and `unpriced`, whether some usage had none.
@@ -88,7 +89,7 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read`
 | Type | Written when | Fields |
 | --- | --- | --- |
 | `tool_call` | The model's call enters the engine; opens the operation | `op`, `call_id`, `tool`, `args_display` |
-| `approval_requested` | A question is shown | `op`; `display`; `reason`, the sentence saying why the call asks, absent when nothing says why; `for_session`; `always`; `outside_sandbox` |
+| `approval_requested` | A question is shown | `op`; `display`; `reason`, the sentence saying why the call asks, absent when nothing says why; `for_session`; `always`; `outside_sandbox`; `call`, a number that is equal for the same call within one run |
 | `approval_answered` | You answer it | `op`; `answer`: `yes`, `no` or `always`; `always` |
 | `tool_intent` | The call is about to run | `op`, `tool`, `args`, `sandbox` |
 | `tool_outcome` | The call ends | `op`, `status`, `reason`, `error`, `exit`, `duration_ms`, `result`, `edit` |

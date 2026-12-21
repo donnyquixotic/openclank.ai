@@ -89,10 +89,10 @@ Ctrl+C, Ctrl+D or Esc at a question ends setup with nothing saved, and the sessi
 
 OpenClank ships with a catalog of models: their prices, context, output limit, and whether they take images, tools and an effort level. It's what shows cost and sizes compaction. `openclank models refresh` updates OpenRouter's list from OpenRouter.
 
-A model that isn't in the catalog still works. It starts with what OpenClank assumes of a model it doesn't know: a context of 32,768 tokens, an output limit of 8,192, tool calls, no images, no effort level and no price, so its cost shows as "price unknown". One line says so in the session's first lines, on `openclank exec`'s standard error and in `openclank doctor`:
+A model that isn't in the catalog still works. It starts with what OpenClank assumes of a model it doesn't know: a context of 32,768 tokens, an output limit of 8,192, tool calls, no images, no effort level and no price, so its cost shows as "price unknown". One line says so in the session's first lines, in `openclank doctor`, and on `openclank exec`'s standard error, where it follows `openclank:` and the name is in backticks:
 
 ```text
-`far/stub` isn't in the catalog, so it runs with 32768 tokens of context and 8192 of output, no images or reasoning, and price unknown; a [[models]] entry in config.toml describes it
+far/stub isn't in the catalog, so it runs with 32768 tokens of context and 8192 of output, no images or reasoning, and price unknown; a [[models]] entry in config.toml describes it
 ```
 
 To give it a price and its real limits, add an entry:

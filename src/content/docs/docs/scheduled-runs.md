@@ -35,7 +35,7 @@ Anything that would ask is refused, and the run goes on with the model told so. 
 | Mode | What runs without asking |
 | --- | --- |
 | `read` | Reading and searching only |
-| `ask`, the default | What your [rules](../permissions/#rules) allow; everything else is refused |
+| `ask`, the default | Read-only commands and what your [rules](../permissions/#rules) allow; everything else is refused |
 | `allow` | Edits in the project too |
 | `auto` | Commands too, in the [sandbox](../sandbox/) |
 
@@ -45,19 +45,20 @@ Start with `read`, or with `ask` and an allow rule for the commands the job need
 
 | Code | Means |
 | --- | --- |
-| 0 | The run completed, even if a call was refused along the way |
-| 1 | The run failed: no model, a provider error, a turn that was interrupted, or the run reached its spending limit |
-| 130 | The run was cancelled, as by Ctrl-C |
+| 0 | The run completed, or its goal was met, even if a call was refused along the way |
+| 1 | The run failed: no model, a provider error, a turn that ended in an error or was interrupted, a goal that ended any other way than met, or the run reached its spending limit |
+| 130 | The run was cancelled, as by Ctrl+C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 
 To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does. To limit a run's time on Linux, run it as `timeout 30m openclank exec "..."`; `timeout` then exits 124, or `exec`'s own 143 with `--preserve-status`.
 
 ## Keys in a job
 
-A job runs outside your desktop session, so on Linux the keychain may not be reachable. Name a variable for the key in your configuration, and set it in the job:
+A job runs outside your desktop session, so on Linux the keychain may not be reachable. Name a variable for the key on the endpoint's `key` line in your configuration, and set it in the job. Change only that line:
 
 ```toml
 [endpoints.openrouter]
+# The section's other lines stay as setup wrote them.
 key = { env = "OPENROUTER_API_KEY" }
 ```
 

@@ -7,7 +7,7 @@ OpenClank is one program for Linux, macOS and Windows, with the same commands, t
 
 | | Linux | macOS | Windows |
 | --- | --- | --- | --- |
-| Architectures | x86_64 and arm64 | Apple silicon and Intel | x64 and arm64 |
+| Architectures | x86_64 and arm64 | Apple silicon and Intel | x64 and ARM64 |
 | Install | [`install.sh`](../install/#macos-and-linux) | [`install.sh`](../install/#macos-and-linux) | [`install.ps1`](../install/#windows) |
 | Commands run in | bash | bash | PowerShell 7, or Windows PowerShell 5.1 |
 | Auto mode's sandbox | bubblewrap with a seccomp filter | Seatbelt | Microsoft Execution Containers |

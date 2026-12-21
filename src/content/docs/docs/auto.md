@@ -26,15 +26,16 @@ Shift+Tab reaches auto too, after read. Switching to auto first runs one command
 
 ## What still asks
 
-Auto mode is not "anything goes". These ask in every mode, [auto included](../permissions/#what-always-asks):
+Auto mode is not "anything goes". These are among the things that ask in every mode, auto included; [What always asks](../permissions/#what-always-asks) has the whole list:
 
 - an edit, a read or a write outside the workspace;
 - a write to `.git`, a `.openclank/config.toml` or OpenClank's own directories;
 - a command that names a secret file;
-- `git push`, unless the push switch or a rule of yours allows it;
+- `git push`, force pushes included, unless the push switch or a rule of yours allows it;
 - `git push --mirror`, whatever your rules allow;
-- a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`, unless your allow rules cover it;
 - a call to an MCP server's tool, unless an allow rule names it.
+
+In auto, one more thing asks: a command that needs more than the sandbox gives, such as `git commit`, which writes `.git`, unless your allow rules cover it.
 
 A short [built-in deny list](../permissions/#what-never-runs) never runs at all, whatever the mode or the rules.
 

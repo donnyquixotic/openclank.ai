@@ -1,15 +1,17 @@
 ---
 title: "Architecture"
-description: "The four crates, the engine and its front-ends, session records, permissions and the sandbox."
+description: "The six crates, the engine and its front-ends, session records, permissions and the sandbox."
 ---
 
-OpenClank is written in Rust, as one program built from four crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project.
+OpenClank is written in Rust, as one program built from six crates. Dependencies point inward: the program depends on everything, the providers and the interface depend on the engine, and the engine depends on no other crate of the project. The phone remote's two crates don't depend on the engine.
 
 | Crate | Holds |
 | --- | --- |
 | `openclank-core` | The engine: commands and events, the session loop, session records, the system prompt, skills, agents, the workspace and its tools, permissions, redaction, and the provider contract |
-| `openclank-providers` | The provider adapters, OpenAI-compatible, Anthropic Messages and the built-in echo, the model catalog, `web_fetch`'s client and the client for remote MCP servers |
+| `openclank-providers` | The provider adapters, OpenAI-compatible, OpenAI Responses, Anthropic Messages and the built-in echo, the model catalog, `web_fetch`'s client and the client for remote MCP servers |
 | `openclank-tui` | The terminal interface |
+| `openclank-noise` | The phone remote's encryption: the Noise handshakes that pair and reconnect a phone, and the encrypted channel after them, built for the program and for the phone's page |
+| `openclank-page` | The phone remote's page, compiled to WebAssembly: it pairs the phone, paints the session's screen and sends its keys |
 | `openclank` | The program: arguments, setup, keys, configuration, `doctor`, `exec`, the command runner and the sandbox, the runner for hooks, and the MCP client |
 
 ## The engine and its front-ends
@@ -26,15 +28,15 @@ Keys are redacted from everything a session writes or shows: each configured key
 
 ## Providers
 
-An adapter turns the engine's request into an endpoint's protocol and its streamed answer back into events. The OpenAI-compatible adapter covers OpenRouter, OpenAI, Ollama and local servers; the Anthropic adapter speaks the Messages API. The catalog supplies each model's prices, context and capabilities, which decide what a request may carry and how the cost and the context meter are counted.
+An adapter turns the engine's request into an endpoint's protocol and its streamed answer back into events. The OpenAI-compatible adapter covers OpenRouter, Ollama, local servers and the other chat-completions hosts; the Responses adapter covers OpenAI and xAI; the Anthropic adapter speaks the Messages API. The catalog supplies each model's prices, context and capabilities, which decide what a request may carry and how the cost and the context meter are counted.
 
 ## Tools and the workspace
 
-The file tools resolve every path against the folder the session started in, with links followed, and check each one the same way: inside the workspace or not, named by a secret pattern or not, protected from writes or not. The shell tool runs each command in a fresh shell in its own process group, so Ctrl-C and a timeout stop everything it started. Long output is cut to a bound and kept whole for `read_output`.
+The file tools resolve every path against the folder the session started in, with links followed, and check each one the same way: inside the workspace or not, named by a secret pattern or not, protected from writes or not. The shell tool runs each command in a fresh shell in its own process group, so Ctrl+C and a timeout stop everything it started. Long output is cut to a bound and kept whole for `read_output`.
 
 ## Permissions
 
-The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read mode list. Your rules live outside the repository, and a repository's `.openclank/config.toml` can only add ask and deny rules. Instructions, skills and agents are text for the model and grant nothing.
+The permission policy is code, never a file the model or a repository can change. A command line is read into the simple commands it runs; deny rules and the built-in deny list are checked in every part, then ask rules, then each top-level part must be allowed by the mode, an allow rule or the built-in read mode list. Your rules live outside the repository, and a repository's `.openclank/config.toml` can only add ask and deny rules and secret exclusions. Instructions, skills and agents are text for the model and grant nothing.
 
 ## The sandbox
 
