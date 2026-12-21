@@ -1,6 +1,6 @@
 ---
 title: "Keyboard shortcuts"
-description: "Every key in a session, on the screen, on an approval, in /tasks, in search and in /diff."
+description: "Every key in a session, on the screen, on an approval, in /tasks, in search, in /diff, in /resume and /fork, in /config and in a message."
 ---
 
 `/help` in the session lists the commands and the keys used most, and `?` on an empty input does too. This page has every key.
@@ -11,7 +11,7 @@ description: "Every key in a session, on the screen, on an approval, in /tasks, 
 | --- | --- |
 | Enter | Sends the input |
 | Alt+Enter, Ctrl+J, or a `\` at the end of a line | Starts a new line in the input |
-| Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project |
+| Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project, earlier sessions included |
 | Up, while a message is queued | Takes the queued message back into the input |
 | Ctrl+R | Searches what you sent earlier in this project |
 | Tab | On a `/model` line, completes the model's name as far as the models agree, or lists the ones that match |

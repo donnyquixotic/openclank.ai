@@ -72,7 +72,7 @@ Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts
 
 ## Typing during a turn
 
-A message you send while a turn is running is recorded at once and shown as queued. It reaches the model at the next turn boundary, or as soon as you stop the turn. Up on the input's first line takes a queued message back into the input, before the model gets it.
+A message you send while a turn is running is recorded at once and shown as queued. It reaches the model before the model's next request in the running turn. If the turn makes no further request, it starts the next turn as soon as that one ends or you stop it. Up on the input's first line takes a queued message back into the input, before the model gets it.
 
 ## In the background
 
@@ -84,7 +84,7 @@ When something starts to need you, or a turn ends, while the terminal isn't in f
 
 When the model asks to do something that needs your answer, the question opens above the input with what would happen: the command, or the change as a diff. Answer `y` for yes or `n` for no, or move to a choice and press Enter.
 
-Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again for …", naming the rule it saves, which `/permissions` then lists. For an MCP tool it reads "Yes, and don't ask again for this server's tools", and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `allow`, as the status line then shows; that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
+Where a lasting answer fits, a third choice, `a`, offers it. For a command or a page it reads "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; `/permissions` then lists the rule. For an MCP tool it reads "Yes, and don't ask again for this server's tools", with the rule in parentheses, and saves one rule for the whole server. For an edit it reads "Yes, and allow edits for the rest of this session", which switches the session to `allow`, as the status line then shows; on Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking. Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
 
 ## Output
 
@@ -139,7 +139,7 @@ Up and Down move, Enter opens the file, and Esc closes the list. An open file sh
 
 ## A new conversation
 
-`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with. One that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next opens in the mode you launched with. `/setup` and `/mcp` open the same session again, not a new one, so they keep auto and the sandbox stays off.
+`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with. One that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next opens in the mode you launched with. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep auto and the sandbox stays off.
 
 ## The scrollback screen
 
@@ -179,7 +179,7 @@ That session is open in another OpenClank process (pid 48213) that didn't let go
 
 ### When the terminal closes
 
-Closing the terminal's window, a dropped SSH connection, or a signal sent from outside (SIGINT, SIGTERM or SIGHUP) ends the session as quitting does: the running turn, its commands, the agents and the background commands are stopped and recorded, nothing is left running behind it, and `openclank --continue` picks the conversation up. On Windows, Ctrl+Break, a closed window and a logoff do the same.
+Closing the terminal's window, a dropped SSH connection, or a signal sent from outside (SIGINT, SIGTERM or SIGHUP) ends the session as quitting does: the running turn, its commands, the agents and the background commands are stopped and recorded, nothing is left running behind it, and `openclank --continue` picks the conversation up. On Windows, Ctrl+Break and a closed window end the session the same way, in the few seconds Windows allows a program before it ends it, and so does a logoff where Windows tells the program of it.
 
 ## Forking a conversation
 

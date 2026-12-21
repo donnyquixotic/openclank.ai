@@ -5,7 +5,7 @@ description: "The words these pages use, each in a sentence."
 
 | Term | Means |
 | --- | --- |
-| Agent | A helper the model hands a task to. It runs in a session of its own, usually in the background, and reports back. See [Agents](../agents/) |
+| Agent | A helper the model hands a task to. It runs in a session of its own, in the background, and reports back. See [Agents](../agents/) |
 | `AGENTS.md` | A file of standing instructions, yours or a project's. See [Instructions and skills](../instructions-and-skills/) |
 | Approval | A question the session asks before an action that needs your answer |
 | Background | Running while the session goes on: an agent, or a command such as a dev server. `/tasks` lists both |

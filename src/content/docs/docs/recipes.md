@@ -56,7 +56,7 @@ Commands run inside the [sandbox](../sandbox/). See [Auto mode](../auto/) for wh
 
 ## Split a task among agents
 
-Commit first, since each agent starts from the last commit. Then say how to split the work:
+Commit first, so that Git can restore what `/undo` doesn't: the agents work in your folder, beside each other. Then say how to split the work:
 
 ```text
 /permissions auto
@@ -83,7 +83,7 @@ A folder made this way has none of your ignored files, such as `.env` or install
 (cd ../try-b && openclank exec --mode allow --model openai/gpt-6.1-sol "Add input validation to the signup form.")
 ```
 
-`allow` lets each run edit files, while commands other than read-only ones are refused; use `auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
+`allow` lets each run edit files, while commands other than read-only ones and the ones your rules allow are refused; use `auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
 
 ```sh
 git -C ../try-a add -A && git -C ../try-a commit -m "try-a"
@@ -100,7 +100,7 @@ Merge the one you prefer with `git merge try-a`, then remove the folders with `g
 /goal cargo test passes with no failures
 ```
 
-After each turn a judge checks the condition, and the session carries on until it's met. Commands still ask in `allow`; add an allow rule for the test command, or use auto, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
+After each turn a judge checks the condition, and the session carries on until it's met. Most commands still ask in `allow`; add an allow rule for the test command, or use auto, so the goal doesn't wait on you. [Goals](../sessions/#goals) says when one pauses.
 
 ## Format after every edit
 

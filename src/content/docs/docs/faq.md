@@ -45,7 +45,7 @@ Yes. `/remote` shows a running session in your phone's browser, paired once with
 
 ## Where are my sessions kept?
 
-On your machine, one file each. See [Privacy and data](../privacy/).
+On your machine, one file each. [Where they live](../session-records/#where-they-live) has the path on each system, and [Privacy and data](../privacy/) says what they hold.
 
 ## How do I undo what it did?
 

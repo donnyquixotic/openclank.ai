@@ -89,7 +89,7 @@ relay = "wss://phone.example.com"
 
 ## /config
 
-`/config` in a session opens a panel with two tabs; Tab switches between them.
+`/config` in a session opens a panel with two tabs; Tab, or Left and Right, switches between them.
 
 - **Config** lists twelve settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest from the next one. If the file can't be read, the panel says so and changes nothing.
 - **Status** shows the version, the session's model, whether the sandbox is ready, your endpoints and where each one's key is kept, and the files your configuration, rules and personal instructions come from.

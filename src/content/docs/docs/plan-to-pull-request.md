@@ -37,7 +37,7 @@ While it works, or after:
 
 - `/diff` shows what has changed in the working tree.
 - `/undo` puts back the files the last turn changed.
-- A message you send during a turn is queued, and reaches the model at the next turn boundary.
+- A message you send during a turn is queued, and reaches the model before its next request.
 
 ## 3. Test
 

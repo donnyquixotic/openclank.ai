@@ -35,7 +35,7 @@ In read mode these two aren't offered at all. An edit whose string isn't found f
 | `stop_command` | Stops a command started with `background`, and what it started | `id`, the one its `shell` result gave | |
 | `read_output` | Reads any part of a command's whole output, when the result was cut, or a background command's output so far | `id`, the number the cut result or the background command's start gives; `offset` and `limit`, in lines | 2,000 lines a call |
 
-Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl-C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the conversation, with a note, and up to 8 MiB of it is kept for `read_output`.
+Each `shell` call starts a fresh shell in its own process group, or its own job on Windows, so a timeout or Ctrl+C stops everything it started. A `background` command, such as a dev server or a watcher, returns at once and runs on until it exits or is stopped; it is listed in [`/tasks`](../agents/#following-the-work-tasks), and it stops when the session ends. Output is cut to about 30 KB in the conversation, with a note, and up to 8 MiB of it is kept for `read_output`.
 
 In auto mode, `outside_sandbox` marks a command that needs more than the [sandbox](../sandbox/) gives. It then asks, unless your allow rules cover every part of it.
 

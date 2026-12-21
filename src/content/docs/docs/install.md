@@ -7,7 +7,7 @@ description: "Install OpenClank on Linux, macOS or Windows, update it, or build 
 OpenClank isn't released yet, so the install commands on this page don't work yet. v1.0.0 is coming in December 2026; follow [@OpenClank on X](https://x.com/OpenClank) for the announcement.
 :::
 
-OpenClank is one program, `openclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and arm64).
+OpenClank is one program, `openclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and ARM64).
 
 ## macOS and Linux
 
@@ -23,7 +23,7 @@ The script:
 4. puts `openclank` in `~/.local/bin`, replacing an older one only once the new one has been checked;
 5. prints the version it installed.
 
-If `~/.local/bin` isn't on your `PATH`, the script prints the one line that adds it for your shell, naming the shell's startup file. It doesn't edit the file itself. On Ubuntu, `~/.profile` adds `~/.local/bin` once the folder exists, so logging in again also works.
+If `~/.local/bin` isn't on your `PATH`, the script prints the one line that adds it for your shell, naming the shell's startup file. It doesn't edit the file itself. Where your `~/.profile` adds `~/.local/bin` once the folder exists, as on Ubuntu, the script says that logging in again also works.
 
 Then check it in a new terminal:
 

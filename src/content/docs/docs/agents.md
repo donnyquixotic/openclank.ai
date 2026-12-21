@@ -15,8 +15,8 @@ Agents run in the background, six at once by default, so the model can start sev
 
 | Agent | Does | Tools |
 | --- | --- | --- |
-| `explorer` | Finds what a task asks for: searches and reads the repository, and runs commands that only look | No edit or write tool |
-| `reviewer` | Reviews the changes a task names, or the working tree's changes: reads the diff and what it touches, runs the checks, and reports findings most severe first | No edit or write tool |
+| `explorer` | Finds what a task asks for: searches and reads the repository, and runs commands that only look | No edit or write tool, and no MCP tools |
+| `reviewer` | Reviews the changes a task names, or the working tree's changes: reads the diff and what it touches, runs the checks, and reports findings most severe first | No edit or write tool, and no MCP tools |
 | `worker` | Implements a task: changes the files, builds and tests, and reports what it changed | Every tool but `delegate` |
 
 `/review` asks the reviewer to review the current changes.
@@ -74,16 +74,16 @@ You write database migrations for this project. Each one is reversible...
 ```
 
 - The frontmatter gives the agent's name, description, tools and model; the text is its system prompt. Any other field is ignored, so a file can't set a mode.
-- Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` can name MCP tools too, such as `mcp__github__search_issues`.
+- Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` names built-in tools only: an agent that lists `tools` gets no MCP tools, and a name that isn't a built-in tool is dropped, with a line that says so when the session starts.
 - An agent whose `tools` leave out both `edit` and `write` can't change files.
-- Without `model`, the agent uses the `reviewer` or `agents` [role](../models/#roles), then the session's model. `model: inherit` uses the session's model whatever the roles say.
+- Without `model`, the `reviewer` agent uses the `reviewer` [role](../models/#roles); without that role, and for every other agent, it's the `agents` role, then the session's model. `model: inherit` uses the session's model whatever the roles say.
 - A name in both folders is the project's: its `.openclank/agents/` wins over yours. A file named `explorer`, `reviewer` or `worker` in either replaces the built-in one.
 - Skills collide the other way round: a [skill](../instructions-and-skills/#which-skill-wins) of yours wins over the project's.
 
 ## What an agent may do
 
-An agent's calls are decided as yours are, under the mode and the rules it started with. Its questions come to you one at a time, in the order asked, each naming the agent. What it spends is added to the session's cost.
+An agent's calls are decided as the model's are, under the mode and the rules it started with. Its questions come to you one at a time, in the order asked, each naming the agent. What it spends is added to the session's cost.
 
 An agent can't delegate, so agents don't start agents.
 
-Agents are guidance and grant no permissions.
+An agent's file grants no permissions.
