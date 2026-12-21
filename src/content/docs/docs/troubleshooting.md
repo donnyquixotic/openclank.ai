@@ -3,7 +3,7 @@ title: "Troubleshooting"
 description: "What openclank doctor checks, and what to do about common failures."
 ---
 
-Start with `openclank doctor`, then find what you see on this page. Under each heading, an entry gives what you see in bold, then why it happens and what to do.
+Start with `openclank doctor`, then find what you see on this page. Under the headings from Starting to Hooks, each entry gives what you see, in bold, then why it happens and what to do.
 
 ## openclank doctor
 
@@ -100,7 +100,7 @@ OpenClank found no `bwrap`, auto's sandbox on Linux, on your `PATH`. Install you
 
 **Auto mode won't start: `this Windows has no MXC sandbox`**
 
-The sandbox needs a newer Windows 11 than this one; [Platform support](../platforms/#windows) has the builds. Update Windows, or use another mode.
+The sandbox needs a recent build of Windows 11; [Platform support](../platforms/#windows) says which. Update Windows, or use another mode.
 
 **Auto mode won't start in your home or `/`**
 
