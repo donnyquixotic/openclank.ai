@@ -3,15 +3,15 @@ title: "Session records"
 description: "The JSON lines a session writes and exec --json prints: where they live, their common fields, and every record type."
 ---
 
-Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the conversation from it alone. [`openclank exec --json`](../headless/) prints the same lines as they're written.
+Each session is one append-only file of JSON lines, one record a line. The file is the source of truth: the screen and `exec`'s output are views of it, and continuing a session rebuilds the session from the file alone. [`openclank exec --json`](../headless/) prints the same lines as they're written.
 
 ## Where they live
 
 ```text
-<data directory>/sessions/<session id>/session.jsonl
+<data folder>/sessions/<session id>/session.jsonl
 ```
 
-The [data directory](../configuration/#environment-variables) is `~/.local/share/openclank` on Linux, `~/Library/Application Support/openclank` on macOS and `%APPDATA%\openclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`. It also holds `lock`, a file a running `openclank` keeps locked while it has the session open. [Files](../configuration/#files) names each file in the folder.
+The [data folder](../configuration/#environment-variables) is `~/.local/share/openclank` on Linux, `~/Library/Application Support/openclank` on macOS and `%APPDATA%\openclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`. It also holds `lock`, a file a running `openclank` keeps locked while it has the session open. [Files](../configuration/#files) names each file in the folder.
 
 ## Every record
 
@@ -34,7 +34,7 @@ The first record is the header:
 
 A model request or a tool call is an operation, made of several records. Each carries `op`, the `seq` of the record that opened the operation, so `op` ties a call to its approval, its intent and its outcome.
 
-A command's or an edit's intent is written and synced to disk before it runs. A session that ended in between therefore knows the action may have completed: on resume it is recorded as `interrupted`, and never run again by itself.
+A command's or an edit's intent is written and synced to disk before it runs. A session that ended in between therefore knows the action may have completed: when the session is continued, the action is recorded as `interrupted`, and it is never run again automatically.
 
 ## Record types
 
@@ -196,6 +196,6 @@ jq -c 'select(.type == "tool_outcome") | {op, status, exit}' session.jsonl
 jq -c 'select(.type == "turn_finished") | {turn, reason, cost: .cost_usd.usd}' session.jsonl
 ```
 
-Keys are never written to a session file: each configured key is replaced by a marker wherever it would appear.
+API keys are never written to a session file: each configured key is replaced by a marker wherever it would appear.
 
 With `--stream`, `exec --json` also prints text, reasoning and spending as they arrive. Those lines are not records and are not in the file.
