@@ -18,12 +18,12 @@ Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LA
 | Key or action | What it does |
 | --- | --- |
 | PgUp and PgDn | Move half a screen |
-| The mouse wheel | Moves three rows a notch |
-| Ctrl+Home and Ctrl+End | Jump to the start and to the latest |
+| The mouse wheel | Moves three rows per notch |
+| Ctrl+Home and Ctrl+End | Jump to the start and to the latest output |
 | Dragging across text | Selects it, and copies it to the clipboard when you let go |
 | Ctrl+C, while text is selected | Copies it |
 | Shift while dragging | Selects with the terminal's own selection instead |
-| Right-click | Pastes the clipboard into the input |
+| Right-click | Pastes the clipboard into the input, through the same clipboard program as a copy; with none, it says what to install, and your terminal's own paste, such as Ctrl+Shift+V, still works |
 
 While you're scrolled up, new output doesn't move the view, and a "Jump to bottom" row at the bottom of the screen counts what's new. To return to the latest output, press Esc, End or Ctrl+End, click that row, scroll to the bottom, or send a message. Resizing the window redraws the screen at the new size and clears nothing.
 
@@ -43,40 +43,15 @@ Right-click reads the clipboard through the same programs: `pbpaste`, `wl-paste`
 
 ### Search
 
-Ctrl+F, or `/find <words>`, searches what's on the screen: the conversation, or the thread or command output open in its place. It matches the words as typed, ignoring case, and searches again with each letter. The bottom of the screen shows where you are, as in `Find: retry · 3 of 7 · ↑↓ match · Enter keep · Esc back`:
-
-| Key | In search |
-| --- | --- |
-| Up | Goes to an older match |
-| Down | Goes to a newer one |
-| Enter | Closes search and keeps the view at the match |
-| Esc | Closes search and puts the view back where it was |
+Ctrl+F, or `/find <words>`, searches what's on the screen: the conversation, or the thread or command output open in its place. It matches the words as typed, ignoring case, and searches again with each letter. The bottom of the screen shows where you are and the keys, as in `Find: retry · 3 of 7 · ↑↓ match · Enter keep · Esc back`. [In search](../keys/#in-search), on the Keyboard shortcuts page, lists those keys.
 
 The current match is shown reversed and the others underlined. While search is open, long output shows whole, so a match inside it can be seen, and a reply that's still arriving is searched as it comes. Search works only in the full-screen view: in [scrollback](#the-scrollback-screen), `/find` says "In scrollback, find with your terminal's own search."
 
 ## Keys
 
-| Key | What it does |
-| --- | --- |
-| Enter | Sends the input |
-| Alt+Enter, Ctrl+J, or a `\` at the end of a line | Starts a new line in the input |
-| Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project, earlier sessions included |
-| Up, while a message is queued | Takes the queued message back into the input |
-| Ctrl+R | Searches what you sent earlier in this project |
-| Tab | On a `/model` line, completes the model's name as far as the models agree, or lists the ones that match |
-| Esc | Stops the turn that's running, when the view is at the bottom |
-| Esc Esc | Clears the input, which stays in the history |
-| Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
-| Ctrl+D | Quits, when the input is empty |
-| Ctrl+O | Shows long output whole, or collapses it again |
-| Ctrl+F | Searches the screen; see [Search](#search) |
-| Ctrl+T | Opens `/tasks`, where Enter opens an agent's thread |
-| Ctrl+Z | Suspends to the shell on Linux and macOS, which then shows "OpenClank is suspended; `fg` brings it back."; `fg` brings the session back |
-| Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
-| `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
-| `?` | Lists the commands and keys, when the input is empty |
+Enter sends the input, and Alt+Enter or Ctrl+J starts a new line in it. Esc, when the view is at the bottom, or Ctrl+C stops the turn that's running. On an empty input, Ctrl+D quits, and so does Ctrl+C pressed twice while nothing runs. Shift+Tab switches the mode, Ctrl+O shows long output whole or collapses it again, Ctrl+T opens `/tasks`, and `?` on an empty input lists the commands and keys. Pasted text goes into the input as it is, newlines included.
 
-Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts](../keys/) has every key on one page.
+[Keyboard shortcuts](../keys/) lists every key: the rest of the session's keys, the keys for editing the input, and the keys in each list, panel and question.
 
 ## Typing during a turn
 
