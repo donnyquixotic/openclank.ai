@@ -1,7 +1,7 @@
 ---
-// The sidebar, with the documentation's sections above it on a phone, where
-// the header has no room for them. src/routeData.ts has already narrowed the
-// sidebar itself to the page's own section.
+// The sidebar, with the documentation's sections above it on a phone or a
+// tablet, where the header has no room for them. src/routeData.ts has already
+// narrowed the sidebar itself to the page's own section.
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import { addressOf, placeOf, sections } from '../sidebar.ts';
 
@@ -32,7 +32,7 @@ const current = placeOf(here)?.section ?? sections[0];
     border-bottom: 1px solid var(--sl-color-hairline);
   }
   /* The header has them from here up. */
-  @media (min-width: 50rem) {
+  @media (min-width: 64rem) {
     .section-switch {
       display: none;
     }
@@ -50,5 +50,16 @@ const current = placeOf(here)?.section ?? sections[0];
     border-color: var(--sl-color-white);
     color: var(--sl-color-white);
     font-weight: 600;
+  }
+  /* Beside the page the sidebar is 300px wide, too narrow for the three in
+     boxes on one row, so there they are plain links, as the header's are. */
+  @media (min-width: 50rem) {
+    .section-switch {
+      gap: 0.25rem 0.875rem;
+    }
+    .section-switch a {
+      padding-inline: 0;
+      border: 0;
+    }
   }
 </style>

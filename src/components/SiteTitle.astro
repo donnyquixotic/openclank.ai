@@ -2,8 +2,10 @@
 // The header's title: the wordmark, linking home, followed by the
 // documentation's sections.
 //
-// On a phone the sections are at the top of the menu instead; see
-// src/components/Sidebar.astro.
+// The header has room for all of them from 64rem. Below that the sections are
+// above the sidebar instead; see src/components/Sidebar.astro. A page with no
+// sidebar, the landing page and the 404 page, keeps the sections in the header
+// down to 50rem and makes room for them there.
 import Wordmark from './Wordmark.astro';
 import { addressOf, placeOf, sections } from '../sidebar.ts';
 
@@ -34,11 +36,14 @@ const onChangelog = here === '/changelog/';
   .site-title {
     display: flex;
     align-items: center;
+    /* Tall enough to tap. */
+    min-height: 1.5rem;
     font-size: var(--sl-text-h4);
     color: var(--sl-color-white);
     text-decoration: none;
   }
-  /* Shown where the header has room; a phone has them above the sidebar. */
+  /* Shown where the header has room for them beside the search box, which is
+     from about 61rem; narrower than this, a page has them above its sidebar. */
   .section-links {
     display: none;
     gap: 1.5rem;
@@ -47,9 +52,32 @@ const onChangelog = here === '/changelog/';
     font-size: var(--sl-text-sm);
     white-space: nowrap;
   }
-  @media (min-width: 50rem) {
+  @media (min-width: 64rem) {
     .section-links {
       display: flex;
+    }
+  }
+  /* A page with no sidebar has nowhere else to put them. Between the phone's
+     width and 64rem it shows the sections without the changelog, as the list
+     above a sidebar does, and search as its icon alone, as on a phone. */
+  @media (min-width: 50rem) and (max-width: 63.999rem) {
+    :global(:root:not([data-has-sidebar])) .section-links {
+      display: flex;
+    }
+    :global(:root:not([data-has-sidebar])) .section-links a[href='/changelog/'] {
+      display: none;
+    }
+    :global(:root:not([data-has-sidebar]) site-search button[data-open-modal]) {
+      justify-content: center;
+      width: 2.5rem;
+      margin-inline-start: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: var(--sl-text-xl);
+    }
+    :global(:root:not([data-has-sidebar]) site-search button[data-open-modal] > :is(span, kbd)) {
+      display: none;
     }
   }
   .section-links a {
