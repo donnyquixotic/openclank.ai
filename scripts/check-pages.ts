@@ -174,6 +174,10 @@ function table(path: string, heading: string, columns: string[]): Map<string, st
     problems.push(`${path}: the table under "## ${heading}" has no column named ${absent.join(', ')}`);
     return undefined;
   }
+  if (rows.length < 3) {
+    problems.push(`${path}: the table under "## ${heading}" has no rows`);
+    return undefined;
+  }
   return rows.slice(2).map((row) => new Map(rows[0].map((column, at) => [column, row[at] ?? ''])));
 }
 
@@ -181,6 +185,8 @@ const hand = table(MODELS, 'What setup offers', ['Choice', 'Protocol', 'Address'
 const generated = table(CATALOG, 'Endpoints', ['Endpoint', 'Protocol', 'Address', 'Key', 'Key variable']);
 if (hand && generated) {
   const where = `${MODELS}: the table under "## What setup offers"`;
+  // Which of the two to change, for the problems that leave it in doubt.
+  const edit = `edit ${MODELS}, which is written by hand; ${CATALOG} is generated`;
   // The two tables differ on purpose in two ways only, and nothing else is
   // set aside before they are compared:
   // - Models numbers each choice as setup does, "3. DeepSeek", and links some
@@ -200,21 +206,29 @@ if (hand && generated) {
   }
   const endpoints = generated.map((row) => row.get('Endpoint') ?? '');
   if (names.length !== endpoints.length) {
-    problems.push(`${where} has ${names.length} rows, and "## Endpoints" in ${CATALOG} has ${endpoints.length}`);
+    problems.push(
+      `${where} has ${names.length} rows, and "## Endpoints" in ${CATALOG} has ${endpoints.length}; ${edit}`,
+    );
   }
   for (const [at, name] of endpoints.entries()) {
-    if (!names.includes(name)) problems.push(`${where} has no row for "${name}", row ${at + 1} in ${CATALOG}`);
+    if (!names.includes(name)) {
+      problems.push(`${where} has no row for "${name}", row ${at + 1} in ${CATALOG}; ${edit}`);
+    }
   }
   for (const [at, name] of names.entries()) {
     if (!endpoints.includes(name)) {
-      problems.push(`${where}: row ${at + 1}, Choice: "${name}" is no endpoint in ${CATALOG}`);
+      problems.push(`${where}: row ${at + 1}, Choice: "${name}" is no endpoint in ${CATALOG}; ${edit}`);
+    } else if (names.indexOf(name) !== at) {
+      problems.push(`${where}: row ${at + 1}, Choice: "${name}" repeats row ${names.indexOf(name) + 1}; ${edit}`);
     }
   }
   // The order is that of the rows both tables have, so a missing row is
-  // reported once and not again as every later row being out of place.
+  // reported once and not again as every later row being out of place. A
+  // repeated row, reported above, leaves the two lists unequal in length and
+  // so with no order to compare.
   const ours = names.filter((name) => endpoints.includes(name));
   const theirs = endpoints.filter((name) => names.includes(name));
-  const moved = ours.findIndex((name, at) => name !== theirs[at]);
+  const moved = ours.length === theirs.length ? ours.findIndex((name, at) => name !== theirs[at]) : -1;
   if (moved !== -1) {
     problems.push(
       `${where}: row ${names.indexOf(ours[moved]) + 1}, Choice: "${ours[moved]}" is where ${CATALOG} has "${theirs[moved]}"; the rows are in a different order`,

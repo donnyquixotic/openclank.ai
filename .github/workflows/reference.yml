@@ -80,7 +80,13 @@ jobs:
           cp source/install.ps1 public/install.ps1
           gh api "repos/$SOURCE/releases" --paginate --slurp > "$RUNNER_TEMP/releases.json"
           node scripts/changelog.ts "$RUNNER_TEMP/releases.json"
-          node scripts/check-pages.ts
+          # The pages are not checked here. Checks does that on the pull
+          # request, where a problem a person has to fix by hand can be fixed:
+          # an endpoint the source added or changed makes the table of setup's
+          # choices in models.md disagree with the new model catalog, and
+          # failing here would hold back every other file too. To fix it, edit
+          # that table on the docs/reference branch. Running this workflow
+          # again replaces the branch, so make the edit after the last run.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reference

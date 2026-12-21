@@ -66,6 +66,8 @@ Five files come from the source repository and are never edited by hand:
 
 To write them again, run the Reference workflow with a branch, tag or commit of the source repository, from the Actions tab or with `gh workflow run reference.yml -f ref=v1.0.0`. The workflow builds `openclank` at that ref, writes the files, pushes the result to the `docs/reference` branch, opens the pull request that brings it to `main` if none is open, and starts Checks on the branch. A page that differs only in the revision it names is left as it is, so a run that finds nothing new pushes nothing.
 
+The workflow does not check the pages itself; Checks does, on the pull request. When the source has added or changed an endpoint, the pull request fails `pages` with a message that names the row and the column of the table of setup's choices in `src/content/docs/docs/models.md` that no longer agree with the new model catalog. Edit that table on the `docs/reference` branch. Running the workflow again replaces the branch, so make the edit after the last run.
+
 The source's release workflow can start it with that same command as its last step, given a token that may run this repository's workflows.
 
 While the source repository is private the workflow reads it with the `SOURCE_REPO_TOKEN` secret, a token that can only read that repository's contents. Once it is public, delete the secret: the workflow then reads it with its own token.

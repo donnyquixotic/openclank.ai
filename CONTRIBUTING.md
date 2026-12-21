@@ -14,7 +14,8 @@ npm run dev
 ## What a change has to pass
 
 ```sh
-npm run check                 # the types, then front matter, links between pages and the sidebar
+npm run check                 # the types, then front matter, links between pages, the sidebar,
+                              # and Models' table of setup's choices against the model catalog
 npm run build                 # the site builds
 ```
 
