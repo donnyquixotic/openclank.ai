@@ -3,9 +3,11 @@ title: "Troubleshooting"
 description: "What openclank doctor checks, and what to do about common failures."
 ---
 
+Start with `openclank doctor`, then find what you see in the tables on this page.
+
 ## openclank doctor
 
-`openclank doctor` checks what a session needs, without calling a model, and says what works on this machine:
+`openclank doctor` checks what a session needs, without calling a model, and says what works on this computer:
 
 ```text
 ok    configuration        /home/you/.config/openclank/config.toml
@@ -23,35 +25,35 @@ ok    hook PostToolUse     `cargo fmt` for Edit|Write
 
 Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
 
-The `clipboard` line says what is installed, not what a copy would reach:
+The `clipboard` line reports what is installed. It doesn't test where a copy arrives:
 
 | It says | Means |
 | --- | --- |
 | `copies with <program>, pastes with <program>` | A copy and a paste run these programs |
 | `no clipboard program: install <package>; until then copies are sent to the terminal as OSC 52` | No clipboard program is installed on this Linux desktop; the package is `wl-clipboard` on Wayland, `xclip or xsel` on X11 |
 | `no clipboard program here; copies are sent to the terminal as OSC 52` | No clipboard program is installed, and there's none to name for this system |
-| `over SSH: copies are sent to your terminal as OSC 52` | The session runs over SSH, where a program would set the remote machine's clipboard, not yours |
+| `over SSH: copies are sent to your terminal as OSC 52` | The session runs over SSH, where a program would set the remote computer's clipboard, not yours |
 
 ## Starting
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| `no configuration at ...` | Setup hasn't run | Run `openclank setup` |
-| ``no model chosen: set `model` in ..., or pass --model`` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
-| A problem naming `config.toml` and a key | The file has an unknown key or a wrong value | Fix that key; the message names it |
-| `... is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and choose "Trust and continue" |
-| `no earlier session in ...` | `--continue` found no session in this folder that you sent something in | Start a new one with `openclank` |
+| `no configuration at <path>` | Setup hasn't run | Run `openclank setup` |
+| ``no model chosen: set `model` in <path>, or pass --model`` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
+| A problem naming `config.toml` and a setting | The file has an unknown setting or a wrong value | Fix that setting; the message names it |
+| `<folder> is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and choose "Trust and continue" |
+| `no earlier session in <folder>` | `--continue` found no session in this folder that you sent something in | Start a new one with `openclank` |
 | `session <id> belongs to <folder>` | `--resume` named another folder's session | Run `openclank --resume <id>` from that folder |
 
 ## Keys and endpoints
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| `no keychain can be reached` | No system keychain, as on a server or in a container | Keep the key in a variable (`key = { env = "NAME" }`), or let setup keep it in a file only you can read |
-| The model doesn't answer, or a 401 | A wrong or expired key | Run `openclank setup` again for that endpoint |
+| `no keychain can be reached` | No system keychain, as on a server or in a container | Keep the API key in a variable (`key = { env = "NAME" }`), or let setup keep it in a file only you can read |
+| The model doesn't answer, or a 401 | A wrong or expired API key | Run `openclank setup` again for that endpoint |
 | A request fails behind a company proxy | Requests don't reach the endpoint | Set `HTTPS_PROXY`, and `NO_PROXY` for local servers |
 | `couldn't connect to 127.0.0.1:11434: connection refused` | Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve | Start the server, or correct the endpoint's `base_url` |
-| `the connection failed after sending: no response in time`, or `…: the response went silent` | The endpoint sent nothing for 300 seconds: before its reply began, or in the middle of it. A reply that keeps arriving is never cut, however long it takes | Check that the endpoint, or the local server, is still working, then ask again |
+| `the connection failed after sending: no response in time`, or `the connection failed after sending: the response went silent` | The endpoint sent nothing for 300 seconds: before its reply began, or in the middle of it. A reply that keeps arriving is never cut, however long it takes | Check that the endpoint, or the local server, is still working, then ask again |
 | Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.` | The model, or its server, doesn't support tool calls. A model that does can also miss the call once | Pick a model that supports tool calls. If yours should, run `openclank setup` again |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
@@ -75,8 +77,8 @@ A request that fails before any of its reply arrived is sent again without your 
 | `Sent to the terminal (OSC 52), not confirmed`, over SSH, and the selection isn't on the clipboard | Over SSH every copy goes through the terminal, and this one doesn't accept it | Allow clipboard access in the terminal's settings, or hold Shift while you drag |
 | `Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V` | Right-click reads the clipboard through a clipboard program, and none is installed | Install the package the line names; meanwhile paste with the terminal's own paste |
 | `Couldn't read the clipboard over SSH: use your terminal's own paste` | Over SSH, right-click can't read your clipboard | Paste with the terminal's own paste, such as Ctrl+Shift+V |
-| The terminal's search finds nothing | The conversation is drawn on its own screen, not in the terminal's scrollback | Switch Screen to scrollback in `/config` |
-| Your shell's earlier output is gone after a resize, in scrollback | The conversation is written again at the new width, which clears the screen | Expected; the default full screen keeps it |
+| The terminal's search finds nothing | The session is drawn on its own screen, not in the terminal's scrollback | Switch Screen to `scrollback` in `/config` |
+| Your shell's earlier output is gone after a resize, in scrollback | The session is written again at the new width, which clears the screen | This is expected in scrollback; the default full-screen view keeps your shell's output |
 | Colors run together | The terminal's palette maps several colors alike | Pick `dark` or `light` with `/theme`, or set [`[colors]`](../configuration/#colors) |
 | Stray characters when the mouse moves, after `openclank` was killed | Nothing restored the terminal | Run `reset` |
 
@@ -94,7 +96,7 @@ A request that fails before any of its reply arrived is sent again without your 
 | `MCP server <name> didn't start` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
 | `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.` | `/mcp add`, `/mcp remove`, `/mcp context7` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
 | `not started here: its folders leave this one out` in `/mcp`, or `not started here: outside its folders` in `openclank doctor` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
-| `MCP tools left out: more than one is named ...` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
+| `MCP tools left out: more than one is named <tool>` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
 | `couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor` | The server's address can't be reached | Check the server's `url` and your network |
 | `the server refused the token (HTTP 401)` | The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in | Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in) |
 
@@ -104,13 +106,13 @@ A request that fails before any of its reply arrived is sent again without your 
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| A call refused with "One of the user's hooks refused this call." | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows; change the hook or its `matcher` if it shouldn't have |
-| `hook ... isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
+| A call refused with "One of the user's hooks refused this call." | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows the message. If the hook shouldn't have refused the call, change the hook or its `matcher` |
+| `hook <hook> isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
 | A hook seems never to run | Its `matcher` doesn't match the tool's hook name | Match `Bash`, `PowerShell`, `Edit`, `Write` or an `mcp__` name |
 
 ## Reporting a problem
 
-Each session is kept in the data directory, as `sessions/<session id>/session.jsonl`. Attaching that file, and `openclank doctor`'s output, to an issue shows what happened; keys are never written to it.
+Each session is kept in the data folder, as `sessions/<session id>/session.jsonl`. Attaching that file, and `openclank doctor`'s output, to an issue shows what happened; API keys are never written to it.
 
 The file holds what the session did: your messages, the contents of files the model read, and the output of commands. Read it before you attach it.
 

@@ -3,6 +3,8 @@ title: "FAQ"
 description: "Short answers to the questions people ask first."
 ---
 
+This page gives short answers to the questions people ask first. Most answers link to the page that has the detail.
+
 ## What is OpenClank?
 
 A coding harness for your terminal. You start `openclank` in a project's folder and ask for what you want; the model reads the code, edits files and runs commands there, as your permissions allow.
@@ -13,11 +15,11 @@ Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRout
 
 ## Does it need an account or a subscription?
 
-Not with OpenClank. You bring a key for the endpoint you choose, or run a local model with none. The built-in `echo/echo` model needs neither.
+Not for OpenClank itself. You bring an API key for the endpoint you choose, or run a local model with none. The built-in `echo/echo` model needs neither.
 
 ## What does it cost?
 
-OpenClank is free and open source, under the Apache 2.0 licence, and so is this documentation. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
+OpenClank is free and open source, under the Apache 2.0 license, and so is this documentation. A session costs what your endpoint charges for its tokens; see [Costs](../costs/).
 
 ## Where does it run?
 
@@ -35,9 +37,9 @@ Yes. The model can hand tasks to [agents](../agents/) in the background, six at 
 
 [Auto mode](../auto/) runs commands inside the operating system's sandbox, and a short list of actions asks in every mode. What you approve, and what your own rules let leave the sandbox, such as the Git commands an [autonomy switch](../permissions/#autonomy-switches) allows, runs outside it, as you. Read the [security model](../security/) for what that covers and where it stops.
 
-## Can a repository change what the model is allowed to do?
+## Can a project change what the model is allowed to do?
 
-Only to make it stricter. Your modes, rules and endpoints live outside the repository, and nothing in a repository, a skill or an instructions file can widen them. See [Permissions](../permissions/#what-a-repository-can-set).
+Only to make it stricter. Your modes, rules and endpoints live outside the project, and nothing in a project, a skill or an instructions file can widen them. See [Permissions](../permissions/#what-a-repository-can-set).
 
 ## Can I use it from my phone?
 
@@ -45,7 +47,7 @@ Yes. `/remote` shows a running session in your phone's browser, paired once with
 
 ## Where are my sessions kept?
 
-On your machine, one file each. [Where they live](../session-records/#where-they-live) has the path on each system, and [Privacy and data](../privacy/) says what they hold.
+On your computer, one file each. [Where they live](../session-records/#where-they-live) has the path on each system, and [Privacy and data](../privacy/) says what they hold.
 
 ## How do I undo what it did?
 
