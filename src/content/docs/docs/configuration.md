@@ -41,7 +41,7 @@ args = ["stdio"]
 | `model` | none; setup picks one | The default model, as `endpoint/model` | [Models](../models/) |
 | `mode` | `ask` | The mode a session starts in: `read`, `ask`, `allow` or `auto` | [Permissions](../permissions/) |
 | `effort` | the model's own | `low`, `medium`, `high` or `max`, for a model that reasons | [Models](../models/#effort) |
-| `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose`. `view`, its older name, is still read | [Sessions](../sessions/#output) |
+| `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose` | [Sessions](../sessions/#output) |
 | `tui` | `fullscreen` | Where the session draws: `fullscreen` or `scrollback` | [Sessions](../sessions/#the-scrollback-screen) |
 | `theme` | `auto` | The colors: `auto`, `dark`, `light` or `terminal` | [Sessions](../sessions/#themes) |
 | `usage` | `cost` | What the status line shows of the session's use: `cost`, `tokens` or `both`. A model on this computer shows its tokens whatever this is set to | [Costs](../costs/#where-you-see-it) |
