@@ -23,6 +23,8 @@ key = { env = "OPENAI_API_KEY" }
 | Address | `https://api.openai.com/v1` |
 | Key | Required; `OPENAI_API_KEY` is the usual variable |
 
+Today OpenClank reaches OpenAI with an API key. Signing in with a ChatGPT plan is planned and isn't available yet.
+
 OpenClank asks for reasoning summaries by default, and shows them when [Output](../sessions/#output) is set to `verbose`. If OpenAI hasn't verified your organization for them, add `reasoning_summaries = false` to the endpoint to stop asking.
 
 An `openai` endpoint with `protocol = "openai_compatible"` uses chat completions, where OpenAI's current models don't call tools. To use the Responses API, change that line to `protocol = "openai_responses"`, or run setup again and choose OpenAI.

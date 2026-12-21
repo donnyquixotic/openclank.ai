@@ -76,11 +76,14 @@ function captioned(figure: string): string {
  * one links to another by its name alone. A file served from anywhere else,
  * as /llms-full.txt is, passes the address of /docs/ as `base`, and its links
  * are whole addresses. A recording or a still from one, a `figure`, becomes
- * its caption, linked to the file by its whole address.
+ * its caption, linked to the file by its whole address. A note under a
+ * table, a `div` with the class `table-note`, keeps its line and loses the
+ * `div`.
  */
 export function markdown(page: Page, base: URL | string = ''): string {
   const body = (page.body ?? '')
     .replace(/<figure class="recording">[\s\S]*?<\/figure>/g, captioned)
+    .replace(/<div class="table-note">\n\n([\s\S]*?)\n\n<\/div>/g, '$1')
     .replace(
       /\]\(\.\.?\/([a-z][a-z0-9-]*)\/(#[^)]*)?\)/g,
       (_match, name: string, fragment = '') => `](${base}${name}.md${fragment})`,
