@@ -55,7 +55,7 @@ The `clipboard` line says what is installed, not what a copy would reach:
 | Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.` | The model, or its server, doesn't support tool calls. A model that does can also miss the call once | Pick a model that supports tool calls. If yours should, run `openclank setup` again |
 | A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
 
-A request that fails before any of its reply arrived is sent again without your asking, up to three tries in all, when the endpoint couldn't be reached, the connection broke, or it answered 408, 429, 500, 502, 503, 504 or 529. The wait between tries is at most 20 seconds, or what the endpoint asks for, up to 30; an endpoint that asks for longer isn't tried again.
+A request that fails before any of its reply arrived is sent again without your asking, up to three tries in all, when the endpoint couldn't be reached, the connection broke, or it answered 408, 429, 500, 502, 503, 504 or 529. It waits about a second before the second try and about two before the third, or as long as the endpoint asks, up to 30 seconds; an endpoint that asks for longer isn't tried again.
 
 ## Commands and the sandbox
 

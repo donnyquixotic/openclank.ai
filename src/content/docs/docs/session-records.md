@@ -11,7 +11,7 @@ Each session is one append-only file of JSON lines, one record a line. The file 
 <data directory>/sessions/<session id>/session.jsonl
 ```
 
-The [data directory](../configuration/#environment-variables) is `~/.local/share/openclank` on Linux, `~/Library/Application Support/openclank` on macOS and `%APPDATA%\openclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`. It also holds `lock`, the mark that the session is open in a running `openclank`, with that process's id. [Files](../configuration/#files) names each file in the folder.
+The [data directory](../configuration/#environment-variables) is `~/.local/share/openclank` on Linux, `~/Library/Application Support/openclank` on macOS and `%APPDATA%\openclank` on Windows. A session's id is a UUID that sorts by creation time. Beside the records, the session's folder keeps the whole output of commands whose results were cut, and the earlier content of files a turn changed, for `/undo`. It also holds `lock`, a file a running `openclank` keeps locked while it has the session open. [Files](../configuration/#files) names each file in the folder.
 
 ## Every record
 
@@ -84,7 +84,7 @@ A `model` is an object with `endpoint`, `model` and `effort`. A `mode` is `read`
 
 `stop_reason` is `end`, `tool_use`, `max_tokens`, `refusal` or `other`.
 
-A `compacted` record's summary stands in for every turn before `kept_from`. A compaction keeps the last two turns as they were while they take at most half of the model's context. When they take more, it keeps less: what follows the model's last reply in the running turn, as `compacted_in_turn` records, or the turn from the message that started it.
+A `compacted` record's summary stands in for every turn before `kept_from`. `/compact` keeps the last two turns as they were, and so does an automatic compaction while they take at most half of the model's context. When they take more, an automatic compaction cuts inside the running turn and writes `compacted_in_turn`: the messages that started the turn, the model's last reply and what followed it stay. A turn with no reply yet keeps only the message that started it, in a `compacted` record.
 
 ### Tool calls
 
@@ -114,7 +114,7 @@ A `tool_outcome`'s `status` is one of:
 
 `for_session` says what the question's "for the rest of this session" answer allows: `"edits"`, or `{"reads": {"directory": "<path>"}}` for reads beneath a folder outside the workspace. It is absent when the question offers no such answer.
 
-`edit`, set for an `edit` or a `write` call, is `applied`, `no_match` when the old text wasn't found, `ambiguous` when it was found more than once, `stale` when the file changed since it was read, or `malformed`. `exit`, here and on `command_ran` and `background_command_ended`, is an object: `{"code": 0}` for an exit code, or `{"signal": 9}` for the signal that ended the process, and null when there is neither.
+`edit`, set for an `edit` or a `write` call, is `applied`, `no_match` when the old text wasn't found, `ambiguous` when it was found more than once, `stale` when the file wasn't read in this session or changed since it was read, or `malformed` when `old_string` is empty or the same as `new_string`. `exit`, here and on `command_ran` and `background_command_ended`, is an object: `{"code": 0}` for an exit code, or `{"signal": 9}` for the signal that ended the process, and null when there is neither.
 
 `error`, on a `tool_outcome` and on a `request_outcome`, is an object with `class` and `message`. `class` is one of:
 
@@ -122,11 +122,11 @@ A `tool_outcome`'s `status` is one of:
 | --- | --- |
 | `pre_execution` | The failure was found before the tool ran |
 | `execution` | The tool ran and failed |
-| `io` | Reading, writing or reaching something failed, such as a file that doesn't exist or a fetch that failed |
+| `io` | Reading, writing or reaching something failed, such as a file that doesn't exist, a command that couldn't start or a fetch whose connection failed |
 | `timeout` | It ran out of time |
 | `cancelled` | It was stopped |
 | `retryable` | A request failed, and another attempt may follow |
-| `final` | A request failed, and no attempt follows |
+| `final` | A request failed, or its reply was cut at the output limit; no attempt follows |
 | `unsupported` | The request needs something the model or its protocol lacks |
 | `refused` | The endpoint refused the key, or doesn't serve the model |
 

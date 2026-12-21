@@ -115,7 +115,7 @@ In the configuration folder:
 | --- | --- |
 | `config.toml` | Your settings, [above](#configtoml) |
 | `config.lock` | A lock that keeps two `openclank` processes from changing the configuration, or the keys beside it, at once |
-| `rules.toml` | Your permission rules, [below](#rulestoml) |
+| `rules.toml` | Your permission rules, [above](#rulestoml) |
 | `AGENTS.md` | Your personal [instructions](../instructions-and-skills/) |
 | `skills/` | Your [skills](../instructions-and-skills/#skills), each in a folder of its own |
 | `agents/` | Your [agents](../agents/#your-own-agents), one Markdown file each |
@@ -127,8 +127,7 @@ In the data folder:
 | File or folder | Holds |
 | --- | --- |
 | `sessions/<session id>/session.jsonl` | A session's [records](../session-records/) |
-| `sessions/<session id>/lock` | The mark that the session is open in a running `openclank`, with that process's id |
-| `sessions/<session id>/claim` | An empty file another `openclank` leaves to ask the one that has the session open to let go of it |
+| `sessions/<session id>/lock` | A file a running `openclank` keeps locked while it has the session open; it holds that process's id |
 | `sessions/<session id>/output/<op>.txt` | The whole output of a command whose result was cut, which `read_output` reads; `<op>` is the call's [operation](../session-records/#operations) |
 | `sessions/<session id>/undo/<op>` | What a file held before an edit or a write, which `/undo` puts back |
 | `history.jsonl` | What you sent, each line with its project folder, for Up and Ctrl+R in later sessions |
@@ -136,7 +135,7 @@ In the data folder:
 | `projects/<name>-<hash>/rules.toml` | The rules "Yes, and don't ask again" saved for one project. The folder's name is the end of the project's path, with a hash of the whole path |
 | `catalog/openrouter.json` | OpenRouter's list of models, as `openclank models refresh` saved it |
 | `remote/owner` | The mark of the session on this computer that has remote on |
-| `relay/` | What `openclank relay` keeps: `token-hash`, the hash of its secret, and `acme/`, its certificate when it runs with `--domain` |
+| `relay/` | What `openclank relay` keeps: `token-hash`, the hash of its secret, and its certificate when it runs with `--domain` |
 
 ## Environment variables
 

@@ -14,7 +14,7 @@ description: "The words these pages use, each in a sentence."
 | Catalog | The list of models OpenClank ships prices and limits for. See the [Model catalog](../model-catalog/) |
 | Compaction | Replacing a session's earlier turns with a summary to free context |
 | Context | What the model can see at once, counted in tokens |
-| Data directory | The folder where OpenClank keeps sessions and its other data. See [Files](../configuration/#files) |
+| Data folder | The folder where OpenClank keeps sessions and its other data. See [Files](../configuration/#files) |
 | Desk | The computer a session runs on, and its terminal, as the [phone remote](../remote/)'s pages call it |
 | `echo/echo` | The built-in model that repeats what you send. It needs no endpoint and costs nothing |
 | Effort | How hard a model that reasons should think: `low`, `medium`, `high` or `max` |
@@ -47,5 +47,5 @@ description: "The words these pages use, each in a sentence."
 | Thread | An agent's text and calls as they happen, opened from `/tasks` |
 | Tool | Something the model can call, such as reading a file or running a command. See [Tools](../tools/) |
 | Trusted folder | A folder you chose "Trust and continue" for, the first time you started `openclank` there. See [Trusting a folder](../permissions/#trusting-a-folder) |
-| Turn | One message, usually yours, and everything the model does in reply, until it answers without calling a tool. A goal's next step, a `Stop` hook's reason or an agent's report starts one too |
+| Turn | One message, usually yours, and everything the model does in reply, until it answers without calling a tool. A goal's next step, a `Stop` hook's reason, an agent's report or a background command that ends starts one too |
 | Workspace | The folder a session was started in, and what's beneath it |
