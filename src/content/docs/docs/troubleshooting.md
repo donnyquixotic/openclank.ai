@@ -90,7 +90,7 @@ The endpoint refused the request above the line, or kept limiting it, and the tu
 
 **`fallback_model names <endpoint>/<model>, which can't be used (…); there is no fallback.`**
 
-The fallback's endpoint isn't in your configuration. The session runs without a fallback. Add the endpoint with `openclank setup`, or pick another model on the Fallback model line of `/config`.
+The fallback can't be used, and the words in brackets say why. Most often its endpoint isn't in your configuration. The session runs without a fallback. Add the endpoint with `openclank setup`, fix what the brackets name, or pick another model on the Fallback model line of `/config`.
 
 **A request fails behind a company proxy**
 

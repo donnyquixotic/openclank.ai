@@ -27,7 +27,7 @@ This page defines the words these pages use. Many entries link to the page that 
 | Harness | The program between you and a model: it gives the model tools, enforces your permissions and records what happens |
 | Headless | Running one task without the interface, with `openclank exec`. See [Headless mode](../headless/) |
 | Hook | A command of yours that runs before or after a tool call, or when a turn ends. See [Hooks](../hooks/) |
-| Judge | The model that answers, after each turn of a goal, whether the goal's condition is met: the session's model, or the `judge` role's |
+| Judge | The model that answers, after each turn of a goal, whether the goal's condition is met: the `judge` role's model, or else the model the turn ended on: the session's, or the fallback after a turn that moved |
 | MCP | The Model Context Protocol, through which servers offer the model more tools. See [MCP servers](../mcp/) |
 | Mode | How much the model may do without asking: `read`, `ask`, `allow` or `auto`. See [Permissions](../permissions/) |
 | Operation | A model request or a tool call, with the records that belong to it. See [Operations](../session-records/#operations) |

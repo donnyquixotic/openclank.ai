@@ -60,7 +60,7 @@ args = ["stdio"]
 
 With an unknown key, a value of the wrong kind or a model that names a missing endpoint, OpenClank doesn't start, and names the file and the problem. `openclank doctor` checks the file too. A `config.toml` over 256 KiB is refused the same way.
 
-`fallback_model` names a second endpoint for your work. When a turn moves to it, the whole conversation is sent to that model's endpoint, and the rest of the turn is charged at that model's prices. Like every key here, it's yours alone to set: a project's `.openclank/config.toml` that names one is refused, as any key outside its [rules](../permissions/#what-a-repository-can-set) is. A `fallback_model` whose endpoint isn't configured doesn't stop OpenClank: the session's first lines say there is no fallback.
+`fallback_model` names a second model for your work, on the same endpoint or another. When a turn moves to it, the whole conversation is sent to that model's endpoint, and the rest of the turn is charged at that model's prices. Like every key here, it's yours alone to set: a project's `.openclank/config.toml` that names one is refused, as any key outside its [rules](../permissions/#what-a-repository-can-set) is. A `fallback_model` whose endpoint isn't configured doesn't stop OpenClank: the session's first lines say there is no fallback.
 
 ## Colors
 

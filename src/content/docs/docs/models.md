@@ -105,7 +105,7 @@ A session you continue runs on the model it last ran on, unless `--model` on the
 
 `/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; and `recommended` for the model the catalog recommends for its endpoint. A model without a known price shows no price, and a narrow terminal drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
 
-When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error. [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
+When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error, unless the turn moves to a [fallback model](#a-fallback-model). [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
 
 ### Setup in a session
 
@@ -181,7 +181,7 @@ judge = "openrouter/anthropic/claude-haiku-5.5"
 | `agents` | Every other agent without a model of its own |
 | `judge` | Checking a [goal](../sessions/#goals)'s condition after each turn |
 
-A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. `/config` shows what the planner, reviewer and agents fall back to.
+A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. After a turn that moved to the [fallback](#a-fallback-model), the judge runs there. `/config` shows what the planner, reviewer and agents fall back to.
 
 ## A fallback model
 
@@ -204,7 +204,7 @@ A dim line under the error says so, and the turn carries on:
 Retrying on <endpoint>/<model>, your fallback model, for this turn.
 ```
 
-The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line still names it, and the next turn starts on it again. A turn moves once. If the fallback fails too, the turn ends with both errors on screen, the line between them, and the `/model` hint under the second.
+The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line still names it, and the next turn starts on it again. A turn moves once. If the fallback fails too, the turn ends with both errors on screen and the line between them. The `/model` hint comes under the second when the fallback was refused or kept limited too.
 
 **When a turn moves, the whole conversation is sent to the fallback's endpoint, and the rest of the turn is charged at the fallback's prices.** Name a model whose provider you would send the same work to. If the conversation doesn't fit the fallback's context, it's [compacted](../sessions/#cost-and-context) first, on the fallback.
 
