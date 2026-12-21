@@ -39,9 +39,7 @@ The status line shows what the session has spent and how full the context is. [`
 
 ## Treat auto mode as unattended
 
-- Run it in a project's folder, on a branch.
-- Leave the sandbox's network off unless the task needs it.
-- Don't turn the sandbox off, with `--no-sandbox` or `/permissions auto --no-sandbox`, on a repository you don't trust.
+Auto mode edits files and runs commands without stopping to ask, so set it up as work that nobody is watching. [Before you leave it running](../auto/#before-you-leave-it-running) on the Auto mode page is the checklist: where to start it, what to leave on or off in the sandbox, which rules to add, and how to watch the cost and keep it working.
 
 ## Check what was interrupted
 

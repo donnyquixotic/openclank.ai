@@ -56,6 +56,7 @@ An agent starts with the mode in force when it was delegated to, so start auto f
 
 - Start in a project's folder, on a branch, with the work committed, so Git can restore what `/undo` doesn't.
 - Leave the sandbox's network off unless the task needs it.
+- Keep the sandbox on: don't [turn it off](../permissions/#auto-without-the-sandbox), with `--no-sandbox` or `/permissions auto --no-sandbox`, on a repository you don't trust.
 - Add [allow rules](../permissions/#rules) for the commands that would otherwise ask, such as your test command.
 - Watch the cost in the status line, or use [`openclank exec`](../headless/) and read the session's record afterwards.
 - To keep it working until a check passes, give it a [goal](../sessions/#goals).
