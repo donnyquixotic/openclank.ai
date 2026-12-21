@@ -29,6 +29,6 @@ An `openai` endpoint written earlier with `protocol = "openai_compatible"` keeps
 
 ## Naming a model
 
-Your endpoint's name, then the model's name at OpenAI: `openai/<model>`. `/models` in a session lists the ones you can switch to, and the [model catalog](../model-catalog/#openai) lists the ones OpenClank ships prices and limits for.
+Your endpoint's name, then the model's name at OpenAI: `openai/<model>`. `/model` in a session lists the ones you can switch to, each with its prices and context, and the [model catalog](../model-catalog/#openai) lists the ones OpenClank ships prices and limits for.
 
 See [Models](../models/) for choosing a model per run, effort and roles.

@@ -64,8 +64,8 @@ The current match is shown reversed and the others underlined. While search is o
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
 | Ctrl+F | Searches the screen; see [Search](#search) |
-| Ctrl+T | Opens `/tasks` |
-| Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
+| Ctrl+T | Opens `/tasks`, where Enter opens an agent's thread |
+| Ctrl+Z | Suspends to the shell on Linux and macOS, which then shows "OpenClank is suspended; `fg` brings it back."; `fg` brings the session back |
 | Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
 
 Pasted text goes into the input as it is, newlines included. [Keyboard shortcuts](../keys/) has every key on one page.
@@ -96,7 +96,7 @@ How much a session shows is set by Output, `output` in your configuration or in 
 | `normal`, the default | Minimal's, with each edit's and write's diff and each command's output in place of their lines; an edit's own result, such as "Wrote …", only when it says the file had other changes since it was read |
 | `verbose` | Normal's, plus a line for each file lookup, what a delegation returned, the model's reasoning summaries, and each request's tokens and cost |
 
-A call's result hangs under the call, its first line led by a dim `└`; on a screen under 50 columns wide, as on a phone, it isn't indented. In `minimal` and `normal`, a long result shows its first three lines and a count of the rest, and a diff its first 20 rows; Ctrl+O shows them whole. Replies render Markdown, tables included.
+A command the model runs is shown as a line led by a bold `$`, such as `$ cargo test`. A call's result hangs under the call, its first line led by a dim `└`; on a screen under 50 columns wide, as on a phone, it isn't indented. In `minimal` and `normal`, a long result shows its first three lines and a count of the rest, and a diff its first 20 rows; Ctrl+O shows them whole. Replies render Markdown, tables included.
 
 Output changes only what you see: the model gets the same prompt and results in every setting. A change in `/config` applies at once. `view`, the setting's older name, is still read.
 
@@ -139,7 +139,7 @@ Up and Down move, Enter opens the file, and Esc closes the list. An open file sh
 
 ## A new conversation
 
-`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with. One that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next opens in the mode you launched with.
+`/clear` starts a new conversation in the same folder. The one you leave is kept, and `/resume` opens it again. Either way, the next session opens in the mode this one is in, not the mode you launched with. One that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next opens in the mode you launched with. `/setup` and `/mcp` open the same session again, not a new one, so they keep auto and the sandbox stays off.
 
 ## The scrollback screen
 
@@ -157,9 +157,29 @@ Each session is kept in a file of its own. To continue one:
 | `openclank --resume <id>` | The session with that id in this folder |
 | `/resume` | Lists the folder's other sessions and opens the one you pick |
 
-`/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list. A session open in another terminal stays there: picking it says "That session is open in another terminal."
+`/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
 A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it. A session from an older build in which you applied or discarded an agent's work still opens, and shows those lines, such as "Applied worker-1's changes to your folder: 2 files"; `/undo` doesn't take such an apply back.
+
+### A session open in another terminal
+
+One OpenClank process writes a session at a time. Continuing a session that's still open in another terminal takes it over: `openclank --continue` and `--resume <id>` do so at once, and `/resume` asks first, "That session is open in another terminal. Take it over?", with "Yes, take it over" and "No, stay here". The other terminal ends the session as quitting does, so its running turn, agents and background commands stop, and it says:
+
+```text
+This session moved to another terminal.
+```
+
+If the other one doesn't let go within three seconds, because it's suspended, busy or an older build, it's left alone, and this terminal opens a copy instead, as [`/fork`](#forking-a-conversation) makes one, and says so:
+
+```text
+That session is open in another OpenClank process (pid 48213) that didn't let go, so this is a copy of it. The original keeps its cost, /undo, agents and background commands; if you suspended it, `fg` in its terminal brings it back.
+```
+
+[`openclank exec --continue`](../headless/) never takes a session over: it works in a copy and says so on standard error.
+
+### When the terminal closes
+
+Closing the terminal's window, a dropped SSH connection, or a signal sent from outside (SIGINT, SIGTERM or SIGHUP) ends the session as quitting does: the running turn, its commands, the agents and the background commands are stopped and recorded, nothing is left running behind it, and `openclank --continue` picks the conversation up. On Windows, Ctrl+Break, a closed window and a logoff do the same.
 
 ## Forking a conversation
 

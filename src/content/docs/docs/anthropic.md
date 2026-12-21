@@ -50,6 +50,6 @@ Some other providers offer an address that speaks the Messages protocol, MiniMax
 
 ## Naming a model
 
-Your endpoint's name, then the model's name at Anthropic: `anthropic/<model>`. `/models` in a session lists the ones you can switch to, and the [model catalog](../model-catalog/#anthropic) lists the ones OpenClank ships prices and limits for.
+Your endpoint's name, then the model's name at Anthropic: `anthropic/<model>`. `/model` in a session lists the ones you can switch to, each with its prices and context, and the [model catalog](../model-catalog/#anthropic) lists the ones OpenClank ships prices and limits for.
 
 See [Models](../models/) for choosing a model per run, effort and roles.

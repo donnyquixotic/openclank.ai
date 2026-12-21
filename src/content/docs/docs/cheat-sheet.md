@@ -36,11 +36,12 @@ More in the [CLI reference](../cli/).
 | `/diff` | Lists the changed files; Enter reads one |
 | `/undo` | Puts back the files the last turn changed |
 | `/tasks` | What needs you, the background agents and commands, the todo list |
-| `/model [name]` | Switches the model |
+| `/model [name]` | Lists the models with their prices and context, or switches to the one named |
+| `/setup` | Adds an endpoint and a model, or changes a key |
 | `/effort` | Picks how hard the model reasons |
 | `/permissions [mode]` | Picks a mode and shows the rules, or switches to the mode named |
 | `/config` | Opens your settings and the session's status |
-| `/mcp` | Lists your MCP servers and whether they started |
+| `/mcp [add\|remove]` | Lists your MCP servers and whether they started; adds or removes one |
 | `/theme` | Picks the colors |
 | `/cost` | What this session has spent |
 | `/compact` | Frees context |

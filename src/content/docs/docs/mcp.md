@@ -103,7 +103,9 @@ On Notion's Business and Enterprise plans, a workspace owner can create an MCP t
 openclank mcp context7
 ```
 
-That adds it at `https://mcp.context7.com/mcp` and allows its tools in your own `rules.toml`, so its calls don't ask; it starts with your next session. If `CONTEXT7_API_KEY` is set, it's sent as the token, for higher limits; without one, Context7 works with lower limits, and the line it prints says how to add a key later. Your library questions are sent to Context7, run by Upstash, under [its privacy policy](https://upstash.com/privacy). Nothing reaches Context7 unless you add it.
+In a session, `/mcp context7` does the same and [opens the session again](#in-a-session) with it.
+
+That adds it at `https://mcp.context7.com/mcp` and allows its tools in your own `rules.toml`, so its calls don't ask; added from a shell, it starts with your next session. If `CONTEXT7_API_KEY` is set, it's sent as the token, for higher limits; without one, Context7 works with lower limits, and the line it prints says how to add a key later. Your library questions are sent to Context7, run by Upstash, under [its privacy policy](https://upstash.com/privacy). Nothing reaches Context7 unless you add it.
 
 ## Which way a service works
 
@@ -130,7 +132,41 @@ openclank mcp list
 openclank mcp remove linear
 ```
 
-Removing a server also takes the rule that allowed its tools, `mcp__<name>`, out of your `rules.toml` and each project's saved rules. A server you add or remove takes effect with your next session. In a session, `/mcp` lists your servers and whether each started here, with how many tools it offers, or why it didn't start.
+Removing a server also takes the rule that allowed its tools, `mcp__<name>`, out of your `rules.toml` and each project's saved rules. A server you add or remove from a shell takes effect with your next session.
+
+## In a session
+
+`/mcp`, or `/mcp list`, lists your servers and whether each started here, with how many tools it offers, or why it didn't start.
+
+`/mcp add`, `/mcp remove` and `/mcp context7` change your servers without leaving the session. They take what `openclank mcp` takes and write the same file:
+
+```text
+/mcp add playwright -- npx -y @playwright/mcp@latest
+/mcp add linear --url https://mcp.linear.app/mcp --bearer-token-env-var LINEAR_API_KEY
+/mcp remove linear
+/mcp context7
+```
+
+The session then opens again, with the conversation as it was and every server started afresh, and one line says what changed and what the start found:
+
+```text
+Added MCP server `context7`, and allowed its tools: started, 2 tools. The other MCP servers started again.
+```
+
+A server that was added but didn't start says why, and that `/mcp remove <name>` takes it out.
+
+Words are split at spaces, and single or double quotes keep a word with a space together, as in a shell. A backslash is kept as typed, so a Windows path needs no doubling, and a `${VAR}` in an `--env` value is still read from your environment:
+
+```text
+/mcp add files -- npx -y @modelcontextprotocol/server-filesystem "/home/me/My Documents"
+/mcp add github --env 'GITHUB_PERSONAL_ACCESS_TOKEN=${GITHUB_TOKEN}' -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server
+```
+
+A line `/mcp` can't read, one with an unclosed quote included, changes nothing and gets the usage: "Use /mcp add <name> -- <command> [args...], /mcp add <name> --url <url>, /mcp remove <name> or /mcp context7." No refusal repeats a value you typed, only a server's name.
+
+- **History.** A `/mcp` line with `--env`, or with a `--url` that holds a `?` or an `@`, may carry a secret, so it's kept out of the input's history: Up and Ctrl+R don't bring it back. Keep the value in a variable all the same.
+- **While work runs.** With a turn, an agent or a background command running, or a message waiting to be sent, a change is refused: "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again."
+- **From a phone.** A [paired phone](../remote/) can send these commands too.
 
 ## Settings
 
