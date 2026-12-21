@@ -163,13 +163,16 @@
 /* A recording of the terminal, in a page or on the landing page:
 
      <figure class="recording">
-       <video controls preload="none" poster="/recordings/name.png" src="/recordings/name.webm"></video>
+       <video controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
+         <source src="/recordings/name.webm" type="video/webm">
+         <source src="/recordings/name.mp4" type="video/mp4">
+       </video>
        <figcaption>What the recording shows.</figcaption>
      </figure>
 
-   Nothing plays until the reader presses play. Until a recording exists,
-   leave the video out and mark the figure `data-pending`: its caption then
-   shows in a frame the size the recording will take. */
+   Nothing loads or plays until the reader presses play; the poster and the
+   caption stand for it until then. A still from a recording is the same
+   figure with an `img` in the video's place. */
 .recording {
   margin-inline: 0;
   margin-block: 1.5rem;
@@ -178,39 +181,17 @@
   background: var(--openclank-surface);
   overflow: hidden;
 }
-.recording video {
+.recording video,
+.recording img {
   display: block;
   width: 100%;
   height: auto;
 }
 .recording figcaption {
+  margin: 0;
   padding: 0.625rem 1rem;
   border-top: 1px solid var(--sl-color-hairline);
   font-size: var(--sl-text-sm);
-  color: var(--sl-color-gray-3);
-}
-.recording[data-pending] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  border-style: dashed;
-  border-color: var(--openclank-edge);
-}
-.recording[data-pending] figcaption {
-  max-width: 32rem;
-  padding: 1.5rem;
-  border: 0;
-  text-align: center;
-}
-.recording[data-pending] figcaption::before {
-  content: 'Recording to come';
-  display: block;
-  margin-bottom: 0.375rem;
-  font-family: var(--sl-font-mono);
-  font-size: var(--sl-text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--sl-color-gray-3);
 }
 

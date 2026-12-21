@@ -4,9 +4,8 @@
 // step-by-step loop for when you would rather drive, where it runs, and where
 // to go next.
 //
-// The recordings are `figure.recording` elements, marked `data-pending` until
-// the files exist; src/styles/theme.css says how to fill one in. Nothing
-// else on the page moves.
+// The recording is a `figure.recording`; src/styles/theme.css says how one is
+// written. Nothing on the page moves until the reader presses play.
 //
 // `hasSidebar` gives the page the menu button on a phone; see
 // src/styles/theme.css for why no sidebar shows on a wider screen.
@@ -93,8 +92,12 @@ const next = [
       </p>
     </section>
 
-    <figure class="recording" data-pending>
-      <figcaption>Auto mode on a real task, with parallel agents followed in /tasks. About 30 seconds.</figcaption>
+    <figure class="recording">
+      <video controls preload="none" width="1920" height="1080" poster="/recordings/tour.png">
+        <source src="/recordings/tour.webm" type="video/webm">
+        <source src="/recordings/tour.mp4" type="video/mp4">
+      </video>
+      <figcaption>A tour in a sample project, with a stand-in model whose replies are written in advance: auto mode picked in /permissions, one task split between two agents while the session writes the README, the list in /tasks, one agent's thread, the whole suite passing, and /diff.</figcaption>
     </figure>
 
     <section class="pillars">
@@ -146,25 +149,20 @@ const next = [
       </div>
     </section>
 
-    <section class="steps">
-      <div>
-        <h2>Or drive it step by step</h2>
-        <p class="lead">
-          The same work as six commands, each one usable by itself.{' '}
-          <a href="/docs/plan-to-pull-request/">A task from plan to pull request</a>
-        </p>
-        <dl class="loop">
-          {loop.map(([command, does]) => (
-            <>
-              <dt><span class="prompt" aria-hidden="true">&gt;</span> {command}</dt>
-              <dd>{does}</dd>
-            </>
-          ))}
-        </dl>
-      </div>
-      <figure class="recording" data-pending>
-        <figcaption>One task from /plan to /pr.</figcaption>
-      </figure>
+    <section>
+      <h2>Or drive it step by step</h2>
+      <p class="lead">
+        The same work as six commands, each one usable by itself.{' '}
+        <a href="/docs/plan-to-pull-request/">A task from plan to pull request</a>
+      </p>
+      <dl class="loop">
+        {loop.map(([command, does]) => (
+          <>
+            <dt><span class="prompt" aria-hidden="true">&gt;</span> {command}</dt>
+            <dd>{does}</dd>
+          </>
+        ))}
+      </dl>
     </section>
 
     <section>
@@ -398,12 +396,6 @@ const next = [
     font-size: var(--sl-text-lg);
   }
 
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
-    gap: 2.5rem 3.5rem;
-    align-items: center;
-  }
   .lead {
     margin-bottom: 1.5rem;
   }

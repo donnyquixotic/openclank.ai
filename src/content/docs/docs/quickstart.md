@@ -72,8 +72,12 @@ Some first things to try:
 
 Press Esc to stop a turn, and Ctrl+C twice or Ctrl+D on an empty input to quit. `openclank --continue` continues the session you used last in the folder.
 
-<figure class="recording" data-pending>
-  <figcaption>A first session, from the trust question to the first approved edit.</figcaption>
+<figure class="recording">
+  <video controls preload="none" width="1920" height="1080" poster="/recordings/first-session.png">
+    <source src="/recordings/first-session.webm" type="video/webm">
+    <source src="/recordings/first-session.mp4" type="video/mp4">
+  </video>
+  <figcaption>A first session in ask mode, in a sample project, with a stand-in model whose replies are written in advance: a question, then a change whose two edits and test run are each approved with <code>y</code>.</figcaption>
 </figure>
 
 ## Where to next

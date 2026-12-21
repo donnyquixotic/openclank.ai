@@ -7,10 +7,6 @@ This walkthrough takes one task from a plan to a pull request. Each step is a co
 
 Before you start, [set up a model](../quickstart/#2-set-up-a-model) and make sure the project is a Git repository. The last step uses GitHub's `gh` program.
 
-<figure class="recording" data-pending>
-  <figcaption>One task, from /plan to /pr.</figcaption>
-</figure>
-
 ## 1. Plan
 
 Start a session in the project, and describe the task after `/plan`:
