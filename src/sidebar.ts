@@ -27,7 +27,7 @@ export const sections: Section[] = [
     groups: [
       {
         label: 'Get started',
-        items: pages('docs', 'docs/quickstart', 'docs/install', 'docs/coming-from'),
+        items: pages('docs', 'docs/quickstart', 'docs/install', 'docs/platforms', 'docs/coming-from'),
       },
       {
         label: 'Use OpenClank',
@@ -61,8 +61,8 @@ export const sections: Section[] = [
         items: pages('docs/instructions-and-skills', 'docs/agents', 'docs/mcp', 'docs/hooks'),
       },
       {
-        label: 'Platforms',
-        items: pages('docs/platforms', 'docs/remote', 'docs/remote-ssh'),
+        label: 'Remote access',
+        items: pages('docs/remote', 'docs/remote-ssh'),
       },
     ],
   },
