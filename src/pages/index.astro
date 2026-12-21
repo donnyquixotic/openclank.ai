@@ -1,8 +1,7 @@
 ---
 // The landing page. One sentence says what OpenClank is; then how to install, and a
-// recording of it at work. Then what makes it safe to run that way, the
-// step-by-step loop for when you would rather drive, where it runs, and where
-// to go next.
+// recording of it at work. Then what makes it safe to run that way, where it runs,
+// and where to go next.
 //
 // The recording is a `figure.recording`; src/styles/theme.css says how one is
 // written. Nothing on the page moves until the reader presses play.
@@ -17,14 +16,6 @@ import { description } from '../site.ts';
 const installs = [
   { system: 'unix', prompt: '$', line: 'curl -fsSL https://openclank.ai/install.sh | sh' },
   { system: 'windows', prompt: '>', line: 'irm https://openclank.ai/install.ps1 | iex' },
-];
-const loop = [
-  ['/plan', 'Explore in read mode and propose a plan to accept.'],
-  ['/test', 'Run the tests and explain any failure.'],
-  ['/review', 'Have the reviewer agent review the current changes.'],
-  ['/fix', "Fix what you name, or the last review's findings."],
-  ['/commit', "Commit the changes in the repository's own style."],
-  ['/pr', 'Push the branch and open a pull request.'],
 ];
 const platforms = [
   ['Linux', 'x86_64 and arm64', 'Sandbox: bubblewrap', 'v1.0.0'],
@@ -145,22 +136,6 @@ const next = [
     </section>
 
     <section>
-      <h2>Or drive it step by step</h2>
-      <p class="lead">
-        The same work as six commands, each one usable by itself.{' '}
-        <a href="/docs/plan-to-pull-request/">A task from plan to pull request</a>
-      </p>
-      <dl class="loop">
-        {loop.map(([command, does]) => (
-          <>
-            <dt><span class="prompt" aria-hidden="true">&gt;</span> {command}</dt>
-            <dd>{does}</dd>
-          </>
-        ))}
-      </dl>
-    </section>
-
-    <section>
       <h2>Where it runs</h2>
       <ul class="platforms">
         {platforms.map(([name, detail, sandbox, when]) => (
@@ -242,9 +217,8 @@ const next = [
     color: var(--sl-color-white);
   }
 
-  /* Prompts and the commands after them are Hack. */
-  .prompt,
-  .loop dt {
+  /* A prompt is Hack. */
+  .prompt {
     font-family: var(--sl-font-mono);
   }
   .prompt {
@@ -378,22 +352,6 @@ const next = [
   }
   .pillars h2 {
     font-size: var(--sl-text-lg);
-  }
-
-  .lead {
-    margin-bottom: 1.5rem;
-  }
-  .loop {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.625rem 1.5rem;
-  }
-  .loop dt {
-    white-space: nowrap;
-  }
-  .loop dd {
-    margin: 0;
-    color: var(--sl-color-gray-2);
   }
 
   .platforms,
