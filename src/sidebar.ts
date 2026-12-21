@@ -96,6 +96,13 @@ export const sections: Section[] = [
   },
 ];
 
+/**
+ * Pages that are in no sidebar on purpose, each by its slug. The footer of
+ * every page links to them; scripts/check-pages.ts takes a page that is
+ * neither here nor in a sidebar for one that was forgotten.
+ */
+export const unlisted: string[] = ['notices'];
+
 /** Every group of every section, as one sidebar. */
 export const sidebar: SidebarGroup[] = sections.flatMap((section) => section.groups);
 

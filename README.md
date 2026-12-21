@@ -29,6 +29,7 @@ npm run preview  # serves dist/
 - Each page starts with front matter that gives its `title` and `description`. The title is the page's heading, so the text has no `#` heading of its own.
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
+- A page that names a company, product or service the site hasn't named before adds the name to the list in `src/content/docs/notices.md`.
 
 `node scripts/check-pages.ts` checks every page's front matter, every link between pages, the sidebar, and that the table of setup's choices in Models agrees with the generated one in the model catalog, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
 
@@ -97,15 +98,16 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 
 | Path | Holds |
 | --- | --- |
-| `src/pages/` | The landing page, the page for an unknown address, `llms.txt` and the Markdown copy of each page |
+| `src/pages/` | The landing page, the page for an unknown address, `llms.txt`, the Markdown copy of each page, and the license of the Hack typeface, at `/hack-font-license.txt` |
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
 | `src/content/docs/changelog.md` | The changelog |
+| `src/content/docs/notices.md` | The notices, at `/notices/`: that OpenClank is not affiliated with the companies and products the site names, and the credits for the Hack typeface. It is in no sidebar; the two links under every page lead to it |
 | `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |
-| `src/sidebar.ts` | The documentation's sections, and the groups and pages of each one's sidebar |
+| `src/sidebar.ts` | The documentation's sections, the groups and pages of each one's sidebar, and the pages left out of every sidebar on purpose |
 | `src/routeData.ts` | Gives each page the sidebar of its own section |
 | `src/lib/pages.ts` | The pages as Markdown, for `llms.txt` and each page's Markdown copy |
 | `src/content.config.ts` | The content collection the pages are read from |
-| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet (on the landing page and the 404 page, which have no sidebar beside them, that is their menu on a phone), the header's icons, and a page's title with its "Copy page" button |
+| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet (on the landing page and the 404 page, which have no sidebar beside them, that is their menu on a phone), the header's icons, a page's title with its "Copy page" button, and the two links to the notices under every page |
 | `src/site.ts` | The site's address and description, and the picture a shared link shows |
 | `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, how a recording looks, how tables and code blocks fit a narrow screen, and the full width of the landing page and the 404 page |
 | `src/styles/code-themes.ts` | The colours of code blocks in each theme |
