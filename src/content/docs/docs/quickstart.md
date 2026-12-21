@@ -42,7 +42,7 @@ Setup tries the model with a short request that offers it a tool, which nothing 
 
 The first time, when there's no configuration yet, setup last asks whether to add [Context7](../mcp/#context7), up-to-date library documentation for agents; Enter means yes. Nothing reaches Context7 unless you say yes.
 
-Run setup again to add another endpoint or change the default model; it then asks nothing about Context7. `/mcp` in a session, or `openclank mcp context7`, adds Context7 later.
+Run setup again to add another endpoint or change the default model; it then asks nothing about Context7. [`/setup`](../models/#setup-in-a-session) does the same from inside a session. `/mcp context7` in a session, or `openclank mcp context7`, adds Context7 later.
 
 To try OpenClank without any account, use the built-in echo model, which repeats what you send and costs nothing:
 

@@ -22,7 +22,7 @@ description: "Every key in a session, on the screen, on an approval, in /tasks, 
 | Ctrl+O | Shows long output whole, or collapses it again |
 | Ctrl+F | Searches the conversation, or the thread open in its place, in the full-screen view; `/find <words>` does too |
 | Ctrl+T | Opens [`/tasks`](#in-tasks) |
-| Ctrl+Z | Suspends to the shell on Linux and macOS; `fg` brings the session back |
+| Ctrl+Z | Suspends to the shell on Linux and macOS, which then shows "OpenClank is suspended; `fg` brings it back."; `fg` brings the session back |
 | Shift+Tab | Switches to ask, allow, read and auto in turn; never to auto without the sandbox |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
 | `?` | Lists the commands and keys, when the input is empty |

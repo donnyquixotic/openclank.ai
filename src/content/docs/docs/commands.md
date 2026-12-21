@@ -13,7 +13,7 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 | `/goal [condition]` | Keeps working until the condition is met; alone, shows the goal; `/goal clear` stops it. See [Goals](../sessions/#goals) |
 | `/remote [line]` | Turns the [phone remote](../remote/) on and shows the QR code that pairs a phone; with the relay's line after it the first time. While remote is on, it shows a new code and a panel to forget a phone or turn remote off |
 | `/init [text]` | Has the model draft an `AGENTS.md` for the project |
-| `/resume [number]` | Lists this folder's other sessions, last used first, and opens the one you pick; typing narrows the list. See [Continuing a session](../sessions/#continuing-a-session) |
+| `/resume [number]` | Lists this folder's other sessions, last used first, and opens the one you pick; typing narrows the list. One open in another terminal is taken over, once you say so. See [Continuing a session](../sessions/#continuing-a-session) |
 | `/clear` | Starts a new conversation; this one stays for `/resume` |
 | `/compact [focus]` | Summarizes the earlier turns to free context; text after it says what the summary keeps |
 | `/undo` | Puts back the files the last turn changed; again for the turn before. A command's or an agent's changes stay, except to a file the turn's own edits changed. If a file has changed since the turn, it asks first |
@@ -28,13 +28,13 @@ Type a command at the start of the input. `/` opens a menu of them, and `/help` 
 
 | Command | What it does |
 | --- | --- |
-| `/model [name]` | Opens a list of the models you can switch to, or switches to the one named; Tab completes the name |
+| `/model [name]` | Opens a list of the models you can switch to, each with its prices per million tokens, in and out, its context and `recommended` beside the one the catalog recommends for its endpoint; or switches to the one named, and Tab completes the name |
+| `/setup` | Adds an endpoint and a model, or changes a key, with setup's questions at the terminal, then continues this session on the model just set up. See [Setup in a session](../models/#setup-in-a-session) |
 | `/effort` | Picks how hard this session's model reasons, for a model that takes an effort level |
 | `/theme` | Picks the colors: `auto`, `dark`, `light` or `terminal`, saved for later sessions |
-| `/models` | Lists the models you can switch to, with their prices and context |
 | `/permissions [mode]` | Opens a [panel](../permissions/#the-permissions-panel) in two tabs: Modes, to pick a mode, and Rules, with every rule in force and the autonomy switches to turn on or off; or switches to the mode named, `auto --no-sandbox` included |
 | `/config` | Opens a panel with two tabs: Config, your settings, which save as you pick them; and Status, the version, the model, the sandbox, your endpoints, and the files your settings, rules and instructions come from |
-| `/mcp` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers, and offers [Context7](../mcp/#context7) while it isn't configured |
+| `/mcp [add\|remove]` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers, and offers [Context7](../mcp/#context7) while it isn't configured. `/mcp add`, `/mcp remove` and `/mcp context7` change them [from the session](../mcp/#in-a-session) |
 | `/help` | Lists the commands and keys |
 
 Anything else that starts with `/` and isn't a command or a skill is refused, not sent: "/name isn't a command; /help lists them. Start with a space to send it as a message."

@@ -179,6 +179,8 @@ A pairing code is good for five minutes and one phone, and never works without y
 - **Approvals:** the first answer counts, from the desk or the phone.
 - **One phone at a time.** Another phone or browser tab that opens the page takes over; the first shows "Opened on another device. Tap here to take it back."
 - **One session at a time.** With several sessions open, only the one where you last ran `/remote` has it; the others say "Remote moved to another session".
+- **Across sessions.** Remote stays on, and the phone connected, when `/clear`, `/resume`, `/fork`, `/setup` or `/mcp` opens the next session; the phone's screen is drawn anew. What the phone sent between the two, while setup asks its questions say, is dropped. Quitting turns remote off, and so does another terminal [taking the session over](../sessions/#a-session-open-in-another-terminal).
+- **`/setup` stays at the desk.** It asks for a key at the computer's terminal, so from the phone it's refused. `/mcp add` and the other commands work from the phone.
 - **The status line** at the desk says `remote` while remote is on, and `remote, phone connected` while a phone is.
 
 `/remote` again shows a new QR code and link, and a panel: **Keep remote on**, **Forget** with the name of each paired phone, and **Turn off**. From a shell, `openclank remote forget <name>`, or `--all`, forgets one too. A forgotten phone is cut off at once, and can't connect until it pairs again.

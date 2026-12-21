@@ -9,7 +9,7 @@ description: "Run one task with openclank exec, for scripts and CI: input, optio
 openclank exec "Run the tests and fix the first failure."
 ```
 
-It starts a new session in the current folder, or continues the one of this folder used last with `--continue`, and ends when the turn does.
+It starts a new session in the current folder, or continues the one of this folder used last with `--continue`, and ends when the turn does. If that session is [open in a terminal](../sessions/#a-session-open-in-another-terminal), the run never takes it over: it works in a copy, and standard error says so.
 
 ## Input
 
@@ -72,6 +72,8 @@ Replies already on their way can take the run past the limit, by up to one reply
 | 1 | A failure, a turn that ended in an error or was interrupted, a run stopped at its spending limit, or a goal that ended any other way than met |
 | 130 | The turn was cancelled, as by Ctrl-C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
+
+A stop also reaches MCP servers that are still starting. SIGHUP is left alone, so a run started under `nohup` goes on after its terminal closes.
 
 ## In CI
 

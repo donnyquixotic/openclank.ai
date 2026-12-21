@@ -71,7 +71,19 @@ The variable in the last column is the one setup suggests when you'd rather not 
 | `--model`, on `openclank` or `openclank exec` | Over both, for one session or one run |
 | `/model` in a session | From the next turn on |
 
-`/models` lists the models you can switch to, each with its price per million tokens and its context. `/model` opens the same list to pick from; `/model <name>` switches at once, and Tab completes the name.
+`/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, in then out, the context, such as `200k` or `1M`, and `recommended` for the one the catalog recommends for its endpoint. A model without a known price shows none, and a narrow window drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
+
+### Setup in a session
+
+`/setup` adds an endpoint and a model, or changes a key, without leaving the session. The screen gives way to [setup's questions](../quickstart/#2-set-up-a-model), asked at the terminal as `openclank setup` asks them, without the Context7 question. Once setup has saved, the same session opens again on the model just set up, with the conversation as it was, and says so:
+
+```text
+Set up openrouter/<model>; this session now runs on it. /model switches back.
+```
+
+Ctrl+C, Ctrl+D or Esc at a question ends setup with nothing saved, and the session comes back unchanged, under a line that says why, such as "setup: the input ended; nothing was saved".
+
+`/setup` asks for a key, so it runs only at the computer: from a [paired phone](../remote/) it says "/setup asks for a key at the computer's terminal; run it there." While a turn, an agent or a background command runs, or a message waits to be sent, it says "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /setup again."
 
 ## The catalog
 

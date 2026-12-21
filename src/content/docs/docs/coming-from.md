@@ -13,7 +13,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 | Skills in `SKILL.md` files | The same files, in `~/.config/openclank/skills/` or the repository's `.openclank/skills/`, and in `.agents/skills/` in your home folder or the repository, where Codex keeps them; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
 | Subagents | [Agents](../agents/): Markdown files in `~/.config/openclank/agents/` or `.openclank/agents/`, plus the built-in `explorer`, `reviewer` and `worker` |
 | Background or parallel agents | Always: six [agents](../agents/#in-the-background) at once by default, working in your folder, followed in `/tasks`. An agent can't be given a Git worktree of its own |
-| MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session |
+| MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session, where `/mcp add` adds one too |
 | Hooks: `PreToolUse`, `PostToolUse`, `Stop` | The same events and fields, as [hooks](../hooks/) in your own `config.toml` |
 | `/goal` | [`/goal <condition>`](../sessions/#goals), checked by a judge after each turn |
 | Permission or approval modes | [Four modes](../permissions/#modes): `read`, `ask`, `allow` and `auto`, with your own [rules](../permissions/#rules) |
