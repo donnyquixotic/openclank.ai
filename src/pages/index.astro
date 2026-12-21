@@ -13,9 +13,6 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import WordmarkHeading from '../components/WordmarkHeading.astro';
 import { description } from '../site.ts';
 
-// The headline, in the two parts it breaks between where one line can't hold
-// it.
-const headline = ['model-agnostic', 'terminal coding harness'];
 // The install line for each system, with the prompt its shell shows.
 const installs = [
   { system: 'unix', prompt: '$', line: 'curl -fsSL https://openclank.ai/install.sh | sh' },
@@ -58,11 +55,9 @@ const next = [
     <section class="hero">
       {/* The nine letters fit a phone at this size. */}
       <WordmarkHeading size="clamp(2.75rem, 14vw, 5.25rem)" />
-      <p class="headline">{headline.map((part) => <><span>{part}</span>{' '}</>)}</p>
       <p class="tagline">
-        OpenClank is a model-agnostic coding harness, written in Rust. In auto mode it splits a task
-        among agents that run in parallel, edits files, and runs commands in your operating system's sandbox without
-        stopping to ask. The few that need to leave the sandbox ask first, unless your own rules allow them.
+        OpenClank is a model-agnostic, terminal-native coding harness, written in Rust, with parallel agents and
+        sandboxed auto mode.
       </p>
       <div class="get">
         {/* The script below picks Windows for a reader on Windows. */}
@@ -227,8 +222,8 @@ const next = [
     color: var(--sl-color-gray-2);
   }
 
-  /* The hero is centred in the page's width. The description's lines start
-     at its left edge, and the install box is as wide as its command. */
+  /* The hero is centred in the page's width, and the install box is as wide
+     as its command. */
   .hero {
     border-top: 0;
     padding-block: 3rem 3.5rem;
@@ -237,27 +232,14 @@ const next = [
     gap: 1.5rem;
     text-align: center;
   }
-  .headline {
-    /* On a phone it is smaller, so that its longer part fits one line. */
-    font-size: min(7vw, clamp(1.75rem, 4.5vw, 2.625rem));
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--sl-color-white);
-  }
-  /* The parts share a line where it holds them both. Where it doesn't, the
-     second starts a line of its own, and a part that still has to wrap splits
-     evenly. */
-  .headline span {
-    display: inline-block;
-    text-wrap: balance;
-  }
   .tagline {
-    /* A line of this text is easier to read at about this length. */
-    max-width: 46rem;
-    text-align: start;
-    font-size: var(--sl-text-xl);
-    line-height: 1.5;
+    /* The one sentence under the wordmark: its lines are centred and split
+       evenly, and it is a size larger where there is room. */
+    max-width: 54rem;
+    text-wrap: balance;
+    font-size: clamp(1.125rem, 0.9rem + 1vw, 1.625rem);
+    line-height: 1.45;
+    color: var(--sl-color-white);
   }
 
   /* Prompts and the commands after them are Hack. */
