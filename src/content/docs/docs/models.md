@@ -3,7 +3,7 @@ title: "Models"
 description: "Endpoints and keys, the providers setup offers, other gateways and coding plans, the model catalog, effort and roles."
 ---
 
-OpenClank works with three kinds of endpoint:
+OpenClank works with three protocols:
 
 - Any endpoint that speaks the OpenAI chat-completions protocol, such as OpenRouter, Groq, Ollama or a local server.
 - OpenAI's Responses API, as OpenAI and xAI offer it.
@@ -34,7 +34,7 @@ base_url = "http://127.0.0.1:8080/v1"
 | `base_url` | Where requests go |
 | `key` | `"keychain"` for the system keychain; `"file"` for a file only you can read, in the configuration's `keys` folder; or `{ env = "NAME" }` for an environment variable. Leave it out for a server that takes no key |
 | `dialect` | Setup writes it for some providers. It says how their protocol differs, such as how effort is requested. Leave it as setup wrote it |
-| `reasoning_summaries` | For `openai_responses`: `false` stops asking for summaries of the model's reasoning, for an organization OpenAI hasn't verified. When the key is absent, OpenClank asks for summaries |
+| `reasoning_summaries` | For `openai_responses`: `false` stops asking for summaries of the model's reasoning, for an organization OpenAI hasn't verified. When `reasoning_summaries` is absent, OpenClank asks for summaries |
 
 OpenClank never writes a key into `config.toml`, never shows it on screen, and never sends it to a command: it leaves the variables that hold keys out of every command's environment.
 
@@ -59,8 +59,8 @@ OpenClank never writes a key into `config.toml`, never shows it on screen, and n
 | 11. [LM Studio](../local-models/) | OpenAI-compatible | `http://127.0.0.1:1234/v1` | Optional |
 | 12. [Ollama](../local-models/) | OpenAI-compatible | `http://127.0.0.1:11434/v1` | Optional |
 | 13. [A local server](../local-models/) | OpenAI-compatible | `http://127.0.0.1:8080/v1` | Optional |
-| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You enter it | Required |
-| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You enter it | Required |
+| 14. Another OpenAI-compatible endpoint | OpenAI-compatible | You give it | Required |
+| 15. Another Anthropic-compatible endpoint | Anthropic Messages | You give it | Required |
 
 Each choice uses the API its provider recommends: the Responses API for OpenAI and xAI, and the Messages API for Anthropic. The providers that host open-weight models and the servers on your computer use chat completions, their main API, as Google Gemini and DeepSeek do at their OpenAI-compatible addresses; so does an endpoint whose address you enter.
 
@@ -163,7 +163,7 @@ More in [Ollama, LM Studio and local servers](../local-models/).
 
 ## Open-weight models and their makers' gateways
 
-OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. Use a maker's own gateway when its price is lower, when you have a subscription with that maker, or to keep your traffic with one provider. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
+OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. A maker's own gateway matters for its price, for a subscription with that maker, or for keeping your traffic with one provider. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
 
 :::note[To be confirmed before release]
 None of these gateways has been tried with OpenClank yet. The addresses are as each provider documented them in November 2026, and in December 2026 each of the five written out here answered a request without a key by asking for one. Check the provider's own page before relying on one.

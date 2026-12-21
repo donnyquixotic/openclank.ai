@@ -59,7 +59,7 @@ A [local model](../local-models/) keeps all of it on your computer.
 | --- | --- | --- | --- |
 | Configuration and rules | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
 | Sessions, one file of JSON lines each | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
-| The prompt history, which Up and Ctrl+R use in later sessions: `history.jsonl`, each line with its project folder | The same data folder | The same | The same |
+| The prompt history, what you sent, which Up and Ctrl+R use in later sessions: `history.jsonl`, each line with its project folder | The same data folder | The same | The same |
 | Keys, and the phone remote's secrets | The system keychain, or a file only you can read, in the configuration's `keys` folder | The same | Credential Manager, or a file in the configuration's `keys` folder |
 
 [Files](../configuration/#files) names every file and folder in the two folders, and what each holds.

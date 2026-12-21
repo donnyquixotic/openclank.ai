@@ -27,7 +27,7 @@ Auto mode normally runs commands in the [sandbox](../sandbox/). Without it, comm
 
 Switching in a session turns the sandbox off for the rest of that session; you can't turn it back on. The choice is never saved: a session you resume or fork starts as the command that started it says, and `/clear`, `/resume` and `/fork` don't carry auto without the sandbox into the next session unless you started with `--no-sandbox`. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, so auto mode stays there, with the sandbox still off. Shift+Tab, a hook, a skill and the model can't turn the sandbox off, and [`openclank exec`](../headless/) turns it off only with the `--no-sandbox` flag. Everything under [What always asks](#what-always-asks) and [What never runs](#what-never-runs) still applies. The status line shows `auto (no sandbox)` while it's off, and the switch leaves `The sandbox is off: commands run as you, without asking.`
 
-## The `/permissions` panel
+## The /permissions panel
 
 `/permissions` alone opens a panel with two tabs, Modes and Rules. Tab, Shift+Tab or the left and right arrows switch between them, Enter picks, and Esc closes the panel, leaving nothing in the session. Each tab starts with a link to this page.
 
