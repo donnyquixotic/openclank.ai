@@ -49,7 +49,7 @@ In [auto mode](../auto/), an agent's commands run in the session's [sandbox](../
 
 ## Following the work: /tasks
 
-While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list; while an approval or another question is open, Ctrl+T does nothing until you answer it. It shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
+While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list; while an approval or another question is open, Ctrl+T does nothing until you answer it. The list shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
 
 | Key | What it does |
 | --- | --- |
@@ -83,7 +83,7 @@ You write database migrations for this project. Each one is reversible...
 - The list only narrows what the agent is offered and allows nothing. A call to a listed tool is decided by your rules and your answers as any call is, so an MCP tool's call [asks](../mcp/#calls-ask) unless a rule decides it.
 - An MCP entry is matched each time the agent is started, against the MCP tools the session has then. An entry that matches none, such as one for a server that isn't configured, is skipped, and no line says so.
 - A name that is neither a built-in tool nor written as an MCP entry is dropped, with a line that says so when the session starts, or at the start of the turn that finds the file, as in ``the agent checker in <path> names no tool bogus this build has, so it goes without it``.
-- An agent whose list names nothing the session has can't be used. The model's call to it fails and names the MCP entries: ``The agent finder can't be used: none of the tools its file names exist in this session: mcp__github, mcp__docs__find.`` A list with no MCP entry in it ends the line at "session." The agent works again once one of its servers is in the session.
+- An agent whose list names no built-in tool, and no MCP tool the session has, can't be used. The model's call to it fails and names the MCP entries: ``The agent finder can't be used: none of the tools its file names exist in this session: mcp__github, mcp__docs__find.`` A list with no MCP entry in it ends the line at "session." The agent works again once the session has a tool the list names.
 - An agent whose `tools` leave out both `edit` and `write` can't change files.
 - `tools` is a list, or one string with commas between the names. A built-in tool's name matches whatever its case; an MCP entry matches as written.
 - An agent's `name` is 1 to 64 lowercase letters, digits and hyphens, and its file holds at most 100 KiB. A file that breaks either rule, or has no `name` or no `description`, is left out, with a line saying so when the session starts, or at the start of the turn that finds the file. The model is shown the first 1,024 characters of a description.
