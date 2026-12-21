@@ -3,9 +3,9 @@ title: "Agents"
 description: "Delegating tasks to agents that run in parallel, each in a session of its own, and work in your folder."
 ---
 
-The model can hand a task to an agent with its `delegate` tool. An agent runs in a session of its own, with its own prompt, tools and model, and sees nothing of your conversation: the task it's given is all it knows. Its final message is the result the model gets back.
+The model can hand a task to an agent with its `delegate` tool. An agent runs in a session of its own, with its own prompt, tools and model, and sees nothing of your session: the task it's given is all it knows. Its final message is the report the model gets back.
 
-Agents run in the background, six at once by default, so the model can start several on independent tasks and go on working while they run. They can finish a task that splits into independent parts sooner, and usually cost more than one session doing it all.
+Agents run in the background, six at once by default, so the model can start several on independent tasks and go on working while they run. A task that splits into independent parts can finish sooner with agents, and usually costs more than one session doing it all.
 
 <figure class="recording" data-pending>
   <figcaption>Three agents on one task, followed in <code>/tasks</code>.</figcaption>
@@ -15,7 +15,7 @@ Agents run in the background, six at once by default, so the model can start sev
 
 | Agent | Does | Tools |
 | --- | --- | --- |
-| `explorer` | Finds what a task asks for: searches and reads the repository, and runs commands that only look | No edit or write tool, and no MCP tools |
+| `explorer` | Finds what a task asks for: searches and reads the project, and runs commands that only look | No edit or write tool, and no MCP tools |
 | `reviewer` | Reviews the changes a task names, or the working tree's changes: reads the diff and what it touches, runs the checks, and reports findings most severe first | No edit or write tool, and no MCP tools |
 | `worker` | Implements a task: changes the files, builds and tests, and reports what it changed | Every tool but `delegate` |
 
@@ -23,11 +23,11 @@ Agents run in the background, six at once by default, so the model can start sev
 
 ## In the background
 
-Every agent runs in the background, in a Git repository or not. The `delegate` call returns at once, the model goes on with its own work, and the agent's report arrives later as a message. A report that arrives between turns starts a turn, so the model picks it up without you asking.
+Every agent runs in the background, whether or not your folder is in a Git repository. The `delegate` call returns at once, the model goes on with its own work, and the agent's report arrives later as a message. A report that arrives between turns starts a turn, so the model picks it up without you asking.
 
-Six background agents run at once by default. `max_agents` in your [configuration](../configuration/), or Agents at once in `/config`, sets the number, from 1 to 20. A delegation past it doesn't start, and the model is told to start it once one of the others reports.
+Six background agents run at once by default. `max_agents` in your [configuration](../configuration/), or Agents at once in `/config`, sets the number, from 1 to 20. A delegation over that number doesn't start, and the model is told to start it once one of the running agents reports.
 
-An agent starts with the mode and the rules in force at that moment, and keeps them. Switching the mode afterwards doesn't reach it. A lasting answer, such as "don't ask again", holds for the session and for every agent from its next step.
+An agent starts with the mode and the rules in force at that moment, and keeps them. Switching the mode afterwards doesn't reach it. An answer that lasts, such as "don't ask again", holds for the session, and for every agent from that agent's next step.
 
 Stopping a turn, with Esc or Ctrl+C, leaves the agents running. Stop one from its thread with Ctrl+C, or from `/tasks` with `x`; `X` stops them all. Quitting the session stops them too.
 
@@ -37,30 +37,30 @@ An agent that changes files works in your folder, beside the others and beside t
 
 Sharing one folder has consequences:
 
-- **Each agent gets its own files.** The model is told to give each agent that changes files its own files, and the built-in `worker` to change only the files its task is about. Work that can't be split by file is better done by one agent at a time; ask for that.
+- **Each agent gets its own files.** The model is told to give each agent that changes files its own files, and the built-in `worker` to change only the files its task is about. Work that can't be split by file is better done by one agent at a time; ask the model for that.
 - **One agent's build or tests can fail on another's unfinished file.** The `worker` is told that a failure in a file that isn't its own may be another agent's unfinished work.
-- **Two saves of one file at the same moment can lose one,** with no message. Edits one after the other go by the file tools' usual rules: an edit whose text has gone is refused, and the agent reads the file again. Splitting the work by file is the defense; the tests or `/diff` show a change that went missing.
+- **Two saves of one file at the same moment can lose one,** with no message. Edits one after the other go by the file tools' usual rules: an edit whose text has gone is refused, and the agent reads the file again. Splitting the work by file prevents this; if a change does go missing, the tests or `/diff` show it.
 - **`/undo` takes back only part of an agent's work.** It puts back the files the turn itself changed, an agent's later changes to them included, and names the agents whose changes to other files stay, as in "It also delegated to worker-1. Changes they made to other files may remain; see /diff." Git restores those, so commit before a large delegation.
 
-In [auto](../auto/), an agent's commands run in the session's [sandbox](../sandbox/), as the model's do.
+In [auto mode](../auto/), an agent's commands run in the session's [sandbox](../sandbox/), as the model's do.
 
 ## Following the work: /tasks
 
-A line above the input says "working" while a turn runs, and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list: what needs you first, then what is running, then what has ended, each with its state and time, followed by the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
+While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list. It shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
 
 | Key | In `/tasks` |
 | --- | --- |
-| Up and Down | Move the selection |
+| Up and Down | Moves the selection |
 | Enter | Opens the selected agent's thread, or the selected command's output |
 | `x` | Stops the selected task |
 | `X` | Stops every agent |
 | Esc | Closes the list |
 
-An agent's thread shows its text and its calls as they happen. In the full-screen view it takes the conversation's place and scrolls as the conversation does. Esc returns to the session, and Ctrl+C stops the agent.
+An agent's thread shows its text and its calls as they happen. In the full-screen view it takes the session's place and scrolls as the session does. Esc returns to the session, and Ctrl+C stops the agent.
 
 ## Your own agents
 
-An agent is a Markdown file in `~/.config/openclank/agents/` or the repository's `.openclank/agents/`:
+An agent is a Markdown file in `~/.config/openclank/agents/` or the project's `.openclank/agents/`:
 
 ```markdown
 ---
@@ -73,13 +73,13 @@ model: local/qwen3-coder
 You write database migrations for this project. Each one is reversible...
 ```
 
-- The frontmatter gives the agent's name, description, tools and model; the text is its system prompt. Any other field is ignored, so a file can't set a mode.
+- The frontmatter gives the agent's name, description, tools and model; the text below it is the agent's system prompt. Any other field is ignored, so a file can't set a mode.
 - Without `tools`, the agent gets every tool but `delegate`, the session's [MCP](../mcp/) tools included. `tools` names built-in tools only: an agent that lists `tools` gets no MCP tools, and a name that isn't a built-in tool is dropped, with a line that says so when the session starts. An agent left with no tool can't be used.
 - An agent whose `tools` leave out both `edit` and `write` can't change files.
 - `tools` is a list, or one string with commas between the names, and a name matches whatever its case.
 - An agent's `name` is 1 to 64 lowercase letters, digits and hyphens, and its file holds at most 100 KiB. A file that breaks either rule, or has no `name` or no `description`, is left out, with a line saying so when the session starts. The model is shown the first 1,024 characters of a description.
 - Without `model`, the `reviewer` agent uses the `reviewer` [role](../models/#roles); without that role, and for every other agent, it's the `agents` role, then the session's model. `model: inherit` uses the session's model whatever the roles say.
-- A name in both folders is the project's: its `.openclank/agents/` wins over yours. A file named `explorer`, `reviewer` or `worker` in either replaces the built-in one.
+- A name in both folders is the project's: its `.openclank/agents/` wins over yours. An agent whose `name` is `explorer`, `reviewer` or `worker`, in either folder, replaces the built-in one.
 - Skills collide the other way round: a [skill](../instructions-and-skills/#which-skill-wins) of yours wins over the project's.
 
 ## What an agent may do
