@@ -3,7 +3,7 @@ title: "Troubleshooting"
 description: "What openclank doctor checks, and what to do about common failures."
 ---
 
-Start with `openclank doctor`, then find what you see in the tables on this page.
+Start with `openclank doctor`, then find what you see on this page. Under each heading, an entry gives what you see in bold, then why it happens and what to do.
 
 ## openclank doctor
 
@@ -36,79 +36,169 @@ The `clipboard` line reports what is installed. It doesn't test where a copy arr
 
 ## Starting
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| `no configuration at <path>` | Setup hasn't run | Run `openclank setup` |
-| ``no model chosen: set `model` in <path>, or pass --model`` | The file has no `model` | Run `openclank setup`, or add `model = "endpoint/model"` |
-| A problem naming `config.toml` and a setting | The file has an unknown setting or a wrong value | Fix that setting; the message names it |
-| `<folder> is not trusted; nothing was started` | You answered no to the trust question | Start `openclank` there again and choose "Trust and continue" |
-| `no earlier session in <folder>` | `--continue` found no session in this folder that you sent something in | Start a new one with `openclank` |
-| `session <id> belongs to <folder>` | `--resume` named another folder's session | Run `openclank --resume <id>` from that folder |
+**`no configuration at <path>`**
+
+Setup hasn't run. Run `openclank setup`.
+
+**``no model chosen: set `model` in <path>, or pass --model``**
+
+The file has no `model`. Run `openclank setup`, or add `model = "endpoint/model"`.
+
+**A problem naming `config.toml` and a setting**
+
+The file has an unknown setting or a wrong value. Fix that setting; the message names it.
+
+**`<folder> is not trusted; nothing was started`**
+
+You answered no to the trust question. Start `openclank` there again and choose "Trust and continue".
+
+**`no earlier session in <folder>`**
+
+`--continue` found no session in this folder that you sent something in. Start a new one with `openclank`.
+
+**`session <id> belongs to <folder>`**
+
+`--resume` named another folder's session. Run `openclank --resume <id>` from that folder.
 
 ## Keys and endpoints
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| `no keychain can be reached` | No system keychain, as on a server or in a container | Keep the API key in a variable (`key = { env = "NAME" }`), or let setup keep it in a file only you can read |
-| The model doesn't answer, or a 401 | A wrong or expired API key | Run `openclank setup` again for that endpoint |
-| A request fails behind a company proxy | Requests don't reach the endpoint | Set `HTTPS_PROXY`, and `NO_PROXY` for local servers |
-| `couldn't connect to 127.0.0.1:11434: connection refused` | Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve | Start the server, or correct the endpoint's `base_url` |
-| `the connection failed after sending: no response in time`, or `the connection failed after sending: the response went silent` | The endpoint sent nothing for 300 seconds: before its reply began, or in the middle of it. A reply that keeps arriving is never cut, however long it takes | Check that the endpoint, or the local server, is still working, then ask again |
-| Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.` | The model, or its server, doesn't support tool calls. A model that does can also miss the call once | Pick a model that supports tool calls. If yours should, run `openclank setup` again |
-| A local model never calls tools, or forgets | The model lacks tool support, or its context is small | Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama |
+**`no keychain can be reached`**
+
+No system keychain, as on a server or in a container. Keep the API key in a variable (`key = { env = "NAME" }`), or let setup keep it in a file only you can read.
+
+**The model doesn't answer, or a 401**
+
+A wrong or expired API key. Run `openclank setup` again for that endpoint.
+
+**A request fails behind a company proxy**
+
+Requests don't reach the endpoint. Set `HTTPS_PROXY`, and `NO_PROXY` for local servers.
+
+**`couldn't connect to 127.0.0.1:11434: connection refused`**
+
+Nothing answers at the endpoint's address: a local server such as Ollama or LM Studio isn't running, or `base_url` is wrong. The cause may also read "it timed out", or say the name doesn't resolve. Start the server, or correct the endpoint's `base_url`.
+
+**`the connection failed after sending: no response in time`, or `the connection failed after sending: the response went silent`**
+
+The endpoint sent nothing for 300 seconds: before its reply began, or in the middle of it. A reply that keeps arriving is never cut, however long it takes. Check that the endpoint, or the local server, is still working, then ask again.
+
+**Setup says `It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls.`**
+
+The model, or its server, doesn't support tool calls. A model that does can also miss the call once. Pick a model that supports tool calls. If yours should, run `openclank setup` again.
+
+**A local model never calls tools, or forgets**
+
+The model lacks tool support, or its context is small. Pick a model with tool support; raise its server's context, such as `OLLAMA_CONTEXT_LENGTH` for Ollama.
 
 A request that fails before any of its reply arrived is sent again without your asking, up to three tries in all, when the endpoint couldn't be reached, the connection broke, or it answered 408, 429, 500, 502, 503, 504 or 529. It waits about a second before the second try and about two before the third, or as long as the endpoint asks, up to 30 seconds; an endpoint that asks for longer isn't tried again.
 
 ## Commands and the sandbox
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| Auto mode won't start: `sandbox unavailable: bubblewrap isn't installed` | OpenClank found no `bwrap`, auto's sandbox on Linux, on your `PATH` | Install your distribution's `bubblewrap` package, then switch to auto again. [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution, and the fix when bubblewrap can't create a user namespace |
-| Auto mode won't start: `this Windows has no MXC sandbox` | The sandbox needs Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later | Update Windows, or use another mode |
-| Auto mode won't start in your home or `/` | The sandbox would protect nothing there | Start in a project folder |
-| `npm install` or `cargo build` fails in auto mode | The sandbox keeps your home read-only, where their caches live | Let the model run it outside the sandbox, which asks |
-| Every command asks, even allowed ones | A rules file can't be read | The session names the file and the problem; fix it |
+**Auto mode won't start: `sandbox unavailable: bubblewrap isn't installed`**
+
+OpenClank found no `bwrap`, auto's sandbox on Linux, on your `PATH`. Install your distribution's `bubblewrap` package, then switch to auto again. [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution, and the fix when bubblewrap can't create a user namespace.
+
+**Auto mode won't start: `this Windows has no MXC sandbox`**
+
+The sandbox needs a newer Windows 11 than this one; [Platform support](../platforms/#windows) has the builds. Update Windows, or use another mode.
+
+**Auto mode won't start in your home or `/`**
+
+The sandbox would protect nothing there. Start in a project folder.
+
+**`npm install` or `cargo build` fails in auto mode**
+
+The sandbox keeps your home read-only, where their caches live. Let the model run it outside the sandbox, which asks.
+
+**Every command asks, even allowed ones**
+
+A rules file can't be read. The session names the file and the problem; fix it.
 
 ## The screen
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| `Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift`, and the selection isn't on the clipboard | No clipboard program is installed, so the copy was sent to the terminal as OSC 52, which some terminals ignore, GNOME's Terminal and Ptyxis among them | Install `wl-clipboard` on Wayland, or `xclip` or `xsel` on X11, as the line says. Meanwhile, hold Shift while you drag to use the terminal's own selection |
-| `Sent to the terminal (OSC 52), not confirmed`, over SSH, and the selection isn't on the clipboard | Over SSH every copy goes through the terminal, and this one doesn't accept it | Allow clipboard access in the terminal's settings, or hold Shift while you drag |
-| `Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V` | Right-click reads the clipboard through a clipboard program, and none is installed | Install the package the line names; meanwhile paste with the terminal's own paste |
-| `Couldn't read the clipboard over SSH: use your terminal's own paste` | Over SSH, right-click can't read your clipboard | Paste with the terminal's own paste, such as Ctrl+Shift+V |
-| The terminal's search finds nothing | The session is drawn on its own screen, not in the terminal's scrollback | Switch Screen to `scrollback` in `/config` |
-| Your shell's earlier output is gone after a resize, in scrollback | The session is written again at the new width, which clears the screen | This is expected in scrollback; the default full-screen view keeps your shell's output |
-| Colors run together | The terminal's palette maps several colors alike | Pick `dark` or `light` with `/theme`, or set [`[colors]`](../configuration/#colors) |
-| Stray characters when the mouse moves, after `openclank` was killed | Nothing restored the terminal | Run `reset` |
+**`Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift`, and the selection isn't on the clipboard**
+
+No clipboard program is installed, so the copy was sent to the terminal as OSC 52, which some terminals ignore, GNOME's Terminal and Ptyxis among them. Install `wl-clipboard` on Wayland, or `xclip` or `xsel` on X11, as the line says. Meanwhile, hold Shift while you drag to use the terminal's own selection.
+
+**`Sent to the terminal (OSC 52), not confirmed`, over SSH, and the selection isn't on the clipboard**
+
+Over SSH every copy goes through the terminal, and this one doesn't accept it. Allow clipboard access in the terminal's settings, or hold Shift while you drag.
+
+**`Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V`**
+
+Right-click reads the clipboard through a clipboard program, and none is installed. Install the package the line names; meanwhile paste with the terminal's own paste.
+
+**`Couldn't read the clipboard over SSH: use your terminal's own paste`**
+
+Over SSH, right-click can't read your clipboard. Paste with the terminal's own paste, such as Ctrl+Shift+V.
+
+**The terminal's search finds nothing**
+
+The session is drawn on its own screen, not in the terminal's scrollback. Switch Screen to `scrollback` in `/config`.
+
+**Your shell's earlier output is gone after a resize, in scrollback**
+
+The session is written again at the new width, which clears the screen. This is expected in scrollback; the default full-screen view keeps your shell's output.
+
+**Colors run together**
+
+The terminal's palette maps several colors alike. Pick `dark` or `light` with `/theme`, or set [`[colors]`](../configuration/#colors).
+
+**Stray characters when the mouse moves, after `openclank` was killed**
+
+Nothing restored the terminal. Run `reset`.
 
 ## The context
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| `The context is still full after two compactions: the latest results are too large for this model's window. Ask for less at once, or switch to a model with a larger window.` | Two compactions in a row left the next request too large for the model's context, so the turn stopped | Ask for less at once, or switch to a model with a larger context with `/model` |
-| `Nothing was compacted: the latest step alone is too large for this model's window. Send your next message to compact the conversation before it, or switch to a model with a larger window.` | What a compaction has to keep doesn't fit the model's context by itself, so the turn stopped | Send your next message, or switch to a model with a larger context with `/model` |
+**`The context is still full after two compactions: the latest results are too large for this model's window. Ask for less at once, or switch to a model with a larger window.`**
+
+Two compactions in a row left the next request too large for the model's context, so the turn stopped. Ask for less at once, or switch to a model with a larger context with `/model`.
+
+**`Nothing was compacted: the latest step alone is too large for this model's window. Send your next message to compact the conversation before it, or switch to a model with a larger window.`**
+
+What a compaction has to keep doesn't fit the model's context by itself, so the turn stopped. Send your next message, or switch to a model with a larger context with `/model`.
 
 ## MCP servers
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| ``MCP server `<name>` didn't start: <why>`` | The command isn't on `PATH`, or it exited | Run the command by hand to see its error, then start a new session |
-| `Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.` | `/mcp add`, `/mcp remove`, `/mcp context7` and `/setup` open the session again, which would end what's running | Wait for it or stop it, then type the command again |
-| `not started here: its folders leave this one out` in `/mcp`, or `not started here: outside its folders` in `openclank doctor` | The server's `folders` don't include this one | Add the folder, or remove `folders` |
-| `` MCP tools left out: more than one is named `<tool>` `` | Two of a server's tools have the same name once converted | Use `enabled_tools` to keep one |
-| `couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor` | The server's address can't be reached | Check the server's `url` and your network |
-| `the server refused the token (HTTP 401)` | The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in | Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in) |
+**``MCP server `<name>` didn't start: <why>``**
+
+The command isn't on `PATH`, or it exited. Run the command by hand to see its error, then start a new session.
+
+**`Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.`**
+
+`/mcp add`, `/mcp remove`, `/mcp context7` and `/setup` open the session again, which would end what's running. Wait for it or stop it, then type the command again.
+
+**`not started here: its folders leave this one out` in `/mcp`, or `not started here: outside its folders` in `openclank doctor`**
+
+The server's `folders` don't include this one. Add the folder, or remove `folders`.
+
+**`` MCP tools left out: more than one is named `<tool>` ``**
+
+Two of a server's tools have the same name once converted. Use `enabled_tools` to keep one.
+
+**`couldn't connect to <host:port>: <cause>`, in `/mcp` or `openclank doctor`**
+
+The server's address can't be reached. Check the server's `url` and your network.
+
+**`the server refused the token (HTTP 401)`**
+
+The token is wrong or expired, its variable isn't set, or the server takes only a browser sign-in. Check the variable the server names; for a browser sign-in, see [`mcp-remote`](../mcp/#add-a-server-that-only-takes-a-browser-sign-in).
 
 `/mcp` in a session lists each server and whether it started.
 
 ## Hooks
 
-| You see | Why | What to do |
-| --- | --- | --- |
-| A call refused with "One of the user's hooks refused this call." | A `PreToolUse` hook exited 2 or answered `deny` | The reason follows the message. If the hook shouldn't have refused the call, change the hook or its `matcher` |
-| `hook <event> isn't run by this build` in `openclank doctor` | The hook's `type` isn't `command` | Only command hooks run; see [Hooks](../hooks/) |
-| A hook seems never to run | Its `matcher` doesn't match the tool's hook name | Match `Bash`, `PowerShell`, `Edit`, `Write` or an `mcp__` name |
+**A call refused with "One of the user's hooks refused this call."**
+
+A `PreToolUse` hook exited 2 or answered `deny`. The reason follows the message. If the hook shouldn't have refused the call, change the hook or its `matcher`.
+
+**`hook <event> isn't run by this build` in `openclank doctor`**
+
+The hook's `type` isn't `command`. Only command hooks run; see [Hooks](../hooks/).
+
+**A hook seems never to run**
+
+Its `matcher` doesn't match the tool's hook name. Match `Bash`, `PowerShell`, `Edit`, `Write` or an `mcp__` name.
 
 ## Reporting a problem
 
