@@ -110,6 +110,9 @@ More in [Permissions](../permissions/).
 | `--mode <mode>` | The mode for this run |
 | `--continue` | Continues the session you used last in this folder |
 | `--json` | Prints every record as a JSON line |
+| `--stream` | With `--json`, also prints text, reasoning and spending as they stream |
+| `--no-sandbox` | Runs auto mode's commands as you, without the sandbox |
+| `--max-budget-usd <USD>` | Sends no further request once the run has spent this many dollars |
 
 More in [Headless mode](../headless/).
 

@@ -44,9 +44,9 @@ Setup hasn't run. Run `openclank setup`.
 
 The file has no `model`. Run `openclank setup`, or add `model = "endpoint/model"`.
 
-**A problem naming `config.toml` and a setting**
+**A problem naming `config.toml` and one of its keys**
 
-The file has an unknown setting or a wrong value. Fix that setting; the message names it.
+The file has an unknown key or a wrong value. Fix what the message names.
 
 **`<folder> is not trusted; nothing was started`**
 

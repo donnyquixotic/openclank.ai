@@ -11,7 +11,7 @@ Name the outcome and how to check it: "Round prices to the nearest cent in the c
 
 ## Plan before a large change
 
-[`/plan <task>`](../commands/#session) explores in `read` mode and proposes the steps, the files each one changes, and how the result will be checked. Reading a plan costs far less than undoing a wrong change.
+[`/plan <task>`](../plan-to-pull-request/#1-plan) explores in `read` mode and proposes the steps, the files each one changes, and how the result will be checked. Reading a plan costs far less than undoing a wrong change.
 
 ## Give the project an AGENTS.md
 

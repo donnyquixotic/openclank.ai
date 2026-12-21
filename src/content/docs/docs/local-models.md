@@ -32,7 +32,7 @@ Setup shows the address in its question, as in `Base URL [http://127.0.0.1:11434
 
 ## Choose a model that works
 
-- **Context.** Ollama's default context is small. Set `OLLAMA_CONTEXT_LENGTH` for its server.
+**Context.** Ollama's default context is small. Set `OLLAMA_CONTEXT_LENGTH` for its server.
 
 ## Give a model its limits and a price
 

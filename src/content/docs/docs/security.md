@@ -16,7 +16,7 @@ Four actors matter:
 | The model | Its output is untrusted, and may ask for destructive or escalating actions |
 | Repository content and fetched pages | May carry instructions written to mislead the model |
 | The commands the model asks to run | May destroy data or send secrets elsewhere |
-| You | May run in auto mode on a repository you don't trust |
+| You | May run in auto mode on a project you don't trust |
 
 ## Controls
 
@@ -30,7 +30,7 @@ Four actors matter:
 
 ## What is not covered
 
-- **Running without the sandbox.** With `--no-sandbox`, or after `/permissions auto --no-sandbox` for the rest of a session, auto runs commands as you: use it only where you trust the repository.
+- **Running without the sandbox.** With `--no-sandbox`, or after `/permissions auto --no-sandbox` for the rest of a session, auto runs commands as you: use it only where you trust the project.
 - **Detecting misleading instructions.** Instruction files are guidance and never authority, and tool results are labelled as data, but OpenClank doesn't detect text written to mislead the model.
 - **A secret the model was allowed to read.** If the model writes one into a file you then commit, reviewing the diff is the control.
 - **What your MCP servers and hooks do.** They're programs you chose, running as you; check what one sends before you add it.

@@ -20,7 +20,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 | A sandbox for commands | [The sandbox](../sandbox/), which auto mode uses unless you turn it off: bubblewrap on Linux, Seatbelt on macOS, Microsoft Execution Containers on Windows |
 | Headless or non-interactive runs: `claude -p`, `codex exec`, `opencode run` | [`openclank exec`](../headless/) |
 | Resuming a session | `openclank --continue`, `openclank --resume <id>` or `/resume` ([Sessions](../sessions/#continuing-a-session)) |
-| Plan mode | [`/plan <task>`](../commands/#session), which explores in `read` mode and proposes a plan for you to accept |
+| Plan mode | [`/plan <task>`](../plan-to-pull-request/#1-plan), which explores in `read` mode and proposes a plan for you to accept |
 | `/model`, `/effort`, `/clear`, `/compact`, `/cost`, `/diff`, `/review`, `/theme`, `/mcp` | The same names ([Commands](../commands/)) |
 | Checkpoints or rewind | `/undo`, which puts back the files the last turn changed |
 | A settings file | [`config.toml` and `rules.toml`](../configuration/) in `~/.config/openclank/`, also editable in the session with `/config` |
