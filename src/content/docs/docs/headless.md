@@ -20,6 +20,18 @@ git diff | openclank exec "Review this change."
 cat task.md | openclank exec
 ```
 
+Standard input that isn't a terminal is read to its end even when there's an argument. Where a job runner leaves it open and sends nothing, the run waits, and after three seconds standard error says:
+
+```text
+openclank: reading the task from standard input until it ends
+```
+
+Start such a run with `< /dev/null`:
+
+```sh
+openclank exec "Run the tests and fix the first failure." < /dev/null
+```
+
 A prompt that starts with `/goal ` runs a [goal](../sessions/#goals): turn after turn until the judge says its condition is met.
 
 ```sh
@@ -27,6 +39,10 @@ openclank exec --mode auto "/goal all tests pass"
 ```
 
 It exits 0 when the goal is met. Otherwise it exits 1, and standard error says why, as in "openclank: the goal wasn't met: no tool was called in 8 turns; say what to do next", or, at a [spending limit](#a-spending-limit), with the line that stops it there. Nobody can approve a call here, so a goal judged not met after a turn in which a call needed an approval ends at once, with "a call needed an approval, which exec can't ask for; fix it, then run /goal again"; choose a mode that lets the work run.
+
+A prompt that starts with a [skill](../instructions-and-skills/#skills)'s `/name` runs that skill, as `openclank exec "/test"` does.
+
+Nothing else in a prompt is read the way a session's input is: `@path` and an image's path attach nothing, a leading `!` runs no command, and any other command, such as `/help` or `/compact`, goes to the model as text. To give the model a file, pipe it in, or name it for the model to read.
 
 ## Options
 
@@ -50,6 +66,26 @@ Without `--json`, the answer streams to standard output as text. Standard error 
 
 With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
 
+With `--stream`, lines that aren't records come between them. Each has a `type` and its `session`, and no `seq` or `at`, which tells it from a record:
+
+| `type` | Fields | What it is |
+| --- | --- | --- |
+| `text_delta` | `op`, `attempt`, `text` | A piece of the reply's text as it arrives; `op` and `attempt` are those of its `request_started` record |
+| `reasoning_delta` | `op`, `attempt`, `text` | A piece of the reasoning summary as it arrives |
+| `meter` | `cost_usd`: `usd` and `unpriced`, as in a [`turn_finished` record](../session-records/#turns-and-requests) | The session's spending so far |
+| `context` | `tokens`, `window` | How full the model's context window is: the tokens the last completed request held, and the window's size |
+| `change` | `op`, `display` | What an edit or a command that runs without asking is about to do |
+| `command_output` | `op`, `text` | What a background command has printed since the last such line |
+| `retrying` | `delay_ms` | A failed request is tried again after this many milliseconds |
+
+For example:
+
+```json
+{"type":"text_delta","session":"01a29700-bb73-7559-8a24-80b9fb5d04da","op":5,"attempt":1,"text":"hello there"}
+{"type":"meter","session":"01a29700-bb73-7559-8a24-80b9fb5d04da","cost_usd":{"usd":"0","unpriced":false}}
+{"type":"context","session":"01a29700-bb73-7559-8a24-80b9fb5d04da","tokens":664,"window":1000000}
+```
+
 ## A spending limit
 
 ```sh
@@ -70,6 +106,7 @@ Replies already on their way can take the run past the limit, by up to one reply
 | --- | --- |
 | 0 | The turn completed, or the goal was met, even if that last reply passed the [spending limit](#a-spending-limit) |
 | 1 | A failure, a turn that ended in an error or was interrupted, a run stopped at its spending limit, or a goal that ended any other way than met |
+| 2 | The command line couldn't be read, such as an unknown option, `--stream` without `--json`, or a limit that isn't above zero; standard error says which, and nothing runs |
 | 130 | The turn was cancelled, as by Ctrl+C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 

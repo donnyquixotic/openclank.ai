@@ -54,6 +54,7 @@ Auto mode's sandbox needs a recent Windows 11; [Platform support](../platforms/#
 | --- | --- |
 | `OPENCLANK_INSTALL_DIR` | Installs into this folder instead of `~/.local/bin` |
 | `OPENCLANK_VERSION` | Installs this version, such as `1.0.0`, instead of the latest |
+| `OPENCLANK_DOWNLOAD_URL` | Fetches `SHA256SUMS` and the archives from this address instead of the release's, such as a mirror or a local folder (`file:///path/to/folder`) |
 
 For example:
 
@@ -64,6 +65,8 @@ curl -fsSL https://openclank.ai/install.sh | OPENCLANK_INSTALL_DIR=~/bin sh
 ```powershell
 $env:OPENCLANK_INSTALL_DIR = "$HOME\bin"; irm https://openclank.ai/install.ps1 | iex
 ```
+
+With `OPENCLANK_DOWNLOAD_URL`, the script installs what that address holds, checked against the `SHA256SUMS` there, and `OPENCLANK_VERSION` isn't used. On Windows it can also be a folder's path.
 
 ## Updating
 
@@ -89,7 +92,7 @@ openclank completion zsh  > "${fpath[1]}/_openclank"
 openclank completion fish > ~/.config/fish/completions/openclank.fish
 ```
 
-`openclank completion` also prints scripts for elvish and PowerShell.
+`openclank completion` also prints scripts for elvish and PowerShell. [`openclank completion`](../cli/#openclank-completion) in the CLI reference lists the shells' names.
 
 ## Uninstalling
 

@@ -28,6 +28,8 @@ openclank
 
 `tmux new -A` joins the session if it's already running and starts it if not. Run the same line at your desk and the phone shows the very session you left, mid-turn included. Detach with `Ctrl-b d`; OpenClank keeps working.
 
+tmux is what keeps the session running when the phone's connection drops. Without it, a dropped SSH connection [ends the session as quitting does](../sessions/#when-the-terminal-closes): the running turn, its commands, the agents and the background commands stop, and `openclank --continue` picks it up afterwards.
+
 If you'd rather not use tmux, [`openclank --continue`](../sessions/#continuing-a-session) picks up your last session. If it's still open at the desk, the phone [takes it over](../sessions/#a-session-open-in-another-terminal): the desk's terminal ends it as quitting does, so its running turn, agents and background commands stop.
 
 ## Worth doing

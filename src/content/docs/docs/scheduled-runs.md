@@ -17,6 +17,8 @@ The prompt is the argument, and piped input is attached to it:
 git log --since=yesterday | openclank exec "Summarize these commits."
 ```
 
+Standard input that isn't a terminal is read to its end before the run starts, so a job runner that leaves it open keeps the run waiting; add `< /dev/null` there, as [Input](../headless/#input) shows.
+
 The answer goes to standard output, and errors go to standard error. Four options matter most to a job:
 
 | Option | What it does |
@@ -47,6 +49,7 @@ Start with `read`, or with `ask` and an allow rule for the commands the job need
 | --- | --- |
 | 0 | The run completed, or its goal was met, even if a call was refused along the way |
 | 1 | The run failed: no model, a provider error, a turn that ended in an error or was interrupted, a goal that ended any other way than met, or the run reached its spending limit |
+| 2 | The command line couldn't be read, such as an unknown option; nothing runs |
 | 130 | The run was cancelled, as by Ctrl+C |
 | 143 | SIGTERM stopped the run, as a timer's timeout sends (Linux and macOS) |
 

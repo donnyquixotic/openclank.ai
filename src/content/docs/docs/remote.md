@@ -160,6 +160,18 @@ Type `/remote` in the session, or start it with `openclank --remote`, and open t
 | Cloudflare's "Error 1033" on the phone, or "it answered 530" in the line under the QR code at the desk | The tunnel's connector isn't running on your computer, or connectors for two different tunnels are. Cloudflare answers 530 for the page while its connector is down, and shows the phone Error 1033 | Start the connector for this tunnel, and stop any other. The dashboard's **Networking** > **Tunnels** shows whether it's `Healthy` |
 | The page never loads, or Cloudflare shows another error | The tunnel is running but the relay isn't: remote is off, or the session ended | Type `/remote` in a session |
 
+## A relay you start yourself
+
+On the Tailscale and Cloudflare routes, the session starts the relay and stops it when remote goes off or the session ends. To keep one running between sessions, so that the tunnel always has the page to serve, start it yourself:
+
+```sh
+openclank relay --local
+```
+
+It serves port 7443 of this computer only, or the port `--port` names, which has to be the [`port` under `[remote]`](../configuration/#remote) if you set one, and says "openclank relay: serving http://127.0.0.1:7443, for a tunnel in front of it". A session with remote on joins it, and it keeps running when the session ends.
+
+Start it only after `/remote local` and your tunnel's address have been typed in a session once: that is when the secret it checks is kept. A relay started before that makes a secret of its own, and the desk then says "Remote: the relay refused this computer": stop that relay and start it again.
+
 ## Pair your phone
 
 Once for each phone:
