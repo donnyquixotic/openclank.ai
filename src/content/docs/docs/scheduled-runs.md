@@ -45,7 +45,7 @@ Start with `read`, or with `ask` and an allow rule for the commands the job need
 
 ## Exit codes
 
-A run exits 0 when it completes, even if a call was refused along the way; 1 when it fails or reaches its spending limit; 2 when the command line can't be read; 130 when it's cancelled; and 143 when SIGTERM stops it, on Linux and macOS. [Exit codes](../headless/#exit-codes) in Headless mode has the table, with each case.
+A run exits 0 when it completes, even if a call was refused along the way; 1 when it fails or is stopped at its spending limit; 2 when the command line can't be read; 130 when it's cancelled; and 143 when SIGTERM stops it, on Linux and macOS. [Exit codes](../headless/#exit-codes) in Headless mode has the table, with each case.
 
 To fail a job when a call was refused, look for one in its `--json` output, as [In CI](../headless/#in-ci) does. To limit a run's time on Linux, run it as `timeout 30m openclank exec "<prompt>"`; `timeout` then exits 124, or `exec`'s own 143 with `--preserve-status`.
 
