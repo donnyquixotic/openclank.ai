@@ -25,7 +25,7 @@ key = { env = "OPENAI_API_KEY" }
 
 OpenClank asks for reasoning summaries by default, and shows them when [Output](../sessions/#output) is set to `verbose`. If OpenAI hasn't verified your organization for them, add `reasoning_summaries = false` to the endpoint to stop asking.
 
-An `openai` endpoint written earlier with `protocol = "openai_compatible"` keeps using chat completions, where OpenAI's current models don't call tools. To move it to the Responses API, change that line to `protocol = "openai_responses"`, or run setup again and choose OpenAI.
+An `openai` endpoint with `protocol = "openai_compatible"` uses chat completions, where OpenAI's current models don't call tools. To use the Responses API, change that line to `protocol = "openai_responses"`, or run setup again and choose OpenAI.
 
 ## Name a model
 
