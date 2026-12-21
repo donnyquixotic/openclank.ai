@@ -181,9 +181,7 @@ A role left out falls back: the reviewer to the agents model, then to the sessio
 
 ## Local models
 
-Ollama, LM Studio and servers such as llama.cpp or vLLM speak the OpenAI protocol. Choose "Ollama", "LM Studio" or "A local server" in `openclank setup`, or add an endpoint with its `base_url` and no key. Pick a model that supports tool calls, and give it enough context: Ollama's default context is small, so set `OLLAMA_CONTEXT_LENGTH` for its server.
-
-More in [Ollama, LM Studio and local servers](../local-models/).
+Ollama, LM Studio and servers such as llama.cpp or vLLM work as OpenAI-compatible endpoints. [Ollama, LM Studio and local servers](../local-models/) shows how to set one up, in setup or by hand, how to choose a model that works, how to give it its limits, and how to use it for agents.
 
 ## Open-weight models and their makers' gateways
 

@@ -5,6 +5,8 @@ description: "Run OpenClank against Ollama, LM Studio, llama.cpp, vLLM or any ot
 
 This page shows how to run OpenClank against a model server on your own computer. A local server costs nothing per token, and most need no key: setup asks for one, and an empty answer means none. Ollama, LM Studio, llama.cpp and vLLM all speak the OpenAI chat-completions protocol. Pick a model that supports tool calls: without them a session can't read, edit or run anything.
 
+To try OpenClank with no server at all, use the built-in `echo/echo` model, which needs no endpoint: [Set up a model](../quickstart/#2-set-up-a-model) in the Quickstart has the command.
+
 ## Set it up
 
 Run `openclank setup` and choose "Ollama", "LM Studio" or "A local server". Setup asks the server which models it serves, and lists them. Pick one by number, or type a name it didn't list. If the server can't say, or lists none, type the name. Or add the endpoint yourself, with its address and no key:
@@ -34,20 +36,7 @@ Setup shows the address in its question, as in `Base URL [http://127.0.0.1:11434
 
 ## Give a model its limits and a price
 
-Setup writes a catalog entry for the model you name. A local model you add by hand isn't in the catalog, so it [starts with assumed limits](../models/#the-catalog), a context of 32,768 tokens among them, which may not be what your server gives it. Its turns cost nothing, so the status line shows its tokens. To give it its real limits, add an entry:
-
-```toml
-[[models]]
-endpoint = "local"
-model = "qwen3-coder"
-name = "Qwen3 Coder"
-context = 131072
-max_output = 32768
-prices = { input = "0", output = "0" }
-images = false
-tools = true
-reasoning = "none"
-```
+Setup writes a catalog entry for the model you name. A local model you add by hand isn't in the catalog, so it [starts with assumed limits](../models/#the-catalog), a context of 32,768 tokens among them, which may not be what your server gives it. Its turns cost nothing, so the status line shows its tokens. To give it its real limits, add a `[[models]]` entry to `config.toml` with the `context` and `max_output` your server gives it. [The catalog](../models/#the-catalog) in Models has an example entry for a local model, with prices of zero, and says what each key does.
 
 ## Use a local model for agents
 
@@ -56,12 +45,4 @@ A local model suits the [`agents` role](../models/#roles), which keeps exploring
 ```toml
 [roles]
 agents = "local/qwen3-coder"
-```
-
-## Trying OpenClank with no server at all
-
-`echo/echo` is built in: it repeats what you send, needs no endpoint and costs nothing.
-
-```sh
-openclank exec --model echo/echo "Hello."
 ```
