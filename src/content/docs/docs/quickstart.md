@@ -31,7 +31,7 @@ Then check it in a new terminal with `openclank --version`. [Install](../install
 openclank setup
 ```
 
-Setup asks four questions:
+Setup asks:
 
 1. **The endpoint.** Enter its number; the first, OpenRouter, is the default.
 2. **For some endpoints, its address and a name.**
