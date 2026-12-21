@@ -68,6 +68,15 @@ Without `--json`, the answer streams to standard output as text. Standard error 
 
 With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
 
+When a turn moves to your [fallback model](../models/#a-fallback-model), standard error says so under the error, and the answer on standard output is the fallback's:
+
+```text
+openclank: the endpoint answered 402: <what the endpoint said>
+openclank: Retrying on <endpoint>/<model>, your fallback model, for this turn.
+```
+
+The run exits 0 if the fallback completes the turn, and 1 if it fails too, with its error as a third line. With `--json` nothing is printed on standard error for it: the line is an `error` record of class `fallback`, between the `request_outcome` that failed and the `request_started` that names the fallback. `--stream` adds no line of its own for it. An agent's move is in its records, and isn't printed without `--json`.
+
 With `--stream`, lines that aren't records come between them. Each has a `type` and its `session`, and no `seq` or `at`, which tells it from a record:
 
 | `type` | Fields | What it is |
@@ -106,6 +115,8 @@ Replies already on their way can take the run past the limit, by up to one reply
 A model with no price isn't counted, and standard error says so the first time a run uses one, as in "openclank: acme/model has no price, so the $5.00 limit can't count it; add one under [[models]]"; [give it a price](../models/#the-catalog) so that the limit counts it. A local model costs nothing.
 
 With `--json`, the stop is an `error` record of class `budget`, while the no-price line still goes to standard error.
+
+A turn that moves to your [fallback model](../models/#a-fallback-model) is under the same limit: what the fallback spends is counted, and a turn doesn't move once the limit is reached.
 
 ## Exit codes
 

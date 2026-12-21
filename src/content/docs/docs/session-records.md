@@ -130,7 +130,7 @@ A `tool_outcome`'s `status` is one of:
 | `unsupported` | The request needs something the model or its protocol lacks |
 | `refused` | The endpoint refused the key, or doesn't serve the model |
 
-The `error` record's own `class` is a different thing: a word for what the error is about, such as `input` or `model`.
+The `error` record's own `class` is a different thing: a word for what the error is about, such as `input` or `model`. Class `fallback` isn't a failure: its `message` says the rest of the turn runs on your [fallback model](../models/#a-fallback-model), and the `request_started` records after it name that model.
 
 A `hook_ran` record's `result` is an object whose `result` field says what the hook did: `nothing`, `refused` with `reason`, `added` with `text`, `continued` with `reason`, `ended`, or `failed` with `why`.
 

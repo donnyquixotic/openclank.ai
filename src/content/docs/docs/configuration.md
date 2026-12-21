@@ -11,6 +11,7 @@ On Windows the configuration folder is `%APPDATA%\openclank`. [Files](#files) li
 
 ```toml
 model = "openrouter/anthropic/claude-sonnet-5.5"
+fallback_model = "openrouter/anthropic/claude-haiku-5.5"
 mode = "ask"
 effort = "high"
 output = "normal"
@@ -39,6 +40,7 @@ args = ["stdio"]
 | Key | Default | What it sets | More |
 | --- | --- | --- | --- |
 | `model` | none; setup picks one | The default model, as `endpoint/model` | [Models](../models/) |
+| `fallback_model` | none | The model a turn moves to, once, when your model's endpoint refuses a request or keeps limiting it, as `endpoint/model` | [Models](../models/#a-fallback-model) |
 | `mode` | `ask` | The mode a session starts in: `read`, `ask`, `allow` or `auto` | [Permissions](../permissions/) |
 | `effort` | the model's own | `low`, `medium`, `high` or `max`, for a model that reasons | [Models](../models/#effort) |
 | `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose` | [Sessions](../sessions/#output) |
@@ -57,6 +59,8 @@ args = ["stdio"]
 | `[remote]` | none | The phone remote's relay, which `/remote` writes | [Remote](#remote) |
 
 With an unknown key, a value of the wrong kind or a model that names a missing endpoint, OpenClank doesn't start, and names the file and the problem. `openclank doctor` checks the file too. A `config.toml` over 256 KiB is refused the same way.
+
+`fallback_model` names a second endpoint for your work. When a turn moves to it, the whole conversation is sent to that model's endpoint, and the rest of the turn is charged at that model's prices. Like every key here, it's yours alone to set: a project's `.openclank/config.toml` that names one is refused, as any key outside its [rules](../permissions/#what-a-repository-can-set) is. A `fallback_model` whose endpoint isn't configured doesn't stop OpenClank: the session's first lines say there is no fallback.
 
 ## Colors
 
@@ -103,7 +107,7 @@ Set `address` and `relay` together: one without the other is an error. The relay
 
 `/config` in a session opens a panel with two tabs; Tab, or Left and Right, switches between them.
 
-- **Config** lists twelve settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest apply from the next session. If the file can't be read, the panel says so and changes nothing.
+- **Config** lists thirteen settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the fallback model, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest apply from the next session. If the file can't be read, the panel says so and changes nothing.
 - **Status** shows the version, the session's model, whether the sandbox is ready, your endpoints and where each one's key is kept, and the files your configuration, rules and personal instructions come from.
 
 ## rules.toml

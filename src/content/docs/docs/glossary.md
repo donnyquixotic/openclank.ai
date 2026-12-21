@@ -21,6 +21,7 @@ This page defines the words these pages use. Many entries link to the page that 
 | `echo/echo` | The built-in model that repeats what you send. It needs no endpoint and costs nothing |
 | Effort | How hard a model that reasons should think: `low`, `medium`, `high` or `max` |
 | Endpoint | An address that serves models over one protocol, which you name in your configuration: a provider's own, a gateway's, or a server on your computer. See [Models](../models/) |
+| Fallback model | The model a turn moves to, once, when the session's model is refused or kept limited. See [A fallback model](../models/#a-fallback-model) |
 | Gateway | A service, such as OpenRouter, that passes each request on to the provider that runs the model |
 | Goal | A condition set with `/goal`, which keeps the session working turn after turn until a judge says it's met. See [Goals](../sessions/#goals) |
 | Harness | The program between you and a model: it gives the model tools, enforces your permissions and records what happens |

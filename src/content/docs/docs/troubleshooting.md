@@ -84,6 +84,14 @@ No system keychain, as on a server or in a container. Keep the API key in a vari
 
 A wrong or expired API key. Run `openclank setup` again for that endpoint.
 
+**A dim line: `Retrying on <endpoint>/<model>, your fallback model, for this turn.`**
+
+The endpoint refused the request above the line, or kept limiting it, and the turn carried on once on the [fallback model](../models/#a-fallback-model) you set. The next turn starts on your own model again, so fix what the error names, or switch with `/model`. To make a refused or limited turn carry on this way, set `fallback_model`.
+
+**`fallback_model names <endpoint>/<model>, which can't be used (…); there is no fallback.`**
+
+The fallback's endpoint isn't in your configuration. The session runs without a fallback. Add the endpoint with `openclank setup`, or pick another model on the Fallback model line of `/config`.
+
 **A request fails behind a company proxy**
 
 Requests don't reach the endpoint. Set `HTTPS_PROXY`, and `NO_PROXY` for local servers.
