@@ -91,8 +91,9 @@ const next = [
         <h2>Auto mode, inside a sandbox</h2>
         <p>
           Commands run in the operating system's own sandbox, so the system, not a prompt, keeps them in bounds.
-          Writes stay in the project, and there is no network unless you turn it on.{' '}
-          <a href="/docs/auto/">Auto mode</a>
+          Writes stay in the project, and there is no network unless you turn it on. With{' '}
+          <code>--no-sandbox</code>, auto runs commands as you, without the sandbox or asking: for a project you
+          trust. <a href="/docs/auto/">Auto mode</a>
         </p>
       </div>
       <div>
@@ -111,26 +112,12 @@ const next = [
         </p>
       </div>
       <div>
-        <h2>Your rules, not the repository's</h2>
-        <p>
-          Four permission modes and your own rules decide what the model may do, and nothing in a repository can
-          widen them. <a href="/docs/permissions/">Permissions</a>
-        </p>
-      </div>
-      <div>
         <h2>No telemetry</h2>
         <p>
           OpenClank reports nothing to its authors: no analytics, no crash reports, no update check. It talks to the
           model endpoint you chose. With a local model, the model's requests stay on your machine; web pages and
           remote MCP servers you use still get theirs.{' '}
           <a href="/docs/privacy/#every-connection-openclank-makes">Privacy and data</a>
-        </p>
-      </div>
-      <div>
-        <h2>Every session is a record</h2>
-        <p>
-          Each session is one file of JSON lines. Continue it later, undo a turn's file changes, or read it from a
-          script. <a href="/docs/sessions/">Sessions</a>
         </p>
       </div>
     </section>
@@ -352,6 +339,10 @@ const next = [
   }
   .pillars h2 {
     font-size: var(--sl-text-lg);
+  }
+  /* An option stays in one piece at a line's end. */
+  .pillars code {
+    white-space: nowrap;
   }
 
   .platforms,
