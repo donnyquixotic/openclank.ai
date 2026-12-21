@@ -33,7 +33,7 @@ network = true
 
 With the network on, sandboxed commands share your network and can reach servers. With it off, a server one command starts can't be reached from the next command or from your browser; the model starts such a server outside the sandbox, which asks. Your home folder stays read-only, so a package manager that writes a cache there, as `cargo` and `npm` do, still fails inside the sandbox; fetch dependencies with a command run outside it, which asks. A repository's configuration can't turn the network on. You can also turn it on or off for the running session in `/config`; the change applies from the next sandboxed command. The status line shows `auto (network)` while it's on.
 
-## Without a sandbox
+## When auto checks the sandbox
 
 A session started in another mode doesn't look for the sandbox: Sandbox in the Status tab of `/config` says `checked when you switch to auto`. Switching to auto, with `/permissions auto`, in the `/permissions` panel, with Shift+Tab or in `/config`, first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready` (Shift+Tab's switch leaves nothing), and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why; from then on the panel shows auto as unavailable and Shift+Tab passes over it. Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
 
@@ -43,11 +43,13 @@ A session started in another mode doesn't look for the sandbox: Sandbox in the S
 note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ```
 
+## What each platform needs
+
 | Platform | The sandbox | What it needs |
 | --- | --- | --- |
 | Linux | bubblewrap, with a seccomp filter | bubblewrap from your distribution, for example `sudo apt install bubblewrap`, and a system that lets it [create a user namespace](#the-system-stops-bubblewrap-creating-a-user-namespace) |
 | macOS | Seatbelt | Nothing: it's part of the system |
-| Windows | Microsoft Execution Containers, a process container for each command | Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278, or later |
+| Windows | Microsoft Execution Containers, a process container for each command | A recent Windows 11; [Platform support](../platforms/#windows) has the builds |
 
 ## If the sandbox is unavailable
 
