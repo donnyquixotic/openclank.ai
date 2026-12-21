@@ -146,7 +146,7 @@ jobs:
           if [ -z "$(gh pr list --head docs/reference --state open --json number --jq '.[].number')" ]; then
             gh pr create --head docs/reference --base main \
               --title "docs(reference): the generated pages from $REF" \
-              --body "The CLI reference, the model catalog, the install scripts and the changelog, written by the Reference workflow from \`$REF\` ($REVISION) of the source. These files are never edited by hand: to change one, change the source and run the workflow again."
+              --body "The CLI reference, the model catalog, the install scripts and the changelog, written by the Reference workflow from \`$REF\` ($REVISION) of the source. These files are never edited by hand: to change one, change the source and run the workflow again. If \`pages\` fails because the table of setup's choices in \`src/content/docs/docs/models.md\` no longer agrees with the new model catalog, edit that table on this branch, after the last run of the workflow: a run replaces the branch."
           fi
           # A push made with the workflow's own token starts no workflow, so
           # Checks would never run on this branch. Starting it by hand does.
