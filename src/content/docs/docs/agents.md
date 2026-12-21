@@ -9,7 +9,7 @@ Agents run in the background, six at once by default, so the model can start sev
 
 <figure class="recording">
   <img src="/recordings/agents-tasks.png" width="1920" height="1080" loading="lazy" alt="OpenClank's list of background work under the session's conversation: worker-1 and worker-2, each with its task, its latest step, its steps, its time and its tokens.">
-  <figcaption>Two agents at work on one task in a sample project, listed in <code>/tasks</code> under the README edit the session made meanwhile.</figcaption>
+  <figcaption>Two agents at work on one task in a sample project, with a stand-in model, listed in <code>/tasks</code> under the README edit the session made meanwhile.</figcaption>
 </figure>
 
 ## Built-in agents

@@ -10,7 +10,7 @@ Use auto mode to hand over a whole task. The model edits files and runs commands
     <source src="/recordings/tour.webm" type="video/webm">
     <source src="/recordings/tour.mp4" type="video/mp4">
   </video>
-  <figcaption>A tour in a sample project: auto mode picked in <code>/permissions</code>, one task split between two agents while the session writes the README, the list in <code>/tasks</code>, one agent's thread, the whole suite passing, and <code>/diff</code>.</figcaption>
+  <figcaption>A tour in a sample project, with a stand-in model whose replies are written in advance: auto mode picked in <code>/permissions</code>, one task split between two agents while the session writes the README, the list in <code>/tasks</code>, one agent's thread, the whole suite passing, and <code>/diff</code>.</figcaption>
 </figure>
 
 ## Turn on auto mode

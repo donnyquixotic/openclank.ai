@@ -46,7 +46,7 @@ A recording of the terminal is a `figure` with the class `recording`, in a page'
 </figure>
 ```
 
-The files go in `public/recordings/`: the poster, a WebM and an MP4 for browsers that don't play WebM. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with an `img`, which has its own `alt`, in the video's place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file. [`recordings/`](recordings/README.md) makes them.
+The files go in `public/recordings/`: the poster, a WebM and an MP4 for browsers that don't play WebM. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with an `img`, which has its own `alt`, in the video's place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
 
 ## What is still to come
 
@@ -112,7 +112,6 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 | `astro.config.ts` | The site's settings and the locales |
 | `public/` | Files served as they are, and `_headers`, the headers Cloudflare sends with them |
 | `scripts/` | The programs that write the generated pages, the page checker, the announcer, and `social-card.ts`, which draws `public/og.png` |
-| `recordings/` | The kit that films the recordings in `public/recordings/`: the tapes, a stand-in model and the sample project; its README says how to retake them |
 | `announcements/` | The text of a release's announcement, for a release that has one |
 | `.github/workflows/checks.yml` | The checks every pull request has to pass |
 | `.github/workflows/reference.yml` | The workflow that writes the generated pages |
