@@ -3,7 +3,9 @@ title: "Configuration"
 description: "Every key in config.toml and rules.toml, and the environment variables."
 ---
 
-Your settings live in `~/.config/openclank/config.toml`, which `openclank setup` and `openclank mcp` write and `/config` edits, keeping your comments. A repository can't set any of them: its `.openclank/config.toml` takes only the rules described in [Permissions](../permissions/).
+Your settings are in `~/.config/openclank/config.toml`. `openclank setup` and `openclank mcp` write the file and `/config` edits it, keeping your comments. A project can't set any of them: its `.openclank/config.toml` takes only the rules that [Permissions](../permissions/) describes.
+
+On Windows the configuration folder is `%APPDATA%\openclank`. [Files](#files) lists everything OpenClank keeps there and in its data folder, and where both folders are on each system.
 
 ## config.toml
 
@@ -39,22 +41,22 @@ args = ["stdio"]
 | `model` | none; setup picks one | The default model, as `endpoint/model` | [Models](../models/) |
 | `mode` | `ask` | The mode a session starts in: `read`, `ask`, `allow` or `auto` | [Permissions](../permissions/) |
 | `effort` | the model's own | `low`, `medium`, `high` or `max`, for a model that reasons | [Models](../models/#effort) |
-| `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose`. `view`, its older name, is still read | [Sessions](../sessions/#output) |
+| `output` | `normal` | How much a session shows: `minimal`, `normal` or `verbose` | [Sessions](../sessions/#output) |
 | `tui` | `fullscreen` | Where the session draws: `fullscreen` or `scrollback` | [Sessions](../sessions/#the-scrollback-screen) |
 | `theme` | `auto` | The colors: `auto`, `dark`, `light` or `terminal` | [Sessions](../sessions/#themes) |
-| `usage` | `cost` | What the status line shows of the session's use: `cost`, `tokens` or `both`. A model on this computer shows its tokens whatever this says | [Costs](../costs/#where-you-see-it) |
-| `[colors]` | none | Colors of your own for parts of the screen, on top of the theme | [Below](#colors) |
+| `usage` | `cost` | What the status line shows of the session's use: `cost`, `tokens` or `both`. A model on this computer shows its tokens whatever this is set to | [Costs](../costs/#where-you-see-it) |
+| `[colors]` | none | Colors of your own for parts of the screen, on top of the theme | [Colors](#colors) |
 | `max_agents` | `6` | How many background agents run at once, from 1 to 20 | [Agents](../agents/#in-the-background) |
-| `env_exclude` | none | Variables left out of every command's environment, beside the ones holding keys | |
-| `[endpoints.<name>]` | none | An endpoint: its `protocol`, `openai_compatible`, `openai_responses` or `anthropic_messages`; its address; and where its key is kept. `reasoning_summaries = false` stops an `openai_responses` endpoint asking for reasoning summaries | [Models](../models/#endpoints) |
+| `env_exclude` | none | Variables left out of every command's environment, in addition to the ones that hold API keys | |
+| `[endpoints.<name>]` | none | An endpoint: its `protocol`, `openai_compatible`, `openai_responses` or `anthropic_messages`; its address; and where its API key is kept. `reasoning_summaries = false` stops an `openai_responses` endpoint asking for reasoning summaries. `dialect` is written by setup for some providers; leave it as setup wrote it | [Models](../models/#endpoints) |
 | `[[models]]` | none | Catalog entries for models the catalog lacks, or overrides | [Models](../models/#the-catalog) |
 | `[roles]` | none | `planner`, `reviewer`, `agents` and `judge` models | [Models](../models/#roles) |
 | `[sandbox] network` | `false` | Whether sandboxed commands share your network | [The sandbox](../sandbox/#the-network) |
 | `[mcp_servers.<name>]` | none | An MCP server to start or reach with each session | [MCP servers](../mcp/) |
 | `[[hooks.<event>]]` | none | Commands that run before and after tool calls and when a turn ends | [Hooks](../hooks/) |
-| `[remote]` | none | The phone remote's relay, which `/remote` writes | [Below](#remote) |
+| `[remote]` | none | The phone remote's relay, which `/remote` writes | [Remote](#remote) |
 
-An unknown key, a value of the wrong kind or a model that names a missing endpoint stops OpenClank at start, with the file and the problem named. `openclank doctor` checks the file too.
+With an unknown key, a value of the wrong kind or a model that names a missing endpoint, OpenClank doesn't start, and names the file and the problem. `openclank doctor` checks the file too. A `config.toml` over 256 KiB is refused the same way.
 
 ## Colors
 
@@ -66,11 +68,21 @@ working = "#5fafff"
 needs_you = "#ffaf00"
 ```
 
-The parts are `finished`, `working`, `needs_you`, `failed`, `dim`, `accent`, `added` and `removed`: a finished step's mark, the working mark, what waits on you, failures and errors, secondary text, headings and inline code in a reply, and a diff's added and removed lines, with the `+N` and `-M` counts beside a change. A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. `NO_COLOR` turns color off whatever this says.
+| Part | What it colors |
+| --- | --- |
+| `finished` | A finished step's mark |
+| `working` | The working mark |
+| `needs_you` | What waits on you |
+| `failed` | Failures and errors |
+| `dim` | Secondary text |
+| `accent` | Headings and inline code in a reply |
+| `added`, `removed` | A diff's added and removed lines, with the `+N` and `-M` counts beside a change |
+
+A color is drawn exactly where the terminal says it takes 24-bit color, and as the nearest of 256 colors otherwise. A terminal says so by setting `COLORTERM` to `truecolor` or `24bit`. `NO_COLOR` turns color off whatever `[colors]` says.
 
 ## Remote
 
-`[remote]` holds where the [phone remote](../remote/) connects. `/remote` writes it from the relay's line you paste, so you rarely edit it by hand:
+`[remote]` holds where the [phone remote](../remote/) connects. `/remote` writes it from the relay's line you paste, so you rarely need to edit it by hand:
 
 ```toml
 [remote]
@@ -82,33 +94,74 @@ relay = "wss://phone.example.com"
 | --- | --- |
 | `address` | The page your phone opens: an `https` address |
 | `relay` | The relay the session joins: your server's `wss://` address, or `"local"` for one the session starts on this computer, behind a tunnel |
-| `port` | The port a `"local"` relay serves, 7443 unless set |
-| `secrets` | Where the remote's secrets are kept, `"keychain"` or `"file"`, written when the first one is kept |
+| `port` | The port a `"local"` relay serves. Default: 7443 |
+| `secrets` | Where the remote's secrets are kept: `"keychain"` or `"file"`. OpenClank writes it when it first keeps a secret |
 
-`address` and `relay` go together. The relay's secret is never in this file.
+Set `address` and `relay` together: one without the other is an error. The relay's secret is never in this file.
 
 ## /config
 
-`/config` in a session opens a panel with two tabs; Tab switches between them.
+`/config` in a session opens a panel with two tabs; Tab, or Left and Right, switches between them.
 
-- **Config** lists twelve settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest from the next one. If the file can't be read, the panel says so and changes nothing.
+- **Config** lists twelve settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest apply from the next session. If the file can't be read, the panel says so and changes nothing.
 - **Status** shows the version, the session's model, whether the sandbox is ready, your endpoints and where each one's key is kept, and the files your configuration, rules and personal instructions come from.
 
 ## rules.toml
 
 `~/.config/openclank/rules.toml` holds your permission rules: `allow`, `ask` and `deny` command prefixes, and the `fetch` hosts `web_fetch` reaches without asking. See [Permissions](../permissions/#rules).
 
+## Files
+
+OpenClank keeps its files in two folders. To move them, set `OPENCLANK_CONFIG_DIR` and `OPENCLANK_DATA_DIR`, which [Environment variables](#environment-variables) describes.
+
+| Folder | Linux | macOS | Windows |
+| --- | --- | --- | --- |
+| Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
+| Data | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
+
+In the configuration folder:
+
+| File or folder | Holds |
+| --- | --- |
+| `config.toml` | Your settings; see [config.toml](#configtoml) |
+| `config.lock` | A lock that keeps two `openclank` processes from changing the configuration, or the keys beside it, at once |
+| `rules.toml` | Your permission rules; see [rules.toml](#rulestoml) |
+| `AGENTS.md` | Your personal [instructions](../instructions-and-skills/) |
+| `skills/` | Your [skills](../instructions-and-skills/#skills), each in a folder of its own |
+| `agents/` | Your [agents](../agents/#your-own-agents), one Markdown file each |
+| `phones.toml` | The phones you paired for the [phone remote](../remote/): each one's name, its public key and when it was paired |
+| `keys/<endpoint>` | An endpoint's API key, when it's kept in a file and not in the keychain. The phone remote's secrets, when they're kept in files, are here too, in files whose names start with `remote.` |
+
+In the data folder:
+
+| File or folder | Holds |
+| --- | --- |
+| `sessions/<session id>/session.jsonl` | A session's [records](../session-records/) |
+| `sessions/<session id>/lock` | A file a running `openclank` keeps locked while it has the session open; it holds that process's id |
+| `sessions/<session id>/output/<op>.txt` | The whole output of a command whose result was cut, which `read_output` reads; `<op>` is the call's [operation](../session-records/#operations) |
+| `sessions/<session id>/undo/<op>` | What a file held before an edit or a write, which `/undo` puts back |
+| `history.jsonl` | What you sent, each line with its project folder, for Up and Ctrl+R in later sessions |
+| `trusted-folders.json` | The folders you [trusted](../permissions/#trusting-a-folder), as a JSON list of paths |
+| `projects/<name>-<hash>/rules.toml` | The rules "Yes, and don't ask again" saved for one project. The folder's name is the end of the project's path, with a hash of the whole path |
+| `catalog/openrouter.json` | OpenRouter's list of models, as `openclank models refresh` saved it |
+| `remote/owner` | The mark of the session on this computer that has remote on |
+| `relay/` | What `openclank relay` keeps: `token-hash`, the hash of its secret, and its certificate when it runs with `--domain` |
+
 ## Environment variables
 
 | Variable | What it does |
 | --- | --- |
-| `OPENCLANK_MODEL` | The model, over `model` in the file |
+| `OPENCLANK_MODEL` | The model. It overrides `model` in `config.toml` |
 | `OPENCLANK_CONFIG_DIR` | Where the configuration lives, instead of `~/.config/openclank` (`%APPDATA%\openclank` on Windows) |
 | `OPENCLANK_DATA_DIR` | Where sessions and other data live, and where `openclank relay` keeps its certificate and its secret's hash, instead of `~/.local/share/openclank` (`~/Library/Application Support/openclank` on macOS, `%APPDATA%\openclank` on Windows) |
-| `OPENCLANK_NO_KEYCHAIN` | Set to use no system keychain, as in CI or a container |
-| `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | The proxy for requests to model endpoints, remote MCP servers and `web_fetch`, in either case |
-| `NO_COLOR` | Set to draw without color |
+| `OPENCLANK_NO_KEYCHAIN` | Set it to use no system keychain, for example in CI or a container |
+| `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | The proxy for requests to model endpoints, remote MCP servers and `web_fetch`. The lowercase names work too |
+| `NO_COLOR` | Set it to draw without color |
+| `COLORTERM` | `truecolor` or `24bit` says the terminal takes 24-bit color, for [`[colors]`](#colors) |
+| `LC_ALL`, `LC_CTYPE`, `LANG` | The locale, on Linux and macOS: where the first of them that is set doesn't name UTF-8, or none is set, the screen's marks are drawn in plain characters |
+| `SSH_CONNECTION`, `SSH_TTY`, `WAYLAND_DISPLAY`, `DISPLAY` | Read to choose how a copy and a paste reach the [clipboard](../sessions/#copy-and-paste) |
+| `CONTEXT7_API_KEY` | A key for [Context7](../mcp/#context7), for higher limits: when it's set as you add that server, the server is set to send it |
 | `XDG_CONFIG_HOME` | Honored on Linux and macOS when `OPENCLANK_CONFIG_DIR` isn't set |
 | `XDG_DATA_HOME` | Honored on Linux when `OPENCLANK_DATA_DIR` isn't set |
 
-`OPENCLANK_INSTALL_DIR` and `OPENCLANK_VERSION` are read only by the [install script](../install/).
+`OPENCLANK_INSTALL_DIR` and `OPENCLANK_VERSION` are read only by the [install script](../install/), and so is `OPENCLANK_DOWNLOAD_URL`, which makes the script fetch the release from another address, such as a mirror or a local folder.

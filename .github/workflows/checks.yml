@@ -1,8 +1,9 @@
 name: Checks
 
 # Checks every pull request: the types, the pages' front matter, the links
-# between them and the sidebar, and that the site builds from the locked
-# dependencies.
+# between them, the sidebar, that the table of setup's choices in Models
+# agrees with the generated one in the model catalog, and that the site builds
+# from the locked dependencies.
 # Cloudflare builds the site it serves itself.
 #
 # It also runs by hand on a branch, which is how the Reference workflow has

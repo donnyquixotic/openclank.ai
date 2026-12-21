@@ -30,7 +30,7 @@ npm run preview  # serves dist/
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
 
-`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
+`node scripts/check-pages.ts` checks every page's front matter, every link between pages, the sidebar, and that the table of setup's choices in Models agrees with the generated one in the model catalog, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
 
 ## Recordings
 
@@ -65,6 +65,8 @@ Five files come from the source repository and are never edited by hand:
 | `public/install.ps1` | The source's `install.ps1` |
 
 To write them again, run the Reference workflow with a branch, tag or commit of the source repository, from the Actions tab or with `gh workflow run reference.yml -f ref=v1.0.0`. The workflow builds `openclank` at that ref, writes the files, pushes the result to the `docs/reference` branch, opens the pull request that brings it to `main` if none is open, and starts Checks on the branch. A page that differs only in the revision it names is left as it is, so a run that finds nothing new pushes nothing.
+
+The workflow does not check the pages itself; Checks does, on the pull request. When the source has added or changed an endpoint, the pull request fails `pages` with a message that names the row and the column of the table of setup's choices in `src/content/docs/docs/models.md` that no longer agree with the new model catalog. Edit that table on the `docs/reference` branch. Running the workflow again replaces the branch, so make the edit after the last run.
 
 The source's release workflow can start it with that same command as its last step, given a token that may run this repository's workflows.
 
@@ -101,9 +103,9 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 | `src/routeData.ts` | Gives each page the sidebar of its own section |
 | `src/lib/pages.ts` | The pages as Markdown, for `llms.txt` and each page's Markdown copy |
 | `src/content.config.ts` | The content collection the pages are read from |
-| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone, the header's icons, and a page's title with its "Copy page" button |
+| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet (on the landing page and the 404 page, which have no sidebar beside them, that is their menu on a phone), the header's icons, and a page's title with its "Copy page" button |
 | `src/site.ts` | The site's address and description, and the picture a shared link shows |
-| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, and how a recording looks |
+| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, how a recording looks, how tables and code blocks fit a narrow screen, and the full width of the landing page and the 404 page |
 | `src/styles/code-themes.ts` | The colours of code blocks in each theme |
 | `astro.config.ts` | The site's settings and the locales |
 | `public/` | Files served as they are, and `_headers`, the headers Cloudflare sends with them |
@@ -129,6 +131,8 @@ Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx w
 - `public/robots.txt`: replace the two lines that keep the site out of search, as the file says.
 - `src/components/SocialIcons.astro`: set `repositoryIsPublic` to `true`, so the GitHub icon links to the repository.
 - Delete the `SOURCE_REPO_TOKEN` secret.
+- Change the statements that say OpenClank isn't released or that its repository isn't public. `grep -rn "pre-release\|isn't released\|coming in December\|No release is out\|becomes public\|Once the repository is public\|until v1.0.0 ships" src/content/docs src/pages` finds them all: in `faq.md`, `index.md`, `install.md`, `platforms.md`, `quickstart.md`, `security.md` and `troubleshooting.md` under `src/content/docs/docs/`, and in `src/pages/index.astro`. `src/content/docs/changelog.md` says so too, and the Reference workflow writes it again from the release.
+- `src/content/docs/docs/troubleshooting.md`, under "Reporting a problem", and `src/content/docs/docs/faq.md`, under "Where do I report a bug?", name the repository's issues without a link while it is private. In both, link "its issues on GitHub" to `https://github.com/donnyquixotic/openclank/issues`, and reword the sentences that start "Once the repository is public" and "Until then" for a repository that is public.
 - `public/_headers`: once the browser's console reports no breach of the content security policy, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`.
 
 ## License
