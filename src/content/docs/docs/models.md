@@ -206,7 +206,7 @@ Setup offers, by name, four providers that host many open-weight models: Firewor
 
 ## Subscription coding plans
 
-Some makers sell a monthly plan for coding tools instead of charging per token. Whether such a plan may be used with OpenClank is the maker's decision, not OpenClank's. This table reflects what each maker's own page said in December 2026, not a plan's full terms of service; read those before you pay.
+Some makers sell a monthly plan for coding tools instead of charging per token. Whether such a plan may be used with OpenClank is the maker's decision, not OpenClank's. Apart from the ChatGPT row, which is OpenClank's own answer, this table reflects what each maker's own page said in December 2026, not a plan's full terms of service; read those before you pay.
 
 | Plan | May other tools use it? | Source |
 | --- | --- | --- |
