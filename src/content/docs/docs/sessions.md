@@ -7,13 +7,13 @@ Running `openclank` in a folder opens a session there: a conversation with the m
 
 ## The screen
 
-The session fills the terminal's screen. The conversation scrolls above the input, and below the input the status line shows the model, its effort level if the model takes one, the mode, and what the session has cost so far. The first two lines show OpenClank's name and version, and the folder. In the first session after you trust a folder with no `AGENTS.md`, a third line says `No AGENTS.md here · /init drafts one`.
+The session fills the terminal's screen. The conversation scrolls above the input, and below the input the status line shows the model, its effort level if the model takes one, the mode, and what the session has cost so far. The first two lines show OpenClank's name and version, and the folder. The name is its wordmark, in lowercase with `clank` in bold: `openclank v<version>`. In the first session after you trust a folder with no `AGENTS.md`, a third line says `No AGENTS.md here · /init drafts one`.
 
 The status line starts with what the session is doing: a still `○` while nothing runs, how long the turn has run and `esc to stop` while one does, or `needs you` while a question waits for you. It also shows a [goal's](#goals) time, as in `goal 2m 05s`, or `goal paused`; the [phone remote's](../remote/) state; how full the context is, as in `12% of context`; the Git branch; and `? for help` while nothing runs. The mode and what the session has used are always there; in a window too narrow for the rest, each other part shows only if it fits, the most important tried first.
 
 While a turn runs, a small `•` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `•`. A waiting `○` stays still. If a request fails and is about to be tried again, the status line says how long until the retry, and to check your network.
 
-Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LANG` that's set, the marks and separators are drawn in plain ASCII: `o` and `*` for the marks, ` | ` for ` · `, `...` for `…` and `>` for `❯`. A terminal on Windows is always taken as UTF-8.
+Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LANG` that's set, the marks and separators are drawn in plain ASCII: `o` and `*` for the marks, ` | ` for ` · `, `...` for `…` and `>` for `❯`. The first line's `clank` isn't bold there. A terminal on Windows is always taken as UTF-8.
 
 | Key or action | What it does |
 | --- | --- |
