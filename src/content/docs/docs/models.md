@@ -13,7 +13,7 @@ You name a model as `endpoint/model`: your name for the endpoint, then the model
 
 ## Endpoints
 
-`openclank setup` adds an endpoint for you. In `config.toml`, an endpoint looks like this:
+`openclank setup` adds an endpoint for you; [What setup asks](#what-setup-asks) goes through its questions. In `config.toml`, an endpoint looks like this:
 
 ```toml
 model = "openrouter/anthropic/claude-sonnet-5.5"
@@ -39,6 +39,30 @@ base_url = "http://127.0.0.1:8080/v1"
 OpenClank never writes a key into `config.toml`, never shows it on screen, and never sends it to a command: it leaves the variables that hold keys out of every command's environment.
 
 `echo/echo` is built in: it repeats what you send, needs no endpoint, and costs nothing.
+
+## What setup asks
+
+`openclank setup` asks these questions, in this order:
+
+1. **The endpoint.** OpenRouter comes first; then the model makers Anthropic, DeepSeek, Google Gemini, OpenAI and xAI; the hosts of open models Fireworks AI, Groq, Hugging Face and Together AI; the servers on your computer, LM Studio, Ollama and a local server; and last, another endpoint that speaks the OpenAI or the Anthropic protocol. [What setup offers](#what-setup-offers) has the numbered list. Enter an endpoint's number; the first, OpenRouter, is the default. A named endpoint takes its own name, such as `openrouter`, and models are then named `endpoint/model`: the endpoint's name followed by the model's name there.
+2. **For some endpoints, its address and a name.** For a local server, Ollama or LM Studio, setup asks for the address, with the usual one filled in. For another OpenAI- or Anthropic-compatible endpoint, it asks for a name of your own and the address.
+3. **The API key.** Paste it, or enter `$NAME` for an environment variable that holds it. A local server, Ollama or LM Studio can be set up without one. Setup stores a pasted key in the system keychain; if the keychain can't store it, setup says so and keeps the key in a file only you can read.
+4. **The model.** What setup shows depends on the endpoint:
+   - Where OpenClank has a list for the endpoint, setup shows it with prices per million tokens and one model marked as recommended. Enter a number, or the name the endpoint uses for any other model.
+   - For Ollama, LM Studio or a local server, setup lists the models the server says it serves.
+   - Otherwise, as for xAI and the hosts of open models, setup asks for the name: `Model, as the endpoint names it:`.
+
+   For a model OpenClank doesn't know, setup says so. The model's cost then shows as "price unknown", and it gets assumed limits that you can change in your configuration.
+
+Setup then tries the model with a short request that offers it a tool. Nothing runs the tool. What setup says next tells you the result:
+
+| Setup says | What it means |
+| --- | --- |
+| "It answered and called the tool." | The model works here |
+| "It answered but didn't call the tool it was offered; OpenClank needs a model that supports tool calls." | The model may not work here; setup saves it anyway |
+| "It answered." alone | The reply was cut short before any call |
+
+If the model doesn't answer, setup asks before it saves the model anyway. It then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where.
 
 ## What setup offers
 
@@ -81,7 +105,7 @@ The variable in the Key column is the one setup suggests if you don't want to pa
 
 ### Setup in a session
 
-`/setup` adds an endpoint and a model, or changes a key, without leaving the session. [Setup's questions](../quickstart/#2-set-up-a-model) replace the session's screen: the ones `openclank setup` asks at the terminal, without the Context7 question. Once setup has saved, the same session opens again on the model you just set up, with everything in it as it was, and says so:
+`/setup` adds an endpoint and a model, or changes a key, without leaving the session. [Setup's questions](#what-setup-asks) replace the session's screen: the ones `openclank setup` asks at the terminal, without the Context7 question. Once setup has saved, the same session opens again on the model you just set up, with everything in it as it was, and says so:
 
 ```text
 Set up openrouter/<model>; this session now runs on it. /model switches back.
