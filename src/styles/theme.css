@@ -54,6 +54,10 @@
 @media (min-width: 50em) {
   :root {
     font-size: 112.5%;
+    /* Starlight gives the sidebar and the page's contents list 18.75rem
+       each, 300px at its own text size. At this size that would be 338px,
+       taken from the text between them, so they keep their 300px. */
+    --sl-sidebar-width: calc(18.75rem / 1.125);
   }
 }
 
@@ -191,4 +195,66 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sl-color-gray-3);
+}
+
+/* Tables. Starlight sizes a table's columns by what is in them, so a short
+   command or key in the first column would break in two beside a long
+   description. In a table of two columns it stays on one line. A table of
+   three or more is left alone: there the room is too scarce to promise. */
+.sl-markdown-content table:not(:has(th:nth-child(3))) td:first-child > code:not(:where(.not-content *)) {
+  white-space: nowrap;
+}
+/* A cell's one piece of code is a box that holds its line up to 40
+   characters or half the table's width, whichever is less, and wraps inside
+   itself past that, so a whole message in the first column can't squeeze the
+   second or push it off the page. The table is a container so that the box
+   can measure it; a browser without container units leaves the box as wide
+   as its line. As a flex box the code sits on the line by its first line of
+   text, not its last. */
+.sl-markdown-content table:not(:has(th:nth-child(3))):not(:where(.not-content *)) {
+  container-type: inline-size;
+}
+.sl-markdown-content table:not(:has(th:nth-child(3))) td:first-child > code:only-child:not(:where(.not-content *)) {
+  display: inline-flex;
+  width: max-content;
+  /* A path has nowhere to break, and its box is never narrower than it. */
+  min-width: min-content;
+  max-width: min(40ch, 51cqi);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+/* A table wider than the page scrolls sideways in its own box. A shadow at
+   the edge it runs past says there is more; the two page-coloured layers
+   move with the table and cover the shadow of an edge it has reached. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  background:
+    linear-gradient(to right, var(--sl-color-black) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--sl-color-black) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, var(--openclank-edge), transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--openclank-edge), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+/* Code blocks on a touch screen, where the copy button always shows and would
+   lie on the code. A terminal block has a title bar, and the button goes in
+   it. Any other block gets a smaller button and room after its first line,
+   so the end of a line under the button can be scrolled clear of it. */
+@media (hover: none) {
+  .expressive-code .frame .copy button {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .expressive-code .frame .copy button::after {
+    margin: 0.3rem;
+  }
+  .expressive-code .frame.is-terminal .copy {
+    inset-block-start: 0.2rem;
+  }
+  .expressive-code .frame:not(.is-terminal) .copy {
+    inset-block-start: 0.3rem;
+    inset-inline-end: 0.3rem;
+  }
+  .expressive-code .frame:not(.is-terminal) pre > code > .ec-line:first-child > .code {
+    padding-inline-end: 2.5rem;
+  }
 }
