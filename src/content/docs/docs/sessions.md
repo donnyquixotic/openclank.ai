@@ -129,7 +129,7 @@ The goal pauses, until your next message, when:
 - the session is opened again;
 - the judge's answer is unclear;
 - a `Stop` [hook](../hooks/) ends the turn;
-- the session is too big for the `judge` role's model.
+- the session is too big for the judge's model.
 
 A failure only you can fix doesn't pause the goal: it ends it. That is a request the endpoint refuses with status 401, 402, 403 or 404, as most do for a wrong key, a model they don't serve or an account out of credit, or a conversation that compaction can't fit in the model's window. The line then reads `goal ended: <the failure>; fix it, then run /goal again`.
 
@@ -212,7 +212,7 @@ Closing the terminal's window, a dropped SSH connection, or a signal sent from o
 
 `/fork` continues in a copy of the session and leaves the original as it is. It lists "From here", for the whole session, then each of your messages that began a turn, newest first. Picking a message copies the session up to just before it, and puts that message in the new session's input, unsent, for you to send as it is or change.
 
-The fork opens as a continued session does, in the mode the original ended in (unless it ended in auto without the sandbox, turned off during the session, as with `/clear`), with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. Reads you allowed for the session outside the folder stay allowed in the fork; continuing the fork later asks again, as continuing any session does.
+The fork opens as a continued session does, in the mode the original ended in (unless it ended in auto without the sandbox, turned off during the session, as with `/clear`), with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. The whole output saved from a long result before the fork stays with the original session too. When the model asks to read it in the fork, it's told so and to run the command or call the tool again: `Call <n> ran before this session was forked, and its saved output stays with the original session: run or call it again if you need its output.` Reads you allowed for the session outside the folder stay allowed in the fork; continuing the fork later asks again, as continuing any session does.
 
 While a turn, an agent or a background command runs, or a message waits to be sent, `/fork` says "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /fork again."
 

@@ -86,8 +86,9 @@ agent migrations dropped
 - An agent's added or changed line names the model its file names. With `model: inherit` or no `model`, it names none.
 - A skill counts as changed when its description or the folder it comes from changes. An edit to the instructions below the frontmatter isn't noted, and needs no note: the file is read whole each time the skill is used.
 - An agent counts as changed when its description, tools, model, prompt or folder changes.
+- An agent file named `explorer`, `reviewer` or `worker` is noted as `changed`, not `added`, since it takes the built-in agent's place; deleting it is noted as `changed` too, as the built-in one comes back.
 - A file that can't be used is left out, with the same line a session's start gives, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. It's noted once, not again at each turn.
-- A skill that takes a [built-in skill's](#built-in-skills) name gets a second line after its `added` line, as in ``<path>/SKILL.md replaces the built-in skill test``. It's noted once, not again at each turn.
+- A skill that takes a [built-in skill's](#built-in-skills) name gets a second line, after the turn's other notes, as in ``<path>/SKILL.md replaces the built-in skill test``. It's noted once, not again at each turn.
 - A session you resume finds what is there as it starts, and notes nothing for what changed while it was closed.
 - An agent that is already running keeps the skills and the file it started with.
 
