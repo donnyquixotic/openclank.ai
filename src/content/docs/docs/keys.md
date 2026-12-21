@@ -20,7 +20,7 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
-| Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too |
+| Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
 | Ctrl+T | Opens [`/tasks`](#in-tasks) |
 | Ctrl+Z | Suspends the session to the shell on Linux and macOS, and prints ``OpenClank is suspended; `fg` brings it back.``; `fg` brings the session back |
 | Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn; never to auto without the sandbox |
@@ -43,6 +43,8 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Ctrl+K | Deletes from the cursor to the end of the line |
 | Ctrl+W | Deletes the word before the cursor |
 
+Pasted text goes into the input as it is, newlines included.
+
 ## In the search of what you sent
 
 Ctrl+R searches what you sent earlier in this project, newest first.
@@ -64,7 +66,7 @@ Ctrl+R searches what you sent earlier in this project, newest first.
 | Ctrl+Home and Ctrl+End | Jump to the start and to the latest output |
 | Esc or End, while scrolled up | Jumps to the latest output |
 | A click on the "Jump to bottom" row | Jumps to the latest output |
-| Dragging across text | Selects it, and copies it when you let go |
+| Dragging across text | Selects it, and copies it to the clipboard when you let go |
 | Ctrl+C, while text is selected | Copies it |
 | Shift while dragging | Selects with the terminal's own selection instead |
 | Right-click | Pastes the clipboard into the input, through the same clipboard program as a copy; with none, it says what to install, and your terminal's own paste, such as Ctrl+Shift+V, still works |
