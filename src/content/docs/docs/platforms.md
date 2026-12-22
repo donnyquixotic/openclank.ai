@@ -12,8 +12,14 @@ OpenClank is one program for Linux, macOS and Windows, with the same commands, t
 | Commands run in | bash | bash | PowerShell 7, or Windows PowerShell 5.1 |
 | Auto mode's sandbox | bubblewrap with a seccomp filter | Seatbelt | Microsoft Execution Containers |
 | Keys | The Secret Service keychain, or a file only you can read | Keychain, or a file only you can read | Credential Manager, or a file beside the configuration |
-| Configuration | `~/.config/openclank` | `~/.config/openclank` | `%APPDATA%\openclank` |
-| Sessions and other data | `~/.local/share/openclank` | `~/Library/Application Support/openclank` | `%APPDATA%\openclank` |
+
+Where it keeps its files:
+
+| | Configuration | Sessions and other data |
+| --- | --- | --- |
+| Linux | `~/.config/openclank` | `~/.local/share/openclank` |
+| macOS | `~/.config/openclank` | `~/Library/Application Support/openclank` |
+| Windows | `%APPDATA%\openclank` | `%APPDATA%\openclank` |
 
 OpenClank is pre-release: these are the platforms of the first release, v1.0.0, which is coming in December 2026.
 

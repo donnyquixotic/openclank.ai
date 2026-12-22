@@ -5,7 +5,7 @@ description: "Run OpenClank against Ollama, LM Studio, llama.cpp, vLLM or any ot
 
 This page shows how to run OpenClank against a model server on your own computer. A local server costs nothing per token, and most need no key: setup asks for one, and an empty answer means none. Ollama, LM Studio, llama.cpp and vLLM all speak the OpenAI chat-completions protocol. Pick a model that supports tool calls: without them a session can't read, edit or run anything.
 
-To try OpenClank with no server at all, use the built-in `echo/echo` model, which needs no endpoint: [Set up a model](../quickstart/#2-set-up-a-model) in the Quickstart has the command.
+To try OpenClank with no server at all, use the built-in `echo/echo` model, which needs no endpoint: [Try it without an account](../recipes/#try-it-without-an-account) in Recipes has the command.
 
 ## Set it up
 

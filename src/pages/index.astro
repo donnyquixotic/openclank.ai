@@ -91,22 +91,21 @@ const next = [
         <h2>Auto mode, inside a sandbox</h2>
         <p>
           Commands run in the operating system's own sandbox, so the system, not a prompt, keeps them in bounds.
-          Writes stay in the project, and there is no network unless you turn it on. With{' '}
-          <code>--no-sandbox</code>, auto runs commands as you, without the sandbox or asking: for a project you
-          trust. <a href="/docs/auto/">Auto mode</a>
+          Writes stay in the project, without network access unless you turn it on. Optionally, run auto mode
+          without the sandbox, as you, for a project you trust. <a href="/docs/auto/">Auto mode</a>
         </p>
       </div>
       <div>
         <h2>Agents in parallel</h2>
         <p>
-          The model hands parts of a task to agents, six at once by default. They run in the background and work in
-          your folder, beside each other, while you go on. <a href="/docs/agents/">Agents</a>
+          The model delegates tasks to background agents to complete in parallel. Configure concurrency and create
+          your own agents to handle certain tasks. <a href="/docs/agents/">Agents</a>
         </p>
       </div>
       <div>
         <h2>Any model</h2>
         <p>
-          Any model that can call tools, at an endpoint that speaks the OpenAI chat-completions protocol, such as
+          Any tool-calling model or provider endpoint that speaks the OpenAI chat-completions protocol, such as
           OpenRouter, Groq, Ollama or a local server; OpenAI's Responses API, as OpenAI and xAI offer it; or
           Anthropic's Messages API. <a href="/docs/models/">Models</a>
         </p>
@@ -115,8 +114,8 @@ const next = [
         <h2>No telemetry</h2>
         <p>
           OpenClank reports nothing to its authors: no analytics, no crash reports, no update check. It talks to the
-          model endpoint you chose. With a local model, the model's requests stay on your machine; web pages and
-          remote MCP servers you use still get theirs.{' '}
+          model endpoint you choose. With a local model, the model's requests stay on your machine; fetching a web
+          page or using a remote MCP server still connects to it.{' '}
           <a href="/docs/privacy/#every-connection-openclank-makes">Privacy and data</a>
         </p>
       </div>
