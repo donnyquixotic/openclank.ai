@@ -9,10 +9,10 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 | You know | In OpenClank |
 | --- | --- |
-| An instructions file: `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/openclank/`, then each one from the repository's top down to the folder you start in |
+| `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` | [`AGENTS.md`](../instructions-and-skills/#agentsmd): your own in `~/.config/openclank/`, then each one from the repository's top down to the folder you start in |
 | Skills in `SKILL.md` files | The same files, in `~/.config/openclank/skills/` or the repository's `.openclank/skills/`, and in `.agents/skills/` in your home folder or the repository, where Codex keeps them; run one as `/<skill>` ([Skills](../instructions-and-skills/#skills)) |
 | Subagents | [Agents](../agents/): Markdown files in `~/.config/openclank/agents/` or `.openclank/agents/`, plus the built-in `explorer`, `reviewer` and `worker` |
-| Background or parallel agents | Every [agent](../agents/#in-the-background) runs in the background, up to six at once by default. They work in your folder, and you follow them in `/tasks`. An agent can't be given a Git worktree of its own |
+| Background & parallel agents | Every [agent](../agents/#in-the-background) runs in the background, up to six at once by default. They work in your folder, and you follow them in `/tasks`. An agent can't be given a Git worktree of its own |
 | MCP servers, local or remote | [MCP servers](../mcp/): `openclank mcp add`, kept in your own `config.toml`, and `/mcp` in a session, where `/mcp add` adds one too |
 | Hooks: `PreToolUse`, `PostToolUse`, `Stop` | The same events and fields, as [hooks](../hooks/) in your own `config.toml` |
 | `/goal` | [`/goal <condition>`](../sessions/#goals), checked by a judge after each turn |
@@ -29,7 +29,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 - **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, OpenAI's Responses API, as OpenAI and xAI offer it, or Anthropic's Messages API, and a model is named `endpoint/model`.
 - **A repository can't widen what the model may do.** Its `.openclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
-- **Auto mode means sandboxed.** [Auto mode](../auto/) starts only with a working sandbox, unless you turn the sandbox off with `--no-sandbox` when you start or `/permissions auto --no-sandbox` during a session; the session then says so.
+- **Auto mode means sandboxed.** [Auto mode](../auto/) starts only with a working sandbox, unless you turn the sandbox off with `--no-sandbox` when you start or `/permissions auto --no-sandbox` during a session.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
 - **Skills in `.agents/skills/` work as they are; `.claude/skills/` isn't read.** That covers Codex's `~/.agents/skills/` and a repository's `.agents/skills/`. Copy or move Claude Code's skills to one of the [skills folders](../instructions-and-skills/#skills).
 - **No telemetry.** OpenClank sends nothing to its authors: no analytics, no crash reports, no update check. [Privacy and data](../privacy/) lists every connection it makes.
