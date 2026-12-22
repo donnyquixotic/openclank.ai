@@ -38,17 +38,11 @@ Setup asks:
 3. **The API key.** Paste it, or enter `$NAME` for an environment variable that holds it.
 4. **The model.** Choose one from the list setup shows, or enter its name.
 
-A model is then named `endpoint/model`, such as `openrouter/anthropic/claude-sonnet-5.5`. Setup tries the model with a short request, then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. [What setup asks](../models/#what-setup-asks) in Models explains each question and what setup says about its test of the model.
+A model is then named `endpoint/model`, such as `openrouter/anthropic/claude-sonnet-5.5`. Setup tests the connection to the model with a short request, then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. [What setup asks](../models/#what-setup-asks) in Models explains each question and what setup says about its test of the model.
 
-The first time, when you have no configuration yet, setup ends by asking whether to add [Context7](../mcp/#context7), up-to-date library documentation for agents; press Enter for yes. Nothing reaches Context7 unless you say yes.
+When you run setup for the first time, it ends by asking if you'd like to add [Context7](../mcp/#context7), up-to-date library documentation for agents; press Enter for yes. Nothing reaches Context7 unless you say yes.
 
-Run setup again to add another endpoint or change the default model; it then asks nothing about Context7. [`/setup`](../models/#setup-in-a-session) does the same from inside a session. `/mcp context7` in a session, or `openclank mcp context7`, adds Context7 later.
-
-To try OpenClank without any account, use the built-in echo model, which repeats what you send and costs nothing:
-
-```sh
-openclank exec --model echo/echo "Hello."
-```
+Run setup again to add another endpoint or change the default model. You can run [`/setup`](../models/#setup-in-a-session) in `openclank` anytime to add another endpoint or model, or run `/mcp context7` to add Context7 later.
 
 ## 3. Start a session
 
