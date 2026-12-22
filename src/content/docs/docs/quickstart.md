@@ -38,7 +38,7 @@ Setup asks:
 3. **The API key.** Paste it, or enter `$NAME` for an environment variable that holds it.
 4. **The model.** Choose one from the list setup shows, or enter its name.
 
-A model is then named `endpoint/model`, such as `openrouter/anthropic/claude-sonnet-5.5`. Setup tries the model with a connection request, then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. [What setup asks](../models/#what-setup-asks) in Models explains each question and what setup says about its test of the model.
+A model is then named `endpoint/model`, such as `openrouter/anthropic/claude-sonnet-5.5`. Setup tests the connection to the model with a short request, then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. [What setup asks](../models/#what-setup-asks) in Models explains each question and what setup says about its test of the model.
 
 When you run setup for the first time, it ends by asking if you'd like to add [Context7](../mcp/#context7), up-to-date library documentation for agents; press Enter for yes. Nothing reaches Context7 unless you say yes.
 
