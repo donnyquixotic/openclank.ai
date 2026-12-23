@@ -119,7 +119,12 @@ fetch = ["docs.example.com"]
   Not added: the deny rule `docker system prune` in <your rules.toml> refuses it. Take that rule out of the file first.
   ```
 
-  The first is for a rule you already have, the second for one the built-in deny list always refuses, and the third for one a deny rule of yours refuses with whatever words follow. A broader rule is still added: with that deny rule, `/permissions add docker` works. An MCP tool's name is compared with a deny rule as written, capitals included, on every system.
+  The first is for a rule you already have, the second for one the built-in deny list always refuses, and the third for one a deny rule of yours refuses with whatever words follow. A broader rule is still added: with that deny rule, `/permissions add docker` works. An MCP tool's name is compared with a deny rule as written, capitals included, on every system. A rule that names a whole MCP server covers each of its tools, so with `mcp__github` denied or allowed, `/permissions add mcp__github__list` gets one of these:
+
+  ```text
+  Not added: the deny rule `mcp__github` in <your rules.toml> refuses it. Take that rule out of the file first.
+  Not added: `mcp__github` is already an allow rule of yours, in <the file that holds it>.
+  ```
 - **Remove** takes the rule out of that file and out of your own `rules.toml`, whichever holds it. So it takes back a rule that `Yes, and don't ask again` saved, one you wrote, or one an [autonomy switch](#autonomy-switches) added; a switch that loses a rule reads `off`. Give the rule as the Rules tab shows it. Deny rules, ask rules, `fetch` hosts and a repository's configuration stay as they are. The session then says `Removed allow rule: cargo build`. When no allow rule of yours matches, it says ``No allow rule of yours reads `npm test`.``
 - **Either one** leaves that one line in the session and doesn't open the panel; the Rules tab of `/permissions` shows the rules as they now are. While a rules file is broken, a `!` line under it names the file.
 
