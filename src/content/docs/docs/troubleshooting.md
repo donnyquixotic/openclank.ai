@@ -91,7 +91,7 @@ The endpoint was still busy or failing at the third try, with the status in the 
 
 **A dim line: `Switched to <endpoint>/<model>, your fallback model; /model switches back.`**
 
-The endpoint refused the request above the line, couldn't be reached, or asked for a longer wait than 30 seconds, so the next turn would have failed too. The session now runs on the [fallback model](../models/#a-fallback-model) you set, and stays on it when you `/clear`, resume or fork; a new session starts on your default model. Fix what the error names, then switch back with `/model`. To make a refused or limited turn carry on this way, set `fallback_model`.
+The endpoint refused the request above the line, couldn't be reached, asked for a longer wait than 30 seconds, or answered with `x-should-retry: false`, so the next turn would have failed too. The session now runs on the [fallback model](../models/#a-fallback-model) you set, and stays on it when you `/clear` or resume, and in a fork taken after the switch; a new session starts on your default model. Fix what the error names, then switch back with `/model`. To make a refused or limited turn carry on this way, set `fallback_model`.
 
 **`fallback_model names <endpoint>/<model>, which can't be used (…); there is no fallback.`**
 
@@ -168,9 +168,9 @@ Auto mode keeps one where the folder you start in has no repository of its own, 
 
 The sandbox keeps your home read-only, where their caches live. Let the model run it outside the sandbox, which asks.
 
-**Every command asks, even allowed ones**
+**`openclank: <file>, line N: <why>; nothing was started. Fix the file and run again.`**
 
-A rules file can't be read. The session names the file and the problem; fix it.
+A rules file can't be read or isn't valid: your `rules.toml`, a project's saved rules, or a project's `.openclank/config.toml`, which takes only `ask`, `deny` and `exclude`. OpenClank and `openclank exec` don't start until it's fixed, and exit with status 1. A file that breaks during a session keeps the rules last read from it, and a note says so once; your next message after a fix reads it again. See [A rules file that can't be read](../permissions/#a-rules-file-that-cant-be-read).
 
 ## The screen
 
@@ -218,9 +218,9 @@ What a compaction has to keep doesn't fit the model's context by itself, so the 
 
 ## MCP servers
 
-**``MCP server `<name>` didn't start: <why>``**
+**``MCP server `<name>` didn't start: <why>``, or `<name>  didn't start: <why>` in `/mcp`**
 
-The command isn't on `PATH`, or it exited. Run the command by hand to see its error, then start a new session.
+The command isn't on `PATH`, or it exited. Run the command by hand to see its error, then start a new session. A session doesn't announce a server that didn't start: `/mcp` and `/doctor` show it, `/mcp add` says it once for the server just added, and `openclank exec` prints the first line on standard error.
 
 **`Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /mcp again.`, or the same line ending `then /setup again.`**
 

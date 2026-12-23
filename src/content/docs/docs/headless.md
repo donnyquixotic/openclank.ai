@@ -89,7 +89,7 @@ openclank: busy (429) · trying again in 2s · attempt 3 of 3
 openclank: Retrying on <endpoint>/<model>, your fallback model, for this turn.
 ```
 
-After a refusal, an endpoint that can't be reached, or a wait of more than 30 seconds asked, the session moves, and a later run with `--continue` starts on the fallback:
+After a refusal, an endpoint that can't be reached, a wait of more than 30 seconds asked, or an answer with `x-should-retry: false`, the session moves, and a later run with `--continue` starts on the fallback:
 
 ```text
 openclank: the endpoint answered 402: <what the endpoint said>

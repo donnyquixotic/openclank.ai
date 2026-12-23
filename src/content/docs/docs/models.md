@@ -103,7 +103,7 @@ The variable in the Key column is the one setup suggests if you don't want to pa
 
 A session you continue runs on the model it last ran on, unless `--model` on the same command line names another. A session that `/resume` or `/fork` opens later runs on the model it last ran on, whatever `--model` named. [Continuing a session](../sessions/#continuing-a-session) has the rule.
 
-`/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; and `recommended` for the model the catalog recommends for its endpoint. A model without a known price shows no price, and a narrow terminal drops columns from the right. `/model <name>` switches at once, and Tab completes the name.
+`/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; `recommended` for the model the catalog recommends for its endpoint; and `default` for the model your configuration names, which new sessions start on. A model without a known price shows no price, and a narrow terminal drops columns from the right. Typing narrows the list to the models whose names hold what you type. Enter switches this session to the selected model. Tab switches too, and also saves the model as `model` in your `config.toml`; the session then says `Default model for new sessions: <endpoint/model>.` A model that isn't in your configuration can't be saved that way, and the line says so. `/model <name>` switches at once, and Tab completes the name.
 
 When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error, unless the turn or the session moves to a [fallback model](#a-fallback-model). [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
 
@@ -211,7 +211,7 @@ What moves depends on why the request failed. In both cases no part of a reply h
 Retrying on <endpoint>/<model>, your fallback model, for this turn.
 ```
 
-The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line still names it, the next turn starts on it again, and a session you continue later comes back on your own model.
+The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line names the fallback until the turn ends, then your model again; the next turn starts on your model, and a session you continue later comes back on it.
 
 **A refusal, an endpoint that can't be reached, or a long wait moves the session.** The next turn would fail the same way, so the fallback becomes the session's model, as `/model` would make it:
 
@@ -219,7 +219,7 @@ The rest of that turn runs on the fallback, at the session's effort. The session
 Switched to <endpoint>/<model>, your fallback model; /model switches back.
 ```
 
-The turn carries on there, at the session's effort, the status line names the fallback, and later turns start on it. Your configured `model` is untouched, so a new session starts on your default. The session itself stays on the fallback: `/clear` starts the next one on it, and a session you [continue](../sessions/#continuing-a-session), resume or fork comes back on it. `/model` switches back once you've fixed what the error names.
+The turn carries on there, at the session's effort, the status line names the fallback, and later turns start on it. Your configured `model` is untouched, so a new session starts on your default. The session itself stays on the fallback: `/clear` starts the next one on it, and a session you [continue](../sessions/#continuing-a-session) or resume, or fork from a message after the switch, comes back on it. `/model` switches back once you've fixed what the error names.
 
 If you picked another model with `/model` while that turn ran, the turn still finishes on the fallback, your choice takes over at the next turn, and the line ends at `your fallback model.`
 
