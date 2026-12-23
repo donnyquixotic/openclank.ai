@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `f7945e7` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `f6a6f70` of the source.
 
 ## openclank
 
@@ -31,8 +31,8 @@ Options:
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
       --no-sandbox              Runs auto's commands as you, without the sandbox or asking
       --remote                  Turns remote on as the session starts, for your phone
+  -v, --version                 Print version
   -h, --help                    Print help
-  -V, --version                 Print version
 ```
 
 ## openclank exec
@@ -185,8 +185,6 @@ Usage: openclank relay [OPTIONS]
 
 Options:
       --domain <DOMAIN>  Serves this domain on ports 443 and 80, with a certificate from Let's Encrypt
-      --local            Serves only this machine, for a tunnel in front of it
-      --port <PORT>      The port `--local` serves [default: 7443]
   -h, --help             Print help
 ```
 
