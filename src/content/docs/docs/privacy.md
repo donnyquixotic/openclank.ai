@@ -52,7 +52,7 @@ The [phone remote](../remote/) is off until you turn it on. Besides the relay an
 
 Your endpoint's provider receives everything in a model request, under that provider's own terms: its retention, its logging and whether it trains on what it receives are set by your account with it, not by OpenClank. A gateway such as [OpenRouter](../openrouter/) passes each request on to the provider that runs the model, so both see it; check the gateway's privacy settings for which providers it may route to.
 
-If you set a [fallback model](../models/#a-fallback-model), a turn that moves to it sends the whole conversation to the fallback's endpoint, so that provider sees it too. None is set unless you set one, and a project's files can't.
+If you set a [fallback model](../models/#a-fallback-model), a turn or a session that moves to it sends the whole conversation to the fallback's endpoint, so that provider sees it too. After a refusal or an endpoint that can't be reached, the session stays on the fallback, and each later turn goes there until you switch back with `/model`. None is set unless you set one, and a project's files can't.
 
 A [local model](../local-models/) keeps all of it on your computer.
 

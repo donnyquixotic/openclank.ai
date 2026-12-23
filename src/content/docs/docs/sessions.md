@@ -11,7 +11,7 @@ The session fills the terminal's screen. The conversation scrolls above the inpu
 
 The status line starts with what the session is doing: a still `○` while nothing runs, how long the turn has run and `esc to stop` while one does, or `needs you` while a question waits for you. It also shows a [goal's](#goals) time, as in `goal 2m 05s`, or `goal paused`; the [phone remote's](../remote/) state; how full the context is, as in `12% of context`; the Git branch; and `? for help` while nothing runs. The mode and what the session has used are always there; in a window too narrow for the rest, each other part shows only if it fits, the most important tried first.
 
-While a turn runs, a small `•` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `•`. A waiting `○` stays still. If a request fails and is about to be tried again, the status line says how long until the retry, and to check your network.
+While a turn runs, a small `•` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `•`. A waiting `○` stays still. If a request fails and is about to be tried again, the status line says why, how long until the next try and which try it is, as in `busy (429) · trying again in 2s · attempt 2 of 3`. [Troubleshooting](../troubleshooting/#keys-and-endpoints) lists what it can say.
 
 Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LANG` that's set, the marks and separators are drawn in plain ASCII: `o` and `*` for the marks, ` | ` for ` · `, `...` for `…` and `>` for `❯`. The first line's `clank` isn't bold there. A terminal on Windows is always taken as UTF-8.
 
@@ -119,7 +119,7 @@ For a model that reasons, `/effort` picks how hard it thinks in this session: th
 
 The condition starts the first turn. After each turn a judge, which is the session's model or the model of the [`judge` role](../models/#roles), decides whether the session has met the condition; if not, the judge's reason starts the next turn. The goal ends when the judge says it's met or impossible.
 
-After a turn that moved to your [fallback model](../models/#a-fallback-model), the judge runs on the fallback too, unless the `judge` role names a model.
+After a turn that ended on your [fallback model](../models/#a-fallback-model), the judge runs on the fallback too, unless the `judge` role names a model.
 
 The goal pauses, until your next message, when:
 

@@ -68,16 +68,35 @@ Without `--json`, the answer streams to standard output as text. Standard error 
 
 A request the endpoint refused, or was still limiting at the last try, prints its error alone: the `/model switches to another model.` line a session shows under it isn't printed here. [Troubleshooting](../troubleshooting/#keys-and-endpoints) has the tries and the waits.
 
-With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
-
-When a turn moves to your [fallback model](../models/#a-fallback-model), standard error says so under the error, and the answer on standard output is the fallback's:
+While a failed request waits to be sent again, standard error says why, for how long and which try comes next, under the error:
 
 ```text
-openclank: the endpoint answered 402: <what the endpoint said>
+openclank: the endpoint answered 429: <what the endpoint said>
+openclank: busy (429) · trying again in 1s · attempt 2 of 3
+openclank: busy (429) · trying again in 2s · attempt 3 of 3
+```
+
+The line starts with the cause, as the session's [waiting line](../troubleshooting/#keys-and-endpoints) does: `busy (429)`, `timed out (408)`, `error (503)`, `couldn't connect`, or how the connection failed, such as `no response in time`. Here it doesn't add `check your network`. A request that isn't sent again prints no such line. With `--json` nothing is printed for the wait, and `--stream` has its `retrying` line.
+
+With `--json`, each line is one record of the session, beginning with its header, so a script can follow every call and its outcome.
+
+When a turn moves to your [fallback model](../models/#a-fallback-model), standard error says so under the error, and the answer on standard output is the fallback's. After a busy endpoint's third try, the rest of the turn moves:
+
+```text
+openclank: the endpoint answered 429: <what the endpoint said>
+openclank: busy (429) · trying again in 1s · attempt 2 of 3
+openclank: busy (429) · trying again in 2s · attempt 3 of 3
 openclank: Retrying on <endpoint>/<model>, your fallback model, for this turn.
 ```
 
-The run exits 0 if the fallback completes the turn, and 1 if it fails too, with its error as a third line. With `--json` nothing is printed on standard error for it: the line is an `error` record of class `fallback`, between the `request_outcome` that failed and the `request_started` that names the fallback. `--stream` adds no line of its own for it. An agent's move is in its records, and isn't printed without `--json`.
+After a refusal, an endpoint that can't be reached, or a wait of more than 30 seconds asked, the session moves, and a later run with `--continue` starts on the fallback:
+
+```text
+openclank: the endpoint answered 402: <what the endpoint said>
+openclank: Switched to <endpoint>/<model>, your fallback model.
+```
+
+The run exits 0 if the fallback completes the turn, and 1 if it fails too, with its error under the line. With `--json` nothing is printed on standard error for it: the line is an `error` record of class `fallback`, after the `request_outcome` that failed and before the `request_started` that names the fallback. When the session moved, a `model` record that names the fallback follows the `error` record; a turn that moved alone has none. `--stream` adds no line of its own for it. An agent's move is in its records, and isn't printed without `--json`.
 
 With `--stream`, lines that aren't records come between them. Each has a `type` and its `session`, and no `seq` or `at`, which tells it from a record:
 
@@ -118,7 +137,7 @@ A model with no price isn't counted, and standard error says so the first time a
 
 With `--json`, the stop is an `error` record of class `budget`, while the no-price line still goes to standard error.
 
-A turn that moves to your [fallback model](../models/#a-fallback-model) is under the same limit: what the fallback spends is counted, and a turn doesn't move once the limit is reached.
+A turn that moves to your [fallback model](../models/#a-fallback-model) is under the same limit: what the fallback spends is counted, and nothing moves once the limit is reached.
 
 ## Exit codes
 

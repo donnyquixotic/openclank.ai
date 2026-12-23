@@ -28,7 +28,7 @@ The answer goes to standard output, and errors go to standard error. Four option
 | `--model <endpoint/model>` | Picks the model for this run, overriding the configured one |
 | `--max-budget-usd <USD>` | Stops the run once it has spent this many dollars; see [A spending limit](../headless/#a-spending-limit) |
 
-With a [fallback model](../models/#a-fallback-model) set, a run whose model is refused or kept limited carries on once on the fallback. Standard error says so in one line, and `--max-budget-usd` still caps the run.
+With a [fallback model](../models/#a-fallback-model) set, a run whose model is refused, kept limited or can't be reached carries on once on the fallback. Standard error says so in one line, and `--max-budget-usd` still caps the run. After a refusal or an endpoint that can't be reached, the session stays on the fallback, so a job that keeps one session going with `--continue` runs there from then on; `--model` on the command line names your model again.
 
 [Headless mode](../headless/) has the rest.
 

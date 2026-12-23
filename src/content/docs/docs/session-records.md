@@ -47,7 +47,7 @@ A command's or an edit's intent is written and synced to disk before it runs. A 
 | `resumed` | The session is opened again | |
 | `repair` | A torn last line was cut off on opening | `dropped_bytes` |
 | `mode` | The permission mode changes | `mode` |
-| `model` | The model changes, from the next turn | `model` |
+| `model` | The model changes, from the next turn; or the session moves to your [fallback model](../models/#a-fallback-model), in the middle of a turn | `model` |
 | `error` | The engine reports an error you saw | `class`, `message` |
 | `shutdown` | The session ends cleanly | `reason`: `quit` or `exec_done` |
 
@@ -131,7 +131,7 @@ A `tool_outcome`'s `status` is one of:
 | `refused` | The endpoint refused the key or the account's credit, or doesn't serve the model: it answered 401, 402, 403 or 404 |
 | `limited` | The endpoint was still limiting or failing at the last attempt, or asked for a longer wait than is honored |
 
-The `error` record's own `class` is a different thing: a word for what the error is about, such as `input` or `model`. Class `fallback` isn't a failure: its `message` says the rest of the turn runs on your [fallback model](../models/#a-fallback-model), and the `request_started` records after it name that model.
+The `error` record's own `class` is a different thing: a word for what the error is about, such as `input` or `model`. Class `fallback` isn't a failure: its `message` is the line that says the turn or the session moved to your [fallback model](../models/#a-fallback-model), `Retrying on <endpoint>/<model>, your fallback model, for this turn.` or `Switched to <endpoint>/<model>, your fallback model; /model switches back.`, which ends at `your fallback model.` in an agent's session and in `openclank exec`, and the `request_started` records after it name that model. When the session moved, a `model` record follows it; when only the turn moved, none does.
 
 A `hook_ran` record's `result` is an object whose `result` field says what the hook did: `nothing`, `refused` with `reason`, `added` with `text`, `continued` with `reason`, `ended`, or `failed` with `why`.
 

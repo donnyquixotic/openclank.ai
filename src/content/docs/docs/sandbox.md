@@ -80,7 +80,7 @@ A session started in another mode doesn't look for the sandbox: Sandbox in the S
 `openclank doctor` shows whether the sandbox works on your computer without a session:
 
 ```text
-note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
+ok    sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ```
 
 ## What each platform needs
