@@ -248,10 +248,10 @@ The model reads it by line with [`read_output`](../tools/#running-commands), whi
 `openclank doctor`, run from a shell, starts or reaches each server and lists its tools, or says why it couldn't, or that its `folders` leave it out here:
 
 ```text
-ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_text_file, ...
+ok    mcp files            3 tools: mcp__files__read_file, mcp__files__list_directory, mcp__files__search_files
 ```
 
-In a session, [`/doctor`](../troubleshooting/#openclank-doctor) starts no server again: each server's line says what the session's start found, as in `started, 14 tools`.
+In a session, [`/doctor`](../troubleshooting/#openclank-doctor) starts no server again: each server's line says what the session's start found, as in `started, 3 tools`.
 
 A server has ten seconds to start and list its tools. A server that fails isn't announced when a session opens, or when `/clear`, `/resume` or `/fork` opens the next one: the session goes on without its tools, `/mcp` lists the server with why it didn't start, as in `slow  didn't start: the server exited`, and `/doctor` shows it as failed. [`openclank exec`](../headless/) has no `/mcp`, so it names each such server on standard error, as in ``openclank: MCP server `slow` didn't start: the server exited``, and runs without its tools. Quitting while the servers are still starting, with Ctrl+C, ends the session at once and stops them. When the session ends, each local server is stopped, along with anything it started.
 
