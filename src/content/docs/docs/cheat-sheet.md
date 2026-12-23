@@ -74,7 +74,7 @@ More in [Commands](../commands/).
 | Shift+Tab | Switches the mode: `ask`, `allow`, `read`, `auto`; never auto without the sandbox |
 | `y`, `a` and `n` | Answer an approval: `y` yes, `a` yes and don't ask again, `n` no |
 | Esc, on an approval | Answers no |
-| Drag, right-click | Copy a selection, paste |
+| Drag, right-click | Copy anything on the screen, paste |
 
 More in [Keyboard shortcuts](../keys/).
 

@@ -12,11 +12,11 @@ OpenClank itself is free. A session costs what your endpoint's provider charges 
 | The status line | What the session has spent so far, and how full the model's context is. To pick what it shows of the session's use, set `usage` in [`config.toml`](../configuration/) or Usage in `/config` to `cost` (the default), `tokens` or `both` |
 | `/cost` | What the session has spent; under the total, a row for each model with its amount and its requests, when the session used more than one; then the tokens (input, output, read from the cache and written to it) and the number of requests |
 | `/model` | Each model you can switch to, with its prices per million tokens, input and output, and its context |
-| [Output](../sessions/#output) set to `verbose` | Each request's tokens and cost |
+| [Output](../sessions/#output) set to `verbose` | Each request's tokens and cost, as in `request · 1.2k input · 300 output · cache 0 read, 0 written · $0.30` |
 
 ## How the cost is counted
 
-OpenClank counts the cost from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. A model without a known price shows "price unknown" with its tokens; [give it a price](../models/#the-catalog) to fix that. A model on this computer, at a loopback address, spends nothing, so the status line shows its tokens alone, whatever Usage says. The line a turn ends with, an agent's lines, its row in `/tasks`, and `/cost`, with its row for each model, show its tokens too.
+OpenClank counts the cost from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. An amount shows whole, as in `$0` and `$12`, or to two decimal places, as in `$0.30`, or to as many as four when it needs them, as in `$0.0412`; an amount under a hundredth of a cent shows as `<$0.0001`. A model without a known price shows "price unknown" with its tokens; [give it a price](../models/#the-catalog) to fix that. A model on this computer, at a loopback address, spends nothing, so the status line shows its tokens alone, whatever Usage says. The line a turn ends with, an agent's lines, its row in `/tasks`, and `/cost`, with its row for each model, show its tokens too.
 
 ## Keep the cost down
 

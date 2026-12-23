@@ -142,7 +142,10 @@ In a session, a dim line under the error points to another model when the endpoi
 ```text
 error: the endpoint answered 402: <the endpoint's own words>
 /model switches to another model.
+● failed · 0s · $0
 ```
+
+The three lines are one block: the turn's closing line, `● failed`, follows with no blank row between.
 
 A refusal is an answer of 401, 402, 403 or 404: the key isn't accepted, the account is out of credit, the request is forbidden, or the endpoint doesn't serve the model. A refused request isn't tried again. The line also follows a 408, 429, 500, 502, 503, 504 or 529 at the third try, and a wait the endpoint asked for that is longer than 30 seconds. It doesn't follow a connection that failed, and `openclank exec` doesn't print it. With a [fallback model](../models/#a-fallback-model) set, the line that says what moved takes its place.
 
@@ -176,11 +179,11 @@ A rules file can't be read or isn't valid: your `rules.toml`, a project's saved 
 
 **`Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift`, and the selection isn't on the clipboard**
 
-No clipboard program is installed, so the copy was sent to the terminal as OSC 52, which some terminals ignore, GNOME's Terminal and Ptyxis among them. Install `wl-clipboard` on Wayland, or `xclip` or `xsel` on X11, as the line says. Meanwhile, hold Shift while you drag to use the terminal's own selection.
+No clipboard program is installed, so the copy was sent to the terminal as OSC 52, which some terminals ignore, GNOME's Terminal and Ptyxis among them. Install `wl-clipboard` on Wayland, or `xclip` or `xsel` on X11, as the line says. Meanwhile, hold Shift while you drag to use the terminal's own selection, and copy it with the terminal's own key, Ctrl+Shift+C in most Linux terminals.
 
 **`Sent to the terminal (OSC 52), not confirmed`, over SSH, and the selection isn't on the clipboard**
 
-Over SSH every copy goes through the terminal, and this one doesn't accept it. Allow clipboard access in the terminal's settings, or hold Shift while you drag.
+Over SSH every copy goes through the terminal, and this one doesn't accept it. Allow clipboard access in the terminal's settings, or hold Shift while you drag and copy with the terminal's own key, Ctrl+Shift+C in most Linux terminals.
 
 **`Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V`**
 
@@ -189,6 +192,10 @@ Right-click reads the clipboard through a clipboard program, and none is install
 **`Couldn't read the clipboard over SSH: use your terminal's own paste`**
 
 Over SSH, right-click can't read your clipboard. Paste with the terminal's own paste, such as Ctrl+Shift+V.
+
+**`Couldn't paste: the clipboard didn't answer; copy the text again`**
+
+A right-click paste waits up to 3 seconds for the clipboard, or 10 on Windows, then gives up with this line. The usual cause is that the program you copied from still holds the clipboard and is suspended or hung. Copy the text again, or bring that program back with `fg` in its terminal. Suspending OpenClank itself with Ctrl+Z, on Linux and macOS, doesn't hold up what you copied from it.
 
 **The terminal's search finds nothing**
 

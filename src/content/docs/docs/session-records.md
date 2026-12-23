@@ -140,7 +140,7 @@ A `hook_ran` record's `result` is an object whose `result` field says what the h
 | Type | Written when | Fields |
 | --- | --- | --- |
 | `agent_report` | A background agent ended | `child`, `label`; `ending`: `finished`, `failed`, `stopped` or `interrupted`; `text`, its final message |
-| `background_command_ended` | A background command ended | `op`; `ending`: `exited`, `stopped` or `interrupted`; `exit`; `text` |
+| `background_command_ended` | A background command ended | `op`; `ending`: `exited`, `stopped` or `interrupted`; `exit`; `duration_ms`, how long it ran, absent when the session lost the command; `text` |
 
 ### Goals
 

@@ -49,7 +49,9 @@ In [auto mode](../auto/), an agent's commands run in the session's [sandbox](../
 
 ## Following the work: /tasks
 
-While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, opens the list; while an approval or another question is open, Ctrl+T does nothing until you answer it. The list shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
+While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `● working · 2 agents`. `/tasks`, or Ctrl+T, opens the list; while an approval or another question is open, Ctrl+T does nothing until you answer it. The list shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
+
+When an agent ends, a line in the conversation says how and names its task by its first line, as in `● explorer-1 finished: find the retry code · 2 steps · 48s · $0.02`. It reads `finished`, `failed` or `stopped`, and its time is how long the agent itself ran, not when its report reached the model. `/tasks` shows the same word in the agent's row. [In the background](../sessions/#in-the-background) has the lines for commands, and what a narrow window leaves out.
 
 | Key | What it does |
 | --- | --- |
