@@ -93,7 +93,7 @@ When an agent or a background command ends, one line in the conversation says ho
 ● command-28 failed (exit 1): npm test · 1s
 ```
 
-The mark is green for `finished`, the line is red for `failed`, and the mark is dim for `stopped`. A command that ended with a status other than 0 reads `failed (exit N)`, and one a signal ended `failed (signal N)`. The time is how long the agent or the command itself ran. The line takes one row: what it was is cut with `…` to fit, and left out where fewer than 8 columns remain for it. `/tasks` shows the same words, `finished`, `failed (exit N)` or `stopped`, with the steps, the time and the cost. In a narrow window that word always stays whole; the steps go first, then the cost, then the time.
+The mark is green for `finished`, the mark and the words are red for `failed`, with the numbers dim as elsewhere, and the mark is dim for `stopped`. A command that ended with a status other than 0 reads `failed (exit N)`, and one a signal ended `failed (signal N)`. The time is how long the agent or the command itself ran. The line takes one row: what it was is cut with `…` to fit, and left out where fewer than 8 columns remain for it and it doesn't fit whole. `/tasks` shows the same words, `finished`, `failed (exit N)` or `stopped`, with the steps, the time and the cost. In a narrow window that word always stays whole; the steps go first, then the cost, then the time.
 
 If the terminal isn't in focus when something starts to need you or a turn ends, the session rings the terminal's bell once. The tab's title shows the session's state and the folder.
 
@@ -126,7 +126,7 @@ A command the model runs is shown as a line that starts with a bold `$`, such as
 
 In `minimal`:
 
-- **A reply shows only when the work has come to rest after it.** A reply written while agents still work is folded: it isn't drawn, and the next closing line counts it, as in `● done · 4s · $0.01 · +2 replies (ctrl+o to expand)`. Ctrl+O shows the folded replies in their places. That is the reply of a turn whose last call started an agent, and of a turn that only took in an agent's report while another agent still works. A turn that did other work after delegating shows its reply. In read mode no reply folds, so a plan stays in view.
+- **A reply shows only when the work has come to rest after it.** A reply written while agents still work is folded: it isn't drawn, and the next closing line counts it, as in `● done · 4s · $0.01 · +2 replies (ctrl+o to expand)`. What the model wrote before the call that started the agent still shows. Ctrl+O shows the folded replies in their places. That is the reply of a turn whose last call started an agent, and of a turn that only took in an agent's report while another agent still works. A turn that did other work after delegating shows its reply. In read mode no reply folds, so a plan stays in view.
 - **A reply that may fold isn't drawn while it's written.** It appears whole once the turn ends, if it doesn't fold.
 - **The todo list is folded too.** Ctrl+O shows it; the line above the input and `/tasks` still count its steps.
 - **One-line rows touch.** A call's line, a closing line and the line for an agent or a command that ended follow each other with no blank row between.

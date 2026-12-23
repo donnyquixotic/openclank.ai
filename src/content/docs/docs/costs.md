@@ -16,7 +16,7 @@ OpenClank itself is free. A session costs what your endpoint's provider charges 
 
 ## How the cost is counted
 
-OpenClank counts the cost from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. An amount shows whole, as in `$0` and `$12`, or to two decimal places, as in `$0.30`, or to as many as four when it needs them, as in `$0.0412`; an amount under a hundredth of a cent shows as `<$0.0001`. A model without a known price shows "price unknown" with its tokens; [give it a price](../models/#the-catalog) to fix that. A model on this computer, at a loopback address, spends nothing, so the status line shows its tokens alone, whatever Usage says. The line a turn ends with, an agent's lines, its row in `/tasks`, and `/cost`, with its row for each model, show its tokens too.
+OpenClank counts the cost from the usage each endpoint reports, at the prices in the [model catalog](../model-catalog/). What an [agent](../agents/) spends is added to the session's cost. An amount shows whole, as in `$0` and `$12`, or to two decimal places, as in `$0.30`, or to as many as four when it needs them, as in `$0.0412`; an amount too small to show at four places shows as `<$0.0001`. A model without a known price shows "price unknown" with its tokens; [give it a price](../models/#the-catalog) to fix that. A model on this computer, at a loopback address, spends nothing, so the status line shows its tokens alone, whatever Usage says. The line a turn ends with, an agent's lines, its row in `/tasks`, and `/cost`, with its row for each model, show its tokens too.
 
 ## Keep the cost down
 
