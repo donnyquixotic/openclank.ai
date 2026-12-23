@@ -35,7 +35,7 @@ Type a command at the start of the input. `/` opens a menu of the commands, and 
 | `/permissions [mode]` | Opens the [`/permissions` panel](../permissions/#the-permissions-panel), which has two tabs: Modes, to pick a mode, and Rules, with every rule in force and the autonomy switches to turn on or off. With a mode's name, switches to that mode, `auto --no-sandbox` included. `/permissions add <words>` and `/permissions remove <words>` [add and remove an allow rule](../permissions/#adding-and-removing-a-rule-in-a-session), and say what they did in one line |
 | `/config` | Opens a panel with two tabs. Config holds your settings, which are saved as you pick them. Status shows the version, the model, the sandbox, your endpoints, and the files your settings, rules and instructions come from |
 | `/mcp [add\|remove\|context7]` | Lists your [MCP servers](../mcp/) and whether each started here, with how many tools it offers, and offers [Context7](../mcp/#context7) while it isn't configured. `/mcp add`, `/mcp remove` and `/mcp context7` change them [from the session](../mcp/#in-a-session) |
-| `/doctor` | Runs [`openclank doctor`](../troubleshooting/#openclank-doctor)'s checks inside the session: the endpoints, keys and sandbox, with each MCP server as the session's start found it |
+| `/doctor` | Runs [`openclank doctor`](../troubleshooting/#openclank-doctor)'s checks inside the session: that the endpoints can be reached and their keys read, and the sandbox, with each MCP server as the session's start found it |
 | `/help` | Lists the commands and keys |
 
 Anything else that starts with `/` and isn't a command or a skill isn't sent. The session says: "/name isn't a command; /help lists them. Start with a space to send it as a message."

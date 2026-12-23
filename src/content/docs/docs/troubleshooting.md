@@ -13,21 +13,22 @@ Start with `openclank doctor`, then find what you see on this page. Under the he
 ok    configuration        /home/you/.config/openclank/config.toml
 ok    model                openrouter/anthropic/claude-sonnet-5.5, $2 in and $10 out per million tokens
 ok    endpoint openrouter  https://openrouter.ai/api/v1, key in $OPENROUTER_API_KEY, reachable
-note  keychain             available
+ok    keychain             available
 ok    data                 /home/you/.local/share/openclank
-note  commands             available; Ctrl+C and a timeout stop the command's process group
-note  sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
+ok    commands             available; Ctrl+C and a timeout stop the command's process group
+ok    sandbox              works: bubblewrap 0.9.0 at /usr/bin/bwrap
 ok    file tools           available
-note  clipboard            copies with wl-copy, pastes with wl-paste
-ok    mcp github           4 tools: mcp__github__search_issues, ...
+ok    clipboard            copies with xclip, pastes with xclip
+ok    mcp github           4 tools: mcp__github__search_issues, mcp__github__get_issue, mcp__github__list_pull_requests, mcp__github__get_file_contents
 ok    hook PostToolUse     `cargo fmt` for Edit|Write
+Nothing failed.
 ```
 
-Each line is `ok`, `note` for something to know, or `fail` with what's wrong. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
+Each line is `ok` for what is there and works, `note` for something to know, such as a sandbox or a clipboard program that is missing, or `fail` with what's wrong. The last line is `Nothing failed.`, or counts and names the checks that failed, as in `2 failed: model, endpoint openrouter`. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
 
-In a session, `/doctor` runs the same checks and shows the report in the conversation, under `Checking…`, while the session goes on. It works while a turn runs. A second `/doctor` before the report arrives starts nothing and says `Doctor is still checking; its report comes here.` If the checks stop without a report, the session says `Doctor stopped before it finished.` Type `/doctor` to run them again. It starts no MCP server a second time: each server's line says what the session's start found, such as `started, 4 tools`.
+In a session, `/doctor` runs the same checks and shows the report in the conversation, with each line's first word colored by what it says, while the session goes on. Until the report arrives, a line below the conversation reads `Checking... esc to stop`, its dots moving. It works while a turn runs. A second `/doctor` before the report arrives starts nothing and says nothing. Esc drops the report that is on its way, before it stops a turn. A report that hasn't arrived after 20 seconds is given up on, and the session says `Doctor didn't finish in 20 s.` If the checks stop without a report, the session says `Doctor stopped before it finished.` Type `/doctor` to run them again. It starts no MCP server a second time: each server's line says what the session's start found, such as `started, 4 tools`.
 
-Each `endpoint` line shows the endpoint's address without any user name, password or query in it, since those can hold a key, and says where its key is. Doctor then asks the endpoint for its list of models, to see that something answers there. The request carries none of the endpoint's key, user name or password, and nothing from a session; a query you wrote into `base_url` goes with it. The request asks no model for a reply, so it costs nothing. The endpoint has three seconds to answer. Any answer counts, a refusal for want of a key included, so `reachable` says nothing about whether the key is right. An endpoint whose key can't be read isn't asked.
+Each `endpoint` line shows the endpoint's address without any user name, password or query in it, since those can hold a key, and says where its key is. Doctor then asks the endpoint for its list of models, to see that something answers there. The request carries none of the endpoint's key, user name or password, and nothing from a session; a query you wrote into `base_url` goes with it. The request asks no model for a reply, so it costs nothing. The endpoint has three seconds to answer. Any answer counts, a refusal for want of a key included, so `reachable` says nothing about whether the key is right: doctor checks that each endpoint can be reached, and never tests a key. An endpoint whose key can't be read isn't asked.
 
 | The `endpoint` line says | Means |
 | --- | --- |
@@ -37,9 +38,9 @@ Each `endpoint` line shows the endpoint's address without any user name, passwor
 | `fail`, `couldn't connect to <host:port>: <cause>` | Another computer refused the connection, or the name doesn't resolve |
 | `fail`, `no answer from <host:port>: <cause>` | The connection opened, then broke off before an answer |
 
-When the endpoint that can't be reached is your model's, the `model` line is a `note` that reads `<model>: its endpoint can't be reached`.
+When the endpoint that can't be reached is your model's, the `model` line is a `fail` too, and reads `<model>: its endpoint can't be reached`. The last line then names both: `2 failed: model, endpoint <name>`.
 
-The `clipboard` line reports what is installed. It doesn't test where a copy arrives:
+The `clipboard` line reports what is installed: `ok` with the programs a copy and a paste run, and a `note` otherwise. It doesn't test where a copy arrives:
 
 | It says | Means |
 | --- | --- |
@@ -86,11 +87,15 @@ A wrong or expired API key. Run `openclank setup` again for that endpoint.
 
 **A dim line: `Retrying on <endpoint>/<model>, your fallback model, for this turn.`**
 
-The endpoint refused the request above the line, or kept limiting it, and the turn carried on once on the [fallback model](../models/#a-fallback-model) you set. The next turn starts on your own model again, so fix what the error names, or switch with `/model`. To make a refused or limited turn carry on this way, set `fallback_model`.
+The endpoint was still busy or failing at the third try, with the status in the error above the line, and the rest of the turn carried on once on the [fallback model](../models/#a-fallback-model) you set. The next turn starts on your own model again. If it keeps happening, switch with `/model`.
+
+**A dim line: `Switched to <endpoint>/<model>, your fallback model; /model switches back.`**
+
+The endpoint refused the request above the line, couldn't be reached, asked for a longer wait than 30 seconds, or answered with `x-should-retry: false`, so the next turn would have failed too. The session now runs on the [fallback model](../models/#a-fallback-model) you set, and stays on it when you `/clear` or resume, and in a fork taken after the switch; a new session starts on your default model. Fix what the error names, then switch back with `/model`. To make a refused or limited turn carry on this way, set `fallback_model`.
 
 **`fallback_model names <endpoint>/<model>, which can't be used (…); there is no fallback.`**
 
-The fallback can't be used, and the words in brackets say why. Most often its endpoint isn't in your configuration. The session runs without a fallback. Add the endpoint with `openclank setup`, fix what the brackets name, or pick another model on the Fallback model line of `/config`.
+The fallback can't be used, and the words in brackets say why. Most often its endpoint isn't in your configuration. The session runs without a fallback. Add the endpoint with `openclank setup`, fix what the brackets name, or pick another model on the Fallback model line of `/config`. When the line follows a pick in `/config` during a session, it ends `; this session keeps what it had.`, and the session goes on with the fallback it had, or with none.
 
 **A request fails behind a company proxy**
 
@@ -114,6 +119,24 @@ The model lacks tool support, or its context is small. Pick a model with tool su
 
 A request that fails before any of its reply arrived is sent again without your asking, up to three tries in all, when the endpoint couldn't be reached, the connection broke, or it answered 408, 429, 500, 502, 503, 504 or 529. It waits about a second before the second try and about two before the third, or as long as the endpoint asks, up to 30 seconds; an endpoint that asks for longer isn't tried again.
 
+An endpoint asks for a wait in a header of its answer. OpenClank reads `retry-after-ms`, in milliseconds, first; then `Retry-After`, as a number of seconds, which may have a fraction, or as a date. A wait of up to 30 seconds is kept as asked. After a longer one, or an answer that carries `x-should-retry: false`, the request isn't sent again, and the session moves to your [fallback model](../models/#a-fallback-model) if you set one. `Retry-After: 0`, or a date already past, asks for no wait, so the usual one applies.
+
+While a request waits to be sent again, the status line says why, how long is left and which try comes next:
+
+```text
+busy (429) · trying again in 2s · attempt 2 of 3
+```
+
+| It starts | After |
+| --- | --- |
+| `busy (429)`, or `busy (529)` | The endpoint answered 429 or 529 |
+| `timed out (408)` | The endpoint answered 408 |
+| `error (503)`, with the status it gave | The endpoint answered 500, 502, 503 or 504 |
+| `couldn't connect · check your network` | The connection never opened |
+| `no response in time`, or other words for how the connection failed | The connection opened, and the request failed before any reply arrived |
+
+A narrow terminal drops the parts that don't fit, and keeps the cause before the others. On a fallback model the count starts again. A request that isn't sent again shows no waiting line. [`openclank exec`](../headless/#what-it-prints) prints the line on standard error.
+
 In a session, a dim line under the error points to another model when the endpoint refused the request, or was still limiting or failing at the last try:
 
 ```text
@@ -121,7 +144,7 @@ error: the endpoint answered 402: <the endpoint's own words>
 /model switches to another model.
 ```
 
-A refusal is an answer of 401, 402, 403 or 404: the key isn't accepted, the account is out of credit, the request is forbidden, or the endpoint doesn't serve the model. A refused request isn't tried again. The line also follows a 408, 429, 500, 502, 503, 504 or 529 at the third try, and a wait the endpoint asked for that is longer than 30 seconds. It doesn't follow a connection that failed, and `openclank exec` doesn't print it.
+A refusal is an answer of 401, 402, 403 or 404: the key isn't accepted, the account is out of credit, the request is forbidden, or the endpoint doesn't serve the model. A refused request isn't tried again. The line also follows a 408, 429, 500, 502, 503, 504 or 529 at the third try, and a wait the endpoint asked for that is longer than 30 seconds. It doesn't follow a connection that failed, and `openclank exec` doesn't print it. With a [fallback model](../models/#a-fallback-model) set, the line that says what moved takes its place.
 
 ## Commands and the sandbox
 

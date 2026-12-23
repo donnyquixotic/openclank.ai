@@ -105,7 +105,7 @@ A session you continue runs on the model it last ran on, unless `--model` on the
 
 `/model` opens a list of the models you can switch to, with the one in use marked. Beside each name it shows the prices per million tokens, input then output; the context, such as `200k` or `1M`; `recommended` for the model the catalog recommends for its endpoint; and `default` for the model your configuration names, which new sessions start on. A model without a known price shows no price, and a narrow terminal drops columns from the right. Typing narrows the list to the models whose names hold what you type. Enter switches this session to the selected model. Tab switches too, and also saves the model as `model` in your `config.toml`; the session then says `Default model for new sessions: <endpoint/model>.` A model that isn't in your configuration can't be saved that way, and the line says so. `/model <name>` switches at once, and Tab completes the name.
 
-When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error, unless the turn moves to a [fallback model](#a-fallback-model). [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
+When an endpoint refuses a request, or is still limiting at the last try, the session says `/model switches to another model.` under the error, unless the turn or the session moves to a [fallback model](#a-fallback-model). [Troubleshooting](../troubleshooting/#keys-and-endpoints) says when.
 
 ### Setup in a session
 
@@ -153,6 +153,7 @@ reasoning = "none"
 | `images` | Whether it takes images |
 | `tools` | Whether it takes tool calls |
 | `reasoning` | How it's told how hard to reason: `"none"`, `"effort"` for an effort level, or `"budget"` for a token budget |
+| `cache_requested` | `true` for a model whose endpoint caches the prompt only when the request asks, as OpenRouter does for Anthropic's models. An `openai_compatible` endpoint's request then asks, when `prices` has `cache_read`. Left out, it is `false` |
 
 A key left out of an entry gets the assumed value listed earlier in this section.
 
@@ -181,52 +182,72 @@ judge = "openrouter/anthropic/claude-haiku-5.5"
 | `agents` | Every other agent without a model of its own |
 | `judge` | Checking a [goal](../sessions/#goals)'s condition after each turn |
 
-A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. After a turn that moved to the [fallback](#a-fallback-model), the judge runs there. `/config` shows what the planner, reviewer and agents fall back to.
+A role left out falls back: the reviewer to the agents model, then to the session's model; the planner, agents and judge to the session's model. After a turn that ended on the [fallback](#a-fallback-model), the judge runs there. `/config` shows what the planner, reviewer and agents fall back to.
 
 ## A fallback model
 
-A fallback model takes over a turn whose request your model's endpoint refused or kept limiting. Name it in your own `config.toml`, as `endpoint/model`, or pick it on the Fallback model line of `/config`:
+A fallback model takes over when a request to your model fails before any of its reply arrives. If the endpoint is only busy, the fallback finishes that turn. If the endpoint refuses the request or can't be reached, the session moves to the fallback. Name it in your own `config.toml`, as `endpoint/model`, or pick it on the Fallback model line of `/config`:
 
 ```toml
 fallback_model = "openrouter/anthropic/claude-haiku-5.5"
 ```
 
-None is set by default. The key goes at the top of the file, beside `model`, above the first table. A choice in `/config` applies from the next session, and `none` there removes the key. A project's `.openclank/config.toml` can't set it; [What a repository can set](../permissions/#what-a-repository-can-set) lists what it takes.
+None is set by default. The key goes at the top of the file, beside `model`, above the first table. A choice in `/config` applies to the running session at once, from its next request, and `none` there removes the key. A project's `.openclank/config.toml` can't set it; [What a repository can set](../permissions/#what-a-repository-can-set) lists what it takes.
 
-A turn moves to the fallback when no part of a reply has arrived and the endpoint:
+What moves depends on why the request failed. In both cases no part of a reply has arrived.
 
-- refused the request, with a 401, 402, 403 or 404; or
-- was still limiting or failing after the retries, with a 408, 429, 500, 502, 503, 504 or 529, or asked for a longer wait than OpenClank gives it.
+| The endpoint | What moves | The line under the error |
+| --- | --- | --- |
+| Was still busy or failing at the third try, with a 408, 429, 500, 502, 503, 504 or 529 | The rest of this turn | `Retrying on <endpoint>/<model>, your fallback model, for this turn.` |
+| Refused the request, with a 401, 402, 403 or 404 | The session | `Switched to <endpoint>/<model>, your fallback model; /model switches back.` |
+| Couldn't be reached at the third try: the connection never opened | The session | The same |
+| Answered one of the busy statuses and asked for a wait of more than 30 seconds, or sent `x-should-retry: false` | The session | The same |
 
-A dim line under the error says so, and the turn carries on:
+[Troubleshooting](../troubleshooting/#keys-and-endpoints) has the tries and the waits.
+
+**A busy endpoint moves one turn.** A dim line under the error says so, and the turn carries on:
 
 ```text
 Retrying on <endpoint>/<model>, your fallback model, for this turn.
 ```
 
-The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line still names it, and the next turn starts on it again. A turn moves once. If the fallback fails too, the turn ends with both errors on screen and the line between them. The `/model` hint comes under the second when the fallback was refused or kept limited too.
+The rest of that turn runs on the fallback, at the session's effort. The session's model doesn't change: the status line names the fallback until the turn ends, then your model again; the next turn starts on your model, and a session you continue later comes back on it.
 
-**When a turn moves, the whole conversation is sent to the fallback's endpoint, and the rest of the turn is charged at the fallback's prices.** Name a model whose provider you would send the same work to. If the conversation doesn't fit the fallback's context, it's [compacted](../sessions/#cost-and-context) first, on the fallback.
+**A refusal, an endpoint that can't be reached, or a long wait moves the session.** The next turn would fail the same way, so the fallback becomes the session's model, as `/model` would make it:
 
-A turn never moves:
+```text
+Switched to <endpoint>/<model>, your fallback model; /model switches back.
+```
+
+The turn carries on there, at the session's effort, the status line names the fallback, and later turns start on it. Your configured `model` is untouched, so a new session starts on your default. The session itself stays on the fallback: `/clear` starts the next one on it, and a session you [continue](../sessions/#continuing-a-session) or resume, or fork from a message after the switch, comes back on it. `/model` switches back once you've fixed what the error names.
+
+If you picked another model with `/model` while that turn ran, the turn still finishes on the fallback, your choice takes over at the next turn, and the line ends at `your fallback model.`
+
+A request moves once. If the fallback fails too, the turn ends with both errors on screen and the line between them; the fallback makes its own three tries first when it is busy. The `/model` hint comes under the second error when the fallback was refused or kept limited too.
+
+**When a turn or the session moves, the whole conversation is sent to the fallback's endpoint, and what runs there is charged at the fallback's prices.** Name a model whose provider you would send the same work to. If the conversation doesn't fit the fallback's context, it's [compacted](../sessions/#cost-and-context) first, on the fallback.
+
+Nothing moves:
 
 - on a request the endpoint calls bad or too large, such as a 400, 413 or 422, which is what a context that is too long gets;
 - once any part of a reply has arrived;
-- when the endpoint can't be reached, or the connection drops;
+- when the connection drops or goes silent after the request was sent;
 - when you press Esc;
 - when the run's [spending limit](../headless/#a-spending-limit) is reached;
 - when the model that failed is the fallback itself;
-- while a plan is being made on the `planner` role's model.
+- while a plan is being made on the `planner` role's model. A plan made on the session's own model moves as any turn does.
 
-One limit: OpenClank can't tell one 403 from another. A gateway that reports a content-policy block as a 403 moves the turn to the fallback, as a refused key does.
+One limit: OpenClank can't tell one 403 from another. A gateway that reports a content-policy block as a 403 moves the session to the fallback, as a refused key does.
 
-An agent follows the same rule in its own turns, with the same fallback; its line names the agent, as in `explorer-1: Retrying on <endpoint>/<model>, your fallback model, for this turn.` In a [goal](../sessions/#goals), the judge of a turn that moved runs on the fallback too, unless `roles.judge` names a model.
+An agent follows the same rule in its own turns, with the same fallback, and a move is that agent's alone: your session's model stays as it is. Its line names the agent, as in `explorer-1: Retrying on <endpoint>/<model>, your fallback model, for this turn.` When the agent itself moves, the line ends at `your fallback model.`, since `/model` doesn't switch an agent. `openclank exec` ends its line the same way; [what it prints](../headless/#what-it-prints) has both lines. In a [goal](../sessions/#goals), the judge of a turn that ended on the fallback runs there too, unless `roles.judge` names a model.
 
-A fallback whose endpoint isn't in your configuration doesn't stop the session. Its first lines say so, and no turn moves:
+A fallback whose endpoint isn't in your configuration doesn't stop the session. Its first lines say so, and nothing moves:
 
 ```text
 fallback_model names backup/model, which can't be used (`backup` is not configured); there is no fallback.
 ```
+
+A model picked in `/config` during a session that can't be used is saved all the same, and the line ends `; this session keeps what it had.`: the session goes on with the fallback it had, or with none.
 
 A value that isn't `endpoint/model` is a problem in the file, as it is for `model`: OpenClank doesn't start, and names it.
 

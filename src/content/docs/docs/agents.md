@@ -89,7 +89,7 @@ You write database migrations for this project. Each one is reversible...
 - `tools` is a list, or one string with commas between the names. A built-in tool's name matches whatever its case; an MCP entry matches as written.
 - An agent's `name` is 1 to 64 lowercase letters, digits and hyphens, and its file holds at most 100 KiB. A file that breaks either rule, or has no `name` or no `description`, is left out, with a line saying so when the session starts, or at the start of the turn that finds the file. The model is shown the first 1,024 characters of a description.
 - Without `model`, the `reviewer` agent uses the `reviewer` [role](../models/#roles); without that role, and for every other agent, it's the `agents` role, then the session's model. `model: inherit` uses the session's model whatever the roles say.
-- If you set a [fallback model](../models/#a-fallback-model), an agent's turn moves to it as the session's does, when the agent's own model is refused or kept limited. The line that says so names the agent.
+- If you set a [fallback model](../models/#a-fallback-model), an agent moves to it as the session does: for the rest of a turn when the agent's own model is kept limited, and for the rest of the agent's work when it is refused or can't be reached. The line that says so names the agent, and your session's model stays as it is.
 - A name in both folders is the project's: its `.openclank/agents/` wins over yours. An agent whose `name` is `explorer`, `reviewer` or `worker`, in either folder, replaces the built-in one.
 - Skills collide the other way round: a [skill](../instructions-and-skills/#which-skill-wins) of yours wins over the project's.
 

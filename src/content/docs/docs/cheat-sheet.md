@@ -44,7 +44,7 @@ More in the [CLI reference](../cli/).
 | `/permissions add <words>`, `/permissions remove <words>` | Adds or removes an allow rule of yours |
 | `/config` | Opens your settings and the session's status |
 | `/mcp [add\|remove\|context7]` | Lists your MCP servers and whether they started; adds or removes one |
-| `/doctor` | Checks the endpoints, keys and sandbox, as `openclank doctor` does |
+| `/doctor` | Checks that the endpoints can be reached and their keys read, and the sandbox, as `openclank doctor` does |
 | `/theme` | Picks the colors |
 | `/cost` | Shows what this session has spent |
 | `/compact [focus]` | Frees context |
