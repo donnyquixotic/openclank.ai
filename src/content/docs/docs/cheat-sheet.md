@@ -37,7 +37,7 @@ More in the [CLI reference](../cli/).
 | `/diff` | Lists the changed files; Enter reads one |
 | `/undo` | Puts back the files the last turn changed |
 | `/tasks` | Lists what needs you, the background agents and commands, and the todo list |
-| `/model [name]` | Lists the models with their prices and context, or switches to the one named |
+| `/model [name]` | Lists the models with their prices and context, or switches to the one named. In the list, typing narrows it, Enter switches and Tab also saves the model as your default |
 | `/setup` | Adds an endpoint and a model, or changes an API key |
 | `/effort` | Picks how hard the model reasons |
 | `/permissions [mode]` | Picks a mode and shows the rules, or switches to the mode named |
@@ -50,7 +50,7 @@ More in the [CLI reference](../cli/).
 | `/compact [focus]` | Frees context |
 | `/clear` | Starts a new session |
 | `/resume [number]` | Opens another of this folder's sessions; typing narrows the list |
-| `/fork` | Continues in a copy of the session |
+| `/fork` | Continues in a copy of the session; typing narrows the list of messages |
 | `/find <words>` | Searches the screen |
 | `/remote [line]` | Turns the phone remote on, to use this session from your phone |
 | `/create [skill\|agent] [text]` | Has the model write a new skill or agent for the project |
@@ -68,7 +68,7 @@ More in [Commands](../commands/).
 | Esc or Ctrl+C | Stops the turn |
 | Ctrl+C twice, or Ctrl+D | Quits, on an empty input |
 | Ctrl+O | Shows long output whole |
-| Ctrl+T | Opens `/tasks`; does nothing while a question is open |
+| Ctrl+T | Opens `/tasks`, in place of a list that's open; does nothing while a question is open |
 | Ctrl+F | Searches the screen |
 | Ctrl+R | Searches what you sent earlier |
 | Shift+Tab | Switches the mode: `ask`, `allow`, `read`, `auto`; never auto without the sandbox |
@@ -103,7 +103,7 @@ More in [Permissions](../permissions/).
 | Syntax | Does |
 | --- | --- |
 | `!command` | Runs the command directly |
-| `@path` | Attaches the file |
+| `@path` | Attaches the file; Tab completes the path |
 
 ## Headless
 

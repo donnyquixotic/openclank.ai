@@ -57,9 +57,27 @@ Enter sends the input, and Alt+Enter or Ctrl+J starts a new line in it. Esc, whe
 
 A message you send while a turn is running is recorded at once and shown as queued. It reaches the model before the model's next request in the running turn. If the turn makes no further request, it starts the next turn as soon as that one ends or you stop it. Up on the input's first line takes a queued message back into the input, before the model gets it.
 
+## Completing an @path
+
+`@path` in a message attaches the file. With the cursor at the end of the input, Tab completes the `@path` that ends it, as a shell completes a file name:
+
+- Tab first completes as far as the matching names agree. A folder's name gets a `/` after it.
+- When they agree on nothing more, Tab lists the matching names in a note, up to 40 of them, then a line such as `… and 5 more`.
+- A name that's already complete, with no other match, stays as it is.
+
+What Tab offers:
+
+- Names that start with a dot only once you've typed the dot, as in `@.g`.
+- Files that Git ignores, as any other file.
+- Never a name with a space in it, since a space ends an `@path`.
+- Never a secret file or anything a project's [`exclude`](../permissions/#what-a-repository-can-set) names. A pattern such as `vault/**` hides what is inside the folder and still offers `vault/` itself; `vault/` hides the folder too.
+- Nothing outside the workspace. A path you type in full there still attaches.
+
+At most 2,000 matching names are looked up in one folder. Tab completes nothing while Ctrl+R's search is open. On a `/model` line, Tab completes the model's name instead.
+
 ## In the background
 
-The model can delegate tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input says "working" while a turn runs, and counts what needs you, what is running and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one.
+The model can delegate tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input says "working" while a turn runs, and counts what needs you, what is running and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one. With another list open, such as `/model`'s, Ctrl+T or `/tasks` closes it and opens the task list in its place; with nothing to list, it says `Nothing has run in the background in this session.` and the open list stays.
 
 If the terminal isn't in focus when something starts to need you or a turn ends, the session rings the terminal's bell once. The tab's title shows the session's state and the folder.
 
@@ -163,6 +181,8 @@ The model is told of the undo with your next message. In a [fork](#forking-a-ses
 
 `/clear` starts a new session in the same folder, on the model and at the effort this session is running at, whatever the command that started `openclank` named. The session you leave is kept, and `/resume` opens it again. After `/clear` or `/resume`, the next session opens in the mode this one is in, not the mode you started with. A session that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next session opens in the mode you started with. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep auto mode and the sandbox stays off. They keep the model and the effort in force too; after `/setup` saves, the session runs on the model you set up, at the same effort.
 
+In the full-screen view, `/clear`, `/resume`, `/fork`, `/mcp add` and `/mcp remove` keep the view up while the next session starts: the screen doesn't go back to your shell in between, and the status line's place reads `Starting…` until the next session draws. What that start leaves out appears as a line in the new session, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. When you start `openclank` from the shell, the same line is printed to the terminal before the session opens, as `openclank: the skill in <path> is left out: …`. If the next session can't start, the view closes and the terminal says why. `/setup` asks its questions in the terminal, so it leaves the view until it ends.
+
 ## The scrollback screen
 
 To draw the session below what your shell printed, instead of over the whole screen, set `tui = "scrollback"` in your configuration, or Screen in `/config`. Finished lines then go into the terminal's own scrollback, so the terminal's scrolling, selection and search work on the whole conversation, and the keys for scrolling, selecting and pasting above are the terminal's own. Search is the terminal's own too, and an agent's thread is shown below the conversation instead of in its place.
@@ -181,9 +201,9 @@ Each session is kept in a file of its own. To continue one, use one of these:
 
 `--continue` and `--resume` can't be given together.
 
-`/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it, and Esc closes the list. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
+`/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it. Esc clears what you typed, and closes the list when nothing is typed. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
-A continued session shows the conversation so far. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it.
+A continued session shows the conversation so far, and no line of its own marks where it was continued. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it. A turn that was cut off ends with the line `interrupted`, one you stopped with `cancelled`, and a background command that was cut off reads `interrupted · may still be running`.
 
 A continued session runs on the model it last ran on, at the effort it last ran at, whatever `OPENCLANK_MODEL` and your configuration name now. That holds for `--continue`, `--resume`, `/resume` and [`/fork`](#forking-a-session-fork), and for [`openclank exec --continue`](../headless/). There are two exceptions:
 
@@ -212,7 +232,7 @@ Closing the terminal's window, a dropped SSH connection, or a signal sent from o
 
 ## Forking a session: /fork
 
-`/fork` continues in a copy of the session and leaves the original as it is. It lists "From here", for the whole session, then each of your messages that began a turn, newest first. Picking a message copies the session up to just before it, and puts that message in the new session's input, unsent, for you to send as it is or change.
+`/fork` continues in a copy of the session and leaves the original as it is. It lists "From here", for the whole session, then each of your messages that began a turn, newest first. Typing narrows the list to the rows that hold what you type, ignoring case; Esc clears what you typed, and closes the list when nothing is typed. Picking a message copies the session up to just before it, and puts that message in the new session's input, unsent, for you to send as it is or change.
 
 The fork opens as a continued session does, in the mode the original ended in (unless it ended in auto without the sandbox, turned off during the session, as with `/clear`), with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. The whole output saved from a long result before the fork stays with the original session too. When the model asks to read it in the fork, it's told so and to run the command or call the tool again: `Call <n> ran before this session was forked, and its saved output stays with the original session: run or call it again if you need its output.` Reads you allowed for the session outside the folder stay allowed in the fork; continuing the fork later asks again, as continuing any session does.
 
@@ -222,7 +242,7 @@ In `/resume`, a fork is listed as `fork ·` followed by your first message since
 
 ## Cost and context
 
-The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent, by model when it used several, with its tokens and requests. As the context fills, the session is compacted automatically into a summary sized to the model's window; `/compact` does it now. Text after `/compact` says what that summary keeps, as in `/compact keep the API decisions`; it applies to that one summary, and automatic compaction doesn't use it.
+The status line shows what the session has cost, at the catalog's prices, and how full the model's context is. `/cost` shows what the session has spent, by model when it used several, with its tokens and requests. As the context fills, the session is compacted automatically into a summary sized to the model's window; `/compact` does it now. Text after `/compact` says what that summary keeps, as in `/compact keep the API decisions`; it applies to that one summary, and automatic compaction doesn't use it. A compaction keeps the last two turns as they are. When nothing comes before them but the last compaction's summary, `/compact` sends nothing to the model and says `Nothing to compact yet: the last turns are kept as they are.`
 
 [Costs](../costs/) says how the figure is counted and how to keep it down.
 

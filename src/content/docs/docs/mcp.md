@@ -164,7 +164,7 @@ That is Context7's line with `CONTEXT7_API_KEY` set. Without it, the same line g
 For higher limits, get a key from context7.com, set CONTEXT7_API_KEY, and add `bearer_token_env_var = "CONTEXT7_API_KEY"` to its table.
 ```
 
-A server that was added but didn't start says why, and that `/mcp remove <name>` takes it out.
+A server that was added but didn't start says why, and that `/mcp remove <name>` takes it out, as in ``Added MCP server `other`; it didn't start: the server exited. /mcp remove other takes it out.`` That line is about the server just added: another server that didn't start again isn't named, and `/mcp` lists it.
 
 Words are split at spaces, and single or double quotes keep a word with a space together, as in a shell. A backslash is kept as typed, so a Windows path needs no doubling, and a `${VAR}` in an `--env` value is still read from your environment:
 
@@ -227,7 +227,7 @@ A server acts as you, outside the sandbox, so each call asks, in every mode, aut
 - an allow rule naming the tool (`mcp__github__search_issues`) or its whole server (`mcp__github`) lets it run without asking, except in read mode;
 - a deny rule refuses it in every mode, and an ask rule always asks;
 - in read mode every call asks, and offers no "don't ask again";
-- while a rules file can't be read, every call asks.
+- OpenClank doesn't start while a [rules file can't be read](../permissions/#a-rules-file-that-cant-be-read), and a file that breaks during a session keeps the rules last read from it.
 
 ``Yes, and don't ask again for this server's tools (`mcp__github`)`` saves one rule for the whole server, here `mcp__github`.
 
@@ -253,7 +253,7 @@ ok    mcp files            14 tools: mcp__files__read_file, mcp__files__read_tex
 
 In a session, [`/doctor`](../troubleshooting/#openclank-doctor) starts no server again: each server's line says what the session's start found, as in `started, 14 tools`.
 
-A server has ten seconds to start and list its tools. When you start a session, a server that fails gets a line before the session opens, and the session goes on without its tools. Quitting while the servers are still starting, with Ctrl+C, ends the session at once and stops them. When the session ends, each local server is stopped, along with anything it started.
+A server has ten seconds to start and list its tools. A server that fails isn't announced when a session opens, or when `/clear`, `/resume` or `/fork` opens the next one: the session goes on without its tools, `/mcp` lists the server with why it didn't start, as in `slow  didn't start: the server exited`, and `/doctor` shows it as failed. [`openclank exec`](../headless/) has no `/mcp`, so it names each such server on standard error, as in ``openclank: MCP server `slow` didn't start: the server exited``, and runs without its tools. Quitting while the servers are still starting, with Ctrl+C, ends the session at once and stops them. When the session ends, each local server is stopped, along with anything it started.
 
 OpenClank asks a server for version 2026-07-28 of the protocol first. With a server that doesn't speak it, OpenClank falls back to the `initialize` handshake of 2025-11-25, 2025-06-18, 2025-03-26 or 2024-11-05, and a server that speaks none of these fails with the version it named.
 

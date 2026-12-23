@@ -14,14 +14,14 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Up and Down | Move between the input's lines; past the first or the last, recall what you sent earlier in this project, earlier sessions included |
 | Up, while a message is queued | Takes the queued message back into the input |
 | Ctrl+R | Searches what you sent earlier in this project |
-| Tab | On a `/model` line, completes the model's name as far as the matching names agree, or lists the matches |
+| Tab | On a `/model` line, completes the model's name as far as the matching names agree, or lists the matches. At the end of any other line, completes an [`@path`](../sessions/#completing-an-path) the same way |
 | Esc | Stops the turn that's running, when the view is at the bottom |
 | Esc Esc | Clears the input; the text stays in the history |
 | Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
 | Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
-| Ctrl+T | Opens [`/tasks`](#in-tasks); does nothing while an approval or another question is open |
+| Ctrl+T | Opens [`/tasks`](#in-tasks), in place of a list that's open; does nothing while an approval or another question is open |
 | Ctrl+Z | Suspends the session to the shell on Linux and macOS, and prints ``OpenClank is suspended; `fg` brings it back.``; `fg` brings the session back |
 | Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn; never to auto without the sandbox |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
@@ -92,7 +92,7 @@ While an approval or another question is open, Ctrl+T does nothing: the question
 
 ## In /tasks
 
-`/tasks`, or Ctrl+T, lists the background [agents](../agents/) and commands, and the todo list.
+`/tasks`, or Ctrl+T, lists the background [agents](../agents/) and commands, and the todo list. With another list open, such as `/model`'s or `/resume`'s, it closes that list and opens in its place. With nothing to list it says `Nothing has run in the background in this session.`, and a list that's open stays open.
 
 | Key | What it does |
 | --- | --- |
@@ -130,13 +130,26 @@ In the full-screen view an open file scrolls with the keys [on the screen](#on-t
 
 Typing on the list of files closes it, and what you typed goes into the input. An open file takes no typing.
 
-## In /resume and /fork
+## In a list that filters
 
-In `/resume`, typing narrows the list and Backspace widens it again. In both lists, Up and Down move, Enter picks, and Esc closes. In `/fork`, Home and End jump to the first and the last row, and typing closes the list, as [in a list](#in-a-list).
+`/resume`, `/fork`, `/model` and the model lines of `/config` (the default, planner, reviewer, agents and fallback models) open a list that narrows as you type. A `Filter:` row under the heading shows what you typed, and the heading counts the matches, as in `1 of 2 match`.
+
+| Key | What it does |
+| --- | --- |
+| Typing or pasting | Narrows the list to the rows that hold what you typed, ignoring case |
+| Backspace | Takes back the last letter typed |
+| Up and Down | Move the selection |
+| Home and End | Jump to the first and the last row; not in `/resume` |
+| Enter | Picks the selected row; with no row matching, it does nothing |
+| Tab, in `/model`'s list | Picks the selected model and also saves it as your default model |
+| Esc | Clears the filter; with nothing typed, closes the list. In a `/config` line's list, it goes back to the settings |
+| `/`, with nothing typed | Closes the list and opens the menu of commands; in `/resume`, it goes into the filter |
+
+The last row says which: it ends `type to filter, Esc to close` with nothing typed and `type to filter, Esc to clear` once something is, and `/model`'s reads `↑↓ to move, Enter to pick, Tab to pick as default, type to filter, Esc to close`. `/resume` matches a session's first and last message; the others match the row's text. When nothing matches, the list says so, as in `No model matches` or `No session matches`.
 
 ## In a list
 
-`/model`, `/effort`, `/theme` and the `/remote` panel open a list, and so does a question with choices of its own: a plan's, `/undo`'s "Undo it?", taking over a session open in another terminal, and pairing a phone.
+`/effort`, `/theme` and the `/remote` panel open a list, and so does a question with choices of its own: a plan's, `/undo`'s "Undo it?", taking over a session open in another terminal, and pairing a phone.
 
 | Key | What it does |
 | --- | --- |
@@ -146,7 +159,7 @@ In `/resume`, typing narrows the list and Backspace widens it again. In both lis
 | Esc | Closes the list and picks nothing; on pairing a phone, it answers no |
 | Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open: what you type goes nowhere, and a paste goes into the input |
 
-A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. So you can type the next command over an open list: `/theme` typed over `/model`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
+A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. So you can type the next command over an open list: `/theme` typed over `/effort`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
 
 `/mcp`'s list only shows the servers, and Esc or typing closes it; its last row reads `Esc or type to close`.
 
@@ -156,7 +169,7 @@ Tab, Shift+Tab, or Left and Right, switches between the Modes and Rules tabs of 
 
 ## In /config
 
-Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes. Shift+Tab switches tabs too, Home and End jump to the first and the last row, and Esc on a setting's values goes back to the settings. Typing closes the panel from either tab, as [in a list](#in-a-list).
+Tab, or Left and Right, switches between the Config and Status tabs. Up and Down move, Enter picks a setting and then its value, and Esc closes. Shift+Tab switches tabs too, Home and End jump to the first and the last row, and Esc on a setting's values goes back to the settings. Typing closes the panel from either tab, as [in a list](#in-a-list). The list of values for a model line narrows as you type instead, as [in a list that filters](#in-a-list-that-filters).
 
 ## In /setup
 
@@ -179,4 +192,4 @@ The question that asks whether you [trust a folder](../permissions/#trusting-a-f
 | --- | --- |
 | `/command` | Runs a [command](../commands/) |
 | `!command` | Runs the command directly, between turns, without asking |
-| `@path` | Attaches the file to your message |
+| `@path` | Attaches the file to your message; Tab completes the path |

@@ -47,7 +47,7 @@ The cursor starts on the mode in force, marked `●`, so pressing Enter right aw
 
 The **Rules** tab shows:
 
-- **Rules.** Its heading adds `in auto, allow rules let commands leave the sandbox`. Under it is every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A line then says how to change them, `/permissions add <words> adds an allow rule; remove <words> takes one out`, and a problem reading a rules file follows, marked `!`.
+- **Rules.** Its heading adds `in auto, allow rules let commands leave the sandbox`. Under it is every rule in force: `allow`, `ask` or `deny`, the rule, and the file it came from, or `built in`. A line then says how to change them, `/permissions add <words> adds an allow rule; remove <words> takes one out`, and a problem reading a rules file follows, marked `!` and ending `using the rules read before it broke`.
 - **Autonomy.** Its heading adds `off by default; turning one off removes its rules, yours too`. Under it is each of the three [switches](#autonomy-switches), `on` or `off`, with the rules it adds and a line of what it risks.
 
 Under them is a list: `Keep as it is`, which is selected first, so pressing Enter right away changes nothing, then `Turn on:` or `Turn off:` and each switch's name. Turning a switch on or off leaves one line, such as `Turned on: Git without asking` or `Turned off: Git without asking`. If OpenClank has no configuration folder to keep the switches in, the tab has no Autonomy and no list.
@@ -98,7 +98,7 @@ fetch = ["docs.example.com"]
 - `fetch` lists the hosts `web_fetch` reaches without asking. `"*"` lets auto mode fetch from any host without asking; the other modes still ask.
 - `Yes, and don't ask again` on a prompt saves an allow rule for that project only, in OpenClank's data folder, never in the repository. The choice names the rule it saves, unless the rule is the command shown. The Rules tab of `/permissions` lists it with the file it's in; `/permissions remove` takes it out again, or edit that file. On a question to [leave the sandbox](../sandbox/#the-question-to-leave), the choice ends `outside the sandbox too`.
 - The two other lasting answers, for edits and for reads outside the workspace, last for the session and save no rule; [Approvals](../sessions/#approvals) describes them.
-- While a rules file can't be read, every command asks, and the session says which file and why.
+- OpenClank doesn't start while a rules file can't be read or isn't valid. [A rules file that can't be read](#a-rules-file-that-cant-be-read) says what happens then, and when a file breaks during a session.
 - In auto mode, your allow rules also decide what [leaves the sandbox without asking](../sandbox/#what-leaves-without-asking).
 
 ### Adding and removing a rule in a session
@@ -110,15 +110,24 @@ fetch = ["docs.example.com"]
 /permissions remove cargo build
 ```
 
-- **Add** saves the rule for this project only, in the file `Yes, and don't ask again` saves to, and it decides from the next command on. The words are a command prefix, as in `rules.toml`, so `cargo` covers `cargo build`. A `*` or a quote is refused with ``Not a rule: a rule is a command prefix and needs no wildcard or quotes; `cargo` covers `cargo build`.``, and an operator or an assignment with `Not a rule: a rule is a command prefix: plain words, no operators or assignments`.
-- **Remove** takes the rule out of that file and out of your own `rules.toml`, whichever holds it. So it takes back a rule that `Yes, and don't ask again` saved, one you wrote, or one an [autonomy switch](#autonomy-switches) added; a switch that loses a rule reads `off`. Give the rule as the Rules tab shows it. Deny rules, ask rules, `fetch` hosts and a repository's configuration stay as they are. When no allow rule of yours matches, it says ``No allow rule of yours reads `npm test`.``
-- **Either one** then opens the Rules tab, with the rules as they now are, and leaves no line in the session.
+- **Add** saves the rule for this project only, in the file `Yes, and don't ask again` saves to, and it decides from the next command on. The words are a command prefix, as in `rules.toml`, so `cargo` covers `cargo build`. The session then says `Added allow rule: cargo build`. A `*` or a quote is refused with ``Not a rule: a rule is a command prefix and needs no wildcard or quotes; `cargo` covers `cargo build`.``, and an operator or an assignment with `Not a rule: a rule is a command prefix: plain words, no operators or assignments`.
+- **Add refuses a rule that would change nothing**, and names the file:
 
-`/permissions allow` alone still switches to allow mode and adds no rule. Words after a mode's name, as in `/permissions allow cargo build`, change nothing: the session says that it isn't a mode and how `/permissions` is used.
+  ```text
+  Not added: `cargo build` is already an allow rule of yours, in <the file that holds it>.
+  Not added: the built-in deny list refuses removing / or ~ recursively, and no rule lifts it.
+  Not added: the deny rule `docker system prune` in <your rules.toml> refuses it. Take that rule out of the file first.
+  ```
+
+  The first is for a rule you already have, the second for one the built-in deny list always refuses, and the third for one a deny rule of yours refuses with whatever words follow. A broader rule is still added: with that deny rule, `/permissions add docker` works. An MCP tool's name is compared with a deny rule as written, capitals included, on every system.
+- **Remove** takes the rule out of that file and out of your own `rules.toml`, whichever holds it. So it takes back a rule that `Yes, and don't ask again` saved, one you wrote, or one an [autonomy switch](#autonomy-switches) added; a switch that loses a rule reads `off`. Give the rule as the Rules tab shows it. Deny rules, ask rules, `fetch` hosts and a repository's configuration stay as they are. The session then says `Removed allow rule: cargo build`. When no allow rule of yours matches, it says ``No allow rule of yours reads `npm test`.``
+- **Either one** leaves that one line in the session and doesn't open the panel; `/permissions` alone opens the Rules tab, with the rules as they now are. While a rules file is broken, a `!` line under it names the file.
+
+`/permissions allow` alone still switches to allow mode and adds no rule. Words after a mode's name, as in `/permissions allow cargo build`, change nothing: the session says ``` `/permissions allow cargo build` isn't one of its forms. Use /permissions alone for the panel, /permissions read, ask, allow, auto or auto --no-sandbox to switch the mode, or /permissions add or remove <words> to change an allow rule.```
 
 ## What a repository can set
 
-A repository's `.openclank/config.toml`, at its root or in any folder down to where you started, may add ask and deny rules and secret patterns, never allow rules or hosts:
+A repository's rules file is `<project>/.openclank/config.toml`, at its root or in any folder down to where you started. You write it by hand: no command creates it. It isn't your own settings file of the same name, `~/.config/openclank/config.toml`, and takes none of its keys. It may add ask and deny rules and secret patterns, never allow rules or hosts:
 
 ```toml
 # .openclank/config.toml
@@ -127,7 +136,25 @@ deny = ["terraform apply"]
 exclude = ["fixtures/keys/"]
 ```
 
-`exclude` patterns use `.gitignore` syntax, relative to the folder that holds that `.openclank`, and add to the built-in secret names; the file tools then treat those files as secret. Any other key in this file is refused, with the reason shown.
+`exclude` patterns use `.gitignore` syntax, relative to the folder that holds that `.openclank`, and add to the built-in secret names; the file tools then treat those files as secret. It takes only `ask`, `deny` and `exclude`. Any other key in this file is refused, with the reason shown, and OpenClank doesn't start until the file is fixed.
+
+### A rules file that can't be read
+
+A rules file is your own `rules.toml`, the file a project's saved rules are in, or a project's `.openclank/config.toml`. While one of them can't be read or isn't valid, OpenClank doesn't start. It names the file and the problem, and exits with status 1:
+
+```text
+openclank: <project>/.openclank/config.toml, line 1: unknown field `allow`, expected one of `ask`, `deny`, `exclude`; nothing was started. Fix the file and run again.
+```
+
+[`openclank exec`](../headless/) does the same, and starts no session. `openclank doctor` and `openclank --help` still run.
+
+A file that breaks during a session doesn't end the session. The rules and the `exclude` patterns last read from that file stay in force, and one note says so, once:
+
+```text
+<project>/.openclank/config.toml, line 1: unclosed array, expected `]`. The rules and exclusions read before it broke still apply; your next message after a fix reads it again.
+```
+
+Fix the file and send your next message: the file is read again then. Meanwhile `/permissions add` still saves a rule to the project's saved rules, and adds a line that starts `!` and names the broken file. If the broken file is the one that holds the saved rules, the rule isn't saved, and the session says `The rule was not saved:` with the file and the problem.
 
 ## Trusting a folder
 
