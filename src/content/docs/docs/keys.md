@@ -145,7 +145,7 @@ Typing on the list of files closes it, and what you typed goes into the input. A
 | Esc | Clears the filter; with nothing typed, closes the list. In a `/config` line's list, it goes back to the settings |
 | `/`, with nothing typed | Closes the list and opens the menu of commands; in `/resume`, it goes into the filter |
 
-The last row says which: it ends `type to filter, Esc to close` with nothing typed and `type to filter, Esc to clear` once something is, and `/model`'s reads `↑↓ to move, Enter to pick, Tab to pick as default, type to filter, Esc to close`. `/resume` matches a session's first and last message; the others match the row's text. When nothing matches, the list says so, as in `No model matches` or `No session matches`.
+The last row says which. `/resume`'s reads `↑↓ move · Enter resume · Esc close`, and ends `Esc clear` once something is typed. In the others it ends `type to filter, Esc to close` with nothing typed and `type to filter, Esc to clear` once something is, and `/model`'s reads `↑↓ to move, Enter to pick, Tab to pick as default, type to filter, Esc to close`. `/resume` matches a session's first and last message; the others match the model's name or the message. When nothing matches, the list says so, as in `No model matches` or `No session matches`.
 
 ## In a list
 

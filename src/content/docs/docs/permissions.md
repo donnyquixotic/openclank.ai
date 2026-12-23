@@ -111,7 +111,7 @@ fetch = ["docs.example.com"]
 ```
 
 - **Add** saves the rule for this project only, in the file `Yes, and don't ask again` saves to, and it decides from the next command on. The words are a command prefix, as in `rules.toml`, so `cargo` covers `cargo build`. The session then says `Added allow rule: cargo build`. A `*` or a quote is refused with ``Not a rule: a rule is a command prefix and needs no wildcard or quotes; `cargo` covers `cargo build`.``, and an operator or an assignment with `Not a rule: a rule is a command prefix: plain words, no operators or assignments`.
-- **Add refuses a rule that would change nothing**, and names the file:
+- **Add refuses a rule that would change nothing**, and says why:
 
   ```text
   Not added: `cargo build` is already an allow rule of yours, in <the file that holds it>.
@@ -121,7 +121,7 @@ fetch = ["docs.example.com"]
 
   The first is for a rule you already have, the second for one the built-in deny list always refuses, and the third for one a deny rule of yours refuses with whatever words follow. A broader rule is still added: with that deny rule, `/permissions add docker` works. An MCP tool's name is compared with a deny rule as written, capitals included, on every system.
 - **Remove** takes the rule out of that file and out of your own `rules.toml`, whichever holds it. So it takes back a rule that `Yes, and don't ask again` saved, one you wrote, or one an [autonomy switch](#autonomy-switches) added; a switch that loses a rule reads `off`. Give the rule as the Rules tab shows it. Deny rules, ask rules, `fetch` hosts and a repository's configuration stay as they are. The session then says `Removed allow rule: cargo build`. When no allow rule of yours matches, it says ``No allow rule of yours reads `npm test`.``
-- **Either one** leaves that one line in the session and doesn't open the panel; `/permissions` alone opens the Rules tab, with the rules as they now are. While a rules file is broken, a `!` line under it names the file.
+- **Either one** leaves that one line in the session and doesn't open the panel; the Rules tab of `/permissions` shows the rules as they now are. While a rules file is broken, a `!` line under it names the file.
 
 `/permissions allow` alone still switches to allow mode and adds no rule. Words after a mode's name, as in `/permissions allow cargo build`, change nothing: the session says ``` `/permissions allow cargo build` isn't one of its forms. Use /permissions alone for the panel, /permissions read, ask, allow, auto or auto --no-sandbox to switch the mode, or /permissions add or remove <words> to change an allow rule.```
 
