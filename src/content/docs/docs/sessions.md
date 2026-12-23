@@ -11,21 +11,21 @@ The session fills the terminal's screen. The conversation scrolls above the inpu
 
 The status line starts with what the session is doing: a still `○` while nothing runs, how long the turn has run and `esc to stop` while one does, or `needs you` while a question waits for you. It also shows a [goal's](#goals) time, as in `goal 2m 05s`, or `goal paused`; the [phone remote's](../remote/) state; how full the context is, as in `12% of context`; the Git branch; and `? for help` while nothing runs. The mode and what the session has used are always there; in a window too narrow for the rest, each other part shows only if it fits, the most important tried first.
 
-While a turn runs, a small `•` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `•`. A waiting `○` stays still. If a request fails and is about to be tried again, the status line says why, how long until the next try and which try it is, as in `busy (429) · trying again in 2s · attempt 2 of 3`. [Troubleshooting](../troubleshooting/#keys-and-endpoints) lists what it can say.
+While a turn runs, a `●` beside it fades in and out, or pulses in the `terminal` theme and without color; the tab's title shows a still `●`. A waiting `○` stays still. The two marks are one size, and each state mark in the conversation and in `/tasks` is a `●` too: green for what finished, red for what failed, yellow for what needs you, and dim for what was stopped. A `•` is only a list's bullet. If a request fails and is about to be tried again, the status line says why, how long until the next try and which try it is, as in `busy (429) · trying again in 2s · attempt 2 of 3`. [Troubleshooting](../troubleshooting/#keys-and-endpoints) lists what it can say.
 
-Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LANG` that's set, the marks and separators are drawn in plain ASCII: `o` and `*` for the marks, ` | ` for ` · `, `...` for `…` and `>` for `❯`. The first line's `clank` isn't bold there. A terminal on Windows is always taken as UTF-8.
+Where the locale isn't UTF-8, going by the first of `LC_ALL`, `LC_CTYPE` and `LANG` that's set, the marks and separators are drawn in plain ASCII: `o` and `*` for the marks, ` | ` for ` · `, `...` for `…` and `>` for `❯`. The first line's `clank` isn't bold there. A terminal on Windows is always taken as UTF-8. There, the prompt's `❯` alone is drawn as `>` unless the terminal is one known to have it: Windows Terminal, VS Code's or a JetBrains terminal, Cmder, alacritty, or a terminal that sets `TERM` to `xterm-256color`. The classic Windows console's font has no `❯`.
 
 | Key or action | What it does |
 | --- | --- |
 | PgUp and PgDn | Move half a screen |
 | The mouse wheel | Moves three rows per notch |
 | Ctrl+Home and Ctrl+End | Jump to the start and to the latest output |
-| Dragging across text | Selects it, and copies it to the clipboard when you let go |
-| Ctrl+C, while text is selected | Copies it |
-| Shift while dragging | Selects with the terminal's own selection instead |
+| Dragging across anything on the screen | Selects it, and copies it to the clipboard when you let go |
+| Ctrl+C, while text is selected | Copies it again, and clears the selection |
+| Shift while dragging | Selects with the terminal's own selection instead, which the terminal's own key copies: Ctrl+Shift+C in most Linux terminals |
 | Right-click | Pastes the clipboard into the input, through the same clipboard program as a copy; with none, it says what to install, and your terminal's own paste, such as Ctrl+Shift+V, still works |
 
-While you're scrolled up, new output doesn't move the view, and a "Jump to bottom" row at the bottom of the screen counts what's new. To return to the latest output, press Esc, End or Ctrl+End, click that row, scroll to the bottom, or send a message. Resizing the window redraws the screen at the new size and clears nothing.
+While you're scrolled up, new output doesn't move the view, and a "Jump to bottom" row at the bottom of the screen counts what's new, without what [`minimal` output](#output) folds away. To return to the latest output, press Esc, End or Ctrl+End, click that row, scroll to the bottom, or send a message. Resizing the window redraws the screen at the new size and clears nothing.
 
 An agent's thread, or a background command's output, opened from `/tasks` takes the conversation's place and scrolls with the same keys. It opens at its newest line and follows it until you scroll up; Esc returns to the conversation where you left it.
 
@@ -33,13 +33,19 @@ When you quit, the terminal shows what your shell printed before `openclank` sta
 
 ### Copy and paste
 
-Copying runs your system's clipboard program: `pbcopy` on macOS, `wl-copy` on Wayland, `xclip` or `xsel` on X11, whichever is installed, or PowerShell on Windows. A line in the status line's place names it, as in `Copied with wl-copy`, for two seconds or until your next key; a line that asks for an install, or says a copy or a paste failed, stays six seconds.
+A drag copies whatever is on the screen: the conversation, what you've typed, the status line, a question or a list. The selection stays in the part it began in, so a drag that starts in the conversation never takes in your draft or the status line. Lines that were wrapped in the conversation or in your draft are copied as one line; anywhere else, each row is copied as a line of its own. In your draft, a saved key is copied as its marker, `[REDACTED:credential]`, and a tab as a space. A drag over blank space, or a click without a drag, copies nothing.
+
+The selection stays marked after the copy. Ctrl+C copies it again, and any other key clears it. It also goes when the text under it changes or the window is resized. Right after a drag's copy, while its line is still up, one Ctrl+C counts as that copy even when the selection has already gone: it doesn't stop the turn, clear your draft or ask to quit.
+
+Copying runs your system's clipboard program: `pbcopy` on macOS, `wl-copy` on Wayland, `xclip` or `xsel` on X11, whichever is installed, or PowerShell on Windows. A line in the status line's place names it, as in `Copied with wl-copy`, for two seconds or until your next key; a line that asks for an install, or says a copy or a paste failed, stays six seconds. That six-second line stays while you type, and any other key clears it.
 
 Over SSH, or where no clipboard program is installed, the copy is sent to the terminal as OSC 52 instead. Some terminals apply it (kitty, for example) and some don't (GNOME Terminal and Ptyxis, for example). Nothing confirms it either way, so the line says `Sent to the terminal (OSC 52), not confirmed`. Where no program is installed on a Linux desktop, it says what to install: `Sent to the terminal, not confirmed; install wl-clipboard, or select with Shift` on Wayland, and `xclip or xsel` in its place on X11. A program that's installed but fails gives its error after `not confirmed`.
 
-Holding Shift while you drag uses the terminal's own selection instead of OpenClank's. On Linux that works in the terminals built on VTE, GNOME Terminal and Ptyxis among them, and in kitty, WezTerm, xterm and VS Code's terminal.
+Holding Shift while you drag uses the terminal's own selection instead of OpenClank's. OpenClank doesn't copy that selection: copy it with the terminal's own key, Ctrl+Shift+C in most Linux terminals. On Linux, Shift while dragging works in the terminals built on VTE, GNOME Terminal and Ptyxis among them, and in kitty, WezTerm, xterm and VS Code's terminal.
 
 Right-click reads the clipboard through the same programs: `pbpaste`, `wl-paste`, `xclip` or `xsel`, or PowerShell. With none installed it says `Couldn't paste: install wl-clipboard, or paste with Ctrl+Shift+V`, or `xclip or xsel` on X11, and your terminal's own paste works meanwhile. Over SSH it says `Couldn't read the clipboard over SSH: use your terminal's own paste`. `openclank doctor` shows which programs a copy and a paste would run, on its [`clipboard` line](../troubleshooting/#openclank-doctor).
+
+A paste waits up to 3 seconds for the clipboard, or 10 on Windows, and then says `Couldn't paste: the clipboard didn't answer; copy the text again`. [Troubleshooting](../troubleshooting/#the-screen) says what holds a clipboard up. On Linux and macOS, what you copied stays on the clipboard while OpenClank is suspended with Ctrl+Z.
 
 ### Search
 
@@ -49,7 +55,7 @@ The current match is shown reversed and the others underlined. While search is o
 
 ## Keys
 
-Enter sends the input, and Alt+Enter or Ctrl+J starts a new line in it. Esc, when the view is at the bottom, or Ctrl+C stops the turn that's running. On an empty input, Ctrl+D quits, and so does Ctrl+C pressed twice while nothing runs. Shift+Tab switches the mode, Ctrl+O shows long output whole or collapses it again, Ctrl+T opens `/tasks`, and `?` on an empty input lists the commands and keys. Pasted text goes into the input as it is, newlines included.
+Enter sends the input, and Alt+Enter or Ctrl+J starts a new line in it. Esc, when the view is at the bottom, or Ctrl+C stops the turn that's running; with text selected, or right after a drag's copy, Ctrl+C [copies instead](#copy-and-paste). On an empty input, Ctrl+D quits, and so does Ctrl+C pressed twice while nothing runs. Shift+Tab switches the mode, Ctrl+O shows long output whole or collapses it again, Ctrl+T opens `/tasks`, and `?` on an empty input lists the commands and keys. Pasted text goes into the input as it is, newlines included.
 
 [Keyboard shortcuts](../keys/) lists every key: the rest of the session's keys, the keys for editing the input, and the keys in each list, panel and question.
 
@@ -77,7 +83,17 @@ At most 2,000 matching names are looked up in one folder. Tab completes nothing 
 
 ## In the background
 
-The model can delegate tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input says "working" while a turn runs, and counts what needs you, what is running and what is left to do, as in `• working · 2 agents`. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one. With another list open, such as `/model`'s, Ctrl+T or `/tasks` closes it and opens the task list in its place; with nothing to list, it says `Nothing has run in the background in this session.` and the open list stays.
+The model can delegate tasks to [agents](../agents/) and start long-running commands, such as a dev server, that run while the session goes on. A line above the input says "working" while a turn runs, and counts what needs you, what is running and what is left to do, as in `● working · 2 agents`. `/tasks`, or Ctrl+T, lists them: Enter opens an agent's thread or a command's output, and `x` stops one. With another list open, such as `/model`'s, Ctrl+T or `/tasks` closes it and opens the task list in its place; with nothing to list, it says `Nothing has run in the background in this session.` and the open list stays.
+
+When an agent or a background command ends, one line in the conversation says how it ended and what it was: an agent's task by its first line, or the command.
+
+```text
+● explorer-1 finished: find the retry code · 2 steps · 2s · $0.02
+● command-9 finished: npm run build · 5s
+● command-28 failed (exit 1): npm test · 1s
+```
+
+The mark is green for `finished`, the mark and the words are red for `failed`, with the numbers dim as elsewhere, and the mark is dim for `stopped`. A command that ended with a status other than 0 reads `failed (exit N)`, and one a signal ended `failed (signal N)`. The time is how long the agent or the command itself ran. The line takes one row: what it was is cut with `…` to fit, and left out where fewer than 8 columns remain for it and it doesn't fit whole. `/tasks` shows the same words, `finished`, `failed (exit N)` or `stopped`, with the steps, the time and the cost. In a narrow window that word always stays whole; the steps go first, then the cost, then the time.
 
 If the terminal isn't in focus when something starts to need you or a turn ends, the session rings the terminal's bell once. The tab's title shows the session's state and the folder.
 
@@ -102,11 +118,26 @@ The Output setting, `output` in your configuration or Output in `/config`, sets 
 
 | Output | Shows |
 | --- | --- |
-| `minimal` | Replies, approvals, errors and the todo list, with one line per edit, write, command and delegation |
+| `minimal` | Approvals and errors, one line per edit, write, command and delegation, and each reply once the work has come to rest after it |
 | `normal`, the default | Everything in `minimal`, with each edit's and write's diff and each command's output in place of their lines; an edit's own result, such as "Wrote …", only when it says the file had other changes since it was read |
-| `verbose` | Everything in `normal`, plus a line for each file lookup, what a delegation returned, the model's reasoning summaries, and each request's tokens and cost |
+| `verbose` | Everything in `normal`, plus a line for each file lookup, what a delegation returned, the model's reasoning summaries, and each request's tokens and cost, as in `request · 1.2k input · 300 output · cache 0 read, 0 written · $0.30` |
 
 A command the model runs is shown as a line that starts with a bold `$`, such as `$ cargo test`. A call's result appears under the call, its first line starting with a dim `└`; on a screen under 50 columns wide, as on a phone, it isn't indented. In `minimal` and `normal`, a long result shows its first three lines and a count of the rest, and a diff its first 20 rows; Ctrl+O shows them whole. Replies render Markdown, tables included.
+
+In `minimal`:
+
+- **A reply shows only when the work has come to rest after it.** A reply written while agents still work is folded: it isn't drawn, and the next closing line counts it, as in `● done · 4s · $0.01 · +2 replies (ctrl+o to expand)`. What the model wrote before the call that started the agent still shows. Ctrl+O shows the folded replies in their places. That is the reply of a turn whose last call started an agent, and of a turn that only took in an agent's report while another agent still works. A turn that did other work after delegating shows its reply. In read mode no reply folds, so a plan stays in view.
+- **A reply that may fold isn't drawn while it's written.** It appears whole once the turn ends, if it doesn't fold.
+- **The todo list is folded too.** Ctrl+O shows it; the line above the input and `/tasks` still count its steps.
+- **One-line rows touch.** A call's line, a closing line and the line for an agent or a command that ended follow each other with no blank row between.
+- **A command shows as one line with how it ended,** as in `$ echo hi (exit 0)`. A command started in the background is one line too, `$ sleep 2; echo fin (background)`; where you were asked about it first, the command is already shown, and `└ background` comes under it.
+- **The count is left off a closing line it doesn't fit on.**
+
+`normal` and `verbose` fold nothing.
+
+A call you stop ends with a dim line that reads `cancelled`, as in `● $ sleep 30 cancelled`; one that failed or was refused ends with a red `failed` or `refused`. A turn that failed shows as one block, with no blank row inside it: the `error:` line, any line under it, such as `/model switches to another model.`, then `● failed`.
+
+Amounts of money show whole, as in `$0` and `$12`, or to two decimal places, as in `$0.30`, or to as many as four when the amount needs them, as in `$0.025` and `$0.0412`.
 
 Output changes only what you see: the model gets the same prompt and results in every setting. A change in `/config` applies at once.
 
@@ -181,7 +212,7 @@ The model is told of the undo with your next message. In a [fork](#forking-a-ses
 
 `/clear` starts a new session in the same folder, on the model and at the effort this session is running at, whatever the command that started `openclank` named. The session you leave is kept, and `/resume` opens it again. After `/clear` or `/resume`, the next session opens in the mode this one is in, not the mode you started with. A session that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next session opens in the mode you started with. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep auto mode and the sandbox stays off. They keep the model and the effort in force too; after `/setup` saves, the session runs on the model you set up, at the same effort.
 
-In the full-screen view, `/clear`, `/resume`, `/fork`, `/mcp add` and `/mcp remove` keep the view up while the next session starts: the screen doesn't go back to your shell in between, and the status line's place reads `Starting…` until the next session draws. What that start leaves out appears as a line in the new session, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. When you start `openclank` from the shell, the same line is printed to the terminal before the session opens, as `openclank: the skill in <path> is left out: …`. If the next session can't start, the view closes and the terminal says why. `/setup` asks its questions in the terminal, so it leaves the view until it ends.
+In the full-screen view, `/clear`, `/resume`, `/fork`, `/mcp add` and `/mcp remove` keep the view up while the next session starts: the screen doesn't go back to your shell in between, and the status line's place reads `Starting…` until the next session draws. The screen that asks whether you [trust a folder](../permissions/#trusting-a-folder) stays up the same way after a yes, with `Starting…` on its last row, until the session draws. What that start leaves out appears as a line in the new session, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. When you start `openclank` from the shell, the same line is printed to the terminal before the session opens, as `openclank: the skill in <path> is left out: …`. If the next session can't start, the view closes and the terminal says why. `/setup` asks its questions in the terminal, so it leaves the view until it ends.
 
 ## The scrollback screen
 
@@ -201,9 +232,11 @@ Each session is kept in a file of its own. To continue one, use one of these:
 
 `--continue` and `--resume` can't be given together.
 
+A session that `--continue` or `--resume` opens starts in the mode `--mode` names, or else the `mode` in your configuration, or else `ask`. It doesn't start in the mode it was left in.
+
 `/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it. Esc clears what you typed, and closes the list when nothing is typed. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
-A continued session shows the conversation so far, and no line of its own marks where it was continued. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it. A turn that was cut off ends with the line `interrupted`, and one you stopped with `cancelled`. A background command with no recorded end reads `command-3 interrupted · may still be running`, one that was stopped `command-3 stopped`, and an agent that was cut off `<agent> interrupted`, followed by its steps and cost.
+A continued session shows the conversation so far, and no line of its own marks where it was continued. Its calls show as they were shown: each command, as in `$ echo hi` with its output under it, or `$ echo hi (exit 0)` in `minimal`; the todo list; what you approved, a fetch included; and each edit and write under its heading, `● edit a.rs` or `● write b.rs`. An edit or a write that was allowed without asking shows that heading alone, without its counts or its diff. Anything that was interrupted when it ended, a command or an edit, is shown as interrupted and never runs again by itself: check it, then ask again if you need it. A turn that was cut off ends with the line `interrupted`, and one you stopped with `cancelled`. A background command with no recorded end reads `command-3 interrupted · may still be running`, one that was stopped `● command-3 stopped`, followed by the command and how long it ran, and an agent that was cut off `<agent> interrupted`, followed by its steps and cost.
 
 A continued session runs on the model it last ran on, at the effort it last ran at, whatever `OPENCLANK_MODEL` and your configuration name now. That holds for `--continue`, `--resume`, `/resume` and [`/fork`](#forking-a-session-fork), and for [`openclank exec --continue`](../headless/). There are two exceptions:
 

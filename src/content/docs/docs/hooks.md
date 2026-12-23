@@ -59,7 +59,7 @@ Once the model has gone eight turns in a row without calling a tool, a `Stop` ho
 
 ## Check your hooks
 
-`openclank doctor` lists each hook with its event and matcher. Each run is kept in the session's file as a `hook_ran` record with what it did, and a hook's own lines show in the session as the [output](../sessions/#output) setting allows. Your keys are redacted from what a hook says, as from everything else.
+`openclank doctor` lists each hook with its event and matcher. Each run is kept in the session's file as a `hook_ran` record with what it did, and a hook's own lines show in the session as the [output](../sessions/#output) setting allows. A hook that fails shows in every setting, on a line that names the hook first, as in ``hook `cargo fmt` failed: exited 3``, and so does one that refuses a call, as ``hook `<command>` refused it: <reason>``. Your keys are redacted from what a hook says, as from everything else.
 
 ## Hooks run as you
 

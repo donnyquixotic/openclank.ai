@@ -17,7 +17,7 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Tab | On a `/model` line, completes the model's name as far as the matching names agree, or lists the matches. At the end of any other line, completes an [`@path`](../sessions/#completing-an-path) the same way |
 | Esc | Stops the turn that's running, when the view is at the bottom |
 | Esc Esc | Clears the input; the text stays in the history |
-| Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit |
+| Ctrl+C | Stops the turn that's running; with none, clears the input, or on an empty input asks for a second press to quit. With text selected, or right after a drag's copy, it [copies instead](../sessions/#copy-and-paste) |
 | Ctrl+D | Quits, when the input is empty |
 | Ctrl+O | Shows long output whole, or collapses it again |
 | Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
@@ -66,9 +66,10 @@ Ctrl+R searches what you sent earlier in this project, newest first.
 | Ctrl+Home and Ctrl+End | Jump to the start and to the latest output |
 | Esc or End, while scrolled up | Jumps to the latest output |
 | A click on the "Jump to bottom" row | Jumps to the latest output |
-| Dragging across text | Selects it, and copies it to the clipboard when you let go |
-| Ctrl+C, while text is selected | Copies it |
-| Shift while dragging | Selects with the terminal's own selection instead |
+| Dragging across anything on the screen | Selects it, and copies it to the clipboard when you let go: the conversation, what you've typed, the status line, a question or a list. The selection stays in the part it began in |
+| Ctrl+C, while text is selected | Copies it again, and clears the selection |
+| Any other key, while text is selected | Clears the selection |
+| Shift while dragging | Selects with the terminal's own selection instead, which the terminal's own key copies: Ctrl+Shift+C in most Linux terminals |
 | Right-click | Pastes the clipboard into the input, through the same clipboard program as a copy; with none, it says what to install, and your terminal's own paste, such as Ctrl+Shift+V, still works |
 
 [Copy and paste](../sessions/#copy-and-paste) says which program each uses and what the line after a copy means.

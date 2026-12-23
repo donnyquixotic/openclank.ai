@@ -64,7 +64,7 @@ Nobody can answer a question here, so anything that would ask is refused instead
 
 ## What it prints
 
-Without `--json`, the answer streams to standard output as text. Standard error shows errors and, depending on your [output](../sessions/#output) setting, the rest, such as each command and edit. On a terminal, control characters in the output are shown as placeholders.
+Without `--json`, the answer streams to standard output as text. Standard error shows errors and, depending on your [output](../sessions/#output) setting, the rest, such as each command and edit. In `minimal`, a command started in the background is one line there, as in `$ sleep 2; echo fin (background)`. In `verbose`, each request's line gives exact counts, as in `request: 1200 input, 300 output, 0 read from cache, 0 written to cache tokens, $0.30`; the session's interface rounds them. On a terminal, control characters in the output are shown as placeholders.
 
 A request the endpoint refused, or was still limiting at the last try, prints its error alone: the `/model switches to another model.` line a session shows under it isn't printed here. [Troubleshooting](../troubleshooting/#keys-and-endpoints) has the tries and the waits.
 

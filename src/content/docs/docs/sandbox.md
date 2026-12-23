@@ -75,7 +75,7 @@ With the network on, sandboxed commands share your network and can reach servers
 
 ## When auto checks the sandbox
 
-A session started in another mode doesn't look for the sandbox: Sandbox in the Status tab of `/config` says `checked when you switch to auto`. Switching to auto, with `/permissions auto`, in the `/permissions` panel, with Shift+Tab or in `/config`, first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox  ready` (Shift+Tab's switch leaves nothing), and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why; from then on the panel shows auto as unavailable and Shift+Tab passes over it. Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
+A session started in another mode doesn't look for the sandbox: Sandbox in the Status tab of `/config` says `checked when you switch to auto`. Switching to auto, with `/permissions auto`, in the `/permissions` panel, with Shift+Tab or in `/config`, first runs one command in the sandbox. If that works, the switch leaves `Mode: auto`, then `● sandbox ready` (Shift+Tab's switch leaves nothing), and the Status tab says `ready`. If it fails, the session stays in its mode and shows only why; from then on the panel shows auto as unavailable and Shift+Tab passes over it. Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
 
 `openclank doctor` shows whether the sandbox works on your computer without a session:
 
