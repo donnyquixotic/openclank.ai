@@ -39,7 +39,7 @@ args = ["stdio"]
 
 | Key | Default | What it sets | More |
 | --- | --- | --- | --- |
-| `model` | none; setup picks one | The default model, as `endpoint/model` | [Models](../models/) |
+| `model` | none; setup picks one | The default model, as `endpoint/model`. Tab in `/model`'s list saves the selected model here | [Models](../models/) |
 | `fallback_model` | none | The model a turn moves to, once, when your model's endpoint refuses a request or keeps limiting it, as `endpoint/model` | [Models](../models/#a-fallback-model) |
 | `mode` | `ask` | The mode a session starts in: `read`, `ask`, `allow` or `auto` | [Permissions](../permissions/) |
 | `effort` | the model's own | `low`, `medium`, `high` or `max`, for a model that reasons | [Models](../models/#effort) |
@@ -107,7 +107,7 @@ Set `address` and `relay` together: one without the other is an error. The relay
 
 `/config` in a session opens a panel with two tabs; Tab, or Left and Right, switches between them.
 
-- **Config** lists thirteen settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the fallback model, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest apply from the next session. If the file can't be read, the panel says so and changes nothing.
+- **Config** lists thirteen settings: the default model, the default mode, effort, output, the planner, reviewer and agents models, the fallback model, the sandbox's network, the screen, the theme, usage, and agents at once. Pick a line, then a value; it's saved at once. The list of values for a model line narrows as you type. Effort, output, the network, the screen, the theme and usage also apply to the running session, and the rest apply from the next session. If the file can't be read, the panel says so and changes nothing.
 - **Status** shows the version, the session's model, whether the sandbox is ready, your endpoints and where each one's key is kept, and the files your configuration, rules and personal instructions come from.
 
 ## rules.toml
