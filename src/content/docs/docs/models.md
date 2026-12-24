@@ -259,7 +259,7 @@ Ollama, LM Studio and servers such as llama.cpp or vLLM work as OpenAI-compatibl
 
 OpenRouter already carries most open-weight models, among them Qwen, Mistral, GLM, DeepSeek, Kimi and MiniMax, so one OpenRouter key reaches them. A maker's own gateway matters for its price, for a subscription with that maker, or for keeping your traffic with one provider. Add one in setup as "Another OpenAI-compatible endpoint" or "Another Anthropic-compatible endpoint".
 
-:::note[To be confirmed before release]
+:::note[Not yet tested end to end]
 None of these gateways has been tried with OpenClank yet. The addresses are as each provider documented them in November 2026, and in December 2026 each of the five written out here answered a request without a key by asking for one. Check the provider's own page before relying on one.
 :::
 

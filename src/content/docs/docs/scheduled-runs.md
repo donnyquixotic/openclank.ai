@@ -115,7 +115,7 @@ systemctl --user enable --now openclank-summary.timer
 
 ## Windows
 
-:::note[To be confirmed before release]
+:::note[Not yet tested end to end]
 The Task Scheduler recipe hasn't been run end to end yet.
 :::
 

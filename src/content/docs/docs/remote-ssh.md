@@ -5,7 +5,7 @@ description: "Reach a session from an SSH app on your phone over your home netwo
 
 An SSH app on your phone reaches OpenClank on a computer on the same Wi-Fi or wired network. Nothing in OpenClank needs setting up, and no relay runs. To use a session from your phone's browser instead, from anywhere, see [From your phone](../remote/).
 
-:::note[To be confirmed before release]
+:::note[Not yet tested end to end]
 These steps are written from each tool's own documentation and haven't been run end to end from a phone yet.
 :::
 

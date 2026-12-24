@@ -5,7 +5,7 @@ description: "Add Model Context Protocol servers, on your computer or at an addr
 
 OpenClank can use the tools of [Model Context Protocol](https://modelcontextprotocol.io) servers you add. A server is either a program OpenClank starts with the session and talks to over its standard input and output, or an address it reaches over HTTPS.
 
-:::note[To be confirmed before release]
+:::note[Not yet tested end to end]
 Each address on this page matches its service's documentation and answered as an MCP server, Context7's without a key. OpenClank itself hasn't been run against these servers yet, with a token or through the browser sign-in recipe.
 :::
 
@@ -81,7 +81,7 @@ If the server refuses the token, OpenClank says so before the session starts, na
 
 ## Add a server that only takes a browser sign-in
 
-Some hosted servers, such as Notion's, Vercel's and Sentry's, sign you in through a browser. OpenClank doesn't do that itself. [`mcp-remote`](https://github.com/geelen/mcp-remote), a small community program that needs Node, does it and passes the server through as a local one:
+Some hosted servers, such as Notion's, Vercel's and Sentry's, sign you in through a browser. OpenClank doesn't do that itself. [`mcp-remote`](https://github.com/punkpeye/mcp-remote), a small community program that needs Node, does it and passes the server through as a local one:
 
 ```sh
 openclank mcp add notion -- npx -y mcp-remote https://mcp.notion.com/mcp
