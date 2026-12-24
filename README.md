@@ -1,16 +1,16 @@
-<h1>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/wordmark-light.svg">
-    <img alt="OpenClank" src=".github/assets/wordmark-light.svg" height="44">
+    <img alt="OpenClank" src=".github/assets/wordmark-light.svg" height="100">
   </picture>
-</h1>
+</p>
 
-**The website and documentation for OpenClank.**
+<p align="center"><b>Documentation site for OpenClank.</b></p>
 
-This repository builds [openclank.ai](https://openclank.ai): the landing page and the documentation of [OpenClank](https://github.com/donnyquixotic/openclank), a model-agnostic coding harness for your terminal. It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
+<p align="center"><a href="https://openclank.ai">Site</a> · <a href="https://openclank.ai/docs/">Documentation</a> · <a href="https://github.com/donnyquixotic/openclank">OpenClank repo</a></p>
 
-[Site](https://openclank.ai) · [Documentation](https://openclank.ai/docs/) · [The OpenClank repository](https://github.com/donnyquixotic/openclank)
+This repository hosts the build for [openclank.ai](https://openclank.ai): the landing page and the documentation for [OpenClank](https://github.com/donnyquixotic/openclank), a model-agnostic terminal-native coding harness. It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
 
 ## Run it
 
@@ -29,8 +29,9 @@ npm run preview  # serves dist/
 - Each page starts with front matter that gives its `title` and `description`. The title is the page's heading, so the text has no `#` heading of its own.
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
+- A page that names a company, product or service the site hasn't named before adds the name to the list in `src/content/docs/notices.md`.
 
-`node scripts/check-pages.ts` checks every page's front matter, every link between pages and the sidebar, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
+`node scripts/check-pages.ts` checks every page's front matter, every link between pages, the sidebar, and that the table of setup's choices in Models agrees with the generated one in the model catalog, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
 
 ## Recordings
 
@@ -38,18 +39,24 @@ A recording of the terminal is a `figure` with the class `recording`, in a page'
 
 ```html
 <figure class="recording">
-  <video controls preload="none" poster="/recordings/name.png" src="/recordings/name.webm"></video>
+  <video class="dark-only" controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
+    <source src="/recordings/name.webm" type="video/webm">
+    <source src="/recordings/name.mp4" type="video/mp4">
+  </video>
+  <video class="light-only" controls preload="none" width="1920" height="1080" poster="/recordings/name-light.png">
+    <source src="/recordings/name-light.webm" type="video/webm">
+    <source src="/recordings/name-light.mp4" type="video/mp4">
+  </video>
   <figcaption>What the recording shows.</figcaption>
 </figure>
 ```
 
-The files go in `public/recordings/`. Nothing plays until the reader presses play. Until a recording exists, leave the video out and mark the figure `data-pending`; its caption then shows in a frame the size the recording will take.
+Each recording is filmed on a black terminal and on a white one, and the figure holds both, dark first: the theme picker shows the one that matches. The files go in `public/recordings/`: for each theme the poster, a WebM and an MP4 for browsers that don't play WebM, with `-light` in the light ones' names. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with two `img`s, each with its own `alt`, in the videos' place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
 
 ## What is still to come
 
 | To find | Run |
 | --- | --- |
-| Recordings still to make | `grep -rn data-pending src` |
 | Sections that wait on the product, under a note titled "Coming" or "To be written", and recipes not yet run, under "To be confirmed before release" | `grep -rn ':::note\[' src/content` |
 
 ## Generated pages
@@ -65,6 +72,8 @@ Five files come from the source repository and are never edited by hand:
 | `public/install.ps1` | The source's `install.ps1` |
 
 To write them again, run the Reference workflow with a branch, tag or commit of the source repository, from the Actions tab or with `gh workflow run reference.yml -f ref=v1.0.0`. The workflow builds `openclank` at that ref, writes the files, pushes the result to the `docs/reference` branch, opens the pull request that brings it to `main` if none is open, and starts Checks on the branch. A page that differs only in the revision it names is left as it is, so a run that finds nothing new pushes nothing.
+
+The workflow does not check the pages itself; Checks does, on the pull request. When the source has added or changed an endpoint, the pull request fails `pages` with a message that names the row and the column of the table of setup's choices in `src/content/docs/docs/models.md` that no longer agree with the new model catalog. Edit that table on the `docs/reference` branch. Running the workflow again replaces the branch, so make the edit after the last run.
 
 The source's release workflow can start it with that same command as its last step, given a token that may run this repository's workflows.
 
@@ -93,17 +102,18 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 
 | Path | Holds |
 | --- | --- |
-| `src/pages/` | The landing page, the page for an unknown address, `llms.txt` and the Markdown copy of each page |
+| `src/pages/` | The landing page, the page for an unknown address, `llms.txt`, the Markdown copy of each page, and the license of the Hack typeface, at `/hack-font-license.txt` |
 | `src/content/docs/docs/` | The documentation, one Markdown file per page, served at `/docs/<page>/` |
 | `src/content/docs/changelog.md` | The changelog |
+| `src/content/docs/notices.md` | The notices, at `/notices/`: that OpenClank is not affiliated with the companies and products the site names, and the credits for the Hack typeface. It is in no sidebar; the two links under every page lead to it |
 | `src/content/docs/blog/` | The blog, a draft that is left out of the built site until there is a post |
-| `src/sidebar.ts` | The documentation's sections, and the groups and pages of each one's sidebar |
+| `src/sidebar.ts` | The documentation's sections, the groups and pages of each one's sidebar, and the pages left out of every sidebar on purpose |
 | `src/routeData.ts` | Gives each page the sidebar of its own section |
 | `src/lib/pages.ts` | The pages as Markdown, for `llms.txt` and each page's Markdown copy |
 | `src/content.config.ts` | The content collection the pages are read from |
-| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone, the header's icons, and a page's title with its "Copy page" button |
+| `src/components/` | The header's title and section links, the wordmark, the sections above the sidebar on a phone and a tablet (on the landing page and the 404 page, which have no sidebar beside them, that is their menu on a phone), the header's icons, a page's title with its "Copy page" button, and the two links to the notices under every page |
 | `src/site.ts` | The site's address and description, and the picture a shared link shows |
-| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, and how a recording looks |
+| `src/styles/theme.css` | The colours and the typefaces of the dark theme and the light one, the wordmark, how a recording looks, how tables and code blocks fit a narrow screen, the note under a table, and the full width of the landing page and the 404 page |
 | `src/styles/code-themes.ts` | The colours of code blocks in each theme |
 | `astro.config.ts` | The site's settings and the locales |
 | `public/` | Files served as they are, and `_headers`, the headers Cloudflare sends with them |

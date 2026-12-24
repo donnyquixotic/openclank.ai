@@ -14,13 +14,17 @@
     "check": "astro check && node scripts/check-pages.ts"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.5.0",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.2",
     "hack-font": "^3.3.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }

@@ -1,5 +1,5 @@
 // What the site says of itself, wherever it is said: in the configuration, on
-// the landing page, at the top of llms.txt and on the social card.
+// the landing page and at the top of llms.txt.
 
 /** The site's address. */
 export const site = 'https://openclank.ai';
@@ -16,5 +16,5 @@ export const card = {
   path: '/og.png',
   width: 1200,
   height: 630,
-  alt: `The OpenClank wordmark. ${description}`,
+  alt: 'The OpenClank wordmark.',
 };

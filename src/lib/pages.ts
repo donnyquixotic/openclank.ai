@@ -3,6 +3,7 @@
 
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { sidebar } from '../sidebar.ts';
+import { site } from '../site.ts';
 
 type Page = CollectionEntry<'docs'>;
 
@@ -59,17 +60,30 @@ export async function groups(): Promise<{ label: string; pages: Page[] }[]> {
 }
 
 /**
+ * A recording's `figure` as a line of Markdown: "Recording" or "Screenshot",
+ * then the caption, linked to the MP4 or the picture.
+ */
+function captioned(figure: string): string {
+  const caption = /<figcaption>([\s\S]*?)<\/figcaption>/.exec(figure)?.[1] ?? '';
+  const file = /\ssrc="(\/recordings\/[^"]+\.(?:mp4|png))"/.exec(figure)?.[1] ?? '';
+  const kind = file.endsWith('.png') ? 'Screenshot' : 'Recording';
+  return `[${kind}: ${caption.replace(/<\/?code>/g, '`').trim()}](${site}${file})`;
+}
+
+/**
  * A page as Markdown: its title as the heading, and its links to other pages
  * pointed at their `.md` copies. The copies sit side by side under /docs/, so
  * one links to another by its name alone. A file served from anywhere else,
  * as /llms-full.txt is, passes the address of /docs/ as `base`, and its links
- * are whole addresses. A recording still to be made, a `figure` marked
- * `data-pending`, is left out: it holds only a caption, for a frame that only
- * the HTML page shows.
+ * are whole addresses. A recording or a still from one, a `figure`, becomes
+ * its caption, linked to the file by its whole address. A note under a
+ * table, a `div` with the class `table-note`, keeps its line and loses the
+ * `div`.
  */
 export function markdown(page: Page, base: URL | string = ''): string {
   const body = (page.body ?? '')
-    .replace(/<figure class="recording" data-pending>[\s\S]*?<\/figure>\n*/g, '')
+    .replace(/<figure class="recording">[\s\S]*?<\/figure>/g, captioned)
+    .replace(/<div class="table-note">\n\n([\s\S]*?)\n\n<\/div>/g, '$1')
     .replace(
       /\]\(\.\.?\/([a-z][a-z0-9-]*)\/(#[^)]*)?\)/g,
       (_match, name: string, fragment = '') => `](${base}${name}.md${fragment})`,

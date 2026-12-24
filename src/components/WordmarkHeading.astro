@@ -23,6 +23,14 @@ const { size } = Astro.props;
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* The hidden title is all its panel holds, so the panel takes no room and
+     the page below it gets no line above. */
+  main > .content-panel:has(> .sl-container > h1#_top) {
+    padding: 0;
+  }
+  main > .content-panel:has(> .sl-container > h1#_top) + .content-panel {
+    border-top: 0;
+  }
 </style>
 
 <style>

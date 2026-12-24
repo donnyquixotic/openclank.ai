@@ -54,6 +54,27 @@
 @media (min-width: 50em) {
   :root {
     font-size: 112.5%;
+    /* Starlight gives the sidebar and the page's contents list 18.75rem
+       each, 300px at its own text size. At this size that would be 338px,
+       taken from the text between them, so they keep their 300px. */
+    --sl-sidebar-width: calc(18.75rem / 1.125);
+  }
+}
+
+/* The landing page and the 404 page have a sidebar only so that a phone gets
+   the menu button, and the menu it opens. On a wider screen they are as
+   Starlight lays out a page with no sidebar: the full width, nothing beside
+   it. src/components/SiteTitle.astro marks such a page. */
+:root:has(.section-links.alone) {
+  --sl-content-width: 67.5rem;
+}
+@media (min-width: 50rem) {
+  :root:has(.section-links.alone) {
+    --sl-content-inline-start: initial;
+    --__sidebar-pad: initial;
+  }
+  :root:has(.section-links.alone) nav.sidebar {
+    display: none;
   }
 }
 
@@ -142,13 +163,21 @@
 /* A recording of the terminal, in a page or on the landing page:
 
      <figure class="recording">
-       <video controls preload="none" poster="/recordings/name.png" src="/recordings/name.webm"></video>
+       <video class="dark-only" controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
+         <source src="/recordings/name.webm" type="video/webm">
+         <source src="/recordings/name.mp4" type="video/mp4">
+       </video>
+       <video class="light-only" …>…/recordings/name-light.webm, .mp4 and .png…</video>
        <figcaption>What the recording shows.</figcaption>
      </figure>
 
-   Nothing plays until the reader presses play. Until a recording exists,
-   leave the video out and mark the figure `data-pending`: its caption then
-   shows in a frame the size the recording will take. */
+   Each recording is filmed twice, on a black terminal and on a white one,
+   and the figure holds both: the theme picker's `data-theme` shows the one
+   that matches, and the dark one where no theme is set. The dark one comes
+   first, so the pages' Markdown copies link it. Nothing loads or plays
+   until the reader presses play; the poster and the caption stand for it
+   until then. A still from a recording is the same figure with two `img`s
+   in the videos' place. */
 .recording {
   margin-inline: 0;
   margin-block: 1.5rem;
@@ -157,38 +186,104 @@
   background: var(--openclank-surface);
   overflow: hidden;
 }
-.recording video {
+.recording video,
+.recording img {
   display: block;
   width: 100%;
   height: auto;
 }
+:root[data-theme='light'] .recording .dark-only,
+:root:not([data-theme='light']) .recording .light-only {
+  display: none;
+}
 .recording figcaption {
+  margin: 0;
   padding: 0.625rem 1rem;
   border-top: 1px solid var(--sl-color-hairline);
   font-size: var(--sl-text-sm);
   color: var(--sl-color-gray-3);
 }
-.recording[data-pending] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  border-style: dashed;
-  border-color: var(--openclank-edge);
+
+/* Tables. Starlight sizes a table's columns by what is in them, so a short
+   command or key in the first column would break in two beside a long
+   description. In a table of two columns it stays on one line. A table of
+   three or more is left alone: there the room is too scarce to promise. */
+.sl-markdown-content table:not(:has(th:nth-child(3))) td:first-child > code:not(:where(.not-content *)) {
+  white-space: nowrap;
 }
-.recording[data-pending] figcaption {
-  max-width: 32rem;
-  padding: 1.5rem;
-  border: 0;
-  text-align: center;
+/* A cell's one piece of code is a box that holds its line up to 40
+   characters or half the table's width, whichever is less, and wraps inside
+   itself past that, so a whole message in the first column can't squeeze the
+   second or push it off the page. The table is a container so that the box
+   can measure it; a browser without container units leaves the box as wide
+   as its line. As a flex box the code sits on the line by its first line of
+   text, not its last. */
+.sl-markdown-content table:not(:has(th:nth-child(3))):not(:where(.not-content *)) {
+  container-type: inline-size;
 }
-.recording[data-pending] figcaption::before {
-  content: 'Recording to come';
-  display: block;
-  margin-bottom: 0.375rem;
-  font-family: var(--sl-font-mono);
+.sl-markdown-content table:not(:has(th:nth-child(3))) td:first-child > code:only-child:not(:where(.not-content *)) {
+  display: inline-flex;
+  width: max-content;
+  /* A path has nowhere to break, and its box is never narrower than it. */
+  min-width: min-content;
+  max-width: min(40ch, 51cqi);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+/* A table wider than the page scrolls sideways in its own box. A shadow at
+   the edge it runs past says there is more; the two page-coloured layers
+   move with the table and cover the shadow of an edge it has reached. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  background:
+    linear-gradient(to right, var(--sl-color-black) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--sl-color-black) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, var(--openclank-edge), transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--openclank-edge), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+/* A note under a table, for a row marked with an asterisk:
+
+     <div class="table-note">
+
+     \* What the row's asterisk means.
+
+     </div>
+
+   It is the least prominent text on a page, so it is small, italic and the
+   grey of the footer's links, which reads at more than 4.5 to 1 on the page
+   in both themes. Its links and code take that grey too; a link stays
+   underlined. */
+.sl-markdown-content .table-note:not(:where(.not-content *)) {
+  margin-top: 0.5rem;
   font-size: var(--sl-text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-style: italic;
   color: var(--sl-color-gray-3);
+}
+.sl-markdown-content .table-note :is(a, code):not(:where(.not-content *)) {
+  color: inherit;
+}
+
+/* Code blocks on a touch screen, where the copy button always shows and would
+   lie on the code. A terminal block has a title bar, and the button goes in
+   it. Any other block gets a smaller button and room after its first line,
+   so the end of a line under the button can be scrolled clear of it. */
+@media (hover: none) {
+  .expressive-code .frame .copy button {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .expressive-code .frame .copy button::after {
+    margin: 0.3rem;
+  }
+  .expressive-code .frame.is-terminal .copy {
+    inset-block-start: 0.2rem;
+  }
+  .expressive-code .frame:not(.is-terminal) .copy {
+    inset-block-start: 0.3rem;
+    inset-inline-end: 0.3rem;
+  }
+  .expressive-code .frame:not(.is-terminal) pre > code > .ec-line:first-child > .code {
+    padding-inline-end: 2.5rem;
+  }
 }

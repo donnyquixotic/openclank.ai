@@ -27,14 +27,14 @@ export const sections: Section[] = [
     groups: [
       {
         label: 'Get started',
-        items: pages('docs', 'docs/quickstart', 'docs/install', 'docs/coming-from'),
+        items: pages('docs', 'docs/quickstart', 'docs/install', 'docs/platforms', 'docs/coming-from'),
       },
       {
         label: 'Use OpenClank',
         items: pages(
           'docs/sessions',
-          'docs/full-auto',
           'docs/plan-to-pull-request',
+          'docs/auto',
           'docs/headless',
           'docs/scheduled-runs',
           'docs/recipes',
@@ -61,8 +61,8 @@ export const sections: Section[] = [
         items: pages('docs/instructions-and-skills', 'docs/agents', 'docs/mcp', 'docs/hooks'),
       },
       {
-        label: 'Platforms',
-        items: pages('docs/platforms', 'docs/remote', 'docs/remote-ssh'),
+        label: 'Remote access',
+        items: pages('docs/remote', 'docs/remote-ssh'),
       },
     ],
   },
@@ -95,6 +95,13 @@ export const sections: Section[] = [
     ],
   },
 ];
+
+/**
+ * Pages that are in no sidebar on purpose, each by its slug. The footer of
+ * every page links to them; scripts/check-pages.ts takes a page that is
+ * neither here nor in a sidebar for one that was forgotten.
+ */
+export const unlisted: string[] = ['notices'];
 
 /** Every group of every section, as one sidebar. */
 export const sidebar: SidebarGroup[] = sections.flatMap((section) => section.groups);
