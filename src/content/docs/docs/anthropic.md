@@ -7,7 +7,7 @@ This page shows how to set up Anthropic's API as an endpoint and how to name its
 
 ## Set it up
 
-Run `openclank setup`, choose Anthropic, and paste your key, or type `$ANTHROPIC_API_KEY` to use that environment variable. Or add the endpoint yourself:
+When `openclank` first starts, or later with `openclank setup`, choose Anthropic, and paste your key, or type `$ANTHROPIC_API_KEY` to use that environment variable. Or add the endpoint yourself:
 
 ```toml
 # ~/.config/openclank/config.toml

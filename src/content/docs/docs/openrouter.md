@@ -7,7 +7,7 @@ description: "Use OpenRouter with OpenClank: the endpoint, the key and how model
 
 ## Set it up
 
-Run `openclank setup`, choose OpenRouter, and paste your key, or type `$OPENROUTER_API_KEY` to use that environment variable. Or add the endpoint yourself:
+When `openclank` first starts, or later with `openclank setup`, choose OpenRouter, and paste your key, or type `$OPENROUTER_API_KEY` to use that environment variable. Or add the endpoint yourself:
 
 ```toml
 # ~/.config/openclank/config.toml

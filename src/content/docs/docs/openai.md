@@ -7,7 +7,7 @@ This page shows how to set up OpenAI's API as an endpoint and how to name its mo
 
 ## Set it up
 
-Run `openclank setup`, choose OpenAI, and paste your key, or type `$OPENAI_API_KEY` to use that environment variable. Or add the endpoint yourself:
+When `openclank` first starts, or later with `openclank setup`, choose OpenAI, and paste your key, or type `$OPENAI_API_KEY` to use that environment variable. Or add the endpoint yourself:
 
 ```toml
 # ~/.config/openclank/config.toml
