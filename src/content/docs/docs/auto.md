@@ -21,11 +21,11 @@ Use auto mode to hand over a whole task. The model edits files and runs commands
 | For one headless run | `openclank exec --mode auto "<prompt>"` |
 | As your default | `mode = "auto"` in [`config.toml`](../configuration/) |
 
-Shift+Tab reaches `auto` too, after `read`.
+Shift+Tab reaches `auto` too, after `read`; in a session that already chose [auto without the sandbox](../permissions/#auto-without-the-sandbox), `auto (no sandbox)` comes between them.
 
 Switching to auto mode first checks that the sandbox works here. If it doesn't, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox; the [Sandbox](../sandbox/#when-auto-checks-the-sandbox) page says what you see either way.
 
-Auto mode also doesn't start in your home folder or at a root, such as `/` or `C:\`, where the sandbox would protect nothing.
+Auto mode also doesn't start in [your home folder or at a root](../sandbox/#your-home-folder-or-a-root), such as `/` or `C:\`: the workspace would be everything you own, your shell's start files included.
 
 The sandbox is bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows; [Platform support](../platforms/) says what each needs.
 
@@ -45,7 +45,7 @@ A short [built-in deny list](../permissions/#what-never-runs) never runs at all,
 To leave auto running with nobody to answer, the [autonomy switches](../permissions/#autonomy-switches) in `/permissions` let Git's everyday commands, a push to `origin` and fetching any site run without asking. They're off by default, and the Permissions page says what each risks.
 
 :::caution
-Auto can also run commands as you, with no sandbox and without asking, but only when you turn the sandbox off yourself. [Auto without the sandbox](../permissions/#auto-without-the-sandbox) on the Permissions page says how to turn the sandbox off, how long that lasts and what the session shows. Use it only where you would let the model run anything.
+Auto can also run commands as you, with no sandbox and without asking, but only when you turn the sandbox off yourself. [Auto without the sandbox](../permissions/#auto-without-the-sandbox) on the Permissions page says how to turn the sandbox off, how to turn it back on, how to save it as your default, and what the session shows. Use it only where you would let the model run anything.
 :::
 
 ## Agents at work
@@ -60,7 +60,7 @@ An agent starts with the mode in force when it was delegated to, so start auto f
 
 - Start in a project's folder, on a branch, with the work committed, so Git can restore what `/undo` doesn't.
 - Leave the sandbox's network off unless the task needs it.
-- Keep the sandbox on: don't [turn it off](../permissions/#auto-without-the-sandbox), with `--no-sandbox` or `/permissions auto --no-sandbox`, on a project you don't trust.
+- Keep the sandbox on: don't [turn it off](../permissions/#auto-without-the-sandbox), with `--no-sandbox`, `/permissions auto --no-sandbox` or a saved `mode = "auto-no-sandbox"`, on a project you don't trust.
 - Add [allow rules](../permissions/#rules) for the commands that would otherwise ask, such as your test command.
 - Watch the cost in the status line, or use [`openclank exec`](../headless/) and read the session's record afterwards.
 - To keep it working until a check passes, give it a [goal](../sessions/#goals).

@@ -25,6 +25,10 @@ It then replies with the plan alone: the steps in order, the files each one chan
 | Yes, clear the context and implement it | Does the same, starting from the plan alone |
 | No, keep planning | Stays in `read`; say what to change |
 
+The line under the choices says what the keys do. Typing or pasting closes the offer and goes into the input, and the session is still planning. If the input already holds a draft, Enter sends the draft and accepts nothing, and the line reads `Enter to send what you typed`. Once you move the selection, with Up, Down, Home or End, the line reads `Enter to pick`, and Enter picks. With nothing typed, Enter picks.
+
+Planning is in read mode, so the sandbox is on while you plan, also when you planned from [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox); accepting returns there and turns the sandbox off again, with the line that says so. If the mode to return to is auto and its sandbox can't be used, accepting is refused with the reason, and the session goes on planning. Switching to another mode ends planning; a switch to auto that is refused doesn't.
+
 ## 2. Implement
 
 The model now edits files and runs commands as your [mode](../permissions/) allows. In `ask`, the default, each edit and each command that changes something asks first, and shows the change as a diff or the command as it would run.

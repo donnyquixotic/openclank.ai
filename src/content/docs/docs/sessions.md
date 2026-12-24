@@ -95,11 +95,13 @@ When an agent or a background command ends, one line in the conversation says ho
 
 The mark is green for `finished`, the mark and the words are red for `failed`, with the numbers dim as elsewhere, and the mark is dim for `stopped`. A command that ended with a status other than 0 reads `failed (exit N)`, and one a signal ended `failed (signal N)`. The time is how long the agent or the command itself ran. The line takes one row: what it was is cut with `…` to fit, and left out where fewer than 8 columns remain for it and it doesn't fit whole. `/tasks` shows the same words, `finished`, `failed (exit N)` or `stopped`, with the steps, the time and the cost. In a narrow window that word always stays whole; the steps go first, then the cost, then the time.
 
-If the terminal isn't in focus when something starts to need you or a turn ends, the session rings the terminal's bell once. The tab's title shows the session's state and the folder.
+If the terminal isn't in focus when something starts to need you or a turn ends, the session rings the terminal's bell once. The tab's title shows the session's state and the folder. An approval [held while you type](#approvals) needs you from when it opens: `needs you`, the title and the bell come then.
 
 ## Approvals
 
 When the model asks to do something that needs your answer, the question opens above the input with what would happen: the command, or the change as a diff. Answer `y` for yes or `n` for no, or move to a choice and press Enter. Esc answers no too.
+
+An approval waits while you type, so a key meant for your draft never answers it. The question, the session's or an agent's, opens once the input box or a list's filter has taken no key and no paste for a second. One that arrives right after your own Enter therefore shows about a second later. Tab to complete, the `/` menu, the history search and Up to take back a queued message count as typing; the mouse, a resize and a change of focus don't. Confirmations and pairing a phone don't wait.
 
 Where a lasting answer fits, a third choice, `a`, offers it:
 
@@ -107,7 +109,7 @@ Where a lasting answer fits, a third choice, `a`, offers it:
 | --- | --- | --- |
 | A command or a page | "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; on a question to [leave the sandbox](../sandbox/#the-question-to-leave) it ends "outside the sandbox too" | Saves the rule; `/permissions` then lists it |
 | An MCP tool | "Yes, and don't ask again for this server's tools", with the rule in parentheses | Saves one rule for the whole server |
-| An edit | "Yes, and allow edits for the rest of this session" | Switches the session to `allow`, as the status line then shows; on Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking |
+| An edit | "Yes, and allow edits for the rest of this session" | Switches the session to `allow`, as the status line then shows. From `auto (no sandbox)` that turns the sandbox back on; the same answer to an agent's question changes that agent's mode alone. On Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking |
 | A read outside the workspace | "Yes, and allow reads in this directory for the rest of this session" | Lets the model read in the file's folder, and in the folders below it, without asking again; it saves no rule, and a session you continue later asks again, though a fork keeps it |
 
 Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
@@ -210,7 +212,7 @@ The model is told of the undo with your next message. In a [fork](#forking-a-ses
 
 ## Starting a new session: /clear
 
-`/clear` starts a new session in the same folder, on the model and at the effort this session is running at, whatever the command that started `openclank` named. The session you leave is kept, and `/resume` opens it again. After `/clear` or `/resume`, the next session opens in the mode this one is in, not the mode you started with. A session that ends in [auto without the sandbox](../permissions/#auto-without-the-sandbox), turned off during the session, is the exception: the next session opens in the mode you started with. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep auto mode and the sandbox stays off. They keep the model and the effort in force too; after `/setup` saves, the session runs on the model you set up, at the same effort.
+`/clear` starts a new session in the same folder, on the model and at the effort this session is running at, whatever the command that started `openclank` named. The session you leave is kept, and `/resume` opens it again. After `/clear` or `/resume`, the next session opens in the mode this one is in, not the mode you started with. That holds for [auto without the sandbox](../permissions/#auto-without-the-sandbox) too: the next session opens in `auto (no sandbox)` and says the sandbox is off. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, not a new one, so they keep the mode, and the sandbox as it stood. They keep the model and the effort in force too; after `/setup` saves, the session runs on the model you set up, at the same effort.
 
 In the full-screen view, `/clear`, `/resume`, `/fork`, `/mcp add` and `/mcp remove` keep the view up while the next session starts: the screen doesn't go back to your shell in between, and the status line's place reads `Starting…` until the next session draws. The screen that asks whether you [trust a folder](../permissions/#trusting-a-folder) stays up the same way after a yes, with `Starting…` on its last row, until the session draws. What that start leaves out appears as a line in the new session, such as ``the skill in <path> is left out: SKILL.md starts with no frontmatter``. When you start `openclank` from the shell, the same line is printed to the terminal before the session opens, as `openclank: the skill in <path> is left out: …`. If the next session can't start, the view closes and the terminal says why. `/setup` asks its questions in the terminal, so it leaves the view until it ends.
 
@@ -232,7 +234,7 @@ Each session is kept in a file of its own. To continue one, use one of these:
 
 `--continue` and `--resume` can't be given together.
 
-A session that `--continue` or `--resume` opens starts in the mode `--mode` names, or else the `mode` in your configuration, or else `ask`. It doesn't start in the mode it was left in.
+A session that `--continue` or `--resume` opens starts in the mode `--mode` names, or else the `mode` in your configuration, `auto-no-sandbox` included, or else `ask`. It doesn't start in the mode it was left in.
 
 `/resume` lists this folder's sessions you sent something in, last used first, each with its number, how long ago it was used and your first message. Typing narrows the list to the sessions whose first or last message contains what you type, ignoring case; the selected one shows the last thing you typed in it. Enter opens it. Esc clears what you typed, and closes the list when nothing is typed. A session keeps its number while you type, and `/resume 6` opens the sixth without the list.
 
@@ -267,7 +269,7 @@ Closing the terminal's window, a dropped SSH connection, or a signal sent from o
 
 `/fork` continues in a copy of the session and leaves the original as it is. It lists "From here", for the whole session, then each of your messages that began a turn, newest first. Typing narrows the list to the rows that hold what you type, ignoring case; Esc clears what you typed, and closes the list when nothing is typed. Picking a message copies the session up to just before it, and puts that message in the new session's input, unsent, for you to send as it is or change.
 
-The fork opens as a continued session does, in the mode the original ended in (unless it ended in auto without the sandbox, turned off during the session, as with `/clear`), with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. The whole output saved from a long result before the fork stays with the original session too. When the model asks to read it in the fork, it's told so and to run the command or call the tool again: `Call <n> ran before this session was forked, and its saved output stays with the original session: run or call it again if you need its output.` Reads you allowed for the session outside the folder stay allowed in the fork; continuing the fork later asks again, as continuing any session does.
+The fork opens as a continued session does, in the mode the original ended in, auto without the sandbox included, with a line between the copied conversation and its own: "Forked here: the conversation before this is a copy. No file was changed, and the original session keeps its cost, /undo, agents and background commands." So the fork's cost starts at $0, `/undo` reaches only the fork's own turns, and the original's agents and background commands don't come with it. The whole output saved from a long result before the fork stays with the original session too. When the model asks to read it in the fork, it's told so and to run the command or call the tool again: `Call <n> ran before this session was forked, and its saved output stays with the original session: run or call it again if you need its output.` Reads you allowed for the session outside the folder stay allowed in the fork; continuing the fork later asks again, as continuing any session does.
 
 While a turn, an agent or a background command runs, or a message waits to be sent, `/fork` says "Wait until no turn, agent or background command runs and no message waits to be sent, or stop them, then /fork again."
 

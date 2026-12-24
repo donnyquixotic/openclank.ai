@@ -23,7 +23,7 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
 | Ctrl+T | Opens [`/tasks`](#in-tasks), in place of a list that's open; does nothing while an approval or another question is open |
 | Ctrl+Z | Suspends the session to the shell on Linux and macOS, and prints ``OpenClank is suspended; `fg` brings it back.``; `fg` brings the session back |
-| Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn; never to auto without the sandbox |
+| Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn. `auto (no sandbox)` comes before `auto` once the session [chose it](../permissions/#auto-without-the-sandbox); otherwise no number of presses turns the sandbox off |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
 | Up and Down, while the menu is open | Move through it |
 | Enter, on a command that needs text after it, such as `/plan` | Completes it, as Tab does |
@@ -158,9 +158,9 @@ The last row says which. `/resume`'s reads `↑↓ move · Enter resume · Esc c
 | Home and End | Jump to the first and the last row |
 | Enter | Picks the selected row |
 | Esc | Closes the list and picks nothing; on pairing a phone, it answers no |
-| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open: what you type goes nowhere, and a paste goes into the input |
+| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open: what you type goes nowhere, and a paste goes into the input. The offer to accept a plan closes as a list does, still planning |
 
-A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. So you can type the next command over an open list: `/theme` typed over `/effort`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
+A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. The [offer to accept a plan](../plan-to-pull-request/#1-plan) also says what Enter does: `Enter to pick`, or `Enter to send what you typed` over a draft. So you can type the next command over an open list: `/theme` typed over `/effort`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
 
 `/mcp`'s list only shows the servers, and Esc or typing closes it; its last row reads `Esc or type to close`.
 

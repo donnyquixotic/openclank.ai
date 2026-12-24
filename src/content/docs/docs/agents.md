@@ -30,7 +30,7 @@ Every agent runs in the background, whether or not your folder is in a Git repos
 
 Six background agents run at once by default. `max_agents` in your [configuration](../configuration/), or Agents at once in `/config`, sets the number, from 1 to 20. A delegation over that number doesn't start, and the model is told to start it once one of the running agents reports.
 
-An agent starts with the mode and the rules in force at that moment, and keeps them. Switching the mode afterwards doesn't reach it. An answer that lasts, such as "don't ask again", holds for the session, and for every agent from that agent's next step.
+An agent starts with the mode and the rules in force at that moment, and keeps them. Switching the mode afterwards doesn't reach it; only the [sandbox](#what-an-agent-may-do) follows the session. An answer that lasts, such as "don't ask again", holds for the session, and for every agent from that agent's next step.
 
 Stopping a turn, with Esc or Ctrl+C, leaves the agents running. Stop one from its thread with Ctrl+C, or from `/tasks` with `x`; `X` stops them all. Quitting the session stops them too.
 
@@ -45,11 +45,11 @@ Sharing one folder has consequences:
 - **Two saves of one file at the same moment can lose one,** with no message. Edits one after the other go by the file tools' usual rules: an edit whose text has gone is refused, and the agent reads the file again. Splitting the work by file prevents this; if a change does go missing, the tests or `/diff` show it.
 - **`/undo` takes back only part of an agent's work.** It puts back the files the turn itself changed, an agent's later changes to them included, and names the agents whose changes to other files stay, as in "It also delegated to worker-1. Changes they made to other files may remain; see /diff." Git restores those, so commit before a large delegation.
 
-In [auto mode](../auto/), an agent's commands run in the session's [sandbox](../sandbox/), as the model's do.
+In [auto mode](../auto/), an agent's commands run in the session's [sandbox](../sandbox/), as the model's do. While the session is in [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox), they run as you, as the model's do.
 
 ## Following the work: /tasks
 
-While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `● working · 2 agents`. `/tasks`, or Ctrl+T, opens the list; while an approval or another question is open, Ctrl+T does nothing until you answer it. The list shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
+While a turn runs, a line above the input says "working" and counts what needs you, what is running in the background and what is left to do, as in `● working · 2 agents`. An approval [held while you type](../sessions/#approvals) is counted once it opens. `/tasks`, or Ctrl+T, opens the list; while an approval or another question is open, Ctrl+T does nothing until you answer it. The list shows what needs you first, then what is running, then what has ended, each with its state and time, and then the todo list. Background commands, such as a dev server the model started, are listed beside the agents.
 
 When an agent ends, a line in the conversation says how and names its task by its first line, as in `● explorer-1 finished: find the retry code · 2 steps · 48s · $0.02`. It reads `finished`, `failed` or `stopped`, and its time is how long the agent itself ran, not when its report reached the model. `/tasks` shows the same word in the agent's row. [In the background](../sessions/#in-the-background) has the lines for commands, and what a narrow window leaves out.
 
@@ -102,6 +102,10 @@ An agent file you add, change or delete during a session is found at the start o
 ## What an agent may do
 
 An agent's calls are decided as the model's are, under the mode and the rules it started with. Its questions come to you one at a time, in the order asked, each naming the agent. What it spends is added to the session's cost.
+
+The sandbox is the session's, not the agent's. An agent in auto runs each next command where the session's sandbox stands: when you switch the session into or out of [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox), the agent follows from its next command, and a command already running finishes as it started.
+
+The agent's mode stays its own. An agent started in `auto (no sandbox)` is still in auto after you switch the session to another mode: its file edits in the workspace go on without asking, and its commands run in the sandbox. In your home folder or at a root, where auto's sandbox is refused, those next commands are refused and the edits go on. Stop the agent if you don't want that.
 
 An agent can't delegate, so agents don't start agents.
 

@@ -11,6 +11,7 @@ This page defines the words these pages use. Many entries link to the page that 
 | `AGENTS.md` | A file of standing instructions, yours or a project's. See [Instructions and skills](../instructions-and-skills/) |
 | Approval | A question the session asks before an action that needs your answer |
 | Auto mode | The mode that edits and runs commands without asking, with commands inside the sandbox. See [Auto mode](../auto/) |
+| Auto without the sandbox | The mode shown as `auto (no sandbox)`: auto mode with commands run as you, without asking. Only you can choose it, and any other mode turns the sandbox back on. See [Auto without the sandbox](../permissions/#auto-without-the-sandbox) |
 | Autonomy switch | One of three settings in `/permissions`, all off by default, that add rules of yours so that Git commands, pushes to `origin` or, in auto mode, fetches of any site don't ask. See [Autonomy switches](../permissions/#autonomy-switches) |
 | Background | Running while the session goes on: an agent, or a command such as a dev server. `/tasks` lists both |
 | Catalog | The list of models OpenClank ships prices and limits for. See the [Model catalog](../model-catalog/) |
