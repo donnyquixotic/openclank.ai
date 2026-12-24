@@ -1,16 +1,16 @@
-<h1 align="center">
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/wordmark-light.svg">
-    <img alt="OpenClank" src=".github/assets/wordmark-light.svg" height="44">
+    <img alt="OpenClank" src=".github/assets/wordmark-light.svg" height="100">
   </picture>
-</h1>
+</p>
 
-**The website and documentation for OpenClank.**
+<p align="center"><b>The website and documentation for OpenClank.</b></p>
 
-This repository builds [openclank.ai](https://openclank.ai): the landing page and the documentation of [OpenClank](https://github.com/donnyquixotic/openclank), a model-agnostic coding harness for your terminal. It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
+<p align="center">This repository builds <a href="https://openclank.ai">openclank.ai</a>: the landing page and the documentation of <a href="https://github.com/donnyquixotic/openclank">OpenClank</a>, a model-agnostic coding harness for your terminal. It is built with <a href="https://astro.build">Astro</a> and <a href="https://starlight.astro.build">Starlight</a> and served as static files from Cloudflare.</p>
 
-[Site](https://openclank.ai) · [Documentation](https://openclank.ai/docs/) · [The OpenClank repository](https://github.com/donnyquixotic/openclank)
+<p align="center"><a href="https://openclank.ai">Site</a> · <a href="https://openclank.ai/docs/">Documentation</a> · <a href="https://github.com/donnyquixotic/openclank">The OpenClank repository</a></p>
 
 ## Run it
 
