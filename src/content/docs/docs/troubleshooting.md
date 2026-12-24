@@ -127,6 +127,8 @@ While a request waits to be sent again, the status line says why, how long is le
 busy (429) · trying again in 2s · attempt 2 of 3
 ```
 
+During the wait, the line starts with the turn's time alone, without the word `working`.
+
 | It starts | After |
 | --- | --- |
 | `busy (429)`, or `busy (529)` | The endpoint answered 429 or 529 |

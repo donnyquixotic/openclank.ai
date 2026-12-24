@@ -21,7 +21,7 @@ Use auto mode to hand over a whole task. The model edits files and runs commands
 | For one headless run | `openclank exec --mode auto "<prompt>"` |
 | As your default | `mode = "auto"` in [`config.toml`](../configuration/) |
 
-Shift+Tab reaches `auto` too, after `read`; in a session that already chose [auto without the sandbox](../permissions/#auto-without-the-sandbox), `auto (no sandbox)` comes between them.
+Shift+Tab reaches `auto` too, after `read`; in a session that already chose [auto without the sandbox](../permissions/#auto-without-the-sandbox), `auto (no sandbox)` comes between them, and the press from it to `auto` leaves `● sandbox ready`.
 
 Switching to auto mode first checks that the sandbox works here. If it doesn't, the session stays in its mode and shows why, and how to fix it or run auto mode without the sandbox; the [Sandbox](../sandbox/#when-auto-checks-the-sandbox) page says what you see either way.
 
