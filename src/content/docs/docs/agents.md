@@ -8,7 +8,8 @@ The model can hand a task to an agent with its `delegate` tool. An agent runs in
 Agents run in the background, six at once by default, so the model can start several on independent tasks and go on working while they run. A task that splits into independent parts can finish sooner with agents, and usually costs more than one session doing it all.
 
 <figure class="recording">
-  <img src="/recordings/agents-tasks.png" width="1920" height="1080" loading="lazy" alt="OpenClank's list of background work under the session's conversation: worker-1 and worker-2, each with its task, its latest step, its steps, its time and its tokens.">
+  <img class="dark-only" src="/recordings/agents-tasks.png" width="1920" height="1080" loading="lazy" alt="OpenClank's list of background work under the session's conversation: worker-1 and worker-2, each with its task, its latest step, its steps, its time and its tokens.">
+  <img class="light-only" src="/recordings/agents-tasks-light.png" width="1920" height="1080" loading="lazy" alt="OpenClank's list of background work under the session's conversation: worker-1 and worker-2, each with its task, its latest step, its steps, its time and its tokens.">
   <figcaption>Two agents at work on one task in a sample project, with a stand-in model, listed in <code>/tasks</code> under the README edit the session made meanwhile.</figcaption>
 </figure>
 
