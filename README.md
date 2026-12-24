@@ -8,9 +8,9 @@
 
 <p align="center"><b>The website and documentation for OpenClank.</b></p>
 
-<p align="center">This repository builds <a href="https://openclank.ai">openclank.ai</a>: the landing page and the documentation of <a href="https://github.com/donnyquixotic/openclank">OpenClank</a>, a model-agnostic coding harness for your terminal. It is built with <a href="https://astro.build">Astro</a> and <a href="https://starlight.astro.build">Starlight</a> and served as static files from Cloudflare.</p>
-
 <p align="center"><a href="https://openclank.ai">Site</a> · <a href="https://openclank.ai/docs/">Documentation</a> · <a href="https://github.com/donnyquixotic/openclank">The OpenClank repository</a></p>
+
+This repository builds [openclank.ai](https://openclank.ai): the landing page and the documentation of [OpenClank](https://github.com/donnyquixotic/openclank), a model-agnostic coding harness for your terminal. It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served as static files from Cloudflare.
 
 ## Run it
 
