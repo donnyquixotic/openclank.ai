@@ -71,13 +71,15 @@ sha256sum -c --ignore-missing SHA256SUMS
 openclank-1.0.0-x86_64-unknown-linux-musl.tar.gz: OK
 ```
 
-On macOS, `shasum -a 256 -c --ignore-missing SHA256SUMS` does the same. In PowerShell, `Get-FileHash` with the archive's name prints its sum, in capitals, to compare with the archive's line in `SHA256SUMS`.
+On macOS, `shasum -a 256 -c --ignore-missing SHA256SUMS` does the same. In PowerShell, `Get-FileHash openclank-1.0.0-x86_64-pc-windows-msvc.zip` prints the archive's sum, in capitals, to compare with its line in `SHA256SUMS`.
 
-Then check where it was built, with [GitHub's CLI](https://cli.github.com/), signed in:
+Then check where it was built, with [GitHub's CLI](https://cli.github.com/), version 2.49.0 or later, signed in:
 
 ```sh
 gh attestation verify openclank-1.0.0-x86_64-unknown-linux-musl.tar.gz -R donnyquixotic/openclank
 ```
+
+The output ends:
 
 ```text
 ✓ Verification succeeded!
