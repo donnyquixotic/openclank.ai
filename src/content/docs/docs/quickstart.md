@@ -60,7 +60,7 @@ Type a request and press Enter. The reply streams as it arrives, and the status 
 Some first things to try:
 
 - "What does this project do?" The model reads files without asking.
-- "Add a test for the price rounding, and run the tests." OpenClank asks before each edit and each command that changes something; answer `y` for yes, `n` for no, or `a` for "Yes, and don't ask again", which adds a rule.
+- "Add a test for the price rounding, and run the tests." OpenClank asks before each edit and each command that changes something; answer `y` for yes, `n` for no, or `a` for "Yes, and don't ask again", which adds a rule and says which.
 - `/diff` shows what changed, and `/undo` takes back the last turn's file changes.
 - `/help` lists every command, and the keys used most.
 
