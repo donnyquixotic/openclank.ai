@@ -39,7 +39,7 @@ A sandboxed command reads your local drives and the registry, writes only to the
 
 OpenClank's Windows build keeps MXC's diagnostic events on your computer, as local Windows events that nothing uploads. [Privacy and data](../privacy/#windows-and-mxc) has the detail.
 
-Release binaries are signed on macOS and Windows; [Signed releases](../install/#signed-releases) says how, and how the install line checks the download.
+Release binaries are signed on macOS and Windows, and not on Linux; [Signed releases](../install/#signed-releases) says how, and how the install line checks the download. [Verifying a download](../install/#verifying-a-download) has the commands to check one yourself.
 
 ## From your phone
 
