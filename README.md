@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<p align="center"><b>The website and documentation for OpenClank.</b></p>
+<p align="center"><b>Documentation site for OpenClank.</b></p>
 
 <p align="center"><a href="https://openclank.ai">Site</a> · <a href="https://openclank.ai/docs/">Documentation</a> · <a href="https://github.com/donnyquixotic/openclank">The OpenClank repository</a></p>
 
