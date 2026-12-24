@@ -3,10 +3,6 @@ title: "Install"
 description: "Install OpenClank on Linux, macOS or Windows, update it, or build it from source."
 ---
 
-:::note[Coming in December 2026]
-OpenClank isn't released yet, so the install commands on this page don't work yet. v1.0.0 is coming in December 2026; follow [@OpenClank on X](https://x.com/OpenClank) for the announcement.
-:::
-
 OpenClank is one program, `openclank`, for Linux (x86_64 and arm64), macOS (Apple silicon and Intel) and Windows (x64 and ARM64).
 
 ## macOS and Linux
@@ -48,7 +44,7 @@ Auto mode's sandbox needs a recent Windows 11; [Platform support](../platforms/#
 
 ## Signed releases
 
-Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. No release is out yet, and Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
+Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
 
 ## Install options
 
@@ -88,7 +84,7 @@ Run the install line again. It replaces `openclank` in place, and a failed downl
 
 ## Building from source
 
-The repository becomes public at the first release. After that, with a Rust toolchain installed:
+With a Rust toolchain installed:
 
 ```sh
 git clone https://github.com/donnyquixotic/openclank

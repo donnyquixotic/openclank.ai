@@ -11,7 +11,7 @@ It works with the model you choose, through any endpoint that speaks one of thre
 - OpenAI's Responses API, as OpenAI and xAI offer it;
 - Anthropic's Messages API.
 
-OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 and runs on Linux, macOS and Windows, with a sandboxed auto mode on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
+OpenClank runs on Linux, macOS and Windows, with a sandboxed auto mode on all three; see [Platform support](./platforms/). It has [no telemetry](./privacy/).
 
 ## What a session does
 

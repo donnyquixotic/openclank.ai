@@ -3,10 +3,6 @@ title: "Quickstart"
 description: "Install OpenClank, set up a model and run your first session in a project, in about five minutes."
 ---
 
-:::note[Coming in December 2026]
-OpenClank isn't released yet, so the install commands in step 1 don't work yet. v1.0.0 is coming in December 2026; follow [@OpenClank on X](https://x.com/OpenClank) for the announcement.
-:::
-
 This page takes you through three steps: install `openclank`, set up a model once, then start a session in a project.
 
 ## 1. Install

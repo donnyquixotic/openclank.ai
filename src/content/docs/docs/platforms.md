@@ -21,8 +21,6 @@ Where it keeps its files:
 | macOS | `~/.config/openclank` | `~/Library/Application Support/openclank` |
 | Windows | `%APPDATA%\openclank` | `%APPDATA%\openclank` |
 
-OpenClank is pre-release: these are the platforms of the first release, v1.0.0, which is coming in December 2026.
-
 ## Linux
 
 Auto mode needs your distribution's `bubblewrap` package; [If the sandbox is unavailable](../sandbox/#if-the-sandbox-is-unavailable) has the command for each distribution. Some systems stop bubblewrap from creating a user namespace, as Ubuntu's AppArmor restriction and some containers do. `openclank doctor` shows whether the [sandbox](../sandbox/) works on your computer and says why when it doesn't.

@@ -70,12 +70,11 @@ const next = [
           <button type="button" id="install-copy">Copy</button>
           <span class="sr-only" role="status" id="install-copied"></span>
         </div>
-        <p class="status">The install line works from v1.0.0, which is coming in December 2026.</p>
       </div>
       <p class="actions">
         <a class="primary" href="/docs/quickstart/">Quickstart</a>
         <a href="/docs/">Read the docs</a>
-        <span class="status">v1.0.0 is coming in December 2026 · Linux, macOS and Windows · No telemetry</span>
+        <span class="status">Linux, macOS and Windows · No telemetry</span>
       </p>
     </section>
 
@@ -133,7 +132,7 @@ const next = [
             <strong>{name}</strong>
             <span>{detail}</span>
             <span>{sandbox}</span>
-            <span class="when">{when}</span>
+            <a class="when" href={`https://github.com/donnyquixotic/openclank/releases/tag/${when}`}>{when}</a>
           </li>
         ))}
       </ul>

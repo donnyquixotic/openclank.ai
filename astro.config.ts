@@ -44,8 +44,7 @@ export default defineConfig({
       routeMiddleware: './src/routeData.ts',
       // src/pages/404.astro is the page for an unknown address.
       disable404Route: true,
-      // src/components/SocialIcons.astro shows the GitHub icon without its
-      // link until the repository is public.
+      // src/components/SocialIcons.astro draws these icons.
       social: [
         { icon: 'x.com', label: 'X', href: 'https://x.com/OpenClank' },
         {

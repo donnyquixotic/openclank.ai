@@ -1,7 +1,3 @@
-# The site is not launched: keep it out of search until it is.
-# At launch, replace both lines below with:
-#   User-agent: *
-#   Allow: /
-#   Sitemap: https://openclank.ai/sitemap-index.xml
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://openclank.ai/sitemap-index.xml

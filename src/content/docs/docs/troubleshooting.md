@@ -277,6 +277,6 @@ Each session is kept in the data folder, as `sessions/<session id>/session.jsonl
 
 The file holds what the session did: your messages, the contents of files the model read, and the output of commands. Read it before you attach it.
 
-Once the repository is public, at the first release, report a bug in its issues on GitHub, which have a form for a bug report, and include the output of `openclank --version` and of `openclank doctor`. Until then, or if you have no GitHub account, send the same to [support@openclank.ai](mailto:support@openclank.ai).
+Report a bug in [its issues on GitHub](https://github.com/donnyquixotic/openclank/issues), which have a form for a bug report, and include the output of `openclank --version` and of `openclank doctor`. If you have no GitHub account, send the same to [support@openclank.ai](mailto:support@openclank.ai).
 
 A security problem never goes in a public issue. Report it privately, as the [security model](../security/#reporting-a-vulnerability) says.
