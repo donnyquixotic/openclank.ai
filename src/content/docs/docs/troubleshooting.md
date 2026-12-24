@@ -24,7 +24,7 @@ ok    hook PostToolUse     `cargo fmt` for Edit|Write
 Nothing failed.
 ```
 
-Each line is `ok` for what is there and works, `note` for something to know, such as a sandbox or a clipboard program that is missing, or `fail` with what's wrong. The last line is `Nothing failed.`, or counts and names the checks that failed, as in `2 failed: model, endpoint openrouter`. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
+Each line is `ok` for what is there and works, `note` for something to know, such as a sandbox or a clipboard program that is missing, or `fail` with what's wrong. The last line is `Nothing failed.`, or counts and names the checks that failed, as in `2 failed: model, endpoint openrouter`. The sandbox line is about the folder you run it in: where the sandbox works but auto is refused in that folder, as in your home folder, it is a `note` that reads `works: <sandbox>, but not here: <reason>`. Run it first when something doesn't work. It exits 1 when any line says `fail` and 0 otherwise, so a script can test it.
 
 In a session, `/doctor` runs the same checks and shows the report in the conversation, with each line's first word colored by what it says, while the session goes on. Until the report arrives, a line below the conversation reads `Checking... esc to stop`, its dots moving. It works while a turn runs. A second `/doctor` before the report arrives starts nothing and says nothing. Esc drops the report that is on its way, before it stops a turn. A report that hasn't arrived after 20 seconds is given up on, and the session says `Doctor didn't finish in 20 s.` If the checks stop without a report, the session says `Doctor stopped before it finished.` Type `/doctor` to run them again. It starts no MCP server a second time: each server's line says what the session's start found, such as `started, 4 tools`.
 
@@ -159,9 +159,13 @@ OpenClank found no `bwrap`, auto's sandbox on Linux, on your `PATH`. Install you
 
 The sandbox needs a recent build of Windows 11; [Platform support](../platforms/#windows) says which. Update Windows, or use another mode.
 
-**Auto mode won't start in your home or `/`**
+**Auto mode won't start: `Auto's sandbox can't protect your home folder or a root`**
 
-The sandbox would protect nothing there. Start in a project folder.
+In your home folder, or at a root such as `/` or `C:\`, the workspace would be everything you own, your shell's start files included. Start auto in a project folder. Ask and allow work there as usual, and so does [`auto (no sandbox)`](../permissions/#in-your-home-folder-or-at-a-root), which says what it reaches.
+
+**A command's result starts `Not run:`**
+
+In auto, a command the sandbox can't take is refused; it is never run outside the sandbox unasked. The line says why and what to change, such as a link to replace or a missing file to make. [What a sandboxed command can do](../sandbox/#what-a-sandboxed-command-can-do) has an example, and [Files your configuration links to](../security/#files-your-configuration-links-to) the case of a linked file.
 
 **An empty `.git` folder appeared**
 

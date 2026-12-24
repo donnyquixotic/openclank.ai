@@ -55,10 +55,18 @@ Nothing else in a prompt is read the way a session's input is: `@path` and an im
 | `--mode <mode>` | The [mode](../permissions/); overrides the configured `mode` |
 | `--json` | Prints every record as a JSON line, exactly as the session file holds it |
 | `--stream` | With `--json`, also prints text, reasoning and spending as they stream |
-| `--no-sandbox` | Runs auto mode's commands as you, without the [sandbox](../sandbox/) |
+| `--no-sandbox` | In auto mode, runs commands as you, without the [sandbox](../sandbox/); in another mode, changes nothing |
 | `--max-budget-usd <USD>` | Sends no further request once the run has spent this many dollars; see [A spending limit](#a-spending-limit) |
 
 Nobody can answer a question here, so anything that would ask is refused instead; the model is told, and the run goes on. In `ask`, the default, read-only commands and the commands your allow rules cover run, and edits and every other command are refused; use `allow` to allow edits, and `auto` to run commands in the sandbox.
+
+Without `--mode`, a run starts in the `mode` your configuration saves, as a session does. That holds for `mode = "auto-no-sandbox"` too, with no exception for headless runs: the run is then in [auto without the sandbox](../permissions/#auto-without-the-sandbox), and its commands run as you, without asking. Such a run, like one started with `--mode auto --no-sandbox`, writes one line to standard error once the session has started, with `--json` too:
+
+```text
+The sandbox is off: commands run as you, without asking.
+```
+
+The JSON lines are the same either way. In a script that must not depend on the configuration of whoever runs it, pass `--mode`: it wins over the saved mode, and `--mode auto` always means the sandbox.
 
 [Agents](../agents/) the model starts work as they do in an interactive session: in the background, in this folder, beside each other. The run waits for them before it ends, so their work is in the folder when it does.
 

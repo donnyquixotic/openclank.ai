@@ -11,21 +11,58 @@ The session's mode, your rules and a few built-in lists decide what the model ma
 | --- | --- | --- |
 | `read` | None: the edit tools aren't offered | Built-in read-only commands run; anything else asks, with no `Yes, and don't ask again` choice |
 | `ask`, the default | Ask | Built-in read-only commands and your allow rules run; anything else asks |
-| `allow` | Made without asking, inside the workspace | As in `ask`. On Linux and macOS, also `mkdir`, `touch`, `cp` and `mv` on plain paths inside the workspace, and `rm` of files this session created |
+| `allow` | Made without asking, inside the workspace | As in `ask`. On Linux and macOS, also `mkdir`, `touch`, `cp` and `mv` on plain paths inside the workspace, and `rm` of files this session created. A `cp` or `mv` that names [a file your configuration links to](../security/#files-your-configuration-links-to), or a folder that holds one, asks |
 | `auto` | Made without asking, inside the workspace | Run inside the [sandbox](../sandbox/) without asking |
 
-Choose the mode with `--mode`, with `mode` in your configuration, or during a session: in the [`/permissions` panel](#the-permissions-panel), with `/permissions <mode>`, or in `/config`. A change leaves one line in the session, such as `Mode: allow`. A switch to auto mode [first checks the sandbox](../sandbox/#when-auto-checks-the-sandbox). When the sandbox works, the switch leaves `Mode: auto`, then `● sandbox ready`. When the switch is refused, the session shows only why, and the mode stays. `/plan` switches to read mode until you accept its plan.
+Choose the mode a session starts in with `--mode`, or with `mode` in your configuration, which the Default mode line of [`/config`](../configuration/#config) saves for the next start. During a session, switch in the [`/permissions` panel](#the-permissions-panel), with `/permissions <mode>`, or with Shift+Tab. A change leaves one line in the session, such as `Mode: allow`; a switch to the mode already in force leaves nothing. A switch to auto mode [first checks the sandbox](../sandbox/#when-auto-checks-the-sandbox). When the sandbox works, the switch leaves `Mode: auto`, then `● sandbox ready`. When the switch is refused, the session shows only why, and nothing changes. Only the switch to `auto` can be refused. `/plan` switches to read mode until you accept its plan, and accepting returns to the mode you planned from; [Plan](../plan-to-pull-request/#1-plan) says what that means for the sandbox.
 
-Shift+Tab switches to the next mode in turn: ask, allow, read, then auto, then ask again. It changes the status line and leaves no line in the session. It never turns the sandbox off: in a session running without the sandbox, or once a switch to auto mode was refused, read mode goes to ask mode. If a press finds the sandbox unavailable, the session shows why once and the mode stays as it is.
+Shift+Tab switches to the next mode in turn: ask, allow, read, then auto, then ask again. It changes the status line and leaves no line in the session. In an ordinary session no number of presses turns the sandbox off. In a session that already chose [auto without the sandbox](#auto-without-the-sandbox), the order is ask, allow, read, `auto (no sandbox)`, auto, then ask again, and each press into `auto (no sandbox)` leaves the line that says the sandbox is off. If a press to auto finds the sandbox unavailable, the session shows why once and the mode stays as it is; later presses pass over auto. `/help` says of the key: `auto (no sandbox) comes before auto once you chose it`.
 
 ### Auto without the sandbox
 
-Auto mode normally runs commands in the [sandbox](../sandbox/). Without it, commands run as you, without asking. That happens only when you ask for it:
+Auto mode normally runs commands in the [sandbox](../sandbox/). Without it, commands run as you, without asking. One rule decides which: `auto` always means the sandbox, and `auto (no sandbox)` never does. The sandbox is off exactly while the session's mode is `auto (no sandbox)`, and a switch to any other mode turns it back on.
 
-- When you start `openclank`, with `--no-sandbox`, for the whole session.
+The session is in `auto (no sandbox)` only when you ask for it:
+
+- When you start `openclank`, with `--mode auto --no-sandbox`. `--no-sandbox` turns the sandbox off only for a start in auto, wherever auto came from: with `mode = "auto"` saved, `--no-sandbox` alone does it. With a start in any other mode, the flag changes nothing that runs.
+- As your saved default, with `mode = "auto-no-sandbox"` in your own `config.toml`; see [Saved as your default](#saved-as-your-default).
 - During a session, by typing `/permissions auto --no-sandbox`, or picking `auto (no sandbox)` in the panel, from the terminal or a [paired phone](../remote/).
+- With Shift+Tab, but only in a session that already chose it: one started with `--no-sandbox`, in whatever mode; one started from the saved mode; or one where `auto (no sandbox)` was typed or picked.
 
-Switching in a session turns the sandbox off for the rest of that session; you can't turn it back on. The choice is never saved: a session you resume or fork starts as the command that started it says, and `/clear`, `/resume` and `/fork` don't carry auto without the sandbox into the next session unless you started with `--no-sandbox`. `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7` open the same session again, so auto mode stays there, with the sandbox still off. Shift+Tab, a hook, a skill and the model can't turn the sandbox off, and [`openclank exec`](../headless/) turns it off only with the `--no-sandbox` flag. Everything under [What always asks](#what-always-asks) and [What never runs](#what-never-runs) still applies. The status line shows `auto (no sandbox)` while it's off, and the switch leaves `The sandbox is off: commands run as you, without asking.`
+A hook, a skill and the model can't turn the sandbox off. Everything under [What always asks](#what-always-asks) and [What never runs](#what-never-runs) still applies. The status line shows `auto (no sandbox)`, in the warning color, while it's off, and each switch into it leaves `The sandbox is off: commands run as you, without asking.` From a mode other than auto, that line follows `Mode: auto`.
+
+To turn the sandbox back on, switch to any other mode. `/permissions auto` goes to auto in the sandbox, from `auto (no sandbox)` too; if the sandbox can't be used, that switch is refused, changes nothing and says why. A command that is already running finishes as it started, and [agents](../agents/#what-an-agent-may-do) follow the session from their next command. If you leave `auto (no sandbox)` while an agent, a background command or a command the turn waits for is running, the session adds one line:
+
+```text
+Commands already running finish outside the sandbox; agents use it from their next command.
+```
+
+`--no-sandbox` applies to the first session only. `/clear`, `/resume` and `/fork` hand on the mode and the sandbox as they stood, and so do `/setup`, `/mcp add`, `/mcp remove` and `/mcp context7`, which open the same session again. Each keeps `auto (no sandbox)` on Shift+Tab once the session chose it. A new start of `openclank` goes by its command line and your configuration again.
+
+#### Saved as your default
+
+`mode = "auto-no-sandbox"` in your own `config.toml` starts every session, and every [`openclank exec`](../headless/) run, in `auto (no sandbox)`. The Default mode line of [`/config`](../configuration/#config) saves it, listed there as `auto (no sandbox)`; it applies from the next start.
+
+- Only your own file may hold it. A repository's `.openclank/config.toml` can't set `mode` at all, and one that does [stops the start](#what-a-repository-can-set).
+- `--mode` wins over it, and `--mode auto` means the sandbox.
+- Every start from it shows the mode in the warning color and the line that says the sandbox is off. `openclank exec` writes that line to standard error.
+- In a folder you haven't trusted yet, the [trust question](#trusting-a-folder) has the row `Sandbox off, as mode in config.toml asks`.
+
+#### In your home folder or at a root
+
+`auto (no sandbox)` starts where the workspace is your home folder or a root, such as `/` or `C:\`, however you ask for it. Its line then says what file edits reach:
+
+```text
+The sandbox is off: commands run as you, without asking. This is your home folder, so file edits reach all of it too.
+```
+
+At a root it ends `This is a root folder, so file edits reach every file you can write too.` Auto in the sandbox is [refused there](../sandbox/#your-home-folder-or-a-root). So when you leave `auto (no sandbox)` there while an agent or a command is running, the line is:
+
+```text
+Commands already running finish outside the sandbox. Here, agents' next commands are refused; their file edits go on.
+```
+
+An agent keeps the mode it started with, so one started in `auto (no sandbox)` is still in auto after you switch: its commands need the sandbox, which is refused there, and its edits inside the workspace go on without asking. Stop the agent in [`/tasks`](../agents/#following-the-work-tasks) if you don't want that.
 
 ## The /permissions panel
 
@@ -43,7 +80,7 @@ a file outside the workspace. Deny rules always refuse.
     auto (no sandbox)  Edits the workspace and runs commands as you, unasked
 ```
 
-The cursor starts on the mode in force, marked `●`, so pressing Enter right away changes nothing. Picking a mode does what `/permissions <mode>` does. Once a switch to auto has been refused, its row shows why, dimmed, and the cursor passes over it; `auto (no sandbox)` can still be picked, and the Status tab of `/config` gives the whole reason. A later switch to auto that works makes the row available again. In a session running without the sandbox, the list has four rows, and auto's reads `Edits the workspace and runs commands as you, unasked`.
+The cursor starts on the mode in force, marked `●`, so pressing Enter right away changes nothing. Picking a mode does what `/permissions <mode>` does. Once a switch to auto has been refused, its row shows why, dimmed, and the cursor passes over it; `auto (no sandbox)` can still be picked, and the Status tab of `/config` gives the whole reason. A later switch to auto that works makes the row available again. The list always has these five rows, with `●` on the one in force, `auto (no sandbox)` included.
 
 The **Rules** tab shows:
 
@@ -57,7 +94,7 @@ Under them is a list: `Keep as it is`, which is selected first, so pressing Ente
 In every mode:
 
 - An edit, a read or a write outside the workspace.
-- A write to a protected path: `.git`, any `.openclank/config.toml`, or OpenClank's own folders.
+- A write to a protected path: `.git`, any `.openclank/config.toml`, OpenClank's own folders, or [a file your configuration links to](../security/#files-your-configuration-links-to).
 - A command that names a secret file, such as `.env` or a private key.
 - `git push`, unless a rule of yours allows it, force pushes included.
 - `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't.
@@ -163,7 +200,7 @@ Fix the file and send your next message: the file is read again then. Meanwhile 
 
 ## Trusting a folder
 
-The first time you start `openclank` in a folder, a screen of its own asks whether you trust the folder: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. When the [sandbox](../sandbox/) can't be used there, one row under the question says why, how to fix it, and the two ways to run auto without it; with `--no-sandbox` it reads `Sandbox off, as --no-sandbox asked`. Choose `Trust and continue` or `No, exit`. The answer is remembered, and nothing of the question is left on the screen. [Keyboard shortcuts](../keys/#on-the-trust-question) lists the question's keys.
+The first time you start `openclank` in a folder, a screen of its own asks whether you trust the folder: OpenClank and the models you use can read, edit and run files there as your permission settings allow, and the folder's Git configuration can run programs whenever Git runs there. When the [sandbox](../sandbox/) can't be used there, one row under the question says why, how to fix it, and the two ways to run auto without it. When the session is about to start in [`auto (no sandbox)`](#auto-without-the-sandbox), the row reads `Sandbox off, as --no-sandbox asked`, or `Sandbox off, as mode in config.toml asks` when your saved mode asked for it. In your home folder or at a root it names the folder too, as in `Sandbox off, as --no-sandbox asked. This is your home folder.`; at a root it ends `This is a root folder.` Choose `Trust and continue` or `No, exit`. The answer is remembered, and nothing of the question is left on the screen. [Keyboard shortcuts](../keys/#on-the-trust-question) lists the question's keys.
 
 The question is about the project: inside a Git repository it asks about, and remembers, the repository's top folder, whichever of its folders you start in; outside one, the folder you start in.
 

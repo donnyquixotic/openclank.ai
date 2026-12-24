@@ -34,7 +34,7 @@ With a [fallback model](../models/#a-fallback-model) set, a run whose model is r
 
 ## Nobody is there to answer
 
-Anything that would ask is refused; the model is told, and the run goes on. Choose how much the job may do with `--mode`:
+Anything that would ask is refused; the model is told, and the run goes on. Choose how much the job may do with `--mode`. Without it, the run starts in your saved `mode`, [`auto-no-sandbox`](../permissions/#saved-as-your-default) included, so name the mode in every job:
 
 | Mode | What runs without asking |
 | --- | --- |

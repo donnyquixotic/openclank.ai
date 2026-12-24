@@ -29,7 +29,7 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 - **The model is yours to choose.** OpenClank isn't tied to one provider. An [endpoint](../models/) is any server that speaks the OpenAI chat-completions protocol, OpenAI's Responses API, as OpenAI and xAI offer it, or Anthropic's Messages API, and a model is named `endpoint/model`.
 - **A repository can't widen what the model may do.** Its `.openclank/config.toml` takes only stricter [rules](../permissions/#what-a-repository-can-set). Your modes, rules and endpoints live outside the repository.
-- **Auto mode means sandboxed.** [Auto mode](../auto/) starts only with a working sandbox, unless you turn the sandbox off with `--no-sandbox` when you start or `/permissions auto --no-sandbox` during a session.
+- **Auto mode means sandboxed.** [Auto mode](../auto/) starts only with a working sandbox. Running without it is a mode of its own, [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox), which only you choose: with `--mode auto --no-sandbox` when you start, with `/permissions auto --no-sandbox` during a session, or as your saved `mode`.
 - **Only `AGENTS.md` is read.** If a project keeps its instructions in `CLAUDE.md` or `GEMINI.md`, copy or link that file to `AGENTS.md`.
 - **Skills in `.agents/skills/` work as they are; `.claude/skills/` isn't read.** That covers Codex's `~/.agents/skills/` and a repository's `.agents/skills/`. Copy or move Claude Code's skills to one of the [skills folders](../instructions-and-skills/#skills).
 - **No telemetry.** OpenClank sends nothing to its authors: no analytics, no crash reports, no update check. [Privacy and data](../privacy/) lists every connection it makes.

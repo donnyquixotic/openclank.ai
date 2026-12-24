@@ -21,7 +21,7 @@ Four actors matter:
 ## Controls
 
 - **One policy for every call.** The [permission modes](../permissions/) and your rules decide what the model may do. Every tool call passes through the same policy, and nothing in a repository, a skill or an instruction file can widen it.
-- **A sandbox in auto mode.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and the session's temporary folder, `.git` and the project's configuration are read-only, and there's no network unless you turn it on in your own configuration. Without a working sandbox, auto mode refuses to start unless you turn the sandbox off, with `--no-sandbox` or `/permissions auto --no-sandbox`; the session then shows that it's off.
+- **A sandbox in auto mode.** Commands run inside the operating system's [sandbox](../sandbox/): bubblewrap on Linux, Seatbelt on macOS and Microsoft Execution Containers on Windows. Writes stay in the project and the session's temporary folder, `.git` and the project's configuration are read-only, and there's no network unless you turn it on in your own configuration. Without a working sandbox, auto mode refuses to start, and a command the sandbox can't take is refused, never run outside it unasked. The sandbox is off only while the session is in [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox), a mode only you choose; the session shows that it's off.
 - **No new `.git` at the top of your folder.** A repository's configuration and hooks run programs when Git is next used there, outside the sandbox. Where the folder you start in has no repository of its own, auto keeps an empty `.git` folder there that sandboxed commands can't write, so none can make a `.git` in its place, and the Git that OpenClank starts doesn't open a bare repository a command wrote there. Git you run yourself still can. [Auto mode where the folder has no repository](#auto-mode-where-the-folder-has-no-repository) says how, and where it stops.
 - **What leaves the sandbox runs as you.** That's what you approve on a prompt, and what your own rules allow outside it, such as the Git commands of an [autonomy switch](../permissions/#autonomy-switches).
 - **Secret files stay out.** The file tools leave out files named by the secret patterns. The keys OpenClank holds are kept out of every command's environment, sent only to their own endpoints, and replaced by a marker in session records, the prompt history, on screen, in `exec` output and in requests.
@@ -31,7 +31,7 @@ Four actors matter:
 
 ## What is not covered
 
-- **Running without the sandbox.** With `--no-sandbox`, or after `/permissions auto --no-sandbox` for the rest of a session, auto runs commands as you: use it only where you trust the project.
+- **Running without the sandbox.** In [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox), which you choose with `--mode auto --no-sandbox`, with `/permissions auto --no-sandbox` or as your saved `mode`, commands run as you: use it only where you trust the project. In your home folder or at a root, file edits reach all of it too. An [agent](../agents/#what-an-agent-may-do) started in it keeps auto mode after you switch away, so its file edits in the workspace go on unasked.
 - **Detecting misleading instructions.** Instruction files are guidance and never authority, and tool results are labelled as data, but OpenClank doesn't detect text written to mislead the model.
 - **A secret the model was allowed to read.** If the model writes one into a file you then commit, reviewing the diff is the control.
 - **What your MCP servers and hooks do.** They're programs you chose, running as you; check what one sends before you add it.
@@ -60,6 +60,26 @@ What you may notice:
 - **`rg` in a repository's subfolder** doesn't apply the `.gitignore` files above the subfolder while the empty `.git` is there; `rg --no-require-git` does. Git itself and OpenClank's own search tools still apply them.
 - **An empty `.git` left behind.** A session killed outright, as by `kill -9`, a crash or a power cut, can't remove it, and neither can one that couldn't write OpenClank's data folder; one that is interrupted, ended or loses its terminal still does. It's harmless. Delete it when no session is running in that folder: taken away under a running auto session, a sandboxed command that is still running can make a `.git` of its own. The next session there that starts auto with the sandbox removes it as it ends.
 - **Auto refuses when it can't make the folder.** If the empty `.git` can't be made for a reason a command could undo, such as a folder you can't write to, auto doesn't start (started with `--mode auto`, OpenClank exits with the message) and no sandboxed command runs: ``The sandbox can't make an empty `<folder>/.git`, which keeps commands from making a repository there (<reason>). Make the folder writable for you, or use another mode.`` On a read-only filesystem, where a command couldn't make one either, commands run without it.
+
+## Files your configuration links to
+
+You can keep OpenClank's files somewhere else and link them into place, as a dotfiles repository does. When `config.toml`, your `rules.toml`, a project's saved `rules.toml` in the data folder, `phones.toml`, the `keys` folder or a key in it, or `trusted-folders.json` is a link, the real file behind it is protected like the file itself, whether that file exists yet or not:
+
+- The edit tools refuse it.
+- In allow mode, a `cp` or `mv` that names it, or a folder that holds it, asks.
+- The sandbox keeps it read-only.
+
+Linked skills, agents and `AGENTS.md` stay editable where they lead.
+
+While such a link leads to a file inside the workspace that doesn't exist, a sandboxed command could make that file. So a start in auto stops, and sandboxed commands in a session are refused, with a message that names the link:
+
+```text
+Not run: the sandbox can't protect `/home/you/.config/openclank/rules.toml`, because it links to `/home/you/project/rules.toml`, which doesn't exist and a command could make. Make that file or remove the link, or use another mode or auto (no sandbox).
+```
+
+`openclank doctor`, run in that folder, gives the same reason on its sandbox line.
+
+One limit is known, on Linux: a linked file that is replaced by rename while a sandboxed command is running isn't covered for that one command.
 
 ## The phone remote
 

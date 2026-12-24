@@ -156,7 +156,7 @@ The QR code and its link are good for five minutes and one phone, and never work
 - **Typing.** The text box at the bottom sends a whole prompt, so dictation, autocorrect and paste work as usual. Your draft at the desk isn't touched.
 - **The key row.** It has Esc, Ctrl+C, Tab, Shift+Tab, the arrows, Page Up and Page Down, and Enter, for what a phone keyboard doesn't have.
 - **Search.** `/find <words>` from the text box [searches](../sessions/#search) the phone's view; the key row's arrows, Enter and Esc do the rest.
-- **Approvals.** The first answer counts, from the desk or the phone.
+- **Approvals.** The first answer counts, from the desk or the phone. An approval [waits while you type](../sessions/#approvals), and typing on the phone holds it on both screens.
 - **One phone at a time.** Another phone or browser tab that opens the page takes over; the first shows "Opened on another device. Tap here to take it back."
 - **One session at a time.** With several sessions open, only the one where you last ran `/remote` has it; the others say "Remote moved to another session".
 - **Across sessions.** Remote stays on, and the phone stays connected, when `/clear`, `/resume`, `/fork`, `/setup` or `/mcp` opens the next session; the phone's screen is drawn again. Anything the phone sends between the two sessions, for example while setup asks its questions, is dropped. Quitting turns remote off, and so does another terminal [taking the session over](../sessions/#a-session-open-in-another-terminal).
