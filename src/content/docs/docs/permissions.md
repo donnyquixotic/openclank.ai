@@ -94,7 +94,7 @@ Under them is a list: `Keep as it is`, which is selected first, so pressing Ente
 In every mode:
 
 - An edit, a read or a write outside the workspace.
-- A command that would write a protected path: inside any `.git`, any `.openclank/config.toml`, OpenClank's own folders, or [a file your configuration links to](../security/#files-your-configuration-links-to). In auto it runs in the sandbox, which keeps the workspace's `.git` and `.openclank` and OpenClank's own files read-only. The edit tools [never write one](#what-never-runs).
+- A command that would write a protected path, unless an allow rule of yours covers the command: inside any `.git`, any `.openclank/config.toml`, OpenClank's own folders, or [a file your configuration links to](../security/#files-your-configuration-links-to). In auto it runs in the sandbox, which keeps the workspace's `.git` and `.openclank` and OpenClank's own files read-only. The edit tools [never write one](#what-never-runs).
 - A command that names a secret file, such as `.env` or a private key.
 - `git push`, unless a rule of yours allows it, force pushes included.
 - `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't.

@@ -66,7 +66,7 @@ What you may notice:
 You can keep OpenClank's files somewhere else and link them into place, as a dotfiles repository does. When `config.toml`, your `rules.toml`, a project's saved `rules.toml` in the data folder, `phones.toml`, the `keys` folder or a key in it, or `trusted-folders.json` is a link, the real file behind it is protected like the file itself, whether that file exists yet or not:
 
 - The edit tools refuse it.
-- In allow mode, a `cp` or `mv` that names it, or a folder that holds it, asks.
+- In allow mode, a `cp` or `mv` that names it, or a folder that holds it, asks, unless an allow rule of yours covers the command.
 - The sandbox keeps it read-only.
 
 Linked skills, agents and `AGENTS.md` stay editable where they lead.
