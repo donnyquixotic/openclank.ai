@@ -23,7 +23,7 @@ This page lists every key. In a session, `/help` lists the commands and the most
 | Ctrl+F | Searches the session, or the thread open in its place, in the full-screen view; `/find <words>` does too. See [In search](#in-search) |
 | Ctrl+T | Opens [`/tasks`](#in-tasks), in place of a list that's open; does nothing while an approval or another question is open |
 | Ctrl+Z | Suspends the session to the shell on Linux and macOS, and prints ``OpenClank is suspended; `fg` brings it back.``; `fg` brings the session back |
-| Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn. `auto (no sandbox)` comes before `auto` once the session [chose it](../permissions/#auto-without-the-sandbox); otherwise no number of presses turns the sandbox off |
+| Shift+Tab | Switches to `ask`, `allow`, `read` and `auto` in turn. `auto (no sandbox)` comes before `auto` once the session [chose it](../permissions/#auto-without-the-sandbox); otherwise no number of presses turns the sandbox off. The press from `auto (no sandbox)` to `auto` leaves `● sandbox ready` |
 | `/` | Opens the menu of commands and skills; Tab completes, Enter runs |
 | Up and Down, while the menu is open | Move through it |
 | Enter, on a command that needs text after it, such as `/plan` | Completes it, as Tab does |

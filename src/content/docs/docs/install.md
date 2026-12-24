@@ -23,7 +23,7 @@ The script:
 4. Puts `openclank` in `~/.local/bin`, replacing an older one only once the new one has been checked.
 5. Prints the version it installed.
 
-If `~/.local/bin` isn't on your `PATH`, the script prints the one line that adds it for your shell, naming the shell's startup file. It doesn't edit the file itself. Where your `~/.profile` adds `~/.local/bin` once the folder exists, as on Ubuntu, the script says that logging in again also works.
+If `~/.local/bin` isn't on your `PATH`, the script prints the one line that adds it for your shell, naming the shell's startup file, and says `It takes effect in a new terminal window.` For bash on macOS, where a new terminal window reads other files than on Linux, it names `~/.bash_profile` if you have one, else `~/.bash_login`, else `~/.profile`; on Linux it names `~/.bashrc`. It doesn't edit the file itself. Off macOS, where your `~/.profile` adds `~/.local/bin` once the folder exists, as on Ubuntu, the script says that logging in again also works.
 
 Then check it in a new terminal:
 

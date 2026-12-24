@@ -71,7 +71,7 @@ More in [Commands](../commands/).
 | Ctrl+T | Opens `/tasks`, in place of a list that's open; does nothing while a question is open |
 | Ctrl+F | Searches the screen |
 | Ctrl+R | Searches what you sent earlier |
-| Shift+Tab | Switches the mode: `ask`, `allow`, `read`, `auto`; `auto (no sandbox)` comes before `auto` once the session chose it |
+| Shift+Tab | Switches the mode: `ask`, `allow`, `read`, `auto`; `auto (no sandbox)` comes before `auto` once the session chose it, and the step from it to `auto` leaves `● sandbox ready` |
 | `y`, `a` and `n` | Answer an approval: `y` yes, `a` yes and don't ask again, `n` no |
 | Esc, on an approval | Answers no |
 | Drag, right-click | Copy anything on the screen, paste |
