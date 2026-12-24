@@ -12,7 +12,7 @@ Turn on the phone remote in a running session, and your phone's browser shows th
 
 The computer has to be on and the session running; the phone is a window into it.
 
-:::note[To be confirmed before release]
+:::note[Not yet tested end to end]
 The remote's commands and messages here are the program's own, and a Cloudflare named tunnel has been run end to end with an Android phone and an iPhone. Not yet followed as written: the Cloudflare steps here, quick tunnel and named tunnel alike, which come from Cloudflare's current documentation. Not yet run end to end: the own-server and Tailscale routes, written from the program and each tool's documentation.
 :::
 

@@ -57,7 +57,7 @@ Each recording is filmed on a black terminal and on a white one, and the figure 
 
 | To find | Run |
 | --- | --- |
-| Sections that wait on the product, under a note titled "Coming" or "To be written", and recipes not yet run, under "To be confirmed before release" | `grep -rn ':::note\[' src/content` |
+| Sections that wait on the product, under a note titled "Coming" or "To be written", and recipes not yet run, under "Not yet tested end to end" | `grep -rn ':::note\[' src/content` |
 
 ## Generated pages
 
