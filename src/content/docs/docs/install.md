@@ -51,7 +51,7 @@ Release binaries are signed: on macOS with a Developer ID and notarized by Apple
 | Variable | What it does |
 | --- | --- |
 | `OPENCLANK_INSTALL_DIR` | Installs into this folder instead of `~/.local/bin` |
-| `OPENCLANK_VERSION` | Installs this version, such as `1.0.0`, instead of the latest |
+| `OPENCLANK_VERSION` | Installs the release with this version, such as `1.0.0` or `v1.0.0`, instead of the latest |
 | `OPENCLANK_DOWNLOAD_URL` | Fetches `SHA256SUMS` and the archives from this address instead of the release's, such as a mirror or a local folder |
 
 For example:
@@ -63,6 +63,18 @@ curl -fsSL https://openclank.ai/install.sh | OPENCLANK_INSTALL_DIR=~/bin sh
 ```powershell
 $env:OPENCLANK_INSTALL_DIR = "$HOME\bin"; irm https://openclank.ai/install.ps1 | iex
 ```
+
+To install a given release:
+
+```sh
+curl -fsSL https://openclank.ai/install.sh | OPENCLANK_VERSION=1.0.0 sh
+```
+
+```powershell
+$env:OPENCLANK_VERSION = "1.0.0"; irm https://openclank.ai/install.ps1 | iex
+```
+
+The script then downloads from that release's own address, `https://github.com/donnyquixotic/openclank/releases/download/v1.0.0` here, and checks the archive against that release's `SHA256SUMS`.
 
 With `OPENCLANK_DOWNLOAD_URL`, the script installs what that address holds, checked against the `SHA256SUMS` there, and `OPENCLANK_VERSION` isn't used. For a local folder, give `install.sh` a `file://` address, such as `file:///path/to/folder`, and give `install.ps1` the folder's path, such as `C:\openclank-release`.
 

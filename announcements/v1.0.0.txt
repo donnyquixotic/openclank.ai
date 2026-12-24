@@ -1,7 +1,9 @@
-OpenClank v1.0.0 is out.
+OpenClank v1.0.0 is out, and it's open source.
 
-Automated agentic coding in your terminal:
-• Any model, cloud or local
-• Full-auto in an OS sandbox
+A terminal-native coding harness, written in Rust.
+
+• Any model, hosted or local
+• Auto mode in an OS sandbox
 • Agents in parallel
 • No telemetry
+• Linux, macOS and Windows

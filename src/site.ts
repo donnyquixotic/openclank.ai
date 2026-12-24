@@ -6,7 +6,7 @@ export const site = 'https://openclank.ai';
 
 /** The site in one line. */
 export const description =
-  'OpenClank is a model-agnostic coding harness for your terminal, written in Rust.';
+  'OpenClank is a model-agnostic, terminal-native coding harness, written in Rust, with parallel agents and sandboxed auto mode.';
 
 /**
  * The picture a link to the site shows where it is shared.
