@@ -3,4 +3,28 @@ title: Changelog
 description: What changed in each OpenClank release.
 ---
 
-OpenClank has no released version yet. The first release will be v1.0.0, in December 2026. Follow [@OpenClank on X](https://x.com/OpenClank) for the announcement.
+This page is written from the notes of each [release](https://github.com/donnyquixotic/openclank/releases), newest first.
+
+## v1.0.0
+
+Released 2026-12-24.
+
+The first release of OpenClank, a model-agnostic, terminal-native coding harness, written in Rust, with parallel agents and sandboxed auto mode.
+
+OpenClank reads, writes, edits, reviews, fixes and pushes code, and runs commands, in an interactive session or headless with `openclank exec`. It works with any tool-calling model or provider endpoint that speaks the OpenAI chat-completions protocol, OpenAI's Responses API or Anthropic's Messages API: OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, OpenRouter, Groq, Ollama, LM Studio and others. Four modes, from read to auto, say what it may do without asking. In auto mode, commands run in the operating system's own sandbox: bubblewrap on Linux, Seatbelt on macOS, and Microsoft Execution Containers on Windows 11 builds that have them. Writes stay in the project, and commands get no network access unless you turn it on. Optionally, run auto mode without the sandbox, as you, for a project you trust. The model delegates tasks to background agents that work in parallel. Sessions are saved and resume where you left off, and skills, MCP servers, hooks and `/goal` work as you'd expect. OpenClank reports nothing to its authors: no analytics, no crash reports, no update check.
+
+### Install
+
+On Linux (x86_64 or arm64) or macOS:
+
+```sh
+curl -fsSL https://openclank.ai/install.sh | sh
+```
+
+On Windows (x64 or arm64), in PowerShell:
+
+```powershell
+irm https://openclank.ai/install.ps1 | iex
+```
+
+Then run `openclank` in your project. The first run asks for an endpoint, a model and its key, and `openclank setup` changes them later. The guides are at [openclank.ai/docs](https://openclank.ai/docs/).
