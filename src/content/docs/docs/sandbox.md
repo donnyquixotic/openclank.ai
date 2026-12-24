@@ -23,7 +23,7 @@ A command the sandbox can't take is refused. It is never run outside the sandbox
 Not run: the sandbox can't protect `/home/you/.config/openclank/rules.toml`, because it links to `/home/you/project/rules.toml`, which doesn't exist and a command could make. Make that file or remove the link, or use another mode or auto (no sandbox).
 ```
 
-Each of these messages ends with the same two ways on: another mode, or [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox).
+The messages about a link end with the same two ways on: another mode, or [`auto (no sandbox)`](../permissions/#auto-without-the-sandbox).
 
 ## Commands that need more
 
@@ -95,7 +95,7 @@ Where the sandbox works but auto is refused in that folder, the line is a `note`
 
 ### Your home folder or a root
 
-Auto in the sandbox doesn't start where the workspace is your home folder or a root, such as `/` or `C:\`: the workspace would be everything you own, your shell's start files included. A start in auto is refused there before the trust question, so the folder isn't saved as trusted, and a switch to auto in a session is refused with the same words:
+Auto in the sandbox doesn't start where the workspace is your home folder or a root, such as `/` or `C:\`: the workspace would be everything you own, your shell's start files included. A start in auto is refused there before the trust question, so the folder isn't saved as trusted, and a switch to auto in a session is refused with the same sentence, after `error:` in place of `openclank:`:
 
 ```text
 openclank: Auto's sandbox can't protect your home folder or a root, such as / or C:\: a command could change your shell's start files and the programs you run. Use auto in a project folder; here, use ask, allow or auto (no sandbox).

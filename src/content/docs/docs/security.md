@@ -71,7 +71,7 @@ You can keep OpenClank's files somewhere else and link them into place, as a dot
 
 Linked skills, agents and `AGENTS.md` stay editable where they lead.
 
-While such a link leads to a file inside the workspace that doesn't exist, a sandboxed command could make that file. So a start in auto stops, and sandboxed commands in a session are refused, with a message that names the link:
+While such a link leads to a file inside the workspace that doesn't exist, a sandboxed command could make that file. So a start in auto stops, a switch to auto is refused unless this session's sandbox had already started, and sandboxed commands are refused, each with a message that names the link:
 
 ```text
 Not run: the sandbox can't protect `/home/you/.config/openclank/rules.toml`, because it links to `/home/you/project/rules.toml`, which doesn't exist and a command could make. Make that file or remove the link, or use another mode or auto (no sandbox).
@@ -79,7 +79,7 @@ Not run: the sandbox can't protect `/home/you/.config/openclank/rules.toml`, bec
 
 `openclank doctor`, run in that folder, gives the same reason on its sandbox line.
 
-One limit is known, on Linux: a linked file that is replaced by rename while a sandboxed command is running isn't covered for that one command.
+One limit is known, on Linux: a linked file that is replaced by rename while a sandboxed command is running can be written by that one command.
 
 ## The phone remote
 

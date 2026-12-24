@@ -94,7 +94,7 @@ Under them is a list: `Keep as it is`, which is selected first, so pressing Ente
 In every mode:
 
 - An edit, a read or a write outside the workspace.
-- A write to a protected path: `.git`, any `.openclank/config.toml`, OpenClank's own folders, or [a file your configuration links to](../security/#files-your-configuration-links-to).
+- A command that would write a protected path: inside any `.git`, any `.openclank/config.toml`, OpenClank's own folders, or [a file your configuration links to](../security/#files-your-configuration-links-to). In auto it runs in the sandbox, which keeps the workspace's `.git` and `.openclank` and OpenClank's own files read-only. The edit tools [never write one](#what-never-runs).
 - A command that names a secret file, such as `.env` or a private key.
 - `git push`, unless a rule of yours allows it, force pushes included.
 - `git push --mirror`, whatever your rules allow, since it deletes every branch and tag the remote has and this repository doesn't.
@@ -108,6 +108,8 @@ In every mode:
 A built-in deny list refuses these commands, and no rule lifts it: `rm -rf` of `/` or `~`, `mkfs`, and `dd` onto a device.
 
 A force push isn't on it. It's a push like any other: it asks unless the [push switch](#autonomy-switches) or a rule of yours allows it, and then it runs. To keep a branch's history from being rewritten, protect the branch in your Git host's settings.
+
+The edit tools never write a protected path: inside any `.git`, any `.openclank/config.toml`, OpenClank's own folders, or [a file your configuration links to](../security/#files-your-configuration-links-to). The call is refused in every mode, and the model is told `The requested path is protected and is never written; change files elsewhere.`
 
 A [hook](../hooks/) of yours can also refuse a call before it runs. A hook can never allow one.
 
