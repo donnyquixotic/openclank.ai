@@ -27,7 +27,7 @@ base_url = "https://openrouter.ai/api/v1"
 key = "keychain"
 
 [roles]
-planner = "openrouter/anthropic/claude-opus-5.5"
+planner = "openrouter/anthropic/claude-opus-5.6"
 
 [sandbox]
 network = false
