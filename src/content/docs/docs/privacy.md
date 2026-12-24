@@ -21,7 +21,7 @@ This is by design, and it's a claim about OpenClank itself: the program on your 
 
 | Goes to | What is sent | When |
 | --- | --- | --- |
-| The model endpoint you configured | The session's contents: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when `openclank setup` tries a model |
+| The model endpoint you configured | The session's contents: your messages, the instructions in force, the tools' definitions, and what the model reads or runs, such as file contents and command output | Every turn of a session or an agent, and one short request when setup tries a model |
 | Each model endpoint you configured | One request for its list of models, with none of the endpoint's key, user name or password and nothing from a session, to see that something answers there | Only when you run `openclank doctor`, or `/doctor` in a session |
 | A web page's server | A request for that page, with no cookies | When the model uses `web_fetch`, which asks for any host outside the documentation sites it reads freely |
 | `openrouter.ai` | A request for its public list of models, with no key | Only when you run `openclank models refresh` |
@@ -39,7 +39,7 @@ Three things OpenClank starts make connections of their own:
 
 The install script downloads the release and its `SHA256SUMS` from GitHub when you run it.
 
-Context7, which the first `openclank setup` and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it; see [Context7](../mcp/#context7).
+Context7, which the first setup and `/mcp` offer, is a remote MCP server like any other: nothing reaches it unless you add it, and then it gets the library questions the model asks it; see [Context7](../mcp/#context7).
 
 The [phone remote](../remote/) is off until you turn it on. Besides the relay and its page in the table:
 

@@ -11,7 +11,7 @@ A coding harness for your terminal. You start `openclank` in a project's folder 
 
 ## Which models does it work with?
 
-Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRouter](../openrouter/), Google Gemini, DeepSeek, Fireworks AI, Groq, Hugging Face, Together AI, [Ollama, LM Studio or a local server](../local-models/); OpenAI's Responses API, as [OpenAI](../openai/) and xAI offer it; and any endpoint that speaks [Anthropic's](../anthropic/) Messages protocol. `openclank setup` offers each of these by name; see [Models](../models/#what-setup-offers).
+Any endpoint that speaks the OpenAI chat-completions protocol, such as [OpenRouter](../openrouter/), Google Gemini, DeepSeek, Fireworks AI, Groq, Hugging Face, Together AI, [Ollama, LM Studio or a local server](../local-models/); OpenAI's Responses API, as [OpenAI](../openai/) and xAI offer it; and any endpoint that speaks [Anthropic's](../anthropic/) Messages protocol. Setup, which the first `openclank` starts and `openclank setup` runs again, offers each of these by name; see [Models](../models/#what-setup-offers).
 
 ## Does it need an account or a subscription?
 

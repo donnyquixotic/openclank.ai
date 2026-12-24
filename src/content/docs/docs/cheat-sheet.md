@@ -9,7 +9,7 @@ This page lists the commands, keys, modes and options you use most. Each section
 
 | Command | Does |
 | --- | --- |
-| `openclank` | Opens a session in this folder |
+| `openclank` | Opens a session in this folder; the first time, with nothing set up, it starts setup first |
 | `openclank --continue` | Continues the session you used last in this folder |
 | `openclank --resume <id>` | Continues the session with that id |
 | `openclank setup` | Adds an endpoint and picks a model |

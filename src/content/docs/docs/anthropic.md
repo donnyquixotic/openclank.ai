@@ -52,4 +52,6 @@ Some other providers offer an address that speaks the Messages protocol, MiniMax
 
 Name a model with your endpoint's name, then the model's name at Anthropic: `anthropic/<model>`. In a session, `/model` lists the models you can switch to, each with its prices and context, and the [model catalog](../model-catalog/#anthropic) lists the models OpenClank ships prices and limits for.
 
+Anthropic requires 30-day data retention for Claude Opus 5.6, unless your organization is eligible to use it with zero data retention. An organization with standard retention already meets that; from one that doesn't, Anthropic refuses each request to the model with a 400 error. Claude Opus 5.5 has no such requirement. Anthropic's [model-specific data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) has the rule.
+
 See [Models](../models/) for choosing a model per run, effort and roles.

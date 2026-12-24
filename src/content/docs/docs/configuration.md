@@ -10,7 +10,7 @@ On Windows the configuration folder is `%APPDATA%\openclank`. [Files](#files) li
 ## config.toml
 
 ```toml
-model = "openrouter/anthropic/claude-sonnet-5.5"
+model = "openrouter/anthropic/claude-sonnet-5.6"
 fallback_model = "openrouter/anthropic/claude-haiku-5.5"
 mode = "ask"
 effort = "high"
