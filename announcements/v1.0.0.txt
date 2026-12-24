@@ -2,8 +2,8 @@ OpenClank v1.0.0 is out, and it's open source.
 
 A terminal-native coding harness, written in Rust.
 
+• Any model, hosted or local
 • Auto mode in an OS sandbox
 • Agents in parallel
-• Any model, hosted or local
 • No telemetry
 • Linux, macOS and Windows
