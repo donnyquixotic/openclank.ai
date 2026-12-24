@@ -105,9 +105,9 @@ A `tool_outcome`'s `status` is one of:
 | `ok` | It ran |
 | `error` | It ran and failed, or failed before running; `error` says which |
 | `denied` | A rule, a restriction or you refused it; `reason` says which |
-| `cancelled` | You stopped it |
+| `cancelled` | You stopped it. That includes a call your cancel cut short while its arguments were still arriving, and one the cancel stopped before it ran; such a call has no `tool_intent` |
 | `timeout` | It ran out of time |
-| `not_executed` | It never ran |
+| `not_executed` | It never ran, and no cancel of yours was the cause |
 | `interrupted` | The session ended after its intent and before its outcome, so it may have completed |
 
 `reason` is `rule`, `protected_path`, `secret_exclusion`, `user`, `rejected` for a call that arrived broken, `not_offered` for a call that named no tool the turn offered, or `hook` for a call a hook refused. `result` is the text the model received. For a command, `sandbox` on the intent says where it ran: `sandboxed`, `sandboxed_with_network` or `outside`.

@@ -229,7 +229,7 @@ A server acts as you, outside the sandbox, so each call asks, in every mode, aut
 - in read mode every call asks, and offers no "don't ask again";
 - OpenClank doesn't start while a [rules file can't be read](../permissions/#a-rules-file-that-cant-be-read), and a file that breaks during a session keeps the rules last read from it.
 
-``Yes, and don't ask again for this server's tools (`mcp__github`)`` saves one rule for the whole server, here `mcp__github`.
+``Yes, and don't ask again for this server's tools (`mcp__github`)`` saves one rule for the whole server, here `mcp__github`. The session then says `Added allow rule: mcp__github`, and [`/permissions remove mcp__github`](../permissions/#adding-and-removing-a-rule-in-a-session) takes it out again.
 
 A call stops after 60 seconds or when you press Ctrl+C. The server is told the call was cancelled, and the result tells the model that the call may still take effect and to check before calling it again.
 

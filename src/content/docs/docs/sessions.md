@@ -107,10 +107,12 @@ Where a lasting answer fits, a third choice, `a`, offers it:
 
 | The question is about | The choice reads | What it does |
 | --- | --- | --- |
-| A command or a page | "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; on a question to [leave the sandbox](../sandbox/#the-question-to-leave) it ends "outside the sandbox too" | Saves the rule; `/permissions` then lists it |
+| A command or a page | "Yes, and don't ask again", followed by "for …" and the rule it saves when that isn't the command shown; on a question to [leave the sandbox](../sandbox/#the-question-to-leave) it ends "outside the sandbox too" | Saves the rule, and the session says which; `/permissions` then lists it |
 | An MCP tool | "Yes, and don't ask again for this server's tools", with the rule in parentheses | Saves one rule for the whole server |
 | An edit | "Yes, and allow edits for the rest of this session" | Switches the session to `allow`, as the status line then shows. From `auto (no sandbox)` that turns the sandbox back on; the same answer to an agent's question changes that agent's mode alone. On Linux and macOS, that mode also runs some file commands, such as `mkdir`, `cp` and `mv`, without asking |
 | A read outside the workspace | "Yes, and allow reads in this directory for the rest of this session" | Lets the model read in the file's folder, and in the folders below it, without asking again; it saves no rule, and a session you continue later asks again, though a fork keeps it |
+
+"Don't ask again" leaves one line that names what it saved: `Added allow rule: touch note.txt`, `Added allow rules: touch a.txt, mkdir -p` where it saved more than one, or `Added allowed site: example.com` for a page. An MCP tool's line names the server's rule, as in `Added allow rule: mcp__github`. On a question to leave the sandbox the line ends `, outside the sandbox too`. The line appears when the allowed call starts, for the session's question and an agent's, and after the turn it sits under the turn's closing line. If the rule couldn't be saved, the session shows the error and no such line. [`/permissions remove`](../permissions/#adding-and-removing-a-rule-in-a-session) takes a saved rule out again.
 
 Answering "don't ask again" also answers the same request where other agents are already waiting on it. Keys typed just before the question appeared don't answer it.
 
@@ -137,7 +139,7 @@ In `minimal`:
 
 `normal` and `verbose` fold nothing.
 
-A call you stop ends with a dim line that reads `cancelled`, as in `● $ sleep 30 cancelled`; one that failed or was refused ends with a red `failed` or `refused`. A turn that failed shows as one block, with no blank row inside it: the `error:` line, any line under it, such as `/model switches to another model.`, then `● failed`.
+A call you stop ends with a dim line that reads `cancelled`, as in `● $ sleep 30 cancelled`. So does a call your Esc cut short while it was still arriving, and one the cancel stopped before it ran: each shows `The call was cancelled.` and then, for a command, `● shell cancelled`. A call that failed or was refused ends with a red `failed` or `refused`. A turn that failed shows as one block, with no blank row inside it: the `error:` line, any line under it, such as `/model switches to another model.`, then `● failed`.
 
 Amounts of money show whole, as in `$0` and `$12`, or to two decimal places, as in `$0.30`, or to as many as four when the amount needs them, as in `$0.025` and `$0.0412`.
 

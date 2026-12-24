@@ -158,9 +158,9 @@ The last row says which. `/resume`'s reads `↑↓ move · Enter resume · Esc c
 | Home and End | Jump to the first and the last row |
 | Enter | Picks the selected row |
 | Esc | Closes the list and picks nothing; on pairing a phone, it answers no |
-| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open: what you type goes nowhere, and a paste goes into the input. The offer to accept a plan closes as a list does, still planning |
+| Typing or pasting | In a list, closes it, and what you typed goes into the input. A question stays open: what you type goes nowhere, and a paste goes into the input. The offer to accept a plan stays open too, and what you type or paste goes into the input, still planning |
 
-A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. The [offer to accept a plan](../plan-to-pull-request/#1-plan) also says what Enter does: `Enter to pick`, or `Enter to send what you typed` over a draft. So you can type the next command over an open list: `/theme` typed over `/effort`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
+A list that typing closes says so in its last row, `↑↓ to move, Enter to pick, Esc or type to close`, where a question's row ends `Esc to close`. The [offer to accept a plan](../plan-to-pull-request/#1-plan) stays on screen while you type. With the input empty, its row reads `↑↓ to move, Enter to pick, Esc to close`, and the arrows, Enter and Esc answer it. With text in the input, every key but Esc is the input's, the highlight sits on `No, keep planning`, and the row reads `Enter sends what you typed, Esc closes`, or `Clear the text to pick, Esc closes` over spaces alone or a history search; clear the text, with Backspace or Ctrl+C, to pick a row. Esc on a draft closes the offer and keeps the draft. So you can type the next command over an open list: `/theme` typed over `/effort`'s list closes it and opens the menu of commands. A key held with Ctrl or Alt closes nothing. The input's cursor shows only while what you type goes into the input.
 
 `/mcp`'s list only shows the servers, and Esc or typing closes it; its last row reads `Esc or type to close`.
 
