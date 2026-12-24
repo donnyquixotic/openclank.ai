@@ -169,7 +169,7 @@ Some work can use a different model from the session's:
 
 ```toml
 [roles]
-planner = "openrouter/anthropic/claude-opus-5.5"
+planner = "openrouter/anthropic/claude-opus-5.6"
 reviewer = "openrouter/openai/gpt-6.2-sol"
 agents = "local/qwen3-coder"
 judge = "openrouter/anthropic/claude-haiku-5.5"

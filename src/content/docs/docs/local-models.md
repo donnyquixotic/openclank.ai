@@ -9,7 +9,7 @@ To try OpenClank with no server at all, use the built-in `echo/echo` model, whic
 
 ## Set it up
 
-Run `openclank setup` and choose "Ollama", "LM Studio" or "A local server". Setup asks the server which models it serves, and lists them. Pick one by number, or type a name it didn't list. If the server can't say, or lists none, type the name. Or add the endpoint yourself, with its address and no key:
+When `openclank` first starts, or later with `openclank setup`, choose "Ollama", "LM Studio" or "A local server". Setup asks the server which models it serves, and lists them. Pick one by number, or type a name it didn't list. If the server can't say, or lists none, type the name. Or add the endpoint yourself, with its address and no key:
 
 ```toml
 # ~/.config/openclank/config.toml
