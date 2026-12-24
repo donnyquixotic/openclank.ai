@@ -11,7 +11,7 @@ Run `openclank setup`, choose OpenRouter, and paste your key, or type `$OPENROUT
 
 ```toml
 # ~/.config/openclank/config.toml
-model = "openrouter/anthropic/claude-sonnet-5.5"
+model = "openrouter/anthropic/claude-sonnet-5.6"
 
 [endpoints.openrouter]
 protocol = "openai_compatible"
@@ -27,7 +27,7 @@ key = "keychain"
 
 ## Name a model
 
-Name a model with your endpoint's name, then OpenRouter's own name for the model, which already has a slash in it: `openrouter/anthropic/claude-sonnet-5.5`.
+Name a model with your endpoint's name, then OpenRouter's own name for the model, which already has a slash in it: `openrouter/anthropic/claude-sonnet-5.6`.
 
 ## Prices and limits
 

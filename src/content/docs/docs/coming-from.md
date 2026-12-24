@@ -37,8 +37,8 @@ If you've used another terminal coding tool, most of what you know carries over.
 
 ## A first hour
 
-1. Run `openclank setup` and choose the endpoint you already pay for; the [Quickstart](../quickstart/#2-set-up-a-model) walks through it.
-2. Start `openclank` in a project that has an `AGENTS.md`, or run `/init` to draft one.
+1. Start `openclank` in a project that has an `AGENTS.md`. The first run starts setup: choose the endpoint you already pay for; the [Quickstart](../quickstart/#2-set-up-a-model) walks through it. `openclank setup` changes the choice later.
+2. If the project has no `AGENTS.md`, run `/init` to draft one.
 3. Skills already in `~/.agents/skills/` work as they are. Copy any others, such as those in `~/.claude/skills/`, into `~/.config/openclank/skills/` or `~/.agents/skills/`; each keeps its `SKILL.md`.
 4. Add your MCP servers with `openclank mcp add`, and your hooks under `[[hooks.<event>]]` in `config.toml`.
 5. Keep the [Cheat sheet](../cheat-sheet/) open for the first day.

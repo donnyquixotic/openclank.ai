@@ -11,7 +11,7 @@ Start with `openclank doctor`, then find what you see on this page. Under the he
 
 ```text
 ok    configuration        /home/you/.config/openclank/config.toml
-ok    model                openrouter/anthropic/claude-sonnet-5.5, $2 in and $10 out per million tokens
+ok    model                openrouter/anthropic/claude-sonnet-5.6, $2 in and $10 out per million tokens
 ok    endpoint openrouter  https://openrouter.ai/api/v1, key in $OPENROUTER_API_KEY, reachable
 ok    keychain             available
 ok    data                 /home/you/.local/share/openclank
@@ -53,7 +53,7 @@ The `clipboard` line reports what is installed: `ok` with the programs a copy an
 
 **`no configuration at <path>`**
 
-Setup hasn't run. Run `openclank setup`.
+Nothing is set up yet, and the command isn't one that starts setup. Run `openclank` at a terminal, which starts setup the first time, or run `openclank setup`.
 
 **``no model chosen: set `model` in <path>, or pass --model``**
 

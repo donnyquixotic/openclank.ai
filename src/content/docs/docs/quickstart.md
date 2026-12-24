@@ -27,26 +27,29 @@ Then check it in a new terminal with `openclank --version`. [Install](../install
 
 ## 2. Set up a model
 
+In a project's folder, run `openclank`:
+
 ```sh
-openclank setup
+cd ~/projects/shop
+openclank
 ```
 
-Setup asks:
+The first time, with nothing set up yet, `openclank` starts setup by itself. Setup asks:
 
 1. **The endpoint.** Enter its number; the first, OpenRouter, is the default.
 2. **For some endpoints, its address and a name.**
 3. **The API key.** Paste it, or enter `$NAME` for an environment variable that holds it.
 4. **The model.** Choose one from the list setup shows, or enter its name.
 
-A model is then named `endpoint/model`, such as `openrouter/anthropic/claude-sonnet-5.5`. Setup tests the connection to the model with a short request, then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. [What setup asks](../models/#what-setup-asks) in Models explains each question and what setup says about its test of the model.
+A model is then named `endpoint/model`, such as `openrouter/anthropic/claude-sonnet-5.6`. Setup tests the connection to the model with a short request, then writes `~/.config/openclank/config.toml`, or `%APPDATA%\openclank\config.toml` on Windows, and says where. [What setup asks](../models/#what-setup-asks) in Models explains each question and what setup says about its test of the model.
 
-When you run setup for the first time, it ends by asking if you'd like to add [Context7](../mcp/#context7), up-to-date library documentation for agents; press Enter for yes. Nothing reaches Context7 unless you say yes.
+This first setup ends by asking if you'd like to add [Context7](../mcp/#context7), up-to-date library documentation for agents; press Enter for yes. Nothing reaches Context7 unless you say yes.
 
-Run setup again to add another endpoint or change the default model. You can run [`/setup`](../models/#setup-in-a-session) in `openclank` anytime to add another endpoint or model, or run `/mcp context7` to add Context7 later.
+Once setup has saved, the session opens in that folder. Run `openclank setup` later to add another endpoint or change the default model. You can run [`/setup`](../models/#setup-in-a-session) in `openclank` anytime to add another endpoint or model, or run `/mcp context7` to add Context7 later.
 
 ## 3. Start a session
 
-In a project's folder:
+After the first setup the session opens by itself. From then on, start one in a project's folder:
 
 ```sh
 cd ~/projects/shop

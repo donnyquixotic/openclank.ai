@@ -99,7 +99,7 @@ On Notion's Business and Enterprise plans, a workspace owner can create an MCP t
 
 ## Context7
 
-[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. The first time you run `openclank setup`, with no configuration yet, its last question offers Context7; when you run setup again, it doesn't ask. `/mcp` offers it while it isn't configured. To add it yourself:
+[Context7](https://context7.com) is a remote server of up-to-date library documentation for agents. The first time setup runs, with no configuration yet, its last question offers Context7; when you run `openclank setup` again, it doesn't ask. `/mcp` offers it while it isn't configured. To add it yourself:
 
 ```sh
 openclank mcp context7

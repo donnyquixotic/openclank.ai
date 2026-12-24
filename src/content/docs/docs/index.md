@@ -24,7 +24,7 @@ OpenClank is pre-release. The first release, v1.0.0, is coming in December 2026 
 
 ## Start here
 
-1. Follow the [Quickstart](./quickstart/): install, set up a model, and run a first session.
+1. Follow the [Quickstart](./quickstart/): install, then run `openclank`, which sets up a model the first time and opens a first session.
 2. If you've used another tool, read [Coming from another tool](./coming-from/), which gives the OpenClank name for what you already know.
 3. Follow [a task from plan to pull request](./plan-to-pull-request/), or hand over a whole task in [auto mode](./auto/).
 4. Read [Permissions](./permissions/) and the [security model](./security/) before you let it work unattended.

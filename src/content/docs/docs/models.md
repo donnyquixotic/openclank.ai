@@ -13,10 +13,10 @@ You name a model as `endpoint/model`: your name for the endpoint, then the model
 
 ## Endpoints
 
-`openclank setup` adds an endpoint for you; [What setup asks](#what-setup-asks) goes through its questions. In `config.toml`, an endpoint looks like this:
+The first time you run `openclank`, with nothing set up yet, it starts setup, which adds an endpoint for you; `openclank setup` adds another or changes one later. [What setup asks](#what-setup-asks) goes through its questions. In `config.toml`, an endpoint looks like this:
 
 ```toml
-model = "openrouter/anthropic/claude-sonnet-5.5"
+model = "openrouter/anthropic/claude-sonnet-5.6"
 
 [endpoints.openrouter]
 protocol = "openai_compatible"
@@ -42,7 +42,7 @@ OpenClank never writes a key into `config.toml`, never shows it on screen, and n
 
 ## What setup asks
 
-`openclank setup` asks these questions, in this order:
+Setup opens with `OpenClank setup. Pick an endpoint and a model; nothing is chosen for you, and where models are listed with prices, one is marked as recommended.` It then asks these questions, in this order, whether the first `openclank` started it or you ran `openclank setup`:
 
 1. **The endpoint.** OpenRouter comes first; then the model makers Anthropic, DeepSeek, Google Gemini, OpenAI and xAI; the hosts of open models Fireworks AI, Groq, Hugging Face and Together AI; the servers on your computer, LM Studio, Ollama and a local server; and last, another endpoint that speaks the OpenAI or the Anthropic protocol. [What setup offers](#what-setup-offers) has the numbered list. Enter an endpoint's number; the first, OpenRouter, is the default. A named endpoint takes its own name, such as `openrouter`, and models are then named `endpoint/model`: the endpoint's name followed by the model's name there.
 2. **For some endpoints, its address and a name.** For a local server, Ollama or LM Studio, setup asks for the address, with the usual one filled in. For another OpenAI- or Anthropic-compatible endpoint, it asks for a name of your own and the address.
@@ -170,7 +170,7 @@ Some work can use a different model from the session's:
 ```toml
 [roles]
 planner = "openrouter/anthropic/claude-opus-5.5"
-reviewer = "openrouter/openai/gpt-6.1-sol"
+reviewer = "openrouter/openai/gpt-6.2-sol"
 agents = "local/qwen3-coder"
 judge = "openrouter/anthropic/claude-haiku-5.5"
 ```

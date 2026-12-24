@@ -79,8 +79,8 @@ git worktree add ../try-b
 A folder made this way has none of your ignored files, such as `.env` or installed dependencies; copy in what the build needs. Then run the task in each, word for word, with a different `--model`:
 
 ```sh
-(cd ../try-a && openclank exec --mode allow --model anthropic/claude-sonnet-5-5 "Add input validation to the signup form.")
-(cd ../try-b && openclank exec --mode allow --model openai/gpt-6.1-sol "Add input validation to the signup form.")
+(cd ../try-a && openclank exec --mode allow --model anthropic/claude-sonnet-5-6 "Add input validation to the signup form.")
+(cd ../try-b && openclank exec --mode allow --model openai/gpt-6.2-sol "Add input validation to the signup form.")
 ```
 
 `allow` lets each run edit files and, on Linux and macOS, run simple file commands such as `mkdir` and `cp`. Other commands are refused unless they're read-only or your rules allow them; use `auto` for runs that should build and test. Commit each result, then compare the two branches from your repository:
