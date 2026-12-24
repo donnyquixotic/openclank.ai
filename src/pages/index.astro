@@ -38,7 +38,11 @@ const next = [
     description,
     // The tab reads "OpenClank" here, not the usual "page | site", which would
     // say it twice.
-    head: [{ tag: 'title', content: 'OpenClank' }],
+    head: [
+      { tag: 'title', content: 'OpenClank' },
+      // A link preview treats the landing page as a site, not an article.
+      { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+    ],
     template: 'splash',
   }}
 >

@@ -44,7 +44,56 @@ Auto mode's sandbox needs a recent Windows 11; [Platform support](../platforms/#
 
 ## Signed releases
 
-Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. A release whose binaries can't be signed fails. Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
+Release binaries are signed: on macOS with a Developer ID and notarized by Apple, and on Windows, x64 and ARM64, through Microsoft's Artifact Signing with a timestamp. The Linux binaries aren't code-signed. A release whose binaries can't be signed fails. Windows's Smart App Control hasn't been tested by hand. The install line checks the download against the release's `SHA256SUMS` before it installs anything.
+
+Each release also carries a build provenance attestation for its six archives: GitHub's signed record that an archive was built by the repository's release workflow from the release's tag. The install line doesn't check the attestation or the signature; [Verifying a download](#verifying-a-download) has the commands.
+
+## Verifying a download
+
+To check an archive yourself, download it and `SHA256SUMS` from the [release](https://github.com/donnyquixotic/openclank/releases/latest) into one folder. An archive is named `openclank-<version>-<target>`, with `.tar.gz` for Linux and macOS and `.zip` for Windows:
+
+| Platform | Archive of 1.0.0 |
+| --- | --- |
+| Linux, x86_64 | `openclank-1.0.0-x86_64-unknown-linux-musl.tar.gz` |
+| Linux, arm64 | `openclank-1.0.0-aarch64-unknown-linux-musl.tar.gz` |
+| macOS, Apple silicon | `openclank-1.0.0-aarch64-apple-darwin.tar.gz` |
+| macOS, Intel | `openclank-1.0.0-x86_64-apple-darwin.tar.gz` |
+| Windows, x64 | `openclank-1.0.0-x86_64-pc-windows-msvc.zip` |
+| Windows, ARM64 | `openclank-1.0.0-aarch64-pc-windows-msvc.zip` |
+
+Check the archive against its checksum:
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+```text
+openclank-1.0.0-x86_64-unknown-linux-musl.tar.gz: OK
+```
+
+On macOS, `shasum -a 256 -c --ignore-missing SHA256SUMS` does the same. In PowerShell, `Get-FileHash openclank-1.0.0-x86_64-pc-windows-msvc.zip` prints the archive's sum, in capitals, to compare with its line in `SHA256SUMS`.
+
+Then check where it was built, with [GitHub's CLI](https://cli.github.com/), version 2.49.0 or later, signed in:
+
+```sh
+gh attestation verify openclank-1.0.0-x86_64-unknown-linux-musl.tar.gz -R donnyquixotic/openclank
+```
+
+The output ends:
+
+```text
+✓ Verification succeeded!
+
+The following 1 attestation matched the policy criteria
+
+- Attestation #1
+  - Build repo:..... donnyquixotic/openclank
+  - Build workflow:. .github/workflows/release.yml@refs/tags/v1.0.0
+  - Signer repo:.... donnyquixotic/openclank
+  - Signer workflow: .github/workflows/release.yml@refs/tags/v1.0.0
+```
+
+The workflow lines name the tag the archive was built from. An archive that was changed after the release fails both checks.
 
 ## Install options
 
