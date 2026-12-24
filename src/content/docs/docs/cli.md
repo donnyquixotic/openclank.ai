@@ -3,7 +3,7 @@ title: CLI
 description: Every OpenClank command and option, as the program's own help prints them.
 ---
 
-This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 0.1.0`, at revision `f6a6f70` of the source.
+This page is written from the program itself: each block is what the command prints for `--help`. It was last written from `openclank 1.0.0`, at revision `964269a` of the source.
 
 ## openclank
 
@@ -29,7 +29,7 @@ Options:
       --continue                Continues the session of this directory used last
       --mode <MODE>             The permission mode to start in, over the configured `mode`; ask by default [possible values: read, ask, allow, auto]
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
-      --no-sandbox              Runs auto's commands as you, without the sandbox or asking
+      --no-sandbox              In a start in auto, runs commands as you, without the sandbox or asking; in any mode, puts auto (no sandbox) on Shift+Tab
       --remote                  Turns remote on as the session starts, for your phone
   -v, --version                 Print version
   -h, --help                    Print help
@@ -51,7 +51,7 @@ Options:
       --stream                  With --json, also print text, reasoning and spending as they stream
       --model <ENDPOINT/MODEL>  The model, as endpoint/model; it wins over the model variable and the configured model
       --mode <MODE>             How calls are decided, over the configured `mode`: in `ask`, the default, anything that would ask is refused, since nobody can answer here; `allow` also allows edits [possible values: read, ask, allow, auto]
-      --no-sandbox              Runs auto's commands as you, without the sandbox
+      --no-sandbox              In auto mode, runs commands as you, without the sandbox; in another mode, changes nothing
       --max-budget-usd <USD>    Sends no further request once the run's spending, its agents' included, reaches this many dollars; replies already on their way can take it past
   -h, --help                    Print help
 ```
