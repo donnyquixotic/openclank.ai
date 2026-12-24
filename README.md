@@ -134,11 +134,6 @@ A release whose post should say more than "OpenClank vX.Y.Z is out." gets a file
 
 Cloudflare builds each push with `npm run build` and deploys `dist/` with `npx wrangler deploy`, as the Worker `openclank-ai`. A push to a branch other than `main` gets a preview address of its own.
 
-## After launch
-
-- Delete the `SOURCE_REPO_TOKEN` secret.
-- `public/_headers`: once the browser's console reports no breach of the content security policy, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`.
-
 ## License
 
 Apache-2.0, the same as [OpenClank](https://github.com/donnyquixotic/openclank) itself, for the site's code and the documentation's text alike; see [LICENSE](LICENSE).
