@@ -39,15 +39,19 @@ A recording of the terminal is a `figure` with the class `recording`, in a page'
 
 ```html
 <figure class="recording">
-  <video controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
+  <video class="dark-only" controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
     <source src="/recordings/name.webm" type="video/webm">
     <source src="/recordings/name.mp4" type="video/mp4">
+  </video>
+  <video class="light-only" controls preload="none" width="1920" height="1080" poster="/recordings/name-light.png">
+    <source src="/recordings/name-light.webm" type="video/webm">
+    <source src="/recordings/name-light.mp4" type="video/mp4">
   </video>
   <figcaption>What the recording shows.</figcaption>
 </figure>
 ```
 
-The files go in `public/recordings/`: the poster, a WebM and an MP4 for browsers that don't play WebM. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with an `img`, which has its own `alt`, in the video's place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
+Each recording is filmed on a black terminal and on a white one, and the figure holds both, dark first: the theme picker shows the one that matches. The files go in `public/recordings/`: for each theme the poster, a WebM and an MP4 for browsers that don't play WebM, with `-light` in the light ones' names. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with two `img`s, each with its own `alt`, in the videos' place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
 
 ## What is still to come
 

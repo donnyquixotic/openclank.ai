@@ -6,11 +6,15 @@ description: "Hand over a whole task: what auto mode does without asking, what s
 Use auto mode to hand over a whole task. The model edits files and runs commands in the operating system's [sandbox](../sandbox/) without stopping to ask, and can split the work among [agents](../agents/) that run in parallel. The few commands that [need more than the sandbox gives](../sandbox/#commands-that-need-more) ask first, unless your own rules allow them.
 
 <figure class="recording">
-  <video controls preload="none" width="1920" height="1080" poster="/recordings/tour.png">
+  <video class="dark-only" controls preload="none" width="1920" height="1080" poster="/recordings/tour.png">
     <source src="/recordings/tour.webm" type="video/webm">
     <source src="/recordings/tour.mp4" type="video/mp4">
   </video>
-  <figcaption>A tour in a sample project, with a stand-in model whose replies are written in advance: auto mode picked in <code>/permissions</code>, one task split between two agents while the session writes the README, the list in <code>/tasks</code>, one agent's thread, the whole suite passing, and <code>/diff</code>.</figcaption>
+  <video class="light-only" controls preload="none" width="1920" height="1080" poster="/recordings/tour-light.png">
+    <source src="/recordings/tour-light.webm" type="video/webm">
+    <source src="/recordings/tour-light.mp4" type="video/mp4">
+  </video>
+  <figcaption>A tour in a sample project, with a stand-in model whose replies are written in advance: auto mode picked in <code>/permissions</code>, one task split between two agents while the session writes the README, the list in <code>/tasks</code>, one agent's thread, the whole suite passing and the changed files in <code>/diff</code>; then auto without the sandbox, to start the server and check <code>/health</code> against it, and Shift+Tab back to the sandbox.</figcaption>
 </figure>
 
 ## Turn on auto mode

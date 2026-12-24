@@ -163,16 +163,21 @@
 /* A recording of the terminal, in a page or on the landing page:
 
      <figure class="recording">
-       <video controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
+       <video class="dark-only" controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
          <source src="/recordings/name.webm" type="video/webm">
          <source src="/recordings/name.mp4" type="video/mp4">
        </video>
+       <video class="light-only" …>…/recordings/name-light.webm, .mp4 and .png…</video>
        <figcaption>What the recording shows.</figcaption>
      </figure>
 
-   Nothing loads or plays until the reader presses play; the poster and the
-   caption stand for it until then. A still from a recording is the same
-   figure with an `img` in the video's place. */
+   Each recording is filmed twice, on a black terminal and on a white one,
+   and the figure holds both: the theme picker's `data-theme` shows the one
+   that matches, and the dark one where no theme is set. The dark one comes
+   first, so the pages' Markdown copies link it. Nothing loads or plays
+   until the reader presses play; the poster and the caption stand for it
+   until then. A still from a recording is the same figure with two `img`s
+   in the videos' place. */
 .recording {
   margin-inline: 0;
   margin-block: 1.5rem;
@@ -186,6 +191,10 @@
   display: block;
   width: 100%;
   height: auto;
+}
+:root[data-theme='light'] .recording .dark-only,
+:root:not([data-theme='light']) .recording .light-only {
+  display: none;
 }
 .recording figcaption {
   margin: 0;
