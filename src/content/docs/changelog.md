@@ -11,7 +11,16 @@ Released 2026-12-24.
 
 The first release of OpenClank, a model-agnostic, terminal-native coding harness, written in Rust, with parallel agents and sandboxed auto mode.
 
-OpenClank reads, writes, edits, reviews, fixes and pushes code, and runs commands, in an interactive session or headless with `openclank exec`. It works with any tool-calling model or provider endpoint that speaks the OpenAI chat-completions protocol, OpenAI's Responses API or Anthropic's Messages API: OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, OpenRouter, Groq, Ollama, LM Studio and others. Four modes, from read to auto, say what it may do without asking. In auto mode, commands run in the operating system's own sandbox: bubblewrap on Linux, Seatbelt on macOS, and Microsoft Execution Containers on Windows 11 builds that have them. Writes stay in the project, and commands get no network access unless you turn it on. Optionally, run auto mode without the sandbox, as you, for a project you trust. The model delegates tasks to background agents that work in parallel. Sessions are saved and resume where you left off, and skills, MCP servers, hooks and `/goal` work as you'd expect. OpenClank reports nothing to its authors: no analytics, no crash reports, no update check.
+OpenClank reads, writes, edits, reviews, fixes and pushes code, and runs commands, in an interactive session or headless with `openclank exec`.
+
+### What's in it
+
+- **Any model.** It works with any tool-calling model or provider endpoint that speaks the OpenAI chat-completions protocol, OpenAI's Responses API or Anthropic's Messages API: OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, OpenRouter, Groq, Ollama, LM Studio and others.
+- **Four modes.** From read to auto, they say what it may do without asking.
+- **Sandboxed auto mode.** In auto mode, commands run in the operating system's own sandbox: bubblewrap on Linux, Seatbelt on macOS, and Microsoft Execution Containers on Windows 11 builds that have them. Writes stay in the project, and commands get no network access unless you turn it on. Optionally, run auto mode without the sandbox, as you, for a project you trust.
+- **Parallel agents.** The model delegates tasks to background agents that work in parallel.
+- **Sessions and extensions.** Sessions are saved and resume where you left off, and skills, MCP servers, hooks and `/goal` work as you'd expect.
+- **No telemetry.** OpenClank reports nothing to its authors: no analytics, no crash reports, no update check.
 
 ### Install
 
