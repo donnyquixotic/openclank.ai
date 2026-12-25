@@ -30,34 +30,10 @@ npm run preview  # serves dist/
 - A documentation page links to another as `../page/`, and to a heading as `../page/#heading`. The overview, at `/docs/`, links as `./page/`.
 - A new page is added to its section's sidebar in `src/sidebar.ts`.
 - A page that names a company, product or service the site hasn't named before adds the name to the list in `src/content/docs/notices.md`.
+- A recording is a `figure` with the class `recording` that holds a dark and a light `video`, with its files in `public/recordings/`; copy the one in `src/pages/index.astro`.
+- `grep -rn ':::note\[' src/content` finds the sections that are not yet written or tested.
 
 `node scripts/check-pages.ts` checks every page's front matter, every link between pages, the sidebar, and that the table of setup's choices in Models agrees with the generated one in the model catalog, without building the site. `npm run check` runs it after `astro check`, which checks the types. Each pull request runs `npm run check` and builds the site from the locked dependencies; `main` takes a change only when both pass.
-
-## Recordings
-
-A recording of the terminal is a `figure` with the class `recording`, in a page's Markdown or on the landing page:
-
-```html
-<figure class="recording">
-  <video class="dark-only" controls preload="none" width="1920" height="1080" poster="/recordings/name.png">
-    <source src="/recordings/name.webm" type="video/webm">
-    <source src="/recordings/name.mp4" type="video/mp4">
-  </video>
-  <video class="light-only" controls preload="none" width="1920" height="1080" poster="/recordings/name-light.png">
-    <source src="/recordings/name-light.webm" type="video/webm">
-    <source src="/recordings/name-light.mp4" type="video/mp4">
-  </video>
-  <figcaption>What the recording shows.</figcaption>
-</figure>
-```
-
-Each recording is filmed on a black terminal and on a white one, and the figure holds both, dark first: the theme picker shows the one that matches. The files go in `public/recordings/`: for each theme the poster, a WebM and an MP4 for browsers that don't play WebM, with `-light` in the light ones' names. Nothing loads or plays until the reader presses play, and the caption is the recording's text alternative: say in it what happens. A still from a recording is the same figure with two `img`s, each with its own `alt`, in the videos' place. In a page's Markdown copy and in `llms-full.txt` a recording is its caption, linked to the file.
-
-## What is still to come
-
-| To find | Run |
-| --- | --- |
-| Sections that wait on the product, under a note titled "Coming" or "To be written", and recipes not yet run, under "Not yet tested end to end" | `grep -rn ':::note\[' src/content` |
 
 ## Generated pages
 
